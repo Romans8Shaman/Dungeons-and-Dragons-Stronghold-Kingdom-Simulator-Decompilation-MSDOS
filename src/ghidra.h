@@ -31,5 +31,7 @@ typedef unsigned char undefined3[3];
 #define SBORROW4(a,b) ((((s32)(a)^(s32)(b))&((s32)(a)^(s32)((a)-(b))))<0)
 extern char FAR g_0[];               /* DGROUP:0000 */
 #define MK_DG(x) ((void FAR*)(g_0 + (u16)(x)))
+#define NP __based(__segname("_DATA"))
+#define DGSEG ((u16)((u32)(void FAR*)g_0 >> 16))
 #define MK_FP(s,o) ((void FAR*)(((u32)(u16)(s)<<16)|(u16)(o)))
 #endif

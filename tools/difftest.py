@@ -207,7 +207,7 @@ def main():
     ap.add_argument('orig'); ap.add_argument('objs',nargs='+')
     ap.add_argument('--name'); ap.add_argument('--trials',type=int,default=300)
     ap.add_argument('--ret',default='ax'); ap.add_argument('--nargs',type=int)
-    ap.add_argument('--budget',type=int,default=400000); ap.add_argument('--seed',type=int,default=1234)
+    ap.add_argument('--budget',type=int,default=150000); ap.add_argument('--seed',type=int,default=1234)
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     a=ap.parse_args()
     oseg,ooff=[int(x,16) for x in a.orig.split(':')]

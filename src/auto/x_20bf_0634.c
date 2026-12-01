@@ -5,7 +5,7 @@ extern int FN f_20bf_028c();
 
 uint FN x_20bf_0634(char *param_1,undefined4 param_2,int param_3,undefined1 param_4)
 {
-  char *pcVar1;
+  char NP *pcVar1;
   int iVar2;
   int iVar3;
   uint uVar4;

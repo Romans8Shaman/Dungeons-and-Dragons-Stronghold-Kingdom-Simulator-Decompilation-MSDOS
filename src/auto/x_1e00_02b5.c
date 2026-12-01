@@ -3,10 +3,10 @@
 
 void FN x_1e00_02b5(char *param_1,char *param_2,int param_3,int param_4,int param_5,uint param_6)
 {
-  char *pcVar1;
-  char *pcVar2;
-  char *pcVar3;
-  char *pcVar4;
+  char NP *pcVar1;
+  char NP *pcVar2;
+  char NP *pcVar3;
+  char NP *pcVar4;
   
   pcVar3 = (char FAR*)param_2;
   pcVar2 = pcVar3 + param_4;

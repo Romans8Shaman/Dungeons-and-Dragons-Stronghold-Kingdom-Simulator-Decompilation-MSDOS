@@ -3,10 +3,10 @@
 
 void FN x_1e00_044e(char *param_1,int param_2,char param_3,byte param_4,undefined4 param_5,uint param_6)
 {
-  byte *pbVar1;
+  byte NP *pbVar1;
   char *pcVar2;
   char cVar3;
-  char *pcVar4;
+  char NP *pcVar4;
   undefined2 uVar5;
   undefined2 uVar6;
   

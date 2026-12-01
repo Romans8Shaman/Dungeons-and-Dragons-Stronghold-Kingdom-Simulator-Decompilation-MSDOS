@@ -24,14 +24,14 @@ void FN x_20bf_0a41(undefined2 param_1,undefined2 param_2,int param_3)
   g_0470 = param_3;
   bVar1 = g_78e1 == '\0';
   if (bVar1) {
-    f_12de_0020(0x468,(char FAR*)g_240d + 3);
+    f_12de_0020(0x468,DGSEG);
   }
   f_20bf_08ef(param_1,param_2,param_3);
   if (bVar1) {
-    f_12de_0025(0x468,(char FAR*)g_240d + 3);
+    f_12de_0025(0x468,DGSEG);
   }
   if (param_3 != -0x6000) {
-    f_12ef_003e(0x468,(char FAR*)g_240d + 3);
+    f_12ef_003e(0x468,DGSEG);
     f_12de_0043();
   }
   g_0470 = 0xa000;

@@ -8,11 +8,11 @@ int FN x_1e00_032d(char *param_1,char *param_2,int param_3)
   char *pcVar1;
   uint uVar2;
   int iVar3;
-  char *pcVar4;
-  char *pcVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *pcVar8;
+  char NP *pcVar4;
+  char NP *pcVar5;
+  char NP *pcVar6;
+  char NP *pcVar7;
+  char NP *pcVar8;
   undefined2 uVar9;
   undefined2 uVar10;
   

@@ -10,8 +10,8 @@ void FN x_1e00_005d(int param_1,int param_2,int param_3,int param_4,undefined2 p
   int iVar5;
   int iVar6;
   int iVar7;
-  undefined1 *puVar8;
-  undefined1 *puVar9;
+  undefined1 NP *puVar8;
+  undefined1 NP *puVar9;
   
   uVar3 = CONCAT11((char)param_2,(char)((uint)param_2 >> 8));
   puVar8 = ((undefined1 FAR*)MK_DG(uVar3 + (uVar3 >> 2) + param_1));

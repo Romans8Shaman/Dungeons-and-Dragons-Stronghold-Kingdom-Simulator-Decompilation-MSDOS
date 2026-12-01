@@ -3,8 +3,8 @@
 
 undefined1 FN x_1e00_01bf(undefined1 *param_1,undefined1 param_2,int param_3)
 {
-  undefined1 *puVar1;
-  undefined1 *puVar2;
+  undefined1 NP *puVar1;
+  undefined1 NP *puVar2;
   undefined2 uVar3;
   
   out(0x3c8,param_2);
@@ -18,6 +18,6 @@ undefined1 FN x_1e00_01bf(undefined1 *param_1,undefined1 param_2,int param_3)
     out(0x3c9,*puVar1);
     param_3 = param_3 + -1;
   } while (param_3 != 0);
-  return *puVar1;
+  return NP *puVar1;
 }
 

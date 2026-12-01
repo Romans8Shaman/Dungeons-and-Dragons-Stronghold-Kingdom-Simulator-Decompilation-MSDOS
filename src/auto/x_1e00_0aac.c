@@ -9,10 +9,10 @@ void FN x_1e00_0aac(byte *param_1,byte *param_2)
   uint uVar4;
   byte bVar5;
   int iVar6;
-  byte *pbVar7;
-  byte *pbVar8;
-  byte *pbVar9;
-  byte *pbVar10;
+  byte NP *pbVar7;
+  byte NP *pbVar8;
+  byte NP *pbVar9;
+  byte NP *pbVar10;
   undefined2 uVar11;
   undefined2 uVar12;
   

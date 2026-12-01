@@ -6,7 +6,7 @@ void FN x_1e00_05a9(uint param_1,uint param_2,undefined2 param_3,undefined1 para
   undefined1 *puVar1;
   uint uVar2;
   int iVar3;
-  undefined1 *puVar4;
+  undefined1 NP *puVar4;
   
   uVar2 = param_2;
   if (param_2 < param_1) {

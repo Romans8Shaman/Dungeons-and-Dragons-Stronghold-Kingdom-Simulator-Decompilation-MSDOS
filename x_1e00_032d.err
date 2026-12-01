@@ -1,0 +1,6 @@
+src/auto/x_1e00_032d.c(20): Warning! W112: Pointer truncated
+src/auto/x_1e00_032d.c(20): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_1e00_032d.c(20): Note! I2004: target conversion type is 'char __based(.DS) *'
+src/auto/x_1e00_032d.c(24): Warning! W112: Pointer truncated
+src/auto/x_1e00_032d.c(24): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_1e00_032d.c(24): Note! I2004: target conversion type is 'char __based(.DS) *'

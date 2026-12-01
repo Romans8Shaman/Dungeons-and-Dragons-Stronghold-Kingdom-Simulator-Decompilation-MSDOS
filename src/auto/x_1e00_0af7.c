@@ -4,16 +4,16 @@
 void FN x_1e00_0af7(int *param_1,undefined4 param_2)
 {
   byte *pbVar1;
-  byte *pbVar2;
+  byte NP *pbVar2;
   byte bVar3;
   byte bVar4;
   byte *pbVar5;
   uint uVar6;
   byte bVar7;
   int iVar8;
-  byte *pbVar9;
-  byte *pbVar10;
-  byte *pbVar11;
+  byte NP *pbVar9;
+  byte NP *pbVar10;
+  byte NP *pbVar11;
   undefined2 uVar12;
   undefined2 uVar13;
   

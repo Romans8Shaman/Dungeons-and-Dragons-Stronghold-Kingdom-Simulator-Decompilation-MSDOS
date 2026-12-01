@@ -6,7 +6,7 @@ int FN x_20bf_06ea(undefined4 param_1,undefined4 param_2)
   int iVar1;
   int iVar2;
   
-  if ((int)param_1 == 0 && param_1._2_2_ == 0) {
+  if ((int)param_1 == 0 && (*(u16 FAR*)((u8 FAR*)&param_1 + 2)) == 0) {
     iVar1 = 0;
   }
   else {

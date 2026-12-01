@@ -18,6 +18,12 @@ def loadmeta():
             _,a,lin,ty,ln,nm=p; data[int(lin,16)]=(ty,int(ln),nm)
     return funcs,data
 FUNCS,DATA=loadmeta()
+VARS={}; RET={}
+_cur=None
+for l in open(ROOT+'/ghidra_out/vars_v2.tsv'):
+    p=l.rstrip('\n').split('\t')
+    if p[0]=='F': _cur=p[1]; VARS[_cur]={}; RET[_cur]=int(p[2])
+    elif p[0]=='V' and _cur: VARS[_cur][p[1]]=(int(p[2]),p[3],p[4])
 CC={}
 for l in open(sorted(__import__('glob').glob(ROOT+'/ghidra_out/funcs_v*.tsv'))[-1]):
     a,lin,sz,nm,cc=l.rstrip('\n').split('\t'); CC[nm]=cc
@@ -83,6 +89,28 @@ def convert(path):
             g='g_%04x'%(lin-DG_LIN); gl[g]=lin; return g
         return '(*(u8 FAR*)MK_FP(0x%04x,0x%04x))'%(s-LB if s>=LB else s,o)
     body=re.sub(r'\b_?(DAT|PTR_DAT|s_\w*?|u_\w*?|PTR_s\w*?|PTR_\w+?|BYTE|WORD)_([0-9a-f]{4})_([0-9a-f]{4})\b',repg,body)
+    gaddr='%04x:%04x'%(seg+LB,off)
+    vinfo=VARS.get(gaddr,{})
+    # Ghidra partial accesses  var._off_size_
+    def reppart(mm):
+        v,o,z=mm.group(1),int(mm.group(2)),int(mm.group(3))
+        t={1:'u8',2:'u16',4:'u32'}.get(z,'u8')
+        return '(*(%s FAR*)((u8 FAR*)&%s + %d))'%(t,v,o)
+    body=re.sub(r'\b(\w+)\._(\d+)_(\d+)_',reppart,body)
+    # near (2-byte) pointer variables -> DGROUP-based pointers
+    def repdecl(mm):
+        ty,stars,nm,arr=mm.group(1),mm.group(2),mm.group(3),mm.group(4) or ''
+        vi=vinfo.get(nm)
+        if vi and stars and vi[0]==2 and not arr:
+            return '%s NP %s%s%s'%(ty,stars,nm,arr)
+        return mm.group(0)
+    body=re.sub(r'(?<=[\n(,])(\s*(?:unsigned )?\w+) (\*+)(\w+)(\[\w+\])?(?=[;,)])',lambda mm: repdecl(type('M',(),{'group':lambda self,i,mm=mm:[mm.group(0),mm.group(1),mm.group(2),mm.group(3),mm.group(4)][i]})()),body)
+    # DGROUP segment value rendered by Ghidra as a pointer to DGROUP:2410
+    def repseg(mm):
+        g=int(mm.group(2),16); k=int(mm.group(3),0) if mm.group(3) else 0
+        return 'DGSEG' if g+k==0x2410 else mm.group(0)
+    body=re.sub(r'\((?:\w+(?: \w+)?) (?:FAR)?\*\)(?:g_)([0-9a-f]{4})(?: \+ (0x[0-9a-f]+|\d+))?',lambda mm: ('DGSEG' if int(mm.group(1),16)+(int(mm.group(2),0) if mm.group(2) else 0)==0x2410 else mm.group(0)),body)
+    body=re.sub(r'&?\bg_2410\b(?!\s*\[)','DGSEG',body)
     # local/param var types
     vtypes={}
     for vm in re.finditer(r'^\s+([\w ]+?)\s+\**(\w+)(\[\w+\])?;\s*$',body,re.M):
@@ -132,7 +160,10 @@ def convert(path):
         hdr.append('extern %s FAR %s%s;'%(ty[0],g,ty[1]))
     for cn,kind in sorted(externs.items()):
         hdr.append(('extern int FN %s();' if kind=='far' else 'extern int __near __cdecl %s();')%cn)
+    rl=RET.get(gaddr)
     rk={'void':'void'}.get(rtype)
+    if rk is None and rl is not None:
+        rk={0:'void',1:'al',2:'ax',4:'dxax'}.get(rl,'dxax')
     if rk is None:
         base=rtype.replace('*','').strip()
         if '*' in rtype: rk='dxax'

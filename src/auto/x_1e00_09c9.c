@@ -6,8 +6,8 @@ void FN x_1e00_09c9(int param_1,int param_2,byte param_3,undefined1 param_4,int 
   undefined1 *puVar1;
   int iVar2;
   int iVar3;
-  int *piVar4;
-  undefined1 *puVar5;
+  int NP *piVar4;
+  undefined1 NP *puVar5;
   undefined2 uVar6;
   
   iVar3 = param_2;
@@ -23,8 +23,8 @@ void FN x_1e00_09c9(int param_1,int param_2,byte param_3,undefined1 param_4,int 
   if (piVar4[2] < iVar3) {
     iVar3 = piVar4[2];
   }
-  if (((param_1 <= iVar3) && (*((byte FAR*)MK_DG(piVar4 + 1)) <= param_3)) &&
-     (param_3 <= *((byte FAR*)MK_DG(piVar4 + 3)))) {
+  if (((param_1 <= iVar3) && (*(byte FAR*)(piVar4 + 1) <= param_3)) &&
+     (param_3 <= *(byte FAR*)(piVar4 + 3))) {
     puVar5 = (undefined1 FAR*)(param_1 + (uint)param_3 * 0x140);
     iVar2 = piVar4[4];
     for (iVar3 = (iVar3 - param_1) + 1; iVar3 != 0; iVar3 = iVar3 + -1) {

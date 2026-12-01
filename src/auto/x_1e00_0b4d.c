@@ -3,13 +3,13 @@
 
 int FN x_1e00_0b4d(int *param_1)
 {
-  undefined1 *puVar1;
-  int *piVar2;
+  undefined1 NP *puVar1;
+  int NP *piVar2;
   undefined1 uVar4;
   int iVar3;
   int iVar5;
   int iVar6;
-  int *piVar7;
+  int NP *piVar7;
   int iVar8;
   int iVar9;
   undefined2 uVar10;

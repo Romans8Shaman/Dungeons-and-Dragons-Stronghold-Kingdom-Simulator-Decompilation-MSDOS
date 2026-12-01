@@ -11,7 +11,7 @@ char * FN x_1ed2_1d7c(void)
 {
   char cVar1;
   uint uVar2;
-  char *pcVar3;
+  char NP *pcVar3;
   
   uVar2 = f_12a6_0020();
   if ((uVar2 & 1) == 0) {

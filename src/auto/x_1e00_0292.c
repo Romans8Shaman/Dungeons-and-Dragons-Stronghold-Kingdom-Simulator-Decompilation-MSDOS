@@ -4,7 +4,7 @@
 void FN x_1e00_0292(char *param_1,char param_2,char param_3)
 {
   int iVar1;
-  char *pcVar2;
+  char NP *pcVar2;
   undefined2 uVar3;
   
   uVar3 = (undefined2)((ulong)param_1 >> 0x10);

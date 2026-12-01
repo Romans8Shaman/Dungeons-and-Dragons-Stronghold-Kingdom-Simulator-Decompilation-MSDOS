@@ -5,8 +5,8 @@ void FN x_1e00_0a24(undefined4 param_1,int param_2,int param_3,int param_4,int p
 {
   int iVar1;
   int iVar2;
-  uint *puVar3;
-  uint *puVar4;
+  uint NP *puVar3;
+  uint NP *puVar4;
   
   puVar3 = (uint FAR*)((int)param_1 + param_2 * 2 + param_3 * 0x128);
   iVar1 = (param_5 - param_3) + 1;

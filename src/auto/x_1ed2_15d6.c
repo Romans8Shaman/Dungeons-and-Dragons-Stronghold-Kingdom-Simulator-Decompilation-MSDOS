@@ -13,7 +13,7 @@ extern s8 FAR g_90e5;
 
 char * FN x_1ed2_15d6(void)
 {
-  char *pcVar1;
+  char NP *pcVar1;
   int iVar2;
   
   if (g_0438 == '\0') {
@@ -24,7 +24,7 @@ char * FN x_1ed2_15d6(void)
       pcVar1 = (char FAR*)g_23fc + 5;
     }
     else {
-      pcVar1 = (char FAR*)g_240d + 3;
+      pcVar1 = DGSEG;
       for (iVar2 = 0; iVar2 < 3; iVar2 = iVar2 + 1) {
         pcVar1 = (char FAR*)((g_899f + iVar2) * 2);
         if ((*(uint FAR*)(pcVar1 + (int)g_8a09 + g_899d * 0x128 + -4) & 8) != 0) {

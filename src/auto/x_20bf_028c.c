@@ -16,7 +16,7 @@ void FN x_20bf_028c(char param_1,byte *param_2,byte param_3)
   byte bVar1;
   uint uVar2;
   uint uVar3;
-  byte *pbVar4;
+  byte NP *pbVar4;
   int iVar5;
   undefined2 uVar6;
   uint local_e;
@@ -48,11 +48,11 @@ void FN x_20bf_028c(char param_1,byte *param_2,byte param_3)
               else if (*local_a != 0) {
                 *local_6 = *local_a;
               }
-              local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + 1);
-              local_a = (byte FAR*)CONCAT22(local_a._2_2_,((byte FAR*)MK_DG(local_a)) + 1);
+              local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + 1);
+              local_a = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_a + 2)),((byte FAR*)MK_DG(local_a)) + 1);
               iVar5 = iVar5 + 1;
             }
-            local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
+            local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
           }
         }
         else if (g_02f2 == '\0') {
@@ -69,11 +69,11 @@ void FN x_20bf_028c(char param_1,byte *param_2,byte param_3)
               else if (*local_a != 0) {
                 *local_6 = *local_a;
               }
-              local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + 1);
-              local_a = (byte FAR*)CONCAT22(local_a._2_2_,((byte FAR*)MK_DG(local_a)) + 1);
+              local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + 1);
+              local_a = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_a + 2)),((byte FAR*)MK_DG(local_a)) + 1);
               iVar5 = iVar5 + 1;
             }
-            local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
+            local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
           }
         }
         else {
@@ -95,17 +95,17 @@ void FN x_20bf_028c(char param_1,byte *param_2,byte param_3)
               else {
                 *local_6 = *local_a | 0x10;
               }
-              local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + 1);
-              local_a = (byte FAR*)CONCAT22(local_a._2_2_,((byte FAR*)MK_DG(local_a)) + 1);
+              local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + 1);
+              local_a = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_a + 2)),((byte FAR*)MK_DG(local_a)) + 1);
               iVar5 = iVar5 + 1;
             }
-            local_6 = (byte FAR*)CONCAT22(local_6._2_2_,((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
+            local_6 = (byte FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_6 + 2)),((byte FAR*)MK_DG(local_6)) + (0x140 - uVar3));
           }
         }
         g_042c = g_042c + uVar3;
       }
       else {
-        f_0000_2747(0x2f5,(char FAR*)g_240d + 3,bVar1);
+        f_0000_2747(0x2f5,DGSEG,bVar1);
         f_12a6_0057();
       }
     }

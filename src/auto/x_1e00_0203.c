@@ -8,10 +8,10 @@ int FN x_1e00_0203(byte *param_1,byte *param_2,int param_3)
   byte bVar3;
   byte *pbVar4;
   uint uVar5;
-  byte *pbVar6;
-  byte *pbVar7;
-  byte *pbVar8;
-  byte *pbVar9;
+  byte NP *pbVar6;
+  byte NP *pbVar7;
+  byte NP *pbVar8;
+  byte NP *pbVar9;
   undefined2 uVar10;
   undefined2 uVar11;
   

@@ -27,7 +27,7 @@ undefined2 FN x_20bf_072b(uint param_1,uint param_2)
   g_8baf = 0;
   bVar6 = g_78e1 != '\0';
   if (bVar6) {
-    f_12de_0025(0x44a,(char FAR*)g_240d + 3);
+    f_12de_0025(0x44a,DGSEG);
   }
   uVar1 = g_043a;
   g_043a = 0;
@@ -48,7 +48,7 @@ undefined2 FN x_20bf_072b(uint param_1,uint param_2)
     uVar3 = f_1315_0034(g_898a,g_898c);
   } while ((uVar4 < param_2) || ((uVar4 == param_2 && (uVar3 < param_1))));
   if (bVar6) {
-    f_12de_0020(0x44a,(char FAR*)g_240d + 3);
+    f_12de_0020(0x44a,DGSEG);
   }
   g_043a = uVar1;
   return CONCAT11(0x24,cVar2);

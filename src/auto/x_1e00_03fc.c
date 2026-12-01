@@ -6,9 +6,9 @@ int FN x_1e00_03fc(byte *param_1,byte *param_2,int param_3)
   byte *pbVar1;
   byte bVar2;
   uint uVar3;
-  byte *pbVar4;
-  byte *pbVar5;
-  byte *pbVar6;
+  byte NP *pbVar4;
+  byte NP *pbVar5;
+  byte NP *pbVar6;
   undefined2 uVar7;
   undefined2 uVar8;
   

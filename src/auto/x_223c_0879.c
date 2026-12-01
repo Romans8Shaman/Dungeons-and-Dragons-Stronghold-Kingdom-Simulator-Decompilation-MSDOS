@@ -16,7 +16,7 @@ void FN x_223c_0879(char *param_1,int param_2,char param_3,byte param_4)
         *param_1 = param_3;
       }
     }
-    param_1 = (char FAR*)CONCAT22(param_1._2_2_,(char FAR*)param_1 + 1);
+    param_1 = (char FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&param_1 + 2)),(char FAR*)param_1 + 1);
     param_2 = param_2 + -1;
   }
   return;

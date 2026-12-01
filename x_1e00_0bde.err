@@ -1,0 +1,12 @@
+src/auto/x_1e00_0bde.c(18): Warning! W112: Pointer truncated
+src/auto/x_1e00_0bde.c(18): Note! I2003: source conversion type is 'signed char __far *'
+src/auto/x_1e00_0bde.c(18): Note! I2004: target conversion type is 'signed char __based(.DS) *'
+src/auto/x_1e00_0bde.c(19): Warning! W112: Pointer truncated
+src/auto/x_1e00_0bde.c(19): Note! I2003: source conversion type is 'int __far *'
+src/auto/x_1e00_0bde.c(19): Note! I2004: target conversion type is 'int __based(.DS) *'
+src/auto/x_1e00_0bde.c(22): Warning! W112: Pointer truncated
+src/auto/x_1e00_0bde.c(22): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_1e00_0bde.c(22): Note! I2004: target conversion type is 'char __based(.DS) *'
+src/auto/x_1e00_0bde.c(34): Warning! W112: Pointer truncated
+src/auto/x_1e00_0bde.c(34): Note! I2003: source conversion type is 'int __far *'
+src/auto/x_1e00_0bde.c(34): Note! I2004: target conversion type is 'int __based(.DS) *'

@@ -4,14 +4,14 @@
 void FN x_1e00_0bde(int *param_1,undefined1 *param_2)
 {
   int *piVar1;
-  char *pcVar2;
+  char NP *pcVar2;
   undefined1 *puVar3;
   undefined1 uVar5;
   int iVar4;
   int iVar6;
   int iVar7;
-  int *piVar8;
-  undefined1 *puVar9;
+  int NP *piVar8;
+  undefined1 NP *puVar9;
   undefined2 uVar10;
   
   uVar10 = (undefined2)((ulong)param_1 >> 0x10);

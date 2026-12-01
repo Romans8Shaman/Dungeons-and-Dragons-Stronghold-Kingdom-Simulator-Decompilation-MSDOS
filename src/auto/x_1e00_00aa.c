@@ -7,9 +7,9 @@ void FN x_1e00_00aa(byte *param_1,byte *param_2,int param_3,byte param_4,int par
   byte bVar2;
   byte bVar3;
   byte bVar4;
-  byte *pbVar5;
-  byte *pbVar6;
-  byte *pbVar7;
+  byte NP *pbVar5;
+  byte NP *pbVar6;
+  byte NP *pbVar7;
   bool bVar8;
   
   pbVar5 = (byte FAR*)param_1;
