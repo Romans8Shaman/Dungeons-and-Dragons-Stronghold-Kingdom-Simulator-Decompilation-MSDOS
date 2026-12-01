@@ -1,0 +1,9 @@
+original/
+*.zip
+toolchain/
+ghidra_out/
+runs/
+testdir/
+build/
+analysis/*.EXE
+__pycache__/
