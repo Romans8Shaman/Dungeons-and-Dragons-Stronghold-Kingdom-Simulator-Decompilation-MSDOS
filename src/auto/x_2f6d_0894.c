@@ -1,0 +1,30 @@
+#include "ghidra.h"
+extern s8 FAR g_8ffe;
+extern u32 FAR g_908e;
+
+
+int FN x_2f6d_0894(int param_1)
+{
+  uint uVar1;
+  int iVar2;
+  byte bVar3;
+  byte local_3;
+  
+  local_3 = 0;
+  for (bVar3 = 0; bVar3 < g_8ffe; bVar3 = bVar3 + 1) {
+    if (((*(int FAR*)((uint)bVar3 * 0x34 + 0x1b) == param_1) &&
+        (*(char FAR*)((uint)bVar3 * 0x34 + 0x25) != '\x02')) &&
+       ((*(uint FAR*)((uint)bVar3 * 0x34 + 0x2b) & 0xae4) == 0)) {
+      local_3 = local_3 + 1;
+    }
+  }
+  uVar1 = (*(byte FAR*)((int)g_908e + param_1 * 0x37 + 0xe) + 0xf) / 0x10;
+  if (uVar1 < local_3) {
+    iVar2 = 0;
+  }
+  else {
+    iVar2 = uVar1 - local_3;
+  }
+  return iVar2;
+}
+

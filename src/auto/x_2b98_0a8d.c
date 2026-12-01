@@ -1,0 +1,11 @@
+#include "ghidra.h"
+extern s8 FAR g_07e2;
+
+
+void FN x_2b98_0a8d(undefined4 param_1)
+{
+  *(undefined1 FAR*)((int)param_1 + 0x10) = 0;
+  g_07e2 = 0;
+  return;
+}
+

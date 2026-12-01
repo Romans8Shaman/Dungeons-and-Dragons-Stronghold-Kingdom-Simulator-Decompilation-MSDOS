@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""g2c.py: convert a Ghidra decompile (ghidra_out/code_v2/<lin>.c) into Watcom-compilable
+C for the Stronghold rebuild. Output: src/auto/x_SSSS_OOOO.c (+ meta json line on stdout).
+This is a mechanical first pass; every output must pass tools/difftest.py before it counts."""
+import re, sys, os, json
+ROOT='/workspace/stronghold_ks'
+LB=0x1000; DG_LIN=(LB+0x1410)*16
+BAD=re.compile(r'\b(in_[A-Z]+|unaff_[A-Z]+|extraout_[A-Z]+|swi|halt_baddata|LOCK|in_CF)\b')
+def loadmeta():
+    funcs={}; data={}; byname={}
+    for l in open(ROOT+'/ghidra_out/data_v2.tsv'):
+        p=l.rstrip('\n').split('\t')
+        if p[0]=='F':
+            _,a,lin,nm,rl,params,th=p
+            s,o=[int(x,16) for x in a.split(':')]
+            funcs[nm]=dict(seg=s-LB,off=o,lin=int(lin,16),retlen=int(rl),params=params,thunk=th)
+        elif p[0]=='D':
+            _,a,lin,ty,ln,nm=p; data[int(lin,16)]=(ty,int(ln),nm)
+    return funcs,data
+FUNCS,DATA=loadmeta()
+CC={}
+for l in open(sorted(__import__('glob').glob(ROOT+'/ghidra_out/funcs_v*.tsv'))[-1]):
+    a,lin,sz,nm,cc=l.rstrip('\n').split('\t'); CC[nm]=cc
+
+TYPEMAP={'undefined1':'s8','undefined2':'u16','undefined4':'u32','uint':'u16','int':'s16','char':'char','byte':'u8',
+         'ushort':'u16','short':'s16','long':'s32','ulong':'u32','word':'u16','dword':'u32','bool':'u8','uchar':'u8'}
+def gtype(lin):
+    d=DATA.get(lin)
+    if not d: return None
+    ty,ln,nm=d
+    if ty=='string' or ty.startswith('char['): return 'char', '[]'
+    if ty in TYPEMAP: return TYPEMAP[ty], ''
+    m=re.match(r'(\w+)\[(\d+)\]',ty)
+    if m and m.group(1) in TYPEMAP: return TYPEMAP[m.group(1)],'[%s]'%m.group(2)
+    if ty.endswith('*'): return 'void FAR*',''
+    return None
+
+def callname(nm, myseg):
+    f=FUNCS.get(nm)
+    if f is None: raise KeyError(nm)
+    if f['thunk']:
+        # thunk at stub entry: call through the stub (what the original does)
+        return 'f_%04x_%04x'%(f['seg'],f['off']), 'far'
+    near='near' in CC.get(nm,'')
+    if near:
+        if f['seg']!=myseg: raise ValueError('near call across segments '+nm)
+        return 'n_%04x'%f['off'],'near'
+    return 'f_%04x_%04x'%(f['seg'],f['off']),'far'
+
+def convert(path):
+    t=open(path).read()
+    m=re.search(r'/\* (\S+) @ ([0-9a-f]{4}):([0-9a-f]{4}) size=(\d+) cc=(\S+)',t)
+    fname=m.group(1); seg=int(m.group(2),16)-LB; off=int(m.group(3),16); cc=m.group(5)
+    if BAD.search(t): return None,'artifact:'+BAD.search(t).group(1)
+    body=t[t.index('*/')+2:]
+    body=re.sub(r'/\* WARNING:.*?\*/','',body,flags=re.S)
+    xname='x_%04x_%04x'%(seg,off)
+    externs={}; gl={}
+    # function definition line
+    defm=re.search(r'^(.*?)\b__cdecl16(far|near)\s+'+re.escape(fname)+r'\((.*?)\)\s*$',body,re.M)
+    if not defm: return None,'nodef'
+    rtype=defm.group(1).strip(); near=defm.group(2)=='near'
+    params=defm.group(3).strip()
+    if params=='void': params='void'
+    newdef='%s %s %s(%s)'%(rtype,'__near __cdecl' if near else 'FN',xname,params)
+    body=body[:defm.start()]+newdef+body[defm.end():]
+    # calls
+    def repcall(mm):
+        nm=mm.group(1)
+        if nm==fname: return xname+'('
+        try: cn,kind=callname(nm,seg)
+        except Exception as e: raise ValueError(str(e))
+        externs[cn]=kind
+        return cn+'('
+    try:
+        body=re.sub(r'\b((?:thunk_)?FUN_[0-9a-f]{4}_[0-9a-f]{4})\(',repcall,body)
+    except ValueError as e: return None,'call:'+str(e)
+    if re.search(r'\b(?:thunk_)?FUN_[0-9a-f]{4}_[0-9a-f]{4}\b',body): return None,'funcptr'
+    # globals
+    def repg(mm):
+        nm=mm.group(0); s=int(mm.group(2),16); o=int(mm.group(3),16); lin=s*16+o
+        if DG_LIN<=lin<DG_LIN+0x10000:
+            g='g_%04x'%(lin-DG_LIN); gl[g]=lin; return g
+        return '(*(u8 FAR*)MK_FP(0x%04x,0x%04x))'%(s-LB if s>=LB else s,o)
+    body=re.sub(r'\b_?(DAT|PTR_DAT|s_\w*?|u_\w*?|PTR_s\w*?|PTR_\w+?|BYTE|WORD)_([0-9a-f]{4})_([0-9a-f]{4})\b',repg,body)
+    # local/param var types
+    vtypes={}
+    for vm in re.finditer(r'^\s+([\w ]+?)\s+\**(\w+)(\[\w+\])?;\s*$',body,re.M):
+        vtypes[vm.group(2)]=vm.group(1)
+    for pm in re.finditer(r'([\w ]+?)\s*(\*?)\s*(param_\d+)',params):
+        vtypes[pm.group(3)]=pm.group(1)+pm.group(2)
+    INTT=('int','uint','undefined2','short','ushort','word','char','byte','undefined1','long','ulong','undefined4')
+    # near-offset pointer casts: (T *)(<int expr>)  or (T *)<int var> or (T *)0x...
+    def is_intexpr(e):
+        e=e.strip()
+        if re.match(r'^-?(0x[0-9a-f]+|\d+)$',e): return True
+        ids=re.findall(r'\b[a-zA-Z_]\w*\b',e)
+        if not ids: return True
+        for i in ids:
+            ty=vtypes.get(i)
+            if ty is None or ty.strip() not in INTT: return False
+        return True
+    out=[]; i=0
+    castre=re.compile(r'\((\w+(?: \w+)?) \*\)')
+    while True:
+        mm=castre.search(body,i)
+        if not mm: out.append(body[i:]); break
+        out.append(body[i:mm.start()]); j=mm.end()
+        # find operand
+        if j<len(body) and body[j]=='(':
+            depth=0; k=j
+            while k<len(body):
+                if body[k]=='(': depth+=1
+                elif body[k]==')':
+                    depth-=1
+                    if depth==0: break
+                k+=1
+            opnd=body[j+1:k]; end=k+1
+        else:
+            mo=re.match(r'-?\w+',body[j:]); opnd=mo.group(0) if mo else ''; end=j+len(opnd)
+        ty=mm.group(1)
+        if opnd and is_intexpr(opnd):
+            out.append('((%s FAR*)MK_DG(%s))'%(ty,opnd)); i=end
+        else:
+            out.append('(%s FAR*)'%ty); i=mm.end()
+    body=''.join(out)
+    # declarations of pointer locals: make far explicit (default in -ml anyway)
+    hdr=['#include "ghidra.h"']
+    for g,lin in sorted(gl.items()):
+        ty=gtype(lin)
+        if ty is None: ty=('u8','[]') if re.search(r'\b'+g+r'\s*\[',body) or ('&'+g) in body else ('u16','')
+        hdr.append('extern %s FAR %s%s;'%(ty[0],g,ty[1]))
+    for cn,kind in sorted(externs.items()):
+        hdr.append(('extern int FN %s();' if kind=='far' else 'extern int __near __cdecl %s();')%cn)
+    rk={'void':'void'}.get(rtype)
+    if rk is None:
+        base=rtype.replace('*','').strip()
+        if '*' in rtype: rk='dxax'
+        elif base in ('char','byte','undefined1','bool','uchar'): rk='al'
+        elif base in ('long','ulong','undefined4','dword'): rk='dxax'
+        else: rk='ax'
+    return '\n'.join(hdr)+'\n'+body, dict(name=xname,seg=seg,off=off,ret=rk,near=near,fname=fname)
+
+if __name__=='__main__':
+    od=ROOT+'/src/auto'; os.makedirs(od,exist_ok=True)
+    for p in sys.argv[1:]:
+        try: c,meta=convert(p)
+        except Exception as e: c,meta=None,'exc:'+repr(e)[:80]
+        if c is None: print(json.dumps(dict(file=os.path.basename(p),skip=meta))); continue
+        open(os.path.join(od,meta['name']+'.c'),'w').write(c)
+        meta['file']=os.path.basename(p); print(json.dumps(meta))

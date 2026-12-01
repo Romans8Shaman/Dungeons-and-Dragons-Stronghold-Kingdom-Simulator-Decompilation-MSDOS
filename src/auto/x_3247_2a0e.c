@@ -1,0 +1,35 @@
+#include "ghidra.h"
+extern char FAR g_23fc[];
+extern s8 FAR g_896e;
+extern s8 FAR g_8ffe;
+
+
+char * FN x_3247_2a0e(void)
+{
+  char *pcVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  char local_3;
+  
+  local_3 = -1;
+  uVar3 = 0;
+  uVar4 = 0;
+  for (iVar2 = 0; iVar2 < (int)(uint)g_8ffe; iVar2 = iVar2 + 1) {
+    if ((uVar3 < *((uint FAR*)MK_DG(iVar2 * 0x34 + 0x26))) ||
+       ((*((uint FAR*)MK_DG(iVar2 * 0x34 + 0x26)) == uVar3 && (uVar4 < *((uint FAR*)MK_DG(iVar2 * 0x34 + 0x28)))))) {
+      local_3 = (char)iVar2;
+      uVar3 = *((uint FAR*)MK_DG(iVar2 * 0x34 + 0x26));
+      uVar4 = *((uint FAR*)MK_DG(iVar2 * 0x34 + 0x28));
+    }
+  }
+  if (local_3 == -1) {
+    pcVar1 = ((char FAR*)MK_DG(0x0));
+  }
+  else {
+    g_896e = local_3;
+    pcVar1 = (char FAR*)g_23fc + 5;
+  }
+  return pcVar1;
+}
+

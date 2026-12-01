@@ -1,0 +1,5 @@
+src/auto/x_3247_1d87.c(17): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_1d87.c(17): Note! I2003: source conversion type is 'int __far *'
+src/auto/x_3247_1d87.c(17): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_1d87.c(18): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_3247_1d87.c(19): Error! E1029: Expression must be 'pointer to ...'

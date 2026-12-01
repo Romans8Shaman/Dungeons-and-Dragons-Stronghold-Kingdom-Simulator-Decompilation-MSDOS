@@ -1,0 +1,7 @@
+src/auto/x_0000_16f7.c(10): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16f7.c(11): Warning! W126: Constant must be zero for pointer compare
+src/auto/x_0000_16f7.c(12): Warning! W102: Type mismatch (warning)
+src/auto/x_0000_16f7.c(12): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_0000_16f7.c(12): Note! I2004: target conversion type is 'unsigned char'
+src/auto/x_0000_16f7.c(13): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16f7.c(14): Error! E1032: Expression for '.' must be a 'structure' or 'union'

@@ -1,0 +1,2 @@
+src/auto/x_2f6d_18fe.c(39): Warning! W131: No prototype found for function 'func_0x0004fb21'
+src/auto/x_2f6d_18fe.c(42): Error! E1032: Expression for '.' must be a 'structure' or 'union'

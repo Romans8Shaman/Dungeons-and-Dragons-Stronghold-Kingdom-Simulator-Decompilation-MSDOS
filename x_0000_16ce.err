@@ -1,0 +1,5 @@
+src/auto/x_0000_16ce.c(10): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16ce.c(11): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16ce.c(12): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16ce.c(18): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_16ce.c(8): Warning! W200: 'uVar1' has been referenced but never assigned a value

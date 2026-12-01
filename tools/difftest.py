@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""difftest.py ORIG(SSSS:OOOO load-relative) OBJ... [--name x_SSSS_OOOO] [--trials N] [--ret void|ax|dxax] [--nargs N]
+Runs the original function and the compiled replacement on identical randomized
+states and compares: return regs, preserved regs (si,di,bp,ds), SP balance,
+interrupt/port trace, and all memory except the callee's own stack frame."""
+import sys, os, struct, random, argparse, json
+sys.path.insert(0, os.path.dirname(__file__))
+import emu, omf
+import numpy as np
+
+def seg_code_end(seg):
+    import json
+    o=json.load(open(os.path.join(emu.ROOT,'analysis/overlays.json')))
+    for ov in o['overlays']:
+        if ov['flatseg']==seg: return ov['codesize']
+    for (s_,mx,fl,mn) in o['segs']:
+        if s_==seg and fl==1: return mx
+    return None
+def place(objs, name, seg=None):
+    """Link objs to run in a scratch copy of segment `seg` (code appended after the
+    segment's original code). Returns (window bytes 64K, entry offset)."""
+    end=seg_code_end(seg) if seg is not None else None
+    if end is None: end=0xC000
+    base=((end+15)&~15)+16     # [end, end+16) is free for the near-return hlt
+    r=omf.link(list(objs)+[os.path.join(emu.ROOT,'build/wchelp.obj')], base_off=base)
+    code=bytearray(r['code'])
+
+    for at,t in r['segfix']:
+        if t[0]=='far': v=emu.LB+t[1]
+        elif t[0]=='dg': v=emu.LB+emu.DGROUP
+        elif t[0]=='code': v=emu.SCRATCH_SEG
+        struct.pack_into('<H',code,at-base,(struct.unpack_from('<H',code,at-base)[0]+v)&0xffff)
+    pubs=r['publics']
+    if name not in pubs and '_'+name in pubs: name='_'+name
+    img=emu.image()
+    win=bytearray(img[(emu.LB+seg)*16:(emu.LB+seg)*16+0x10000]) if seg is not None else bytearray(0x10000)
+    win+=bytes(0x10000-len(win))
+    # relocate near-self references? original code copy uses cs-relative only; far self refs point to flat copy (fine)
+    assert base+len(code)<=0x10000,'code too large for scratch window'
+    win[base:base+len(code)]=code
+    return win, pubs[name]
+
+def nargs_of(seg,off,img,near=False):
+    # scan disassembly for max [bp+N]
+    import capstone,re
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
+    lin=(emu.LB+seg)*16+off; mx=4
+    for ins in md.disasm(bytes(img[lin:lin+4000]),0):
+        for m in re.finditer(r'\[bp \+ (0x[0-9a-f]+|\d+)\]',ins.op_str):
+            v=int(m.group(1),0)
+            if v<64: mx=max(mx,v+(1 if 'byte' in ins.op_str else 2))
+        if ins.mnemonic in ('retf','ret','iret') : break
+    base=4 if near else 6
+    n=max(0,(mx-base+1)//2)
+    # Ghidra's parameter list (byte sizes) as a floor
+    try:
+        for l in open(os.path.join(emu.ROOT,'ghidra_out/data_v2.tsv')):
+            if l.startswith('F\t'):
+                p=l.rstrip('\n').split('\t')
+                sg,of=[int(x,16) for x in p[1].split(':')]
+                if sg-emu.LB==seg and of==off:
+                    tot=sum(int(x) for x in p[5].split(',') if x)
+                    n=max(n,(tot+1)//2); break
+    except FileNotFoundError: pass
+    return n
+
+VALS=[0,1,2,3,-1,-2,4,5,7,8,10,15,16,0x7f,0x80,0xff,0x100,0x7fff,-0x8000,100,200,319,199]
+def rarg(rng):
+    c=rng.random()
+    if c<0.55: return rng.choice(VALS)&0xffff
+    if c<0.8: return rng.randrange(0,64)
+    return rng.randrange(0,0x10000)
+
+def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False):
+    mem=bytearray(img)
+    # random data region for pointer args
+    rnd=bytes(rng.getrandbits(8) for _ in range(0x1000))
+    for k in range(16): mem[0x80000+k*0x1000:0x81000+k*0x1000]=rnd
+    if randglob:
+        for a in randglob:
+            if rng.random()<0.5: mem[a]=rng.getrandbits(8) if rng.random()<0.5 else rng.choice((0,1,2,0xff))
+    args=[]
+    while len(args)<nargs:
+        if rng.random()<0.15 and len(args)+2<=nargs:
+            args+= [rng.randrange(0,0xff0), 0x8000+rng.randrange(0,16)*0x100]
+        else: args.append(rarg(rng))
+    mem2=bytearray(mem)
+    mem2[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
+    ms=rng.randrange(1<<30)
+    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR); nr=seg_code_end(oseg) if near else None
+    ra=a.call(emu.LB+oseg,ooff,args,near_ret=nr)
+    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
+    if cov is not None: cov|=a.cov
+    diffs=[]
+    if a.err or b.err:
+        if a.err=='budget' and b.err=='budget': return 'budget',args,[]
+        if a.err!=b.err: diffs.append(('err',a.err,b.err))
+    keys=['si','di','bp','ds','sp_delta']
+    if retkind in ('ax','dxax'): keys.append('ax')
+    if retkind=='al': 
+        if ra['ax']&0xff!=rb['ax']&0xff: diffs.append(('al',ra['ax'],rb['ax']))
+    if retkind=='dxax': keys.append('dx')
+    for k in keys:
+        if ra[k]!=rb[k]: diffs.append((k,ra[k],rb[k]))
+    if a.trace!=b.trace: diffs.append(('trace',a.trace[:8],b.trace[:8]))
+    ma=np.frombuffer(a.mem(),np.uint8).copy(); mb=np.frombuffer(b.mem(),np.uint8).copy()
+    # exclude: stack below entry sp (callee frames), scratch code
+    # the whole call stack (callee frames + its own argument slots) is callee-owned under cdecl
+    sp0=emu.STACK_SEG*16+emu.STACK_TOP
+    ma[emu.STACK_SEG*16:sp0]=0; mb[emu.STACK_SEG*16:sp0]=0
+    ma[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=0; mb[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=0
+    nz=np.nonzero(ma!=mb)[0]
+    if len(nz): diffs.append(('mem',[(hex(int(x)),int(ma[x]),int(mb[x])) for x in nz[:6]],len(nz)))
+    return ('ok' if not diffs else 'DIFF'),args,diffs
+
+COVR=None
+NEAR_RET=None
+SIG=emu.SIG   # phys addr -> (nwords, bytemask list)
+def resolve_jmp(img,a):
+    # follow stub jmp far
+    if img[a]==0xea:
+        o_,s_=struct.unpack_from('<HH',img,a+1); return s_*16+o_
+    return a
+def callee_bytemask(img,a,nw,near=False):
+    import capstone,re
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
+    a=resolve_jmp(img,a)
+    used={}
+    for ins in md.disasm(bytes(img[a:a+3000]),0):
+        for m in re.finditer(r'(byte|word|dword) ptr (?:ss:)?\[bp \+ (0x[0-9a-f]+|\d+)\]',ins.op_str):
+            n=int(m.group(2),0); used.setdefault(n,set()).add(m.group(1))
+        if ins.mnemonic in ('retf','iret'): break
+    mask=[]
+    for w in range(nw):
+        off=(4 if near else 6)+2*w
+        kinds=used.get(off,set())
+        mask.append(0x00ff if kinds=={'byte'} and (off+1) not in used else 0xffff)
+    return mask
+def is_near_fn(phys):
+    func_size(0,0)
+    return NEARFN.get(phys,False)
+def orig_callees(img,oseg,ooff,size=0x3000,_c={}):
+    """Callees of the original function (resolved through stubs) with arg word counts
+    from the caller's stack cleanup. Fills SIG; returns list of watch addresses
+    (flat targets plus their scratch-window mirrors)."""
+    k=(oseg,ooff)
+    if k in _c: return _c[k]
+    import capstone
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
+    segp=(emu.LB+oseg)*16
+    lin=segp+ooff; out=set()
+    ins_l=list(md.disasm(bytes(img[lin:lin+size]),ooff))
+    for i,ins in enumerate(ins_l):
+        tgt=None
+        if ins.mnemonic=='lcall' and ins.bytes[0]==0x9a:
+            o_,s_=struct.unpack_from('<HH',ins.bytes,1); tgt=resolve_jmp(img,s_*16+o_)
+        elif ins.mnemonic=='call' and ins.bytes[0]==0xe8:
+            tgt=segp+int(ins.op_str,0)
+        if tgt is None: continue
+        out.add(tgt)
+        nb=0; j=i+1
+        if j<len(ins_l) and ins_l[j].mnemonic=='add' and ins_l[j].op_str.startswith('sp, '):
+            nb=int(ins_l[j].op_str[4:],0)
+        else:
+            while j<len(ins_l) and ins_l[j].mnemonic=='pop' and ins_l[j].op_str=='cx': nb+=2; j+=1
+        nw=nb//2
+        if tgt in SIG: nw=max(nw,SIG[tgt][0])
+        SIG[tgt]=(nw,None,False)
+    for a in out:
+        nw,_,_=SIG[a]; near=is_near_fn(a)
+        SIG[a]=(nw,callee_bytemask(img,a,nw,near),near)
+    w=set(out)
+    for a in out:
+        if segp<=a<segp+0x10000: w.add(emu.SCRATCH_SEG*16+a-segp)
+    _c[k]=sorted(w); return _c[k]
+
+NEARFN={}
+def func_size(oseg,ooff,_m={}):
+    if not _m:
+        import glob
+        f=sorted(glob.glob(os.path.join(emu.ROOT,'ghidra_out','funcs_v*.tsv')))[-1]
+        for l in open(f):
+            a,lin,sz,nm,cc=l.rstrip('\n').split('\t')
+            sg,of=[int(x,16) for x in a.split(':')]
+            _m[(sg-emu.LB)*16+of]=int(sz)
+            NEARFN[sg*16+of]='near' in cc
+    # function extent: Ghidra body size, but use distance to next function start as upper bound
+    k=oseg*16+ooff
+    return max(_m.get(k,0x400),16)+8
+
+def globals_read(img,oseg,ooff,nargs):
+    """addresses in DGROUP read by orig on a default run"""
+    from unicorn import UC_HOOK_MEM_READ
+    rng=random.Random(1); reads=set()
+    for t in range(4):
+        mem=bytearray(img); r=emu.Run(mem,300000)
+        lo=(emu.LB+emu.DGROUP)*16
+        def h(mu,acc,addr,size,val,u):
+            if lo<=addr<lo+0x10000:
+                for k in range(size): reads.add(addr+k)
+        r.mu.hook_add(UC_HOOK_MEM_READ,h)
+        r.call(emu.LB+oseg,ooff,[rarg(rng) for _ in range(nargs)],near_ret=NEAR_RET)
+    return sorted(reads)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('orig'); ap.add_argument('objs',nargs='+')
+    ap.add_argument('--name'); ap.add_argument('--trials',type=int,default=300)
+    ap.add_argument('--ret',default='ax'); ap.add_argument('--nargs',type=int)
+    ap.add_argument('--budget',type=int,default=400000); ap.add_argument('--seed',type=int,default=1234)
+    ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
+    a=ap.parse_args()
+    oseg,ooff=[int(x,16) for x in a.orig.split(':')]
+    if a.size is None: a.size=func_size(oseg,ooff)
+    name=a.name or 'x_%04x_%04x'%(oseg,ooff)
+    img=emu.image()
+    code,coff=place(a.objs,name,oseg)
+    emu.SCRATCH_FLAT=(emu.LB+oseg)*16
+    nargs=a.nargs if a.nargs is not None else nargs_of(oseg,ooff,img,a.near)
+    global NEAR_RET
+    NEAR_RET=seg_code_end(oseg) if a.near else None
+    rg=globals_read(img,oseg,ooff,nargs)
+    rng=random.Random(a.seed)
+    res={'ok':0,'DIFF':0,'budget':0}; first=None
+    global COVR
+    lin=(emu.LB+oseg)*16+ooff; COVR=(lin,lin+a.size); cov=set()
+    for t in range(a.trials):
+        st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,a.size),mock=(t%4>=2),cov=cov,near=a.near)
+        res[st]+=1
+        if st=='DIFF' and first is None: first=(args,d)
+    import capstone
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
+    allins=[]
+    for ins in md.disasm(bytes(img[lin:lin+a.size]),lin):
+        allins.append(ins.address)
+    tot=len([x for x in allins]) or 1
+    covpct=round(100*len(cov&set(allins))/tot,1)
+    out=dict(func=a.orig,name=name,nargs=nargs,res=res,cov=covpct,first=str(first)[:1500] if first else None,nglob=len(rg))
+    print(json.dumps(out))
+    sys.exit(0 if res['DIFF']==0 and res['ok']>0 else 1)
+if __name__=='__main__': main()

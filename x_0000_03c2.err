@@ -1,0 +1,5 @@
+src/auto/x_0000_03c2.c(17): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_0000_03c2.c(19): Warning! W124: Comparison result always 0
+src/auto/x_0000_03c2.c(28): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_0000_03c2.c(17): Warning! W309: The function without prototyped parameters indirectly called
+src/auto/x_0000_03c2.c(28): Warning! W309: The function without prototyped parameters indirectly called

@@ -1,0 +1,6 @@
+src/auto/x_0000_277e.c(24): Warning! W102: Type mismatch (warning)
+src/auto/x_0000_277e.c(24): Note! I2003: source conversion type is 'unsigned char'
+src/auto/x_0000_277e.c(24): Note! I2004: target conversion type is 'unsigned char *'
+src/auto/x_0000_277e.c(45): Warning! W102: Type mismatch (warning)
+src/auto/x_0000_277e.c(45): Note! I2003: source conversion type is 'unsigned char'
+src/auto/x_0000_277e.c(45): Note! I2004: target conversion type is 'unsigned char *'

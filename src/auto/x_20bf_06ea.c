@@ -1,0 +1,20 @@
+#include "ghidra.h"
+
+
+int FN x_20bf_06ea(undefined4 param_1,undefined4 param_2)
+{
+  int iVar1;
+  int iVar2;
+  
+  if ((int)param_1 == 0 && param_1._2_2_ == 0) {
+    iVar1 = 0;
+  }
+  else {
+    iVar1 = 0;
+    for (iVar2 = 0; *(char FAR*)((int)param_1 + iVar2) != '\0'; iVar2 = iVar2 + 1) {
+      iVar1 = iVar1 + (uint)*(byte FAR*)((int)param_2 + (uint)*(byte FAR*)((int)param_1 + iVar2) + 0xa1);
+    }
+  }
+  return iVar1;
+}
+

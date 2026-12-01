@@ -1,0 +1,2 @@
+src/auto/x_0000_0472.c(19): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_0000_0472.c(19): Warning! W309: The function without prototyped parameters indirectly called

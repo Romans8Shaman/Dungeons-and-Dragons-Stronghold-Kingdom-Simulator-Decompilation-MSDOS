@@ -1,0 +1,2 @@
+src/auto/x_0000_0730.c(10): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_0730.c(12): Error! E1032: Expression for '.' must be a 'structure' or 'union'

@@ -1,0 +1,28 @@
+#include "ghidra.h"
+
+
+undefined1 FN x_2b98_0d1c(undefined4 param_1)
+{
+  undefined1 uVar1;
+  int iVar2;
+  undefined2 uVar3;
+  
+  uVar3 = (undefined2)((ulong)param_1 >> 0x10);
+  iVar2 = (int)param_1;
+  if (*((char FAR*)MK_DG(iVar2 + 0xe)) == -1) {
+    if (*((char FAR*)MK_DG(iVar2 + 0x10)) < '\x02') {
+      uVar1 = 1;
+    }
+    else if (*((char FAR*)MK_DG(iVar2 + 0x10)) == '\x04') {
+      uVar1 = 1;
+    }
+    else {
+      uVar1 = 0;
+    }
+  }
+  else {
+    uVar1 = 0;
+  }
+  return uVar1;
+}
+

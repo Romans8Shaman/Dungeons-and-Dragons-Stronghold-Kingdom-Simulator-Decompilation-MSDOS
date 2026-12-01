@@ -1,0 +1,7 @@
+src/auto/x_3247_2301.c(63): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_3247_2301.c(70): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_2301.c(70): Note! I2003: source conversion type is 'signed char __far *'
+src/auto/x_3247_2301.c(70): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_2301.c(95): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_3247_2301.c(36): Warning! W200: 'local_f' has been referenced but never assigned a value
+src/auto/x_3247_2301.c(40): Warning! W200: 'uStack_4' has been referenced but never assigned a value

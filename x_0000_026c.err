@@ -1,0 +1,3 @@
+src/auto/x_0000_026c.c(9): Error! E1011: Symbol 'iRam00010266' has not been declared
+src/auto/x_0000_026c.c(11): Error! E1032: Expression for '.' must be a 'structure' or 'union'
+src/auto/x_0000_026c.c(11): Warning! W309: The function without prototyped parameters indirectly called
