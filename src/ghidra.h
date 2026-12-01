@@ -27,11 +27,25 @@ typedef unsigned char undefined3[3];
 #define CARRY2(a,b) ((u16)((u16)(a)+(u16)(b))<(u16)(a))
 #define SCARRY2(a,b) (((s16)(a)>0&&(s16)(b)>0&&(s16)((a)+(b))<0)||((s16)(a)<0&&(s16)(b)<0&&(s16)((a)+(b))>=0))
 #define SBORROW2(a,b) ((((s16)(a)^(s16)(b))&((s16)(a)^(s16)((a)-(b))))<0)
+#define CARRY1(a,b) ((u8)((u8)(a)+(u8)(b))<(u8)(a))
 #define SBORROW1(a,b) ((((s8)(a)^(s8)(b))&((s8)(a)^(s8)((a)-(b))))<0)
 #define SBORROW4(a,b) ((((s32)(a)^(s32)(b))&((s32)(a)^(s32)((a)-(b))))<0)
 extern char FAR g_0[];               /* DGROUP:0000 */
 #define MK_DG(x) ((void FAR*)(g_0 + (u16)(x)))
-#define NP __based(__segname("_DATA"))
+#define NP __based(__segname("SKSDG"))
 #define DGSEG ((u16)((u32)(void FAR*)g_0 >> 16))
 #define MK_FP(s,o) ((void FAR*)(((u32)(u16)(s)<<16)|(u16)(o)))
+typedef signed long sdword;
+/* Borland C++ 3.x RTL compiler helpers (named in Ghidra by SksHelpers.java) */
+#define LXMUL(a,b) ((s32)(a)*(s32)(b))
+#define LDIV(a,b) ((s32)(a)/(s32)(b))
+#define LMOD(a,b) ((s32)(a)%(s32)(b))
+#define LUDIV(a,b) ((u32)(a)/(u32)(b))
+#define LUMOD(a,b) ((u32)(a)%(u32)(b))
+#define LXLSH(a,n) ((s32)(a)<<(u8)(n))
+#define LXRSH(a,n) ((s32)(a)>>(u8)(n))
+#define LXURSH(a,n) ((u32)(a)>>(u8)(n))
+extern void FAR * FAR __cdecl sks_PADD(void FAR *p, s32 n);
+#define PADD(p,n) ((byte FAR*)sks_PADD((void FAR*)(p),(s32)(n)))
+#define SCOPY(src,dst,n) do{ u8 FAR*d_=(u8 FAR*)(dst); const u8 FAR*s_=(const u8 FAR*)(src); u16 n_=(u16)(n); while(n_--) *d_++=*s_++; }while(0)
 #endif

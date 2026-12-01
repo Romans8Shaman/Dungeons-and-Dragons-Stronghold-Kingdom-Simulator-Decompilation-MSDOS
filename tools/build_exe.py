@@ -22,12 +22,14 @@ code_segs=sorted([(s[0],i) for i,s in enumerate(segs) if s[2]==1])
 def seg_index(sg):
     for i,s in enumerate(segs):
         if s[0]==sg and s[2]&3 in (1,3): return i
+    for i,s in enumerate(segs):
+        if s[0]==sg and s[2]==0: return i
     if sg==0x1410: return 80
     raise KeyError(hex(sg))
 def normalize(sg,of):
     # map Ghidra-normalized resident seg:off to the containing resident code segment
     for i,s in enumerate(segs):
-        if s[0]==sg and s[2] in (1,3): return sg,of
+        if s[0]==sg and s[2] in (1,3,0): return sg,of
     lin=sg*16+of; best=None
     for s0,i in code_segs:
         if s0*16<=lin<s0*16+segs[i][1]: best=(s0,lin-s0*16)

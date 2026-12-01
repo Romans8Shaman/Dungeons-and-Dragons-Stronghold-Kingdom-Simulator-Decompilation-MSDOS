@@ -48,13 +48,13 @@ def nargs_of(seg,off,img,near=False):
     for ins in md.disasm(bytes(img[lin:lin+4000]),0):
         for m in re.finditer(r'\[bp \+ (0x[0-9a-f]+|\d+)\]',ins.op_str):
             v=int(m.group(1),0)
-            if v<64: mx=max(mx,v+(1 if 'byte' in ins.op_str else 2))
+            if v<64: mx=max(mx,v+(4 if (ins.mnemonic in ('les','lds') or 'dword' in ins.op_str) else 1 if 'byte' in ins.op_str else 2))
         if ins.mnemonic in ('retf','ret','iret') : break
     base=4 if near else 6
     n=max(0,(mx-base+1)//2)
     # Ghidra's parameter list (byte sizes) as a floor
     try:
-        for l in open(os.path.join(emu.ROOT,'ghidra_out/data_v2.tsv')):
+        for l in open(os.path.join(emu.ROOT,'ghidra_out/data_%s.tsv'%os.environ.get('GV','v3'))):
             if l.startswith('F\t'):
                 p=l.rstrip('\n').split('\t')
                 sg,of=[int(x,16) for x in p[1].split(':')]
@@ -166,6 +166,10 @@ def orig_callees(img,oseg,ooff,size=0x3000,_c={}):
         nw=nb//2
         if tgt in SIG: nw=max(nw,SIG[tgt][0])
         SIG[tgt]=(nw,None,False)
+    # Borland RTL register-arg helpers (LXMUL@, LXLSH@, ...) in resident seg 0000: no stack
+    # args at any site -> not observable as calls (Watcom inlines/uses its own helpers); run them.
+    rtl_end=(emu.LB+0x301)*16
+    out={a for a in out if not (emu.LB*16<=a<rtl_end and SIG[a][0]==0)}
     for a in out:
         nw,_,_=SIG[a]; near=is_near_fn(a)
         SIG[a]=(nw,callee_bytemask(img,a,nw,near),near)
@@ -217,6 +221,14 @@ def main():
     code,coff=place(a.objs,name,oseg)
     emu.SCRATCH_FLAT=(emu.LB+oseg)*16
     nargs=a.nargs if a.nargs is not None else nargs_of(oseg,ooff,img,a.near)
+    # narrow the compared return width to what callers can observe (no indirect callers)
+    narrowed=None
+    if a.ret in ('ax','dxax'):
+        import retuse
+        if not retuse.address_taken(oseg,ooff):
+            rk=retuse.ret_kind(oseg,ooff)
+            order={'al':0,'ax':1,'dxax':2}
+            if rk and order[rk]<order[a.ret]: narrowed=(a.ret,rk); a.ret=rk
     global NEAR_RET
     NEAR_RET=seg_code_end(oseg) if a.near else None
     rg=globals_read(img,oseg,ooff,nargs)
@@ -235,7 +247,7 @@ def main():
         allins.append(ins.address)
     tot=len([x for x in allins]) or 1
     covpct=round(100*len(cov&set(allins))/tot,1)
-    out=dict(func=a.orig,name=name,nargs=nargs,res=res,cov=covpct,first=str(first)[:1500] if first else None,nglob=len(rg))
+    out=dict(func=a.orig,name=name,nargs=nargs,res=res,cov=covpct,narrowed=narrowed,first=str(first)[:1500] if first else None,nglob=len(rg))
     print(json.dumps(out))
     sys.exit(0 if res['DIFF']==0 and res['ok']>0 else 1)
 if __name__=='__main__': main()

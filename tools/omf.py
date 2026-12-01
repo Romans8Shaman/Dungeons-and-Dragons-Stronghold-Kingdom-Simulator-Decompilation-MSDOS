@@ -84,6 +84,7 @@ class Obj:
 
 FUNRE=re.compile(r'^_?f_([0-9a-fA-F]{4})_([0-9a-fA-F]{4})$')
 GRE=re.compile(r'^_?g_([0-9a-fA-F]{1,4})$')
+SRE=re.compile(r'^_?s_([0-9a-fA-F]{4})$')   # far data segment base
 NRE=re.compile(r'^_?n_([0-9a-fA-F]{4})$')   # near function in the same segment
 
 class LinkError(Exception): pass
@@ -104,7 +105,7 @@ def link(paths, codeseg_names=None, base_off=0, externs=None):
             else:
                 if sd['len'] and any(o.data[si]):
                     raise LinkError('%s: non-empty data segment %s (%d bytes): use -zc / no statics'%(o.path,sd['name'],sd['len']))
-                if sd['len'] and sd['name'] not in ('_BSS',): raise LinkError('%s: data segment %s len %d'%(o.path,sd['name'],sd['len']))
+                if sd['len'] and sd['name'] not in ('_BSS','SKSDG'): raise LinkError('%s: data segment %s len %d'%(o.path,sd['name'],sd['len']))
     pubs={}
     for oi,o in enumerate(objs):
         for nm,sg,off,local in o.pubs:
@@ -117,7 +118,7 @@ def link(paths, codeseg_names=None, base_off=0, externs=None):
         # returns ('code',off) | ('far',seg,off) | ('dg',off)
         if kind==0:  # segdef
             if (oi,idx) in place: return ('code',place[(oi,idx)]+disp)
-            if o.segs[idx]['name'] in ('_DATA','CONST','CONST2','_BSS') and o.segs[idx]['len']==0:
+            if o.segs[idx]['name'] in ('_DATA','CONST','CONST2','_BSS','SKSDG') and o.segs[idx]['len']==0:
                 return ('dg',disp)
             raise LinkError('fixup to data seg %s'%o.segs[idx]['name'])
         if kind==1: # group
@@ -133,6 +134,8 @@ def link(paths, codeseg_names=None, base_off=0, externs=None):
                 return ('far',sg_,of_+disp)
             m=GRE.match(nm)
             if m: return ('dg',int(m.group(1),16)+disp)
+            m=SRE.match(nm)
+            if m: return ('far',int(m.group(1),16),disp)
             m=NRE.match(nm)
             if m: return ('code',int(m.group(1),16)+disp)
             raise LinkError('unresolved extern '+nm)

@@ -2,13 +2,14 @@
 """g2c.py: convert a Ghidra decompile (ghidra_out/code_v2/<lin>.c) into Watcom-compilable
 C for the Stronghold rebuild. Output: src/auto/x_SSSS_OOOO.c (+ meta json line on stdout).
 This is a mechanical first pass; every output must pass tools/difftest.py before it counts."""
+GV=__import__('os').environ.get('GV','v3')
 import re, sys, os, json
 ROOT='/workspace/stronghold_ks'
 LB=0x1000; DG_LIN=(LB+0x1410)*16
 BAD=re.compile(r'\b(in_[A-Z]+|unaff_[A-Z]+|extraout_[A-Z]+|swi|halt_baddata|LOCK|in_CF)\b')
 def loadmeta():
     funcs={}; data={}; byname={}
-    for l in open(ROOT+'/ghidra_out/data_v2.tsv'):
+    for l in open(ROOT+'/ghidra_out/data_'+GV+'.tsv'):
         p=l.rstrip('\n').split('\t')
         if p[0]=='F':
             _,a,lin,nm,rl,params,th=p
@@ -20,7 +21,7 @@ def loadmeta():
 FUNCS,DATA=loadmeta()
 VARS={}; RET={}
 _cur=None
-for l in open(ROOT+'/ghidra_out/vars_v2.tsv'):
+for l in open(ROOT+'/ghidra_out/vars_'+GV+'.tsv'):
     p=l.rstrip('\n').split('\t')
     if p[0]=='F': _cur=p[1]; VARS[_cur]={}; RET[_cur]=int(p[2])
     elif p[0]=='V' and _cur: VARS[_cur][p[1]]=(int(p[2]),p[3],p[4])
@@ -53,10 +54,34 @@ def callname(nm, myseg):
         return 'n_%04x'%f['off'],'near'
     return 'f_%04x_%04x'%(f['seg'],f['off']),'far'
 
+import struct as _st, capstone as _cs
+_D=open(ROOT+'/analysis/STRONG_FLAT.EXE','rb').read()
+_HS=_st.unpack_from('<H',_D,8)[0]*16; _IMG=_D[_HS:]
+_REL=set()
+for _i in range(_st.unpack_from('<H',_D,6)[0]):
+    _o,_s=_st.unpack_from('<HH',_D,0x40+4*_i); _REL.add(_s*16+_o)
+_MD=_cs.Cs(_cs.CS_ARCH_X86,_cs.CS_MODE_16)
+SIZES={}
+for l in open(sorted(__import__('glob').glob(ROOT+'/ghidra_out/funcs_v*.tsv'))[-1]):
+    a,lin,sz,nm,cc=l.rstrip('\n').split('\t'); SIZES[nm]=int(sz)
+DATASEGS={sg for (sg,mx,fl,mn) in __import__('json').load(open(ROOT+'/analysis/overlays.json'))['segs'] if fl==0}
+def es_segs(seg,off,size):
+    """relocated segment constants this function loads (mov reg,imm with reloc)"""
+    lin=seg*16+off; out=set()
+    for ins in _MD.disasm(bytes(_IMG[lin:lin+size]),lin):
+        if ins.mnemonic=='mov' and ins.size==3 and 0xb8<=ins.bytes[0]<=0xbf and ins.address+1 in _REL:
+            v=_st.unpack_from('<H',ins.bytes,1)[0]
+            if v in DATASEGS: out.add(v)
+    return out
 def convert(path):
     t=open(path).read()
     m=re.search(r'/\* (\S+) @ ([0-9a-f]{4}):([0-9a-f]{4}) size=(\d+) cc=(\S+)',t)
     fname=m.group(1); seg=int(m.group(2),16)-LB; off=int(m.group(3),16); cc=m.group(5)
+    # stack addresses: Borland large model passes &local as SS:off. Ghidra splits it into
+    # (off, unaff_SS) or CONCAT22(unaff_SS, off); in Watcom C &local is already a far SS pointer.
+    LOC=r'(&?(?:local_|auStack_|acStack_|abStack_|aiStack_|uStack_)\w+(?:\s*\+\s*\d+)?)'
+    t=re.sub(r'CONCAT22\(unaff_SS,\s*'+LOC+r'\)',r'((void FAR*)(\1))',t)
+    t=re.sub(LOC+r',\s*unaff_SS\b',r'(void FAR*)(\1)',t)
     if BAD.search(t): return None,'artifact:'+BAD.search(t).group(1)
     body=t[t.index('*/')+2:]
     body=re.sub(r'/\* WARNING:.*?\*/','',body,flags=re.S)
@@ -98,10 +123,16 @@ def convert(path):
         return '(*(%s FAR*)((u8 FAR*)&%s + %d))'%(t,v,o)
     body=re.sub(r'\b(\w+)\._(\d+)_(\d+)_',reppart,body)
     # near (2-byte) pointer variables -> DGROUP-based pointers
+    far4={k for k,v in vinfo.items() if v[0]==4}
+    def from_far(nm):
+        for am in re.finditer(r'\b'+re.escape(nm)+r'\s*=\s*([^;]+);',body):
+            ids=set(re.findall(r'\b[a-zA-Z_]\w*\b',am.group(1)))
+            if ids & far4: return True
+        return False
     def repdecl(mm):
         ty,stars,nm,arr=mm.group(1),mm.group(2),mm.group(3),mm.group(4) or ''
         vi=vinfo.get(nm)
-        if vi and stars and vi[0]==2 and not arr:
+        if vi and stars and vi[0]==2 and not arr and not from_far(nm):
             return '%s NP %s%s%s'%(ty,stars,nm,arr)
         return mm.group(0)
     body=re.sub(r'(?<=[\n(,])(\s*(?:unsigned )?\w+) (\*+)(\w+)(\[\w+\])?(?=[;,)])',lambda mm: repdecl(type('M',(),{'group':lambda self,i,mm=mm:[mm.group(0),mm.group(1),mm.group(2),mm.group(3),mm.group(4)][i]})()),body)
@@ -128,6 +159,10 @@ def convert(path):
             ty=vtypes.get(i)
             if ty is None or ty.strip() not in INTT: return False
         return True
+    segsl=es_segs(seg,off,SIZES.get(fname,0x200))
+    other=sorted(x for x in segsl if x!=0x1410)
+    if len(other)>1: return None,'multi-farseg'
+    NEARSEG='MK_DG' if not other else 'MK_S%04x'%other[0]
     out=[]; i=0
     castre=re.compile(r'\((\w+(?: \w+)?) \*\)')
     while True:
@@ -148,12 +183,15 @@ def convert(path):
             mo=re.match(r'-?\w+',body[j:]); opnd=mo.group(0) if mo else ''; end=j+len(opnd)
         ty=mm.group(1)
         if opnd and is_intexpr(opnd):
-            out.append('((%s FAR*)MK_DG(%s))'%(ty,opnd)); i=end
+            out.append('((%s FAR*)%s(%s))'%(ty,NEARSEG,opnd)); i=end
         else:
             out.append('(%s FAR*)'%ty); i=mm.end()
     body=''.join(out)
     # declarations of pointer locals: make far explicit (default in -ml anyway)
     hdr=['#include "ghidra.h"']
+    if other and NEARSEG in body:
+        hdr.append('extern char FAR s_%04x[];'%other[0])
+        hdr.append('#define %s(x) ((void FAR*)(s_%04x + (u16)(x)))'%(NEARSEG,other[0]))
     for g,lin in sorted(gl.items()):
         ty=gtype(lin)
         if ty is None: ty=('u8','[]') if re.search(r'\b'+g+r'\s*\[',body) or ('&'+g) in body else ('u16','')

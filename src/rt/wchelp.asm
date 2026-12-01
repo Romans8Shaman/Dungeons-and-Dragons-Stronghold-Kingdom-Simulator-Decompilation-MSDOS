@@ -110,3 +110,44 @@ __I4D:
 .r:
     pop si
     retf
+
+; Borland PADD@ (huge pointer + long, normalized offset 0..15), exact copy of
+; RTL 0000:0AD4 semantics, as a far cdecl function: sks_PADD(void far *p, long n)
+global sks_PADD, _sks_PADD
+sks_PADD:
+_sks_PADD:
+    push bp
+    mov bp, sp
+    mov ax, [bp+6]
+    mov dx, [bp+8]
+    mov bx, [bp+10]
+    mov cx, [bp+12]
+    or cx, cx
+    jge .add
+    not bx
+    not cx
+    add bx, 1
+    adc cx, 0
+    sub ax, bx
+    jae .s1
+    sub dx, 0x1000
+.s1: mov bh, cl
+    mov cl, 4
+    shl bh, cl
+    xor bl, bl
+    sub dx, bx
+    jmp .norm
+.add: add ax, bx
+    jae .a1
+    add dx, 0x1000
+.a1: mov ch, cl
+    mov cl, 4
+    shl ch, cl
+    add dh, ch
+.norm: mov ch, al
+    shr ax, cl
+    add dx, ax
+    mov al, ch
+    and ax, 0xf
+    pop bp
+    retf
