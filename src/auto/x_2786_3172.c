@@ -1,6 +1,6 @@
 #include "ghidra.h"
 extern u16 FAR g_8a05;
-extern u16 FAR g_8a09;
+extern u32 FAR g_8a09;
 extern int FN f_12a6_0039();
 
 
@@ -21,20 +21,20 @@ undefined2 FN x_2786_3172(int param_1,int param_2)
   
   uVar8 = (undefined2)((ulong)g_8a09 >> 0x10);
   iVar7 = (int)g_8a09;
-  uVar5 = *((uint FAR*)MK_DG(iVar7 + param_2 * 0x128 + param_1 * 2));
+  uVar5 = *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(iVar7 + param_2 * 0x128 + param_1 * 2)));
   if ((uVar5 & 3) == 0) {
-    if (((*((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x12a)) |
-          *((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x128)) |
-          *((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x126)) |
-          *((uint FAR*)MK_DG(iVar7 + param_2 * 0x128 + param_1 * 2 + -2)) |
-          *((uint FAR*)MK_DG(iVar7 + param_2 * 0x128 + param_1 * 2 + 2)) |
-          *((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x126)) |
-          *((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x128)) |
-         *((uint FAR*)MK_DG(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x12a))) & 3) == 0) {
-      uVar1 = *(undefined1 FAR*)(param_2 * 0x94 + g_8a05 + param_1 + 0x94);
-      uVar2 = *(undefined1 FAR*)(param_2 * 0x94 + g_8a05 + param_1 + 0x95);
-      uVar3 = *(undefined1 FAR*)(g_8a05 + param_2 * 0x94 + param_1);
-      uVar4 = *(undefined1 FAR*)(g_8a05 + param_2 * 0x94 + param_1 + 1);
+    if (((*((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x12a))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x128))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + -0x126))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(iVar7 + param_2 * 0x128 + param_1 * 2 + -2))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(iVar7 + param_2 * 0x128 + param_1 * 2 + 2))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x126))) |
+          *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x128))) |
+         *((uint FAR*)MK_FP((u16)((u32)(g_8a09)>>16),(u16)(param_2 * 0x128 + iVar7 + param_1 * 2 + 0x12a)))) & 3) == 0) {
+      uVar1 = *((undefined1 FAR*)MK_DG(param_2 * 0x94 + g_8a05 + param_1 + 0x94));
+      uVar2 = *((undefined1 FAR*)MK_DG(param_2 * 0x94 + g_8a05 + param_1 + 0x95));
+      uVar3 = *((undefined1 FAR*)MK_DG(g_8a05 + param_2 * 0x94 + param_1));
+      uVar4 = *((undefined1 FAR*)MK_DG(g_8a05 + param_2 * 0x94 + param_1 + 1));
       uVar6 = (undefined1)((uint)(param_2 * 0x94) >> 8);
       if ((uVar5 & 4) == 0) {
         local_3 = f_12a6_0039(CONCAT11(uVar6,uVar3),CONCAT11(uVar6,uVar4),

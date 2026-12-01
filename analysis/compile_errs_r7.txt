@@ -1,0 +1,10 @@
+27 W102 Type mismatch (warning) x_0403_0203 x_0403_0318 x_0403_0890 x_1ed2_15d6 x_20bf_028c
+12 E1029 Expression must be 'X' x_1ed2_0d35 x_20bf_072b x_20bf_08ef x_20bf_0a41 x_2463_0579
+9 W124 Comparison result always 0 x_03aa_0372 x_220a_0000 x_2786_0000 x_2786_0159 x_2d89_01a4
+7 W131 No prototype found for function 'X' x_1ed2_10c7 x_1ed2_1d7c x_2f6d_0685 x_2f6d_18fe x_2f6d_1db1
+6 E1011 Symbol 'X' has not been declared x_0403_0190 x_0403_08e8 x_0403_1152 x_375a_12dc x_38b6_0382
+2 W200 'X' has been referenced but never assigned a x_2d89_0255 x_2d89_113d
+1 W202 Symbol 'X' has been defined, but not referen x_240e_0388
+1 E1010 Type mismatch x_354f_0404
+1 E1082 Statement required after label x_4a95_038d
+1 W200 'X' has been referenced but never assigned a v x_663c_0a02

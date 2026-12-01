@@ -1,0 +1,18 @@
+src/auto/x_3247_0000.c(54): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_0000.c(54): Note! I2003: source conversion type is 'unsigned int __far *'
+src/auto/x_3247_0000.c(54): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_0000.c(66): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_0000.c(66): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_3247_0000.c(66): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_0000.c(73): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_0000.c(73): Note! I2003: source conversion type is 'signed char __far *'
+src/auto/x_3247_0000.c(73): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_0000.c(78): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_3247_0000.c(79): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_0000.c(79): Note! I2003: source conversion type is 'unsigned int __far *'
+src/auto/x_3247_0000.c(79): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_0000.c(103): Warning! W102: Type mismatch (warning)
+src/auto/x_3247_0000.c(103): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_3247_0000.c(103): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3247_0000.c(117): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_3247_0000.c(134): Error! E1029: Expression must be 'pointer to ...'

@@ -29,8 +29,8 @@ void FN x_1ed2_046b(void)
         (g_897b = 0, g_015f != 0)) && (g_015f < 5)) {
       local_c = g_897e;
       local_a = g_897c;
-      local_8 = g_897e + *(int FAR*)(g_0434 + 5) + -1;
-      local_6 = g_897c + *(int FAR*)(g_0434 + 7) + -1;
+      local_8 = g_897e + *((int FAR*)MK_DG(g_0434 + 5)) + -1;
+      local_6 = g_897c + *((int FAR*)MK_DG(g_0434 + 7)) + -1;
       local_4 = 0xa000;
       f_12de_0020(&local_c);
       f_12d3_002a(g_0434,g_0436,g_897e + g_897c * 0x140,0xa000);

@@ -1,9 +1,0 @@
-src/auto/x_2ad5_039a.c(85): Warning! W102: Type mismatch (warning)
-src/auto/x_2ad5_039a.c(85): Note! I2003: source conversion type is 'char *'
-src/auto/x_2ad5_039a.c(85): Note! I2004: target conversion type is 'unsigned int'
-src/auto/x_2ad5_039a.c(89): Warning! W102: Type mismatch (warning)
-src/auto/x_2ad5_039a.c(89): Note! I2003: source conversion type is 'char __far *'
-src/auto/x_2ad5_039a.c(89): Note! I2004: target conversion type is 'unsigned int'
-src/auto/x_2ad5_039a.c(91): Warning! W102: Type mismatch (warning)
-src/auto/x_2ad5_039a.c(91): Note! I2003: source conversion type is 'char *'
-src/auto/x_2ad5_039a.c(91): Note! I2004: target conversion type is 'unsigned int'

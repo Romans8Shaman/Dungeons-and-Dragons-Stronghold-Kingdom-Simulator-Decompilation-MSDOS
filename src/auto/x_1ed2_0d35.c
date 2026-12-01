@@ -60,7 +60,7 @@ undefined2 FN x_1ed2_0d35(void)
         g_00e8 = 1;
       }
       f_12de_0020(0x44a,DGSEG);
-      g_00ea = *(undefined1 FAR*)(g_00e6 * 0x140 + g_00e4);
+      g_00ea = *((undefined1 FAR*)MK_DG(g_00e6 * 0x140 + g_00e4));
       f_1ed2_0ad1();
       g_898e = 0x36;
       if (g_0438 != '\0') {

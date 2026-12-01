@@ -26,7 +26,7 @@ char * FN x_1ed2_15d6(void)
     else {
       pcVar1 = DGSEG;
       for (iVar2 = 0; iVar2 < 3; iVar2 = iVar2 + 1) {
-        pcVar1 = (char FAR*)((g_899f + iVar2) * 2);
+        pcVar1 = ((char FAR*)MK_DG((g_899f + iVar2) * 2));
         if ((*(uint FAR*)(pcVar1 + (int)g_8a09 + g_899d * 0x128 + -4) & 8) != 0) {
           return (char FAR*)CONCAT11((char)((uint)pcVar1 >> 8),1);
         }

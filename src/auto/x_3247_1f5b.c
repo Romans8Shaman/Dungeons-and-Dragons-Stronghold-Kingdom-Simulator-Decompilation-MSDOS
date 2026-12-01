@@ -1,11 +1,13 @@
 #include "ghidra.h"
+extern char FAR s_06b3[];
+#define MK_S06b3(x) ((void FAR*)(s_06b3 + (u16)(x)))
 extern int FN f_12ff_0039();
 
 
 int FN x_3247_1f5b(undefined2 *param_1)
 {
   undefined2 uVar1;
-  int *piVar2;
+  int NP *piVar2;
   int iVar3;
   int iVar4;
   int iVar5;
@@ -23,13 +25,13 @@ int FN x_3247_1f5b(undefined2 *param_1)
     iVar3 = piVar2[1];
     iVar4 = *local_6;
     iVar5 = f_12ff_0039(*param_1);
-    local_c = (*((int FAR*)MK_DG(iVar4 + 0xd)) - *((int FAR*)MK_DG(iVar5 * 2 + 0x34c))) + 0x93;
+    local_c = (*((int FAR*)MK_S06b3(iVar4 + 0xd)) - *((int FAR*)MK_S06b3(iVar5 * 2 + 0x34c))) + 0x93;
   }
   else {
     iVar3 = piVar2[9];
     iVar4 = piVar2[8];
     iVar5 = f_12ff_0039(*param_1);
-    local_c = (*((int FAR*)MK_DG(iVar4 + 0xd)) - *((int FAR*)MK_DG(iVar5 * 2 + 0x34c))) + 0xac;
+    local_c = (*((int FAR*)MK_S06b3(iVar4 + 0xd)) - *((int FAR*)MK_S06b3(iVar5 * 2 + 0x34c))) + 0xac;
   }
   return local_c;
 }

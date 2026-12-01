@@ -30,9 +30,9 @@ void FN x_2ad5_039a(byte param_1,int param_2,uint param_3)
   char cVar1;
   int iVar2;
   int iVar3;
-  char *pcVar4;
+  char NP *pcVar4;
   undefined2 uVar5;
-  char *local_a;
+  char NP *local_a;
   
   if ((g_7144 == '\0') && (param_1 != 0xff)) {
     if ((0x89 < param_1) ||
@@ -86,7 +86,7 @@ void FN x_2ad5_039a(byte param_1,int param_2,uint param_3)
         *((int FAR*)MK_DG(iVar2 + 1)) = iVar2 + 0xd;
         uVar5 = (undefined2)((ulong)g_079e >> 0x10);
         iVar2 = (int)g_079e;
-        *((undefined2 FAR*)MK_DG(iVar2 + 9)) = (char FAR*)g_240d + 3;
+        *((undefined2 FAR*)MK_DG(iVar2 + 9)) = DGSEG;
         *((undefined2 FAR*)MK_DG(iVar2 + 7)) = 0x8f92;
         *(undefined2 FAR*)((int)g_079e + 5) = local_a;
         f_12a6_00d4(g_079e + 1,g_07a0);

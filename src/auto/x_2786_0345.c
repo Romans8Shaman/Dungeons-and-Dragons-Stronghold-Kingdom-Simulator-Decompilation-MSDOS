@@ -14,9 +14,9 @@ void FN x_2786_0345(undefined2 *param_1)
   puVar2 = (undefined2 FAR*)param_1;
   uVar1 = puVar2[4];
   puVar2[4] = 0xa000;
-  f_12de_0020(puVar2,uVar3);
+  f_12de_0020((void FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(puVar2)));
   f_12a6_0043(*param_1,puVar2[1],puVar2[2],puVar2[3],0xa000,uVar1);
-  f_12de_0025(puVar2,uVar3);
+  f_12de_0025((void FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(puVar2)));
   puVar2[4] = uVar1;
   return;
 }

@@ -35,8 +35,8 @@ void FN x_2d89_08ee(void)
   undefined2 uVar9;
   int iVar10;
   int iVar12;
-  undefined1 *puVar13;
-  uint *puVar14;
+  undefined1 NP *puVar13;
+  uint NP *puVar14;
   int iVar15;
   undefined1 local_26;
   undefined4 local_1c;
@@ -66,14 +66,14 @@ void FN x_2d89_08ee(void)
     iVar15 = 0xef;
     iVar8 = (g_900a + local_6) * 0x94 + g_8a05 + g_900c;
     local_10 = (undefined1 FAR*)CONCAT22(g_8a07,((undefined1 FAR*)MK_DG(iVar8 + 0x94)));
-    puVar13 = (undefined1 FAR*)(g_8a05 + (g_900a + local_6) * 0x94 + g_900c);
+    puVar13 = ((undefined1 FAR*)MK_DG(g_8a05 + (g_900a + local_6) * 0x94 + g_900c));
     local_14 = (undefined1 FAR*)CONCAT22(g_8a07,puVar13);
-    puVar14 = (uint FAR*)(g_8a09 + (g_900a + local_6) * 0x128 + g_900c * 2);
+    puVar14 = ((uint FAR*)MK_DG(g_8a09 + (g_900a + local_6) * 0x128 + g_900c * 2));
     local_18 = (uint FAR*)CONCAT22(g_8a0b,puVar14);
     if (g_900a + local_6 != 0 &&
         SCARRY2(g_900a,local_6) == g_900a + local_6 < 0) {
-      puVar14 = (uint FAR*)((g_900a + local_6) * 0x128 + g_8a09 + g_900c * 2 +
-                        -0x128);
+      puVar14 = ((uint FAR*)MK_DG((g_900a + local_6) * 0x128 + g_8a09 + g_900c * 2 +
+                        -0x128));
     }
     local_1c = (uint FAR*)CONCAT22(g_8a0b,puVar14);
     uVar1 = *local_10;
@@ -82,13 +82,13 @@ void FN x_2d89_08ee(void)
     local_14 = (undefined1 FAR*)CONCAT22(g_8a07,puVar13 + 1);
     for (iVar8 = 0; iVar8 < 0x23; iVar8 = iVar8 + 1) {
       uVar3 = *local_10;
-      local_10 = (undefined1 FAR*)CONCAT22(local_10._2_2_,((undefined1 FAR*)MK_DG(local_10)) + 1);
+      local_10 = (undefined1 FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_10 + 2)),((undefined1 FAR*)MK_DG(local_10)) + 1);
       uVar4 = *local_14;
-      local_14 = (undefined1 FAR*)CONCAT22(local_14._2_2_,((undefined1 FAR*)MK_DG(local_14)) + 1);
+      local_14 = (undefined1 FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_14 + 2)),((undefined1 FAR*)MK_DG(local_14)) + 1);
       uVar5 = *local_18;
-      local_18 = (uint FAR*)CONCAT22(local_18._2_2_,((uint FAR*)MK_DG(local_18)) + 1);
+      local_18 = (uint FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_18 + 2)),((uint FAR*)MK_DG(local_18)) + 1);
       uVar6 = *local_1c;
-      local_1c = (uint FAR*)CONCAT22(local_1c._2_2_,((uint FAR*)MK_DG(local_1c)) + 1);
+      local_1c = (uint FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&local_1c + 2)),((uint FAR*)MK_DG(local_1c)) + 1);
       bVar11 = (byte)(uVar6 >> 8);
       local_26 = (undefined1)uVar5;
       if ((uVar5 & 4) == 0) {
@@ -117,13 +117,13 @@ void FN x_2d89_08ee(void)
   iVar10 = iVar15 + 0xea;
   iVar8 = (g_899d - g_900a) * 3;
   iVar12 = iVar8 + 8;
-  f_12a6_009d(iVar10,iVar15 + 0xf3,iVar12,0xe0,0x45e,(char FAR*)g_240d + 3);
+  f_12a6_009d(iVar10,iVar15 + 0xf3,iVar12,0xe0,0x45e,DGSEG);
   f_12a6_009d(iVar10,iVar15 + 0xf3,iVar8 + 0xc,0xe0,0x45e,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_12da_0025(iVar10,iVar12,iVar10,iVar8 + 0xc,0xe0,0x45e,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_12da_0025(iVar15 + 0xf3,iVar12,iVar15 + 0xf3,iVar8 + 0xc,0xe0,0x45e,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_2d89_0472();
   return;
 }

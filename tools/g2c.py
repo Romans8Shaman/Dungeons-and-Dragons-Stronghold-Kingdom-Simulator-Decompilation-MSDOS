@@ -156,6 +156,11 @@ def convert(path):
         ids=re.findall(r'\b[a-zA-Z_]\w*\b',e)
         if not ids: return True
         for i in ids:
+            if i.startswith('g_'):
+                gt=gtype(gl.get(i,-1))
+                if gt and gt[0] in ('u8','s8','u16','s16','char') and not gt[1]: continue
+                if gt is None and i in gl: continue   # untyped DGROUP global: Ghidra used it as a scalar
+                return False
             ty=vtypes.get(i)
             if ty is None or ty.strip() not in INTT: return False
         return True
@@ -163,6 +168,43 @@ def convert(path):
     other=sorted(x for x in segsl if x!=0x1410)
     if len(other)>1: return None,'multi-farseg'
     NEARSEG='MK_DG' if not other else 'MK_S%04x'%other[0]
+    def is4(v):
+        if v.startswith('g_') and re.search(r'\(ulong\)'+re.escape(v)+r' >> 0x10',body): return True
+        if v.startswith('g_'):
+            # g_ names were mapped from DGROUP linear addresses
+            t_=gtype(gl.get(v,-1)); return bool(t_) and t_[0] in ('u32','s32','void FAR*') and not t_[1]
+        if vinfo.get(v,(0,))[0]==4: return True
+        return vtypes.get(v,'').strip() in ('undefined4','ulong','long','dword') or vtypes.get(v,'').strip().endswith('*') and v.startswith('param_') and False
+    OFFC=r'\((?:int|uint|undefined2)\)\s*(?:\(\w+(?: \w+)? (?:FAR)?\*+\))?\s*(\w+)'
+    offvar={}
+    for am in re.finditer(r'\b(\w+) = '+OFFC+r';',body):
+        if is4(am.group(2)) and not is4(am.group(1)): offvar.setdefault(am.group(1),set()).add(am.group(2))
+    # propagate: a 2-byte var assigned an expression built from an offset var inherits its source
+    for _ in range(4):
+        ch=False
+        for am in re.finditer(r'\b(\w+) = ([^;=,]+)',body):
+            lhs=am.group(1)
+            if is4(lhs) or lhs in offvar: continue
+            for v,src in list(offvar.items()):
+                if re.search(r'\b'+re.escape(v)+r'\b',am.group(2)):
+                    offvar.setdefault(lhs,set()).update(src); ch=True
+        if not ch: break
+    def segsrcs(e):
+        r=set()
+        for cm in re.finditer(OFFC,e):
+            if is4(cm.group(1)): r.add(cm.group(1))
+        for v,src in offvar.items():
+            if re.search(r'\b'+re.escape(v)+r'\b',e):
+                if len(src)>1: return {'?a','?b'}
+                r|=src
+        return r
+    segvar={}
+    for am in re.finditer(r'\b(\w+) = \(undefined2\)\(\(ulong\)(\w+) >> 0x10\);',body):
+        segvar[am.group(1)]=am.group(2)
+    for S,X in segvar.items():
+        # argument pair "A,S" inside a call -> one far pointer with X's segment and A's offset
+        body=re.sub(r'(?<=[(,])(\s*)([\w&][^,()]*?(?:\([^()]*\))?[^,()]*?),\s*'+re.escape(S)+r'\s*(?=[,)])',
+                    lambda mm: '%s(void FAR*)MK_FP((u16)((u32)(%s)>>16),(u16)(%s))'%(mm.group(1),X,mm.group(2)), body)
     out=[]; i=0
     castre=re.compile(r'\((\w+(?: \w+)?) \*\)')
     while True:
@@ -182,6 +224,11 @@ def convert(path):
         else:
             mo=re.match(r'-?\w+',body[j:]); opnd=mo.group(0) if mo else ''; end=j+len(opnd)
         ty=mm.group(1)
+        srcs=segsrcs(opnd) if opnd else set()
+        if len(srcs)==1 and not re.search(r'[?]',opnd):
+            # offset expression derived from one 4-byte far value: keep that value's segment
+            X=srcs.pop()
+            out.append('((%s FAR*)MK_FP((u16)((u32)(%s)>>16),(u16)(%s)))'%(ty,X,opnd)); i=end; continue
         if opnd and is_intexpr(opnd):
             out.append('((%s FAR*)%s(%s))'%(ty,NEARSEG,opnd)); i=end
         else:
@@ -194,6 +241,7 @@ def convert(path):
         hdr.append('#define %s(x) ((void FAR*)(s_%04x + (u16)(x)))'%(NEARSEG,other[0]))
     for g,lin in sorted(gl.items()):
         ty=gtype(lin)
+        if re.search(r'\(ulong\)'+g+r' >> 0x10',body) and (ty is None or ty[0] in ('u16','s16','u8','s8')) and not (ty and ty[1]): ty=('u32','')
         if ty is None: ty=('u8','[]') if re.search(r'\b'+g+r'\s*\[',body) or ('&'+g) in body else ('u16','')
         hdr.append('extern %s FAR %s%s;'%(ty[0],g,ty[1]))
     for cn,kind in sorted(externs.items()):

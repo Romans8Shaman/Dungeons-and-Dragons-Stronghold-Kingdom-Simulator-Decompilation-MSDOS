@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_095d[];
+#define MK_S095d(x) ((void FAR*)(s_095d + (u16)(x)))
 extern s8 FAR g_8ffd;
 extern int FN f_1337_005c();
 extern int FN f_136f_0066();
@@ -36,8 +38,8 @@ void FN x_2f6d_2430(int *param_1,byte param_2)
 LAB_3f6d_24bf:
     local_4 = *param_1;
     local_6 = piVar4[1];
-    piVar4[1] = piVar4[1] + (int)*((char FAR*)MK_DG(param_2 + 0x889));
-    iVar3 = f_136f_0066(local_8 + *((char FAR*)MK_DG(param_2 + 0x885)),piVar4[1]);
+    piVar4[1] = piVar4[1] + (int)*((char FAR*)MK_S095d(param_2 + 0x889));
+    iVar3 = f_136f_0066(local_8 + *((char FAR*)MK_S095d(param_2 + 0x885)),piVar4[1]);
     *param_1 = iVar3;
     f_2f6d_0c2a();
     g_8ffd = 1;

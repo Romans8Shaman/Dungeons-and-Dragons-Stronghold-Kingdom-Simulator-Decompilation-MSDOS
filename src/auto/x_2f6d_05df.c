@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_07f8[];
+#define MK_S07f8(x) ((void FAR*)(s_07f8 + (u16)(x)))
 extern u16 FAR g_086e;
 extern u16 FAR g_0870;
 extern u16 FAR g_0881;
@@ -18,16 +20,16 @@ void FN x_2f6d_05df(void)
     if (g_0881 <= uVar1) {
       g_086e = g_899f;
       g_0870 = g_899d;
-      f_0000_261e(0x9074,(char FAR*)g_240d + 3,0x86e,
-                    (char FAR*)g_240d + 3,0x13);
+      f_0000_261e(0x9074,DGSEG,0x86e,
+                    DGSEG,0x13);
       g_0883 = g_0881;
       return;
     }
-    if ((*((int FAR*)MK_DG(uVar1 * 0x13)) == g_899f) && (*((int FAR*)MK_DG(uVar1 * 0x13 + 2)) == g_899d))
+    if ((*((int FAR*)MK_S07f8(uVar1 * 0x13)) == g_899f) && (*((int FAR*)MK_S07f8(uVar1 * 0x13 + 2)) == g_899d))
     break;
     uVar1 = uVar1 + 1;
   }
-  f_0000_261e(0x9074,(char FAR*)g_240d + 3,uVar1 * 0x13,0x17f8,0x13);
+  f_0000_261e(0x9074,DGSEG,uVar1 * 0x13,0x17f8,0x13);
   g_0883 = uVar1;
   return;
 }

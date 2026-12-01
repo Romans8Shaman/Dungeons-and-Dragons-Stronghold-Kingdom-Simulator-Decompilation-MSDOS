@@ -11,8 +11,8 @@ int FN x_20bf_06ea(undefined4 param_1,undefined4 param_2)
   }
   else {
     iVar1 = 0;
-    for (iVar2 = 0; *(char FAR*)((int)param_1 + iVar2) != '\0'; iVar2 = iVar2 + 1) {
-      iVar1 = iVar1 + (uint)*(byte FAR*)((int)param_2 + (uint)*(byte FAR*)((int)param_1 + iVar2) + 0xa1);
+    for (iVar2 = 0; *((char FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)((int)param_1 + iVar2))) != '\0'; iVar2 = iVar2 + 1) {
+      iVar1 = iVar1 + (uint)*(byte FAR*)((int)param_2 + (uint)*((byte FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)((int)param_1 + iVar2))) + 0xa1);
     }
   }
   return iVar1;

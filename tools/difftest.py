@@ -84,8 +84,9 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         if rng.random()<0.15 and len(args)+2<=nargs:
             args+= [rng.randrange(0,0xff0), 0x8000+rng.randrange(0,16)*0x100]
         else: args.append(rarg(rng))
+    # both runs see the same bytes in the scratch window (random far pointers can reach it)
+    mem[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
     mem2=bytearray(mem)
-    mem2[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
     ms=rng.randrange(1<<30)
     a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR); nr=seg_code_end(oseg) if near else None
     ra=a.call(emu.LB+oseg,ooff,args,near_ret=nr)
@@ -102,7 +103,23 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     if retkind=='dxax': keys.append('dx')
     for k in keys:
         if ra[k]!=rb[k]: diffs.append((k,ra[k],rb[k]))
-    if a.trace!=b.trace: diffs.append(('trace',a.trace[:8],b.trace[:8]))
+    # far pointers into the stack (address of a local) legitimately differ in offset between
+    # compilers' frame layouts: compare them as 'STK'
+    def ntr(tr):
+        o=[]
+        for e in tr:
+            if e[0]=='call' and e[2]:
+                w=list(e[2])
+                for q in range(len(w)-1):
+                    if w[q+1]==emu.STACK_SEG and 0xE000<=w[q]<=emu.STACK_TOP: w[q]='STK'
+                e=(e[0],e[1],tuple(w))
+            o.append(e)
+        return o
+    a.trace=ntr(a.trace); b.trace=ntr(b.trace)
+    if a.trace!=b.trace:
+        k=0
+        while k<min(len(a.trace),len(b.trace)) and a.trace[k]==b.trace[k]: k+=1
+        diffs.append(('trace@%d/%d/%d'%(k,len(a.trace),len(b.trace)),a.trace[max(0,k-1):k+3],b.trace[max(0,k-1):k+3]))
     ma=np.frombuffer(a.mem(),np.uint8).copy(); mb=np.frombuffer(b.mem(),np.uint8).copy()
     # exclude: stack below entry sp (callee frames), scratch code
     # the whole call stack (callee frames + its own argument slots) is callee-owned under cdecl

@@ -42,11 +42,11 @@ void FN x_2463_0579(void)
   f_0000_13e9();
   f_0000_0730(*g_015b,((undefined2 FAR*)g_015b)[1]);
   f_1337_0043(0xfa0f,0);
-  iVar1 = f_0000_2d01(g_8972,g_8974,0x5c7,(char FAR*)g_240d + 3);
+  iVar1 = f_0000_2d01(g_8972,g_8974,0x5c7,DGSEG);
   if (iVar1 == 0) {
     g_043a = 1;
   }
-  iVar1 = f_0000_2d01(g_8972,g_8974,0x5cd,(char FAR*)g_240d + 3);
+  iVar1 = f_0000_2d01(g_8972,g_8974,0x5cd,DGSEG);
   if (iVar1 == 0) {
     g_043a = 1;
     f_13ed_0025(1);

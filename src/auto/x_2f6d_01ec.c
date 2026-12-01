@@ -20,7 +20,7 @@ undefined2 FN x_2f6d_01ec(int param_1,int param_2)
       uVar2 = 0;
     }
     else if ((*(byte FAR*)((uint)*(byte FAR*)((int)g_8995 +
-                                       *(int FAR*)((int)g_8a0d + param_1 * 0x78 + param_2 * 2) *
+                                       *((int FAR*)MK_FP((u16)((u32)(g_8a0d)>>16),(u16)((int)g_8a0d + param_1 * 0x78 + param_2 * 2))) *
                                        9) * 0x27 + 0x11e) & 3) == 3) {
       uVar2 = 0;
     }

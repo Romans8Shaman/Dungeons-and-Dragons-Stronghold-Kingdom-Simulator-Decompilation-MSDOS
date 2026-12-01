@@ -8,7 +8,7 @@ uint FN x_20bf_050a(char *param_1,undefined2 param_2,undefined2 param_3,int para
 {
   byte bVar1;
   uint uVar2;
-  char NP *pcVar3;
+  char *pcVar3;
   uint uVar4;
   undefined2 uVar5;
   int local_6;

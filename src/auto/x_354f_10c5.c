@@ -12,7 +12,7 @@ void FN x_354f_10c5(undefined2 param_1,int param_2,int param_3)
     uVar1 = f_0000_2d9b(param_2,param_3);
     f_0000_2fa8(param_1,param_2,param_3,uVar1);
   }
-  f_0000_2fa8(param_1,0x273a,(char FAR*)g_240d + 3,2);
+  f_0000_2fa8(param_1,0x273a,DGSEG,2);
   return;
 }
 

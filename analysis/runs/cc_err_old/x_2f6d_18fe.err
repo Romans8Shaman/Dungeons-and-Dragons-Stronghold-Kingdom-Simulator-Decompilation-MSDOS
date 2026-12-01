@@ -1,0 +1,4 @@
+src/auto/x_2f6d_18fe.c(41): Warning! W131: No prototype found for function 'func_0x0004fb21'
+src/auto/x_2f6d_18fe.c(51): Warning! W102: Type mismatch (warning)
+src/auto/x_2f6d_18fe.c(51): Note! I2003: source conversion type is 'unsigned int'
+src/auto/x_2f6d_18fe.c(51): Note! I2004: target conversion type is 'char __based(.SKSDG) *'

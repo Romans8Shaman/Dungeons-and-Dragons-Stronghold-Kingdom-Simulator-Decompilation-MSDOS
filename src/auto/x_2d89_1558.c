@@ -42,8 +42,8 @@ void FN x_2d89_1558(void)
   undefined1 uVar8;
   undefined2 uVar6;
   undefined2 uVar7;
-  char *pcVar9;
-  uint *puVar10;
+  char NP *pcVar9;
+  uint NP *puVar10;
   int iVar11;
   undefined1 auStack_7a [80];
   uint uStack_2a;
@@ -83,14 +83,14 @@ void FN x_2d89_1558(void)
     iVar11 = 0xc;
     iVar5 = (g_900e + local_16) * 0x94 + g_8a05 + g_9010;
     uStack_8 = (char FAR*)CONCAT22(g_8a07,((char FAR*)MK_DG(iVar5 + 0x94)));
-    pcVar9 = (char FAR*)(g_8a05 + (g_900e + local_16) * 0x94 + g_9010);
+    pcVar9 = ((char FAR*)MK_DG(g_8a05 + (g_900e + local_16) * 0x94 + g_9010));
     uStack_c = (char FAR*)CONCAT22(g_8a07,pcVar9);
-    puVar10 = (uint FAR*)(g_8a09 + (g_900e + local_16) * 0x128 + g_9010 * 2);
+    puVar10 = ((uint FAR*)MK_DG(g_8a09 + (g_900e + local_16) * 0x128 + g_9010 * 2));
     uStack_10 = (uint FAR*)CONCAT22(g_8a0b,puVar10);
     if (g_900e + local_16 != 0 &&
         SCARRY2(g_900e,local_16) == g_900e + local_16 < 0) {
-      puVar10 = (uint FAR*)((g_900e + local_16) * 0x128 + g_8a09 + g_9010 * 2 +
-                        -0x128);
+      puVar10 = ((uint FAR*)MK_DG((g_900e + local_16) * 0x128 + g_8a09 + g_9010 * 2 +
+                        -0x128));
     }
     uStack_14 = (uint FAR*)CONCAT22(g_8a0b,puVar10);
     uStack_1c = (uint)*uStack_8;
@@ -103,19 +103,19 @@ void FN x_2d89_1558(void)
       uStack_1e = uStack_20;
       uVar3 = uStack_1e;
       cVar1 = *uStack_8;
-      uStack_8 = (char FAR*)CONCAT22(uStack_8._2_2_,((char FAR*)MK_DG(uStack_8)) + 1);
+      uStack_8 = (char FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&uStack_8 + 2)),((char FAR*)MK_DG(uStack_8)) + 1);
       cVar2 = *uStack_c;
-      uStack_c = (char FAR*)CONCAT22(uStack_c._2_2_,((char FAR*)MK_DG(uStack_c)) + 1);
+      uStack_c = (char FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&uStack_c + 2)),((char FAR*)MK_DG(uStack_c)) + 1);
       uStack_28 = *uStack_10;
-      uStack_10 = (uint FAR*)CONCAT22(uStack_10._2_2_,((uint FAR*)MK_DG(uStack_10)) + 1);
+      uStack_10 = (uint FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&uStack_10 + 2)),((uint FAR*)MK_DG(uStack_10)) + 1);
       uStack_2a = *uStack_14;
-      uStack_14 = (uint FAR*)CONCAT22(uStack_14._2_2_,((uint FAR*)MK_DG(uStack_14)) + 1);
+      uStack_14 = (uint FAR*)CONCAT22((*(u16 FAR*)((u8 FAR*)&uStack_14 + 2)),((uint FAR*)MK_DG(uStack_14)) + 1);
       uVar8 = (undefined1)(uStack_2a >> 8);
-      uStack_1a._0_1_ = (undefined1)uStack_1c;
+      (*(u8 FAR*)((u8 FAR*)&uStack_1a + 0)) = (undefined1)uStack_1c;
       uStack_1c = (int)cVar1;
       uStack_1a = uVar4;
       if ((uStack_28 & 4) == 0) {
-        uStack_1e._0_1_ = (undefined1)uStack_20;
+        (*(u8 FAR*)((u8 FAR*)&uStack_1e + 0)) = (undefined1)uStack_20;
         uVar6 = CONCAT11(uVar8,(undefined1)uStack_1e);
         uVar7 = CONCAT11(uVar8,(undefined1)uStack_1a);
         uStack_20 = (int)cVar2;
@@ -149,16 +149,16 @@ void FN x_2d89_1558(void)
   iStack_24 = iVar5 + 7;
   iStack_26 = (g_899d - g_900e) * 3 + 8;
   f_12a6_009d(iStack_24,iVar5 + 0x10,iStack_26,0xe0,0x440,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_12a6_009d(iStack_24,iStack_24 + 9,iStack_26 + 4,0xe0,0x440,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_12da_0025(iStack_24,iStack_26,iStack_24,iStack_26 + 4,0xe0,0x440,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_12da_0025(iStack_24 + 9,iStack_26,iStack_24 + 9,iStack_26 + 4,0xe0,0x440,
-                      (char FAR*)g_240d + 3);
+                      DGSEG);
   f_2d89_0e03();
   uStack_4 = g_0430;
-  pcVar9 = (char FAR*)g_240d + 3;
+  pcVar9 = DGSEG;
   g_0430 = g_0448;
   g_042c = 0xb6;
   g_042e = 10;

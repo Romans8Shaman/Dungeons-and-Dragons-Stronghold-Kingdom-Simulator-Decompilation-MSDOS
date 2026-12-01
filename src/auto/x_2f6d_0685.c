@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_0726[];
+#define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
 extern u16 FAR g_0881;
 extern u16 FAR g_0883;
 extern char FAR g_240d[];
@@ -21,15 +23,15 @@ void FN x_2f6d_0685(void)
     cVar3 = f_1322_0057();
     if (cVar3 == '\0') {
       for (iVar4 = 0; iVar4 < (int)(uint)g_8ffe; iVar4 = iVar4 + 1) {
-        uVar1 = *((undefined4 FAR*)MK_DG(iVar4 * 0x34 + 0x17));
-        uVar2 = *((undefined4 FAR*)MK_DG(iVar4 * 0x34 + 0x17));
-        *(undefined1 FAR*)((int)uVar2 + 0x31) = *(undefined1 FAR*)((int)uVar1 + 0x32);
+        uVar1 = *((undefined4 FAR*)MK_S0726(iVar4 * 0x34 + 0x17));
+        uVar2 = *((undefined4 FAR*)MK_S0726(iVar4 * 0x34 + 0x17));
+        *((undefined1 FAR*)MK_FP((u16)((u32)(uVar2)>>16),(u16)((int)uVar2 + 0x31))) = *((undefined1 FAR*)MK_FP((u16)((u32)(uVar1)>>16),(u16)((int)uVar1 + 0x32)));
       }
     }
     else {
       for (iVar4 = 0; iVar4 < (int)(uint)g_8ffe; iVar4 = iVar4 + 1) {
-        uVar1 = *((undefined4 FAR*)MK_DG(iVar4 * 0x34 + 0x17));
-        *(undefined1 FAR*)((int)uVar1 + 0x31) = *((undefined1 FAR*)MK_DG(iVar4 * 0x34 + 0x21));
+        uVar1 = *((undefined4 FAR*)MK_S0726(iVar4 * 0x34 + 0x17));
+        *((undefined1 FAR*)MK_FP((u16)((u32)(uVar1)>>16),(u16)((int)uVar1 + 0x31))) = *((undefined1 FAR*)MK_S0726(iVar4 * 0x34 + 0x21));
       }
     }
   }
@@ -39,18 +41,18 @@ void FN x_2f6d_0685(void)
                     ((g_0881 - g_0883) + -1) * 0x13);
     }
     g_0881 = g_0881 - 1;
-    iVar4 = f_0000_25f6(0x86e,(char FAR*)g_240d + 3,0x9074,
-                          (char FAR*)g_240d + 3,0x13);
+    iVar4 = f_0000_25f6(0x86e,DGSEG,0x9074,
+                          DGSEG,0x13);
     if (iVar4 == 0) {
-      func_0x00031481(0x1000,0x9074,(char FAR*)g_240d + 3);
+      func_0x00031481(0x1000,0x9074,DGSEG);
       return;
     }
   }
   else {
-    iVar4 = f_0000_25f6(0x86e,(char FAR*)g_240d + 3,0x9074,
-                          (char FAR*)g_240d + 3,0x13);
+    iVar4 = f_0000_25f6(0x86e,DGSEG,0x9074,
+                          DGSEG,0x13);
     if (iVar4 == 0) {
-      func_0x00031481(0x1000,0x9074,(char FAR*)g_240d + 3);
+      func_0x00031481(0x1000,0x9074,DGSEG);
       return;
     }
     if (299 < g_0881) {
@@ -58,7 +60,7 @@ void FN x_2f6d_0685(void)
       g_0881 = 299;
     }
   }
-  f_0000_261e(g_0881 * 0x13,0x17f8,0x9074,(char FAR*)g_240d + 3,0x13);
+  f_0000_261e(g_0881 * 0x13,0x17f8,0x9074,DGSEG,0x13);
   iVar4 = g_0881 * 0x13;
   g_0881 = g_0881 + 1;
   func_0x00031481(0x1000,iVar4,0x17f8);

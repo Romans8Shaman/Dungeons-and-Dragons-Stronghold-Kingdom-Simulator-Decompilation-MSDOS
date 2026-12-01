@@ -18,7 +18,7 @@ int FN x_2f6d_0894(int param_1)
       local_3 = local_3 + 1;
     }
   }
-  uVar1 = (*(byte FAR*)((int)g_908e + param_1 * 0x37 + 0xe) + 0xf) / 0x10;
+  uVar1 = (*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + param_1 * 0x37 + 0xe))) + 0xf) / 0x10;
   if (uVar1 < local_3) {
     iVar2 = 0;
   }

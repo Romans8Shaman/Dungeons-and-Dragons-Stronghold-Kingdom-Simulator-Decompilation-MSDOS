@@ -1,0 +1,32 @@
+src/auto/x_1e00_01df.c(11): Warning! W131: No prototype found for function 'out'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Warning! W201: Unreachable code
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1063: Missing operand
+src/auto/x_1e00_01df.c(23): Warning! W111: Meaningless use of an expression
+src/auto/x_1e00_01df.c(23): Error! E1009: Expecting ';' but found '__based'
+src/auto/x_1e00_01df.c(23): Error! E1147: Too many errors: compilation aborted

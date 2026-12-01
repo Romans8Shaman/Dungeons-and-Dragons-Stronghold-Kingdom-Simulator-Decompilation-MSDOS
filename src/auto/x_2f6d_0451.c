@@ -21,11 +21,11 @@ int FN x_2f6d_0451(byte param_1)
     for (uVar2 = 0; uVar2 < g_9097; uVar2 = uVar2 + 1) {
       uVar4 = (undefined2)((ulong)g_908e >> 0x10);
       iVar1 = (int)g_908e;
-      if (((*((char FAR*)MK_DG(iVar1 + uVar2 * 0x37 + 0x1a)) == ((undefined1 FAR*)&g_90de)[param_1]) &&
-          (((*((uint FAR*)MK_DG(iVar1 + uVar2 * 0x37)) < g_899f - 2U ||
-            (g_899f + 1U < *((uint FAR*)MK_DG(iVar1 + uVar2 * 0x37)))) ||
-           (*((int FAR*)MK_DG(iVar1 + uVar2 * 0x37 + 2)) != g_899d)))) &&
-         ((*((byte FAR*)MK_DG(iVar1 + uVar2 * 0x37 + 0x33)) & 2) == 0)) {
+      if (((*((char FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x1a))) == ((undefined1 FAR*)&g_90de)[param_1]) &&
+          (((*((uint FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37))) < g_899f - 2U ||
+            (g_899f + 1U < *((uint FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37))))) ||
+           (*((int FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 2))) != g_899d)))) &&
+         ((*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x33))) & 2) == 0)) {
         iVar3 = iVar3 + 1;
       }
     }

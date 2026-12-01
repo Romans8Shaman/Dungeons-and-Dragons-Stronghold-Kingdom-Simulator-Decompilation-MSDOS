@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_0703[];
+#define MK_S0703(x) ((void FAR*)(s_0703 + (u16)(x)))
 extern u16 FAR g_07a2;
 extern u16 FAR g_07a4;
 extern s8 FAR g_07a9;
@@ -46,9 +48,9 @@ void FN x_2ad5_0648(byte param_1,int param_2)
     g_2a4e = 0;
     if (iVar2 != 0 || iVar3 != 0) {
       g_07a9 = 0;
-      cVar1 = f_12a6_00a7(iVar2 + 0xd,iVar3,*((undefined2 FAR*)MK_DG(iVar2 + 5)),0);
+      cVar1 = f_12a6_00a7(iVar2 + 0xd,iVar3,*((undefined2 FAR*)MK_S0703(iVar2 + 5)),0);
       if (cVar1 == '\0') {
-        f_0000_2747(0x7d6,(char FAR*)g_240d + 3);
+        f_0000_2747(0x7d6,DGSEG);
       }
       else {
         f_12a6_00ac(100,0);

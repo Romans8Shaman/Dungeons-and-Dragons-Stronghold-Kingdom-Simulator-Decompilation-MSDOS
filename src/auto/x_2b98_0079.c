@@ -12,7 +12,7 @@ undefined1 FN x_2b98_0079(int *param_1)
   piVar2 = (int FAR*)param_1;
   if ((((piVar2[1] < 0x15) || (*(char FAR*)((int)piVar2 + 0x25) == '\x01')) && (*param_1 < 0xd3)) &&
      (-1 < *param_1)) {
-    uVar1 = f_1408_002a(piVar2,uVar3);
+    uVar1 = f_1408_002a((void FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(piVar2)));
   }
   else {
     uVar1 = 1;

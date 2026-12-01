@@ -44,7 +44,7 @@ void FN x_3247_0e17(uint param_1)
         piVar1 = ((int FAR*)MK_DG(uVar7 * 0x34 + 0x1b));
         *piVar1 = *piVar1 + -1;
         iVar6 = (int)g_908e + *((int FAR*)MK_DG(uVar7 * 0x34 + 0x1b)) * 0x37;
-        *((undefined2 FAR*)MK_DG(uVar7 * 0x34 + 0x19)) = g_908e._2_2_;
+        *((undefined2 FAR*)MK_DG(uVar7 * 0x34 + 0x19)) = (*(u16 FAR*)((u8 FAR*)&g_908e + 2));
         *((int FAR*)MK_DG(uVar7 * 0x34 + 0x17)) = iVar6;
       }
     }

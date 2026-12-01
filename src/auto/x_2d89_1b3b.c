@@ -40,11 +40,11 @@ void FN x_2d89_1b3b(void)
           iVar5 = (uVar2 - g_9010) * 2 + 0xc;
           iVar6 = (uint)*(byte FAR*)((uint)bVar1 * 0x27 + 0x11b) * 2 + -1;
           f_12a6_009d(iVar5,iVar5 + iVar6,iVar7 + 9,0x75,0x440,
-                              (char FAR*)g_240d + 3);
+                              DGSEG);
           f_12a6_009d(iVar5,iVar5 + iVar6,iVar7 + 10,0x75,0x440,
-                              (char FAR*)g_240d + 3);
+                              DGSEG);
           f_12a6_009d(iVar5,iVar5 + iVar6,iVar7 + 0xb,0x75,0x440,
-                              (char FAR*)g_240d + 3);
+                              DGSEG);
         }
       }
     }

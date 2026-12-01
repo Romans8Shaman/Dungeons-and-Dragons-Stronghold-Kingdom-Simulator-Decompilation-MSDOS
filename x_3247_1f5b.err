@@ -1,5 +1,0 @@
-src/auto/x_3247_1f5b.c(21): Warning! W102: Type mismatch (warning)
-src/auto/x_3247_1f5b.c(21): Note! I2003: source conversion type is 'int __far *'
-src/auto/x_3247_1f5b.c(21): Note! I2004: target conversion type is 'unsigned long'
-src/auto/x_3247_1f5b.c(24): Error! E1029: Expression must be 'pointer to ...'
-src/auto/x_3247_1f5b.c(26): Warning! W200: 'iVar4' has been referenced but never assigned a value

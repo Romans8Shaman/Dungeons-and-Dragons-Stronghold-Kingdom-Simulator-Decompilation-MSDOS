@@ -1,3 +1,0 @@
-src/auto/x_20bf_050a.c(27): Warning! W112: Pointer truncated
-src/auto/x_20bf_050a.c(27): Note! I2003: source conversion type is 'char __far *'
-src/auto/x_20bf_050a.c(27): Note! I2004: target conversion type is 'char __based(.DS) *'

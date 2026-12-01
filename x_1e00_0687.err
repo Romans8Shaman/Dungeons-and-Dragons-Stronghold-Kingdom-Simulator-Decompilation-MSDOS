@@ -1,3 +1,0 @@
-src/auto/x_1e00_0687.c(8): Warning! W112: Pointer truncated
-src/auto/x_1e00_0687.c(8): Note! I2003: source conversion type is 'unsigned int __far *'
-src/auto/x_1e00_0687.c(8): Note! I2004: target conversion type is 'unsigned int __based(.DS) *'

@@ -12,7 +12,7 @@ void FN x_240e_034a(void)
 {
   char cVar1;
   
-  f_0000_2747(0x4e1,(char FAR*)g_240d + 3);
+  f_0000_2747(0x4e1,DGSEG);
   if (g_0432 != 0) {
     cVar1 = f_038e_014b();
     if (cVar1 != '\0') {

@@ -38,19 +38,19 @@ void FN x_2d89_135d(void)
           iVar6 = iVar5 + 10;
           if (bVar4 == local_3) {
             f_12a6_009d(iVar5 + 8,iVar5 + 0xf,iVar3 + 9,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
             f_12a6_009d(iVar5 + 8,iVar5 + 0xf,iVar3 + 10,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
             f_12a6_009d(iVar5 + 8,iVar5 + 0xf,iVar3 + 0xb,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
           }
           else {
             f_12a6_009d(iVar6,iVar5 + 0xd,iVar3 + 9,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
             f_12a6_009d(iVar6,iVar5 + 0xd,iVar3 + 10,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
             f_12a6_009d(iVar6,iVar5 + 0xd,iVar3 + 0xb,0x75,0x440,
-                                (char FAR*)g_240d + 3);
+                                DGSEG);
           }
         }
       }

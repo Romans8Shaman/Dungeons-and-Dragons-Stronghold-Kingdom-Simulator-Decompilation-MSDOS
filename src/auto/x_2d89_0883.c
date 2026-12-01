@@ -3,7 +3,7 @@
 
 void FN x_2d89_0883(int param_1,int param_2,byte param_3,byte param_4,undefined2 param_5)
 {
-  undefined1 *puVar1;
+  undefined1 NP *puVar1;
   undefined4 local_6;
   
   puVar1 = ((undefined1 FAR*)MK_DG(param_1 + param_2 * 0x140));

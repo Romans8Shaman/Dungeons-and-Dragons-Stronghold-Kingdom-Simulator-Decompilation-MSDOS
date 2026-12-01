@@ -1,6 +1,0 @@
-src/auto/x_1e00_00aa.c(15): Warning! W112: Pointer truncated
-src/auto/x_1e00_00aa.c(15): Note! I2003: source conversion type is 'unsigned char __far *'
-src/auto/x_1e00_00aa.c(15): Note! I2004: target conversion type is 'unsigned char __based(.DS) *'
-src/auto/x_1e00_00aa.c(16): Warning! W112: Pointer truncated
-src/auto/x_1e00_00aa.c(16): Note! I2003: source conversion type is 'unsigned char __far *'
-src/auto/x_1e00_00aa.c(16): Note! I2004: target conversion type is 'unsigned char __based(.DS) *'
