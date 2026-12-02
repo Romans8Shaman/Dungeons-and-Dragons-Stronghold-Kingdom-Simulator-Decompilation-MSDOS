@@ -200,6 +200,12 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   **Official 287, careful 287.** Game test: boots, all comparable demo screens match (the village screen
   matched this run too).
 
+- r16j/k: **New functions (4):** x_403f_1ca4, x_403f_3f3b, x_5703_09b9 (building ownership check),
+  x_3ce8_1b51 (next unit on the same side). All pass default + deep.
+  Parked: x_375a_0000, x_223c_0879, x_2786_0345, x_4d16_1beb (register leaks into DOS/mouse calls,
+  or the original's slow loop exceeding even the 2M budget).
+  **Official 291, careful 291.** Game test: boots, all comparable screens match.
+
 ## Next steps
 1. Keep adding hand-written C in short verified batches (candidates: DIFF/compile rows of
    analysis/status_r15.tsv, smallest first; parked attempts in src/manual_wip).
