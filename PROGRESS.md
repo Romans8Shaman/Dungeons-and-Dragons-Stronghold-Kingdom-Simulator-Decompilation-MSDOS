@@ -224,3 +224,15 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 2. Low-coverage PASSes (cov < 50%) are the main remaining risk; review them by hand.
 3. Revisit parked/demoted functions (src/manual_wip/*.r16.c) when time allows.
 4. Ideas for later: add Ghidra register signatures (in_DX 75, extraout_AH 46, unaff_SS 46).
+
+## r16n — low-coverage suspects resolved (official 281 | careful 281)
+- Fixed + verified (default 400 + deep 400, budget 5M where the original is slow): x_2b98_1d0c, x_4a95_0000 (r16m), x_3247_0ff0 (r16n).
+- Demoted (could not be cleared by deep test; C kept in src/manual_wip/*.r16*.c for later):
+  x_2ad5_026f, x_4a95_1929, x_1ed2_046b, x_1ed2_0573, x_375a_1254, x_5236_01ed, x_4a95_11cb,
+  x_4a95_028d, x_2f6d_1cfb, x_2f6d_1a2f.
+  (028d/1cfb/1a2f: rewritten versions fix a real far-pointer bug and pass default; remaining deep diffs
+  look like random pointers aliasing the stack frame — not proven, so demoted per policy.)
+- deep_suspects.txt now empty: official = careful = 281.
+- Game test r16n: BOOTS-DEMO, 14/16 screens match reference, same pattern as r16k (last 2 = timing noise).
+- STRONG.EXE sha256 verified unchanged.
+- Still to hand-read: 2d89_135d, 240e_0000, 2f6d_0941, 03aa_0165, 2b98_0d1c, 2f6d_057a, 52b3_1572 (deep-clean, low deep coverage), 663c_0778/0bc1/01bb (deep cannot run).
