@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 import emu, difftest, capstone
 from unicorn import *
 from unicorn.x86_const import *
-target=json.loads(os.environ['TARGET']); LOG={}
+target=json.loads(os.environ.get('TARGET','null')); LOG={}; TIDX=int(os.environ.get('TRIAL','-1')); CNT=[0]
 orig_init=emu.Run.__init__
 def init(s,mem,*a,**k):
     orig_init(s,mem,*a,**k); s.log=[]
@@ -24,7 +24,8 @@ ort=difftest.run_trial
 def rt(*a,**k):
     del RUNS[:]
     st,args,d=ort(*a,**k)
-    if list(args)==target:
+    CNT[0]+=1
+    if (TIDX>=0 and CNT[0]-1==TIDX) or (TIDX<0 and list(args)==target):
         md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
         for nm,r in zip(('ORIG','OURS'),RUNS):
             print('=====',nm,st)

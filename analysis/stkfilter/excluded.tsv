@@ -3,3 +3,6 @@ r16o	x_2f6d_1cfb	4	393	400	pass
 r16o	x_4a95_028d	7	391	400	pass
 r16o	x_2f6d_1a2f	7	393	400	pass
 r16p	x_4a95_11cb	8	379	400	pass
+r16q_5c75	x_5c75_02ab	9	371	400	pass (8 seeds x 50 trials, budget 6M)
+r16q_2d89	x_2d89_135d	2	398	400	pass
+r16q_0941	x_2f6d_0941	2	392	400	pass

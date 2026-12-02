@@ -1,23 +1,18 @@
+/* sks: ret=void near=0 args=--budget 6000000 */
+/* r16p: clear the position (words +0, +2) of every owned record (byte 0x1a != 0xff) whose
+   type (byte 0x0d) has a non-zero flag in table s_095d:26d6 (stride 0x95). The r7 C read byte 0x0d
+   through DS and the table through g_908e's segment (found by hand-reading). */
 #include "ghidra.h"
-extern u32 FAR g_908e;
-extern u16 FAR g_9097;
-
-
+extern u8 FAR * volatile FAR g_908e;
+extern volatile u16 FAR g_9097;
+extern char FAR s_095d[];
 void FN x_5c75_02ab(void)
 {
-  int iVar1;
-  uint uVar2;
-  undefined2 uVar3;
-  
-  for (uVar2 = 0; uVar2 < g_9097; uVar2 = uVar2 + 1) {
-    uVar3 = (undefined2)((ulong)g_908e >> 0x10);
-    iVar1 = (int)g_908e;
-    if ((*((char FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x1a))) != -1) &&
-       (*((char FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((uint)*(byte *)(iVar1 + uVar2 * 0x37 + 0xd) * 0x95 + 0x26d6))) != '\0')) {
-      *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37))) = 0;
-      *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + uVar2 * 0x37 + 2))) = 0;
-    }
+  uint i;
+  for (i = 0; i < g_9097; i++) {
+    if (g_908e[i * 0x37 + 0x1a] == 0xff) continue;
+    if (s_095d[(u16)((u16)g_908e[i * 0x37 + 0xd] * 0x95 + 0x26d6)] == 0) continue;
+    *(volatile int FAR*)(g_908e + i * 0x37) = 0;
+    *(volatile int FAR*)(g_908e + i * 0x37 + 2) = 0;
   }
-  return;
 }
-

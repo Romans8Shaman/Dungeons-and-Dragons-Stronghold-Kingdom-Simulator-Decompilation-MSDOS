@@ -234,7 +234,7 @@ x_2d89_0c22	skip:artifact:extraout_AH
 x_2d89_0e03	compile	src/auto/x_2d89_0e03.c(29): Warning! W124: Comparison result always 0 | 
 x_2d89_1045	compile	src/auto/x_2d89_1045.c(19): Warning! W124: Comparison result always 0 | 
 x_2d89_113d	compile	src/auto/x_2d89_113d.c(29): Warning! W200: 'local_c' has been referenced but never assigned a value 
-x_2d89_135d	PASS	verified r7
+x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
 x_2d89_16ea	skip:artifact:unaff_BP	
 x_2d89_1945	DEMOTED	ok=200 diff=0 budget=200 cov=87.8

@@ -72,6 +72,8 @@ def rarg(rng):
     return rng.randrange(0,0x10000)
 
 DEEP=None
+OVL_CODE_LO=(0x1000+0x1e00)*16
+PLANT=None
 def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False, stkalias=False):
     mem=bytearray(img)
     # random data region for pointer args
@@ -86,12 +88,30 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
             mem[lo:hi]=r
     if randglob:
         for a in randglob:
-            if rng.random()<0.5: mem[a]=rng.getrandbits(8) if rng.random()<0.5 else rng.choice((0,1,2,0xff))
+            if rng.random()<0.5:
+                v=rng.getrandbits(8) if rng.random()<0.5 else rng.choice((0,1,2,0xff))
+                # r16q: the flat image puts the overlay code (ov28 at flat 1e00 onward,
+                # phys 0x2e000+) inside DGROUP's 64K window, so a "global" read by a callee there
+                # is really a read of overlay code; randomizing it rewrote callee code (both sides
+                # then ran garbage). Same RNG draws, but code bytes are left alone.
+                if a<OVL_CODE_LO: mem[a]=v
     args=[]
     while len(args)<nargs:
         if rng.random()<0.15 and len(args)+2<=nargs:
             args+= [rng.randrange(0,0xff0), 0x8000+rng.randrange(0,16)*0x100]
         else: args.append(rarg(rng))
+    if PLANT:
+        # audit only (r16q, --plant): steer trials into rarely reached branches by
+        # writing chosen words (pK=V: at offset K of every far-pointer arg; dA=V: DGROUP word A).
+        ptrs=[(args[i],args[i+1]) for i in range(len(args)-1) if 0x8000<=args[i+1]<0x9000 and args[i]<0xff0]
+        for kind,k,v in PLANT:
+            if rng.random()<0.3: continue
+            if kind=='d': mem[(emu.LB+0x1410)*16+k:(emu.LB+0x1410)*16+k+2]=v.to_bytes(2,'little')
+            elif kind=='a': mem[k:k+2]=v.to_bytes(2,'little')
+            elif kind=='r':
+                if k<len(args): args[k]=v
+            else:
+                for o,sg in ptrs: mem[sg*16+o+k:sg*16+o+k+2]=v.to_bytes(2,'little')
     # both runs see the same bytes in the scratch window (random far pointers can reach it)
     mem[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
     mem2=bytearray(mem)
@@ -253,7 +273,10 @@ def main():
     ap.add_argument('--deep',action='store_true')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
+    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
     a=ap.parse_args()
+    global PLANT
+    if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),int(e.split('=')[1],16)) for e in a.plant.split(',')]
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:

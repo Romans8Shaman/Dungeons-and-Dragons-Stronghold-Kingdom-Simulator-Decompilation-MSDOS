@@ -1,4 +1,4 @@
-/* sks: ret=ax near=0 */
+/* sks: ret=ax near=0 args=--budget 2000000 */
 #include "ghidra.h"
 extern char FAR s_11f2[];
 #define MK_S11f2(x) ((void FAR*)(s_11f2 + (u16)(x)))

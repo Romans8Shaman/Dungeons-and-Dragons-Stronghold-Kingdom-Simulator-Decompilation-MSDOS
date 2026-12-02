@@ -269,3 +269,34 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   Hand-reading is still needed for low-coverage functions.
 - The other 6 demoted in r16n were re-run with the filter: real DIFFs remain (0 exclusions), so they stay demoted.
 - Game test r16p: BOOTS-DEMO, 15/17 screens match (timing noise, positions vary run to run). STRONG.EXE hash OK.
+
+## r16q — low-coverage hand-reading finished; 3 more wrong functions fixed (official 285 | careful 285)
+- x_5c75_02ab (r16p rewrite) cleared: default 400/400; deep + stk-filter, budget 6M, run as 8 seeds x 50
+  trials (one 400-trial run exceeds manual_one's 900 s timeout): 371 OK, 0 DIFF, 20 budget, 9 excluded
+  (92.8% OK >= 90% guard). Merged (replaces the r7 C).
+- New audit option `difftest.py --plant` (audit only, never for counting): writes chosen words in 70% of
+  trials to steer into branches random state almost never reaches: pK=V (offset K of each far-pointer
+  arg), dA=V (DGROUP word), aP=V (physical address), rI=V (argument word I). All hex.
+- Harness fix: the flat image puts the overlay code (phys 0x2e000+) inside DGROUP's 64K window, so the
+  default test's "randomize globals read" step was overwriting callee code that sits there (both sides
+  then ran garbage, and leaked registers decided the result). Those bytes are now left alone (same RNG
+  draws). Full default re-verify of all 285 with the fix: 284 clean; x_403f_40ad had one trial where only
+  the original's slower loop ran out of budget, so it now carries args=--budget 2000000 (400/400, deep clean).
+- tools/trialtrace.py: TRIAL=<index> selects a trial by number (TARGET=args still works).
+- Hand-read the remaining low-coverage / undeep-testable list:
+  - WRONG, rewritten and re-verified (default 400 + deep with --plant, DIFF 0):
+    - x_240e_0000 (r7): bounds checks were unsigned (u16 globals) where the original uses signed jge/jg,
+      and the 3rd call argument is the segment value 124a, not a far pointer (the C pushed one word too
+      many). Deep + plant p8=a000,d0432=1: old C 3 DIFF, new C 0 DIFF on 2 seeds, coverage 94.6%.
+    - x_2d89_135d (r7, mini-map unit markers): read the s_117a unit table and the far grid g_8a09 through
+      DGROUP, unsigned view-bound compares, signed unit count. Deep + plant d0862=ffff: old 12 DIFF, new
+      0 DIFF (stk-filter, 1-2 excluded), coverage 98%.
+    - x_2f6d_0941 (r7): wrote the per-side count byte through DGROUP instead of s_07f8. Deep + plant
+      (args 0, g_90de/g_0881 and s_07f8 record 0 set to match), budget 2M: old 18 DIFF, new 0 DIFF
+      (stk-filter, 2 excluded, 392 OK), coverage 88%.
+  - Read and correct as is: x_03aa_0165 (its "pointer" returns are AL codes 0..3), x_2b98_0d1c,
+    x_2f6d_057a, x_52b3_1572, x_663c_0778, x_663c_0bc1.
+  - So of the 10 functions on the r16 hand-read list, 4 were wrong (incl. 4a95_11cb/663c_* in r16p) and
+    all are now fixed. The low-coverage list is done.
+- Game test r16q: BOOTS-DEMO; 15 of 16 stable screens match the original run in order (the village screen
+  with walking units gave no stable frame this run: known timing noise). STRONG.EXE hash OK.
