@@ -244,7 +244,7 @@ x_2d89_1b3b	skip:multi-farseg
 x_2f6d_0000	skip:artifact:in_AX	
 x_2f6d_007e	PASS	ok=400 diff=0 budget=0 cov=89.1
 x_2f6d_00d8	skip:artifact:in_AX	
-x_2f6d_01ec	PASS	ok=400 diff=0 budget=0 cov=90.0 DEEP-SUSPECT
+x_2f6d_01ec	PASS	ok=400 diff=0 budget=0 cov=90.0
 x_2f6d_027d	PASS	ok=400 diff=0 budget=0 cov=77.2
 x_2f6d_0362	PASS	ok=400 diff=0 budget=0 cov=78.1
 x_2f6d_0451	PASS	ok=345 diff=0 budget=55 cov=69.7
@@ -418,7 +418,7 @@ x_3ce8_125c	PASS	ok=400 diff=0 budget=0 cov=60.0
 x_3ce8_1296	skip:artifact:in_DX	
 x_3ce8_17c7	PASS	ok=215 diff=0 budget=185 cov=92.5
 x_3ce8_1835	skip:artifact:unaff_SS	
-x_3ce8_1b1d	PASS	ok=400 diff=0 budget=0 cov=76.9 DEEP-SUSPECT
+x_3ce8_1b1d	PASS	ok=400 diff=0 budget=0 cov=76.9
 x_3ce8_1b51	DIFF	ok=34 diff=42 budget=324 cov=62.3
 x_3ce8_1bee	skip:nodef	
 x_3ce8_217a	PASS	ok=400 diff=0 budget=0 cov=96.5

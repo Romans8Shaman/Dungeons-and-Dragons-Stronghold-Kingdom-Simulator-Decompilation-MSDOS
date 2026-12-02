@@ -1,33 +1,20 @@
+/* sks: ret=ax near=0 */
+/* r15: hand-fixed (deep-suspect). Map cell (x,y) passes two checks, then its terrain
+   record (far grid g_8a0d -> 9-byte table g_8995 -> 0x27-byte record in s_095d) must not have
+   both low flag bits set. */
 #include "ghidra.h"
-extern u32 FAR g_8995;
-extern u32 FAR g_8a0d;
+extern u8 FAR * FAR g_8995;
+extern u8 FAR * FAR g_8a0d;
+extern char FAR s_095d[];
 extern int FN f_2f6d_007e();
 extern int FN f_2f6d_00d8();
 
-
-undefined2 FN x_2f6d_01ec(int param_1,int param_2)
+u16 FN x_2f6d_01ec(int x, int y)
 {
-  char cVar1;
-  undefined2 uVar2;
-  
-  cVar1 = f_2f6d_007e(param_1,param_2);
-  if (cVar1 == '\0') {
-    uVar2 = 0;
-  }
-  else {
-    cVar1 = f_2f6d_00d8(param_1,param_2);
-    if (cVar1 == '\0') {
-      uVar2 = 0;
-    }
-    else if ((*(byte FAR*)((uint)*(byte FAR*)((int)g_8995 +
-                                       *((int FAR*)MK_FP((u16)((u32)(g_8a0d)>>16),(u16)((int)g_8a0d + param_1 * 0x78 + param_2 * 2))) *
-                                       9) * 0x27 + 0x11e) & 3) == 3) {
-      uVar2 = 0;
-    }
-    else {
-      uVar2 = 1;
-    }
-  }
-  return uVar2;
+  u8 t;
+  if ((u8)f_2f6d_007e(x, y) == 0) return 0;
+  if ((u8)f_2f6d_00d8(x, y) == 0) return 0;
+  t = g_8995[*(int FAR*)(g_8a0d + x * 0x78 + y * 2) * 9];
+  if ((((u8 FAR*)s_095d)[t * 0x27 + 0x11e] & 3) == 3) return 0;
+  return 1;
 }
-

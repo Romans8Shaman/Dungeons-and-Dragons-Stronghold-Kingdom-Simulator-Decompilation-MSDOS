@@ -1,19 +1,14 @@
+/* sks: ret=al near=0 */
+/* r15: hand-fixed (deep-suspect). Index of the first unit (far pointer table s_117a,
+   g_90e6 units) whose byte +0x86 is set, else 0xff. */
 #include "ghidra.h"
-extern s8 FAR g_90e6;
+extern char FAR s_117a[];
+extern u8 FAR g_90e6;
 
-
-byte FN x_3ce8_1b1d(void)
+u8 FN x_3ce8_1b1d(void)
 {
-  byte bVar1;
-  
-  bVar1 = 0;
-  while( true ) {
-    if (g_90e6 <= bVar1) {
-      return 0xff;
-    }
-    if (*(char FAR*)((int)*(undefined4 FAR*)((uint)bVar1 << 2) + 0x86) != '\0') break;
-    bVar1 = bVar1 + 1;
-  }
-  return bVar1;
+  u8 i;
+  for (i = 0; i < g_90e6; i++)
+    if (((u8 FAR* FAR*)s_117a)[i][0x86] != 0) return i;
+  return 0xff;
 }
-

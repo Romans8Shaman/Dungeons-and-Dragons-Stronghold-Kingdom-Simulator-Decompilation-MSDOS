@@ -111,6 +111,9 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   rewrite) fixed 16. They pass both default and --deep at 400 trials and replace the r7 C.
   **Official 275, careful 255** (20 suspects left).
 
+- r15c: x_2f6d_01ec and x_3ce8_1b1d hand-fixed (pass default and --deep). New helper tools/fixcheck.sh
+  (default + deep, then merge/replace and untag). **Official 275, careful 257.**
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.
