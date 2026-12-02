@@ -226,7 +226,7 @@ x_2d89_0186	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_2d89_0255	compile	src/auto/x_2d89_0255.c(27): Warning! W200: 'local_c' has been referenced but never assigned a value 
-x_2d89_0472	compile	src/auto/x_2d89_0472.c(26): Warning! W124: Comparison result always 0 | 
+x_2d89_0472	PASS	ok=386 diff=0 budget=14 cov=95.7
 x_2d89_06a2	DEMOTED	ok=400 diff=0 budget=0 cov=16.0
 x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
 x_2d89_08ee	compile	src/auto/x_2d89_08ee.c(52): Warning! W124: Comparison result always 0 | src/auto/x_2d89_08ee.c(55): 

@@ -1168,3 +1168,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   a short old listing (x_03aa_0372 to 591, x_2463_2101 to 233d, x_2d89_0e03 to 1044, x_4f37_0813
   to aab); re-run (c20) with the new tools: unreached-in-both inside own code = none for all four.
   Of the 401 verified functions only x_403f_0411 ends at the old window edge (its final retf).
+
+## Part 27 (r16z, 2026-12-02 ~18:07 ET) - batch: x_2d89_0472
+- Counted: x_2d89_0472 (minimap unit markers, register mirror SI/DI, plants randomised: record count
+  1-4, pool at 7000:0 filled 0|1|2, view origins 0|c0|101 / 0|e0|102, map table 7800:0 filled 0|8|9,
+  g_4b6d ff|0). Screen b39 def 386/0/14, deep 375/0/25, cov 95.7% (few budget-outs, no covcheck
+  needed). fixcheck f60 pass. Count 402 verified (401 official + difftest-only 1).
+- Game test: g27 15/16 (screen 8 replaced by a frame of the same battle scene with the units in
+  a different animation step - a grab-timing frame, minimap unchanged); re-run g28 16/16. Counted
+  on g28.
+- x_2b98_0d82 (step 1): SI and CX now the caller's up to the fatal call; deep DIFF 11 -> 1. The last
+  DIFF is memory written after the fatal call returns; stk-filter excludes nothing. Parked with notes.
+- x_5ed7_733c (new): deep clean, default 9 DIFF from trials where the pool-segment plant is
+  skipped and the original's writes land on its own code. Parked with notes (needs a harness rule
+  change to fix).
