@@ -12,7 +12,8 @@ DIFF=0 with at least one OK trial over 400 trials.
 | r9 | e5c4f10 | 267 |
 | tools | 887a256 | 267 (all re-verified) |
 | r10 | f1a180b | 275 |
-| r11 | (see git log) | 275 (x_5236_01ed hand-fixed) |
+| r11 | c33edc4 | 275 (x_5236_01ed hand-fixed) |
+| r12 | (see git log) | 275 (x_3ce8_023a hand-fixed) |
 
 ## Installed (box)
 - apt: nasm, dosbox 0.74-3, imagemagick, openjdk-25-jdk-headless, python3-pip, python3-numpy
@@ -49,6 +50,14 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   Its C was wrong (difftest coverage 42%). It is replaced by hand-fixed C (DIFF=0/400).
 - The hybrid now shows 7 demo screens instead of 4. From screen 5 on, its screens differ from the
   original and then it goes black, so at least one more culprit remains. Continue the bisect.
+
+## r12
+- The demo bisect found x_3ce8_023a (r7). It returns a FAR pointer (DS:"st"/"nd"/"rd"/"th"),
+  but the C returned only AX, and difftest only compared AX because Ghidra typed the return as
+  2 bytes. Hand-fixed (DIFF=0/400 with dxax compared).
+- The hybrid no longer stalls: it runs the whole 90 s demo loop back to the title screen. The demo
+  screens from #5 on still differ from the original (bisect group g2 pending).
+- Systemic risk: functions verified with ret=ax that really return DX:AX. Worth a scan.
 
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
