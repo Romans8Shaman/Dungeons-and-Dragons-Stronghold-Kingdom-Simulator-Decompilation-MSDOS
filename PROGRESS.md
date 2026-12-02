@@ -834,3 +834,13 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - 0403 group (overlay manager: register in/out conventions, results in DX and the carry flag,
   which the harness does not compare) skipped as not meaningfully testable.
 - **official 349 = careful 349 of 771.** STRONG.EXE hash OK.
+- **Counted (fixcheck r16zO / r16zP, default + deep):** x_6c74_2e8e (object wall check; AH as
+  the original leaves it), x_2463_2651 (diagonal-walk bits; branch sense taken from the asm, the
+  auto C had it inverted), x_59bd_002e (unit level-up; tables s_095d / s_11b1), x_4f37_007e
+  (button draw; far pointers pushed as words so DX stays as the callee expects). Game test
+  r16zP 16/16. **official 353 = careful 353 of 771.**
+- Parked: x_5236_04ec (passes but 51.9% coverage: random heaps never offer a free block, the
+  allocation path is untested), x_3247_1cae (callee crashes on random lists: one-sided invalid
+  instruction; filter audit 310 OK / 5 DIFF, guard fails).
+- x_488d_000e with the realistic count plant at 20M both sides: default 380 OK / 0 DIFF / 20
+  budget; deep run in progress (analysis/runs/m_r16z_x_488d_000e_plant_deep.txt).
