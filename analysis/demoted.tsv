@@ -39,3 +39,6 @@ x_2786_0345	-	SUSPECT r16z: default + deep clean (342/0, 340/0) but game test wi
 x_663c_01bb	r16p-manual	deep-suspect, not fixed	2026-12-02
 x_663c_01bb	r16z deep (after deep-window fix) 396 OK / 4 DIFF: callee arg read from a record differs (0xa5a5 vs 0x00ff), aliasing between *out and the record table suspected
 x_663c_01bb	r16zM re-counted: the 4 deep DIFFs were stack-alias (records over the stack; filter, guard 99%) plus one one-sided budget fixed by --budget 6000000 both sides
+x_3247_1c16	r16z deep re-test (dxcf audit): 197 OK / 68 DIFF / 135 budget; registers at a callee int 66h differ (C leaves other register values), not stack-alias (filter 0 excluded)	deep-suspect, not fixed	2026-12-02
+x_375a_10ac	r16z deep re-test (dxcf audit): 211 OK / 15 DIFF / 174 budget; registers at a callee int 66h differ, not stack-alias	deep-suspect, not fixed	2026-12-02
+x_52b3_12b7	r16z deep re-test (dxcf audit): 206 OK / 58 DIFF / 136 budget; registers at a callee int 66h differ, not stack-alias	deep-suspect, not fixed	2026-12-02

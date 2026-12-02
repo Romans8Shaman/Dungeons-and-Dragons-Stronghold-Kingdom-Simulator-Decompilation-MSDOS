@@ -86,6 +86,8 @@ DEEP=None
 OVL_CODE_LO=(0x1000+0x1e00)*16
 PLANT=None
 KEYS=False
+CMPDXCF=False   # r16z: --cmp-dxcf
+CMPREGS=False   # r16z: --cmp-regs
 def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False, stkalias=False):
     mem=bytearray(img)
     # random data region for pointer args
@@ -163,6 +165,16 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     if retkind=='al': 
         if ra['ax']&0xff!=rb['ax']&0xff: diffs.append(('al',ra['ax'],rb['ax']))
     if retkind=='dxax': keys.append('dx')
+    # r16z: opt-in --cmp-dxcf also compares DX and the carry flag at return (both sides), for
+    # functions whose callers read DX or CF (register-convention routines, long/far returns)
+    if CMPDXCF:
+        for k in (('dx',) if CMPDXCF=='dx' else ('dx','cf')):
+            if k not in keys: keys.append(k)
+    # --cmp-regs (r16z): also BX, CX and ES, for register-convention routines whose callers
+    # keep using them (e.g. the 0403 overlay-manager helpers)
+    if CMPREGS:
+        for k in ('bx','cx','es'):
+            if k not in keys: keys.append(k)
     for k in keys:
         if ra[k]!=rb[k]: diffs.append((k,ra[k],rb[k]))
     # far pointers into the stack (address of a local) legitimately differ in offset between
@@ -184,10 +196,16 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         while k<min(len(a.trace),len(b.trace),emu.TraceBuf.KEEP) and a.trace[k]==b.trace[k]: k+=1
         diffs.append(('trace@%d/%d/%d'%(k,len(a.trace),len(b.trace)),a.trace[max(0,k-1):k+3],b.trace[max(0,k-1):k+3]))
     ma=np.frombuffer(a.mem(),np.uint8).copy(); mb=np.frombuffer(b.mem(),np.uint8).copy()
+    if nr is not None:
+        # r16z: near functions return onto a hlt that emu.call writes at seg:code_end of the
+        # original's segment (and of the scratch segment for the C); that harness byte is not a
+        # memory write of either function, so it is reset to the trial's starting byte on both sides
+        x=(emu.LB+oseg)*16+nr; ma[x]=mb[x]=mem[x]
     if DEEP:
         # audit mode only: a random far pointer that lands on the code under test makes either side
         # rewrite its own instructions; such a trial says nothing about the C, so it is not counted
         lo=emu.SCRATCH_SEG*16; olo=(emu.LB+oseg)*16
+        if nr is not None: mb[lo+nr]=code[nr]   # r16z: the C side's near-return hlt (harness byte)
         if (ma[lo:lo+0x10000].tobytes()!=bytes(code) or mb[lo:lo+0x10000].tobytes()!=bytes(code)
                 or ma[olo:olo+0x10000].tobytes()!=bytes(mem[olo:olo+0x10000])):
             # r16z: compared with the trial's own starting bytes (not the pristine image): the
@@ -324,6 +342,9 @@ def main():
     ap.add_argument('--ptr-hi',action='store_true',help='audit only (r16t): put the pointer-data region at b000 for every function, so callee code in overlays 6f7b/73f0/77fd stays intact')
     ap.add_argument('--stk-filter-callees',action='store_true',help='audit only (r16v, requires --deep): like --stk-filter, but callee instructions are checked too')
     ap.add_argument('--rss-cap-mb',type=int,default=int(os.environ.get('DIFFTEST_RSS_CAP_MB','0')),help='abort (exit 3) above this RSS (r16z)')
+    ap.add_argument('--cmp-dx',action='store_true',help='like --cmp-dxcf but DX only, for functions with DX- but no CF-reading callers (r16z)')
+    ap.add_argument('--cmp-regs',action='store_true',help='also compare BX, CX and ES at return (r16z)')
+    ap.add_argument('--cmp-dxcf',action='store_true',help='also compare DX and the carry flag at return (r16z)')
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
@@ -337,6 +358,8 @@ def main():
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)
     global KEYS; KEYS=a.keys
+    global CMPDXCF; CMPDXCF='dx' if a.cmp_dx else a.cmp_dxcf
+    global CMPREGS; CMPREGS=a.cmp_regs
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:

@@ -846,3 +846,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   budget; deep run in progress (analysis/runs/m_r16z_x_488d_000e_plant_deep.txt).
 - x_2f6d_2430 drafted (src/manual_wip): Watcom saves SI/DI before the locals, which moves the
   frame the register-exact push helper relies on; not tested yet.
+
+### r16z part 16 (the export, 13:25-14:00 ET)
+- difftest: opt-in `--cmp-dxcf` (DX + carry flag at return, both sides), `--cmp-dx`, `--cmp-regs`
+  (BX/CX/ES); near-return hlt harness byte fixed (details in analysis/stkfilter/PROOF.md part 15).
+- tools/dxcf_audit.py: callers that read DX/CF after a call; v2 (fixed DL/DH and xor dx,dx false
+  reads, and the 16-bit branch-target bug inherited from retwidth.py): 33 counted functions with
+  real DX readers, none with CF readers except x_0403_0782.
+- Re-test of the 49 v1 candidates with --cmp-dxcf (default + deep): no function fails on DX where
+  a caller really reads DX; CF diffs only where no caller reads CF. 3 functions failed the deep
+  trace instead (int 66h registers in a callee) -> demoted: x_3247_1c16, x_375a_10ac, x_52b3_12b7.
+- Counted: x_0403_07aa, x_0403_0782 (first 0403 register-convention helpers, with --cmp-dxcf
+  --cmp-regs; resident, so the game test does not execute them), x_4a95_0530.
+- x_488d_000e deep failed (2 DIFF) -> back to src/manual_wip.
+- Not reached: x_2f6d_2430 frame fix, realistic plants for x_59bd_108a / x_5236_04ec,
+  x_488d_181d (RTL long helpers whose stack args are not popped).
+- **official 353 = careful 353 of 771** (356 - 3 demoted).

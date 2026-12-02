@@ -165,3 +165,41 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   parked, not counted.
 - x_6c74_0000: deep --budget 20000000 (--plant d90e6=1-8): 0 OK / 400 both-sided budget -> parked.
 - x_2463_016c: --plant p0=3a00-3aff (path's first word = random character + ':'), randomized.
+
+### r16z part 15: DX / carry-flag compare, register-convention 0403 helpers
+- New opt-in difftest options (both sides, identical): `--cmp-dxcf` adds DX and CF at return to
+  the compared registers, `--cmp-dx` DX only, `--cmp-regs` BX, CX and ES (for register-convention
+  routines whose callers keep using them). emu.call now records cf/bx/cx/es. Default runs unchanged.
+- Mutation check: x_0403_0782 with its `stc` made `clc` -> 154 OK / 46 DIFF ('cf' 1 vs 0), so the
+  CF compare is live.
+- Near-function harness fix: the hlt that emu.call writes at seg:code_end as the near return was
+  seen as a memory difference (orig segment) and, under --deep, as self-modification (scratch
+  copy). Both harness bytes are reset to the trial's starting bytes before the compare; nothing
+  else is excluded. (No near function was counted before this.)
+- Audit (tools/dxcf_audit.py, strict caller scan as retwidth.py, +CF reads incl. pushf/lahf):
+  inherited retwidth.py bug fixed here (branch targets masked to 16 bits, wrong above linear 64K);
+  DL-then-DH byte writes and `xor/sub dx,dx` now count as overwrites (were false DX reads).
+  v1: 49 counted functions with DX-reading callers, 0 with CF; v2 (fixed): 33 with DX
+  (analysis/runs/dxcf_audit_r16z_v2.tsv), and CF only for x_0403_0782 (pushf after the call).
+- Re-test of the 49 (v1) with --cmp-dxcf (analysis/runs/dxcf_def_r16z.jsonl, deep
+  dxcf_deep_r16z.jsonl): DX diffs only in 9 functions that v2 shows have no real DX reader (sites
+  checked by hand: e.g. `mov dl,[bp+6]; mov dh,0; cmp ax,dx`, `xor dx,dx; div bx`); CF diffs only in
+  functions with no CF-reading caller. The 5 failing on CF that still have DX readers re-run with
+  --cmp-dx default + deep (dx_only_*_r16z.jsonl): all DIFF 0. -> no demotions.
+- Limitation: the scan stops at a caller's own ret, so a caller passing DX/CF straight back to its
+  caller is not followed (Borland C callers do not do this; register-convention asm could).
+- Counted: x_0403_07aa (header paragraphs, DX + CF), x_0403_0782 (free paragraphs, AX + CF, sets
+  ES) with --cmp-dxcf --cmp-regs, default + deep (fixcheck r16zQ) 400/0 each.
+- Note: these two (like the other 5 counted resident functions, 03aa) are resident code; the
+  hybrid builder only patches overlay functions, so the game test (r16zQ 16/16) does not execute
+  their C. Their evidence is the difftests only.
+- x_488d_000e deep with the realistic plant: 345 OK / 2 DIFF / 53 budget (trace argument to
+  f_488d_0000 0 vs 248, plus memory) -> back to src/manual_wip, not counted.
+- Deep --cmp-dxcf re-test of the 49 also showed 3 functions failing on the *trace* (not DX/CF):
+  x_3247_1c16, x_375a_10ac, x_52b3_12b7 - the registers at an int 66h inside a callee differ.
+  Re-run as fixcheck r16zS with the callee stack-alias filter: 0 trials excluded, still DIFF
+  (197/68/135, 211/15/174, 206/58/136) -> **demoted** (analysis/demoted.tsv, sources to
+  src/manual_wip). All other DX/CF diffs: see above, no real reader -> kept.
+- Counted: x_4a95_0530 (order records of a side to (key, y) via f_4a95_028d modes 2/1/0),
+  fixcheck r16zR default 361/0/39, deep 302/0/98 (both-sided budget), cov 97%. Game test r16zR
+  16/16.

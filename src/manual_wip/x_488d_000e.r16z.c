@@ -1,9 +1,10 @@
-/* sks: ret=void near=0 args=--budget 2000000 */
+/* sks: ret=void near=0 args=--plant d9097=0-21c --budget 20000000 */
 /* r16z: mark paired records. Clear byte +0x18 of all g_9097 records (0x37 bytes, far
    g_908e); then for each unmarked record a, find the first record b with the same y word (+2),
    a different type flag s_095d:(type*0x95 + 0x26d6) and the same f_488d_0000(word +0) group as a;
    mark both (+0x18 = 1). The auto C called a wrong segment and read the type table through
-   g_908e's segment. */
+   g_908e's segment. Test: record count planted at random 0..0x21c (540, the game's limit: 403f
+   compares g_9097 with 0x21c); the double loop then needs up to ~15M instructions (budget 20M both sides). */
 #include "ghidra.h"
 extern u8 FAR * volatile FAR g_908e;
 extern volatile u16 FAR g_9097;

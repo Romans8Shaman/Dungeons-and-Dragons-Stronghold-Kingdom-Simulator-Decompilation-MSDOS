@@ -191,6 +191,8 @@ class Run:
         cs=mu.reg_read(UC_X86_REG_CS); ip=mu.reg_read(UC_X86_REG_IP)
         if s.err is None and cs*16+ip!=stop: s.err='budget'
         out={k:mu.reg_read(r) for k,r in (('ax',UC_X86_REG_AX),('dx',UC_X86_REG_DX),('si',UC_X86_REG_SI),('di',UC_X86_REG_DI),('bp',UC_X86_REG_BP),('ds',UC_X86_REG_DS),('sp',UC_X86_REG_SP),('ss',UC_X86_REG_SS))}
+        out['cf']=mu.reg_read(UC_X86_REG_EFLAGS)&1
+        for k,r in (('bx',UC_X86_REG_BX),('cx',UC_X86_REG_CX),('es',UC_X86_REG_ES)): out[k]=mu.reg_read(r)   # r16z: difftest --cmp-regs   # r16z: carry at return (used only by difftest --cmp-dxcf)
         out['sp_delta']=out['sp']-sp+(2 if near_ret is not None else 0)
         return out
     def mem(s): return s.mu.mem_read(0, MEMSZ)
