@@ -633,3 +633,21 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - **official 316 = careful 316 of 771.** STRONG.EXE hash OK.
 - Next: read the 4 filter results; x_2786_1efc (1 DIFF); x_5176_029f Esc path; next smallest
   (x_354f_0664, x_354f_1175, x_3247_03ac).
+
+### r16z part 6, 9:26-10:05 ET
+
+- **The 4 demoted, re-checked with the fixed harness.** The filter chunks had shown 0 exclusions, so
+  the filter is irrelevant for them; I stopped the chain and ran the normal fixcheck (default + deep
+  --budget 2000000, RSS cap 3000 MB). Deep DIFFs remain: x_3247_1aae 2, x_3ce8_1146 3, x_2d89_1a01 1,
+  x_3ce8_17c7 (old C) 89 -> all stay demoted. New C for x_3ce8_17c7 (address-taken DX:AX, AH of its
+  callee's argument, AX/DX before callees): default 215 OK / 0 DIFF, deep 208 OK / 2 DIFF -> parked
+  (src/manual_wip/x_3ce8_17c7.r16z.c).
+- Budgets: recorded in analysis/stkfilter/PROOF.md (one --budget value for both sides; budget only
+  when both run out, else DIFF; no bar lowered). x_354f_1175: default at 150000 had 1 DIFF purely
+  from the budget (original ran out, faster C finished); with --budget 2000000 (both sides): 400 OK /
+  0 DIFF. Deep not run yet -> parked, not counted (src/manual_wip/x_354f_1175.r16z.c).
+- +1: x_3247_03ac (picture decode; n in SI saved below the 8-byte locals), default + deep clean.
+  Game test r16zV 160 s: BOOTS-DEMO, demo_cmp 16/16. STRONG.EXE hash OK.
+- **official 317 = careful 317 of 771.**
+- Next: deep run of x_354f_1175 (--budget 2000000 both sides); the 2 deep DIFFs of the new 17c7
+  (DI/BP differ after a callee: frame/register leak); x_2786_1efc; x_5176_029f Esc path.

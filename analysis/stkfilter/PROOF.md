@@ -78,3 +78,19 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   f_5703_030a: 'mov al, es:[bx+2]', 'mov al, es:[bx]', 'push word es:[bx+4]', 'mov ax, es:[bx-4]')
   through random far segments 95a5/909c/9beb that land on SS:FEE5..FEFB, all inside the frames below
   the entry SP. All are reads; no writes into the frame were seen.
+
+## r16z: harness fixes and instruction budgets
+
+- Budget: difftest.py's `--budget N` is one value handed to both emu.Run instances of a trial (the
+  original and the C side), so the original and the C always get the same instruction budget. A
+  trial is 'budget' only when BOTH sides run out; if only one does, it is a DIFF (err mismatch).
+  Raising the budget therefore never lowers a bar: it turns budget trials into OK or DIFF.
+- Budgets used: default test 150000 (unchanged default); deep test --budget 2000000 since r16 for
+  slow callees (fixcheck DEEP_EXTRA); r16z: x_354f_1175 default test also run with --budget 2000000
+  (its file loop does up to 65535 reads; at 150000 the original ran out where the faster C finished
+  = a DIFF caused only by the budget). Every such run is logged in analysis/runs/ with its options.
+- The 90% OK guard (stack-alias filter runs) is unchanged and counts budget and excluded trials as
+  not OK.
+- emu.py fix (r16z): unicorn reports a bogus instruction size for undecodable bytes; the alias hook
+  read that many bytes (GBs, OOM) and perturbed the run. Clamped to 15 bytes. Exclusion decisions
+  are made only from decoded instructions, as before.
