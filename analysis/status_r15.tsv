@@ -92,7 +92,7 @@ x_217e_0024	skip:artifact:in_DX
 x_217e_0321	skip:artifact:extraout_AH	
 x_220a_0000	compile	src/auto/x_220a_0000.c(52): Warning! W124: Comparison result always 0 | 
 x_223c_0000	skip:nodef	
-x_223c_0148	skip:nodef	
+x_223c_0148	PASS	ok=200 diff=0 budget=200 cov=77.8
 x_223c_0168	PASS	ok=200 diff=0 budget=200 cov=87.1
 x_223c_01b2	skip:artifact:in_DX	
 x_223c_0239	DIFF	ok=283 diff=3 budget=114 cov=91.5
@@ -314,7 +314,7 @@ x_354f_055b	skip:artifact:unaff_SS
 x_354f_0664	DIFF	ok=265 diff=69 budget=66 cov=92.3
 x_354f_0706	skip:artifact:unaff_SS	
 x_354f_0c98	skip:artifact:unaff_SS	
-x_354f_10a8	skip:nodef	
+x_354f_10a8	PASS	ok=244 diff=0 budget=156 cov=76.5
 x_354f_10c5	PASS	ok=400 diff=0 budget=0 cov=83.9
 x_354f_1104	skip:artifact:unaff_SS	
 x_354f_1175	skip:artifact:in_DX	

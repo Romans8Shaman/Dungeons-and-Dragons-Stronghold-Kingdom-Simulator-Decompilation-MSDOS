@@ -300,3 +300,16 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     all are now fixed. The low-coverage list is done.
 - Game test r16q: BOOTS-DEMO; 15 of 16 stable screens match the original run in order (the village screen
   with walking units gave no stable frame this run: known timing noise). STRONG.EXE hash OK.
+
+## r16r — new functions, smallest first (official 287 | careful 287)
+- Smallest unconverted list (status_r15 non-PASS sorted by Ghidra size) starts with fragments that are
+  not real functions (x_6c74_2b38, x_3ce8_2bb2: epilogue tails) and resident 0403 asm helpers
+  (register ABI; the hybrid builder cannot patch resident code). Skipped.
+- New (default 400 DIFF 0; deep budget 1M DIFF 0, no exclusions):
+  x_354f_10a8 (wrapper: f_354f_0706(a..e, 1), DX:AX passed through; 340 deep OK),
+  x_223c_0148 (wrapper: f_223c_0000(a..f, 10), DX:AX passed through; 315 deep OK).
+- Parked: x_2ad5_037e (logic is trivial, but the original returns the caller's AH when the flag is
+  clear and the return width can't be narrowed; src/manual_wip/x_2ad5_037e.r16q.c).
+- Game test r16r: BOOTS-DEMO, 16 of 17 stable screens match the original run in order. STRONG.EXE hash OK.
+- Next candidates (by size): x_456d_1e87, x_4f37_1527, x_5176_0077, x_73f0_0849, x_6c74_27f5,
+  x_375a_09df, x_663c_2226, x_403f_1d4a, x_2463_233e.
