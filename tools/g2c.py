@@ -264,9 +264,10 @@ def convert(path):
 
 if __name__=='__main__':
     od=ROOT+'/src/auto'; os.makedirs(od,exist_ok=True)
-    for p in sys.argv[1:]:
+    META_ONLY='--meta-only' in sys.argv   # the export: print meta, write nothing
+    for p in [a for a in sys.argv[1:] if a!='--meta-only']:
         try: c,meta=convert(p)
         except Exception as e: c,meta=None,'exc:'+repr(e)[:80]
         if c is None: print(json.dumps(dict(file=os.path.basename(p),skip=meta))); continue
-        open(os.path.join(od,meta['name']+'.c'),'w').write(c)
+        if not META_ONLY: open(os.path.join(od,meta['name']+'.c'),'w').write(c)
         meta['file']=os.path.basename(p); print(json.dumps(meta))

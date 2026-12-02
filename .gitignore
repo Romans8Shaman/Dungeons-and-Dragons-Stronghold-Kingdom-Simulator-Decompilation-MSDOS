@@ -7,3 +7,4 @@ testdir/
 build/
 analysis/*.EXE
 __pycache__/
+*.err

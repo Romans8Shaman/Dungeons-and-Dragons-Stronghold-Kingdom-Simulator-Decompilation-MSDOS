@@ -1,6 +1,0 @@
-src/auto/x_5ed7_733c.c(25): Warning! W102: Type mismatch (warning)
-src/auto/x_5ed7_733c.c(25): Note! I2003: source conversion type is 'unsigned long'
-src/auto/x_5ed7_733c.c(25): Note! I2004: target conversion type is 'unsigned char __based(.SKSDG) *'
-src/auto/x_5ed7_733c.c(28): Warning! W102: Type mismatch (warning)
-src/auto/x_5ed7_733c.c(28): Note! I2003: source conversion type is 'unsigned long'
-src/auto/x_5ed7_733c.c(28): Note! I2004: target conversion type is 'unsigned char *'

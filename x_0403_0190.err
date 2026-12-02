@@ -1,5 +1,0 @@
-src/auto/x_0403_0190.c(13): Error! E1011: Symbol 'entry' has not been declared
-src/auto/x_0403_0190.c(17): Error! E1012: Expression is not a function
-src/auto/x_0403_0190.c(18): Error! E1012: Expression is not a function
-src/auto/x_0403_0190.c(17): Warning! W309: The function without prototyped parameters indirectly called
-src/auto/x_0403_0190.c(18): Warning! W309: The function without prototyped parameters indirectly called

@@ -1,2 +1,0 @@
-src/auto/x_2f6d_082f.c(10): Error! E1029: Expression must be 'pointer to ...'
-src/auto/x_2f6d_082f.c(12): Warning! W200: 'uVar1' has been referenced but never assigned a value

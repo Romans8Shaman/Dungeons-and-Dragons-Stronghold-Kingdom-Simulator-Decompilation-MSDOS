@@ -1,5 +1,0 @@
-src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning)
-src/auto/x_3247_2301.c(72): Note! I2003: source conversion type is 'signed char __far *'
-src/auto/x_3247_2301.c(72): Note! I2004: target conversion type is 'unsigned long'
-src/auto/x_3247_2301.c(97): Error! E1029: Expression must be 'pointer to ...'
-src/auto/x_3247_2301.c(38): Warning! W200: 'local_f' has been referenced but never assigned a value

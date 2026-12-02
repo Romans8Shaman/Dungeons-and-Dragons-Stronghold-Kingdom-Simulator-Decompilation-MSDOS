@@ -1,3 +1,0 @@
-src/auto/x_59bd_22cb.c(47): Error! E1011: Symbol '_local_8' has not been declared
-src/auto/x_59bd_22cb.c(40): Warning! W200: 'uStack_6' has been referenced but never assigned a value
-src/auto/x_59bd_22cb.c(39): Warning! W200: 'local_8' has been referenced but never assigned a value

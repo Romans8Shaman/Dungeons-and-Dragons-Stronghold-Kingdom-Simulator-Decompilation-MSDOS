@@ -1,7 +1,0 @@
-src/auto/x_2786_0080.c(15): Warning! W102: Type mismatch (warning)
-src/auto/x_2786_0080.c(15): Note! I2003: source conversion type is 'unsigned int'
-src/auto/x_2786_0080.c(15): Note! I2004: target conversion type is 'char __based(.SKSDG) *'
-src/auto/x_2786_0080.c(17): Warning! W102: Type mismatch (warning)
-src/auto/x_2786_0080.c(17): Note! I2003: source conversion type is 'unsigned int'
-src/auto/x_2786_0080.c(17): Note! I2004: target conversion type is 'char __based(.SKSDG) *'
-src/auto/x_2786_0080.c(18): Warning! W124: Comparison result always 0

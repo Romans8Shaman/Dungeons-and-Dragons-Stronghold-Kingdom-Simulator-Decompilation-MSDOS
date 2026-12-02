@@ -20,6 +20,9 @@ OV=json.load(open(ROOT+'/analysis/overlays.json'))
 flat2idx={o['flatseg']:o['idx'] for o in OV['overlays']}
 code_segs=sorted([(s[0],i) for i,s in enumerate(segs) if s[2]==1])
 def seg_index(sg):
+    # r9: a direct far reference to an overlay's flat segment (same-overlay call,
+    # originally push cs / call near) relocates to that overlay's own segment-table entry
+    if sg in flat2idx: return flat2idx[sg]
     for i,s in enumerate(segs):
         if s[0]==sg and s[2]&3 in (1,3): return i
     for i,s in enumerate(segs):
@@ -28,6 +31,7 @@ def seg_index(sg):
     raise KeyError(hex(sg))
 def normalize(sg,of):
     # map Ghidra-normalized resident seg:off to the containing resident code segment
+    if sg in flat2idx: return sg,of
     for i,s in enumerate(segs):
         if s[0]==sg and s[2] in (1,3,0): return sg,of
     lin=sg*16+of; best=None

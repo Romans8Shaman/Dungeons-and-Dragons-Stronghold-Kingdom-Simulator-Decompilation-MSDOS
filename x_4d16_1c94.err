@@ -1,8 +1,0 @@
-src/auto/x_4d16_1c94.c(30): Warning! W102: Type mismatch (warning)
-src/auto/x_4d16_1c94.c(30): Note! I2003: source conversion type is 'unsigned char __far *'
-src/auto/x_4d16_1c94.c(30): Note! I2004: target conversion type is 'unsigned long'
-src/auto/x_4d16_1c94.c(31): Error! E1029: Expression must be 'pointer to ...'
-src/auto/x_4d16_1c94.c(31): Error! E1029: Expression must be 'pointer to ...'
-src/auto/x_4d16_1c94.c(32): Warning! W102: Type mismatch (warning)
-src/auto/x_4d16_1c94.c(32): Note! I2003: source conversion type is 'unsigned char __far *'
-src/auto/x_4d16_1c94.c(32): Note! I2004: target conversion type is 'unsigned long'
