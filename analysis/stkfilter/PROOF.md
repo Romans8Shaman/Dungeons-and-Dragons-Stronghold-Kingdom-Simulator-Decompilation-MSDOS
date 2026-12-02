@@ -216,3 +216,17 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   x_5236_04ec `--plant d9264=8000,d9262=80f0,a80000=10,a80002=0-1,a80100=20,a80102=0-1,
   a80300=40,a80302=0-1,a80700=80,a80702=0-1,r0=1-7f0,r1=0` (fixed 4-block heap layout, random
   owners and size) -> deep 332 / 55 DIFF -> not counted. No budgets raised this part.
+
+### r16z part 15 (the export, approved 18:09 ET 2026-12-02): required plants
+- Rule: a --plant entry with a leading `!` is a required plant: applied in every trial instead of
+  70%. Its value must still be randomised over a realistic range or choice; difftest refuses a
+  required plant with a single value (exits with an error). No code-image write block was added.
+  Non-required plants behave exactly as before (same random stream use).
+- Why: for pool/heap pointers a skipped plant leaves a random segment, so the original's writes
+  can land on its own emulated code and crash, while the C (at F800) does not - a harness
+  artefact, not a behaviour difference.
+- Functions using required plants:
+  - x_5ed7_733c (node-pool list linking): `!d90b6=1-12` (pool node count), `!d90bc=0-30` (pool
+    offset), `!d90be=9000-9c00` (pool segment: free memory above the image, 0x88130, and below the
+    harness stack at 9000:E000). Screen b44: default 400/0/0, deep 333/0/67, cov 97.9%;
+    fixcheck f61 pass.

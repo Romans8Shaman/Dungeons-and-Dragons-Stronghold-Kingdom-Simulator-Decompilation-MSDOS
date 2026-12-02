@@ -713,7 +713,7 @@ x_5ed7_02f7	skip:nodef
 x_5ed7_10ac	skip:nodef	
 x_5ed7_1276	skip:nodef	
 x_5ed7_48c4	skip:artifact:in_AX	
-x_5ed7_733c	compile	src/auto/x_5ed7_733c.c(25): Warning! W102: Type mismatch (warning) | src/auto/x_5ed7_733c.c(25): Not
+x_5ed7_733c	PASS	ok=400 diff=0 budget=0 cov=97.9
 x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1

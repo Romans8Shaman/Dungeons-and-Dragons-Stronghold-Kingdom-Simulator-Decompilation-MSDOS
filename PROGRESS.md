@@ -1182,3 +1182,18 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_5ed7_733c (new): deep clean, default 9 DIFF from trials where the pool-segment plant is
   skipped and the original's writes land on its own code. Parked with notes (needs a harness rule
   change to fix).
+
+## Part 28 (r16z, 2026-12-02 ~18:23 ET) - batch: x_5ed7_733c; x_2d89_0472 kept; tools
+- x_2d89_0472 kept: third game run g29 16/16 (g27 15/16, g28 16/16), per the owner's rule.
+- Required plants (owner-approved 18:09 ET; rule in PROOF.md part 15): `!` prefix = applied every
+  trial, value still randomised (difftest rejects a single value).
+- Counted: x_5ed7_733c (pool list linking) with `!d90b6=1-12,!d90bc=0-30,!d90be=9000-9c00`. Screen
+  b44 default 400/0/0, deep 333/0/67 (17% budget, no covcheck needed), cov 97.9%; fixcheck f61
+  pass; game test g30 16/16. Count 402 official + 1 difftest-only.
+- trialtrace.py: releases each trial's hooks/logs; new FIND=1 (no tracing, prints the first DIFF
+  trial's index) and FROM=k with TRIAL=k to trace only that trial. The multi-trial memory growth is
+  gone, but tracing x_2b98_0d82's DIFF trial (289) itself still passes 7.8 GB (single long trial
+  with a per-instruction hook, inside the fatal handler) - first 3000 instructions identical on
+  both sides up to and into the fatal handler.
+- x_403f_0411: the byte at 56d beyond the old COVDUMP window is only the final retf (straight
+  line after 56b/56c), so its coverage result stands.
