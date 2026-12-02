@@ -95,8 +95,10 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   199 pass --deep. 36 show return-value or memory differences (likely wrong C, mostly r7 g2c). 36 show
   only crash/budget/int-trace differences (often harness noise caused by the randomized RTL state).
   Under the project rule the count stays 275; a conservative count without the 36 value-diff suspects is 239.
-- Hybrid demo: after the x_2b98_0c1e fix, the mid-demo unit cards match the original again
-  (group bisect showed only g1 at fault).
+- Hybrid demo after r14 (90 s): every screen matches the original (runs/ctl2.seq) except one,
+  the village screen with walking units (original f03194d6dd). There the hybrid shows 3 different
+  stable frames, meaning the units move differently. One wrong function remains, probably among the
+  value-diff suspects. The unit cards (armor class) now match.
 
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
