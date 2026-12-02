@@ -116,6 +116,8 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 
 - r15d: x_3247_288b, x_5703_048f and x_5703_04e5 hand-fixed (far map grid / far unit table). **Official 275, careful 260.**
 
+- r15e: x_403f_3d25 and x_403f_3eb1 hand-fixed (terrain table in s_095d). **Official 275, careful 262.**
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

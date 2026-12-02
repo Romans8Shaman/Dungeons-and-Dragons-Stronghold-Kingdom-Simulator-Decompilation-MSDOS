@@ -1,31 +1,18 @@
+/* sks: ret=ax near=0 */
+/* r15: hand-fixed (deep-suspect): terrain record lives in far segment s_095d. */
 #include "ghidra.h"
-extern u32 FAR g_8995;
-extern u32 FAR g_8a0d;
+extern u8 FAR * FAR g_8995;
+extern u8 FAR * FAR g_8a0d;
+extern char FAR s_095d[];
 extern int FN f_136f_0039();
 
-
-uint FN x_403f_3d25(int param_1,int param_2)
+u16 FN x_403f_3d25(int x, int y)
 {
-  uint uVar1;
-  int iVar2;
-  
-  uVar1 = *((uint FAR*)MK_FP((u16)((u32)(g_8a0d)>>16),(u16)((int)g_8a0d + param_1 * 0x78 + param_2 * 2)));
-  if (uVar1 < 0xf8) {
-    iVar2 = f_136f_0039(param_1,param_2);
-    if (iVar2 == -1) {
-      uVar1 = (uint)*((byte FAR*)MK_FP((u16)((u32)(g_8995)>>16),(u16)((int)g_8995 + uVar1 * 9)));
-      if (((*(uint FAR*)(uVar1 * 0x27 + 0x121) & 2) == 0) &&
-         ((*(uint FAR*)(uVar1 * 0x27 + 0x121) & 0x20) == 0)) {
-        uVar1 = 0;
-      }
-    }
-    else {
-      uVar1 = 0;
-    }
-  }
-  else {
-    uVar1 = 0;
-  }
-  return uVar1;
+  u16 c, t;
+  c = *(u16 FAR*)(g_8a0d + x * 0x78 + y * 2);
+  if (c >= 0xf8) return 0;
+  if (f_136f_0039(x, y) != -1) return 0;
+  t = g_8995[c * 9];
+  if ((*(u16 FAR*)(s_095d + t * 0x27 + 0x121) & 2) || (*(u16 FAR*)(s_095d + t * 0x27 + 0x121) & 0x20)) return t;
+  return 0;
 }
-

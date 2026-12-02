@@ -454,9 +454,9 @@ x_403f_1d4a	DIFF	ok=304 diff=96 budget=0 cov=82.1
 x_403f_1d7d	skip:multi-farseg	
 x_403f_3a6b	skip:multi-farseg	
 x_403f_3c93	PASS	ok=400 diff=0 budget=0 cov=92.3
-x_403f_3d25	PASS	ok=382 diff=0 budget=18 cov=87.1 DEEP-SUSPECT
+x_403f_3d25	PASS	ok=382 diff=0 budget=18 cov=87.1
 x_403f_3dc7	skip:multi-farseg	
-x_403f_3eb1	PASS	ok=382 diff=0 budget=18 cov=88.5 DEEP-SUSPECT
+x_403f_3eb1	PASS	ok=382 diff=0 budget=18 cov=88.5
 x_403f_3f3b	DIFF	ok=247 diff=153 budget=0 cov=88.6
 x_403f_3f8d	DIFF	ok=385 diff=1 budget=14 cov=89.3
 x_403f_40ad	PASS	verified r7 DEEP-SUSPECT
