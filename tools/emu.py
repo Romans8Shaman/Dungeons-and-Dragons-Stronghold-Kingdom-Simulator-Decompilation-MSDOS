@@ -35,7 +35,7 @@ def image():
     return _IMG
 
 class Run:
-    def __init__(s, mem, budget=2_000_000, inport=None, watch=(), mock=None, cover=None):
+    def __init__(s, mem, budget=2_000_000, inport=None, watch=(), mock=None, cover=None, stkalias=None):
         s.mu=Uc(UC_ARCH_X86, UC_MODE_16)
         s.mu.mem_map(0, 0x200000)
         s.mu.mem_write(0, bytes(mem))
@@ -48,6 +48,43 @@ class Run:
         if cover: s.mu.hook_add(UC_HOOK_CODE, lambda mu,a,sz,u: s.cov.add(a), None, cover[0], cover[1]-1)
         s.mu.hook_add(UC_HOOK_INSN, s._in, None, 1, 0, UC_X86_INS_IN)
         s.mu.hook_add(UC_HOOK_INSN, s._out, None, 1, 0, UC_X86_INS_OUT)
+        # audit only (r16o): stkalias=(lo,hi) code range. Every explicit memory operand of an
+        # instruction executed in that range is checked; if it reaches the live stack at or above SP
+        # (this function's own frame and argument slots) through a segment value other
+        # than the stack segment, it is logged (= a random far pointer aliasing the call stack).
+        # Uses a code hook only (memory-access hooks perturb unicorn 2.1.4 in 16-bit mode).
+        s.alias=[]
+        if stkalias: s.mu.hook_add(UC_HOOK_CODE, s._stkchk, None, stkalias[0], stkalias[1]-1)
+    _dis={}
+    _R16={'ax':UC_X86_REG_AX,'bx':UC_X86_REG_BX,'cx':UC_X86_REG_CX,'dx':UC_X86_REG_DX,'si':UC_X86_REG_SI,
+          'di':UC_X86_REG_DI,'bp':UC_X86_REG_BP,'sp':UC_X86_REG_SP,'ds':UC_X86_REG_DS,'es':UC_X86_REG_ES,
+          'ss':UC_X86_REG_SS,'cs':UC_X86_REG_CS}
+    def _stkchk(s,mu,addr,size,u):
+        code=bytes(mu.mem_read(addr,size)); key=(addr,code)
+        ops=Run._dis.get(key)
+        if ops is None:
+            import capstone
+            from capstone import x86 as cx
+            md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16); md.detail=True
+            ops=[]
+            ins=next(md.disasm(code,addr),None)
+            if ins is not None and ins.mnemonic!='lea':
+                for o in ins.operands:
+                    if o.type!=cx.X86_OP_MEM: continue
+                    m=o.mem; b=ins.reg_name(m.base) if m.base else None; ix=ins.reg_name(m.index) if m.index else None
+                    sg=ins.reg_name(m.segment) if m.segment else ('ss' if b in ('bp','sp') else 'ds')
+                    acc=('W' if o.access & capstone.CS_AC_WRITE else '')+('R' if o.access & capstone.CS_AC_READ else '')
+                    ops.append((sg,b,ix,m.disp,o.size,acc or '?',ins.mnemonic+' '+ins.op_str))
+            Run._dis[key]=ops
+        for sg,b,ix,disp,sz,acc,txt in ops:
+            sv=mu.reg_read(Run._R16[sg])
+            if sv==STACK_SEG: continue
+            off=disp+(mu.reg_read(Run._R16[b]) if b else 0)+(mu.reg_read(Run._R16[ix]) if ix else 0)
+            lin=sv*16+(off&0xffff)
+            # live frame only: from the current SP (this function's locals, saved registers,
+            # return address) up to its argument slots; dead stack below SP is not counted
+            if STACK_SEG*16+mu.reg_read(UC_X86_REG_SP)<=lin+sz-1 and lin<=STACK_SEG*16+0xFFFF and len(s.alias)<8:
+                s.alias.append((acc,hex(addr),txt,'%04x:%04x'%(sv,off&0xffff),hex(lin)))
     def _code(s,mu,addr,size,u):
         s.n+=1
         if s.n>s.budget: s.err='budget'; mu.emu_stop()

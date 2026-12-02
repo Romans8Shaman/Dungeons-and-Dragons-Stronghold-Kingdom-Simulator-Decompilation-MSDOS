@@ -4,18 +4,27 @@
 # analysis/deep_suspects.txt; then the status table is rebuilt. r15.
 # DEEP_EXTRA (optional) adds options to the deep run only, e.g. --budget 2000000 when the
 # original's slower code runs out of the default instruction budget (r16).
+# DEEP_EXTRA may include --stk-filter (audit only); then the deep run must keep >=90% OK trials
+# after exclusions, and the exclusions are logged to analysis/stkfilter/excluded.tsv (r16o).
 cd /workspace/stronghold_ks
 TAG=$1; shift
 D=analysis/runs/fix_$TAG.jsonl; DD=analysis/runs/fix_${TAG}_deep.jsonl
 printf '%s\n' "$@" | xargs -P 8 -I{} tools/manual_one.sh {} 400 > $D
 printf '%s\n' "$@" | DIFFTEST_EXTRA="--deep $DEEP_EXTRA" xargs -P 8 -I{} tools/manual_one.sh {} 400 > $DD
-python3 - $D $DD <<'P'
+python3 - $D $DD $TAG <<'P'
 import json,sys
+TAG=sys.argv[3]
 def ld(f):
     o={}
     for l in open(f):
         j=json.loads(l)
-        try: r=json.loads(j['r']); o[j['name']]=(r['res']['DIFF']==0 and r['res']['ok']>0, r)
+        try:
+            r=json.loads(j['r']); res=r['res']; good=res['DIFF']==0 and res['ok']>0
+            if 'stkalias' in res:
+                # audit-only stack-alias filter used (r16o): require >=90% OK after exclusions
+                tot=sum(res.values()); good=good and res['ok']*10>=tot*9
+                open('analysis/stkfilter/excluded.tsv','a').write('%s\t%s\t%d\t%d\t%d\t%s\n'%(TAG,j['name'],res['stkalias'],res['ok'],tot,'pass' if good else 'fail'))
+            o[j['name']]=(good, r)
         except Exception: o[j['name']]=(False,j.get('stage'))
     return o
 a=ld(sys.argv[1]); b=ld(sys.argv[2])

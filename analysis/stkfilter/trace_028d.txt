@@ -1,0 +1,242 @@
+===== ORIG DIFF
+05abdd push bp                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=1234 sp=fef0
+05abde mov bp, sp                   ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=1234 sp=feee
+05abe0 sub sp, 2                    ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feee
+05abe3 push si                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feec
+05abe4 push di                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feea
+05abe5 mov word ptr [bp - 2], 0xffff ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee8
+05abea push word ptr [bp + 0xe]     ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee8
+05abed lcall 0x2379, 0x43           ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee6
+0237d3 ljmp 0x588d:0                ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee2
+0588d0 push bp                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee2
+0588d1 mov bp, sp                   ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee0
+0588d3 mov ax, word ptr [bp + 6]    ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=fee0 sp=fee0
+0588d6 add ax, 2                    ax=0005 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=fee0 sp=fee0
+0588d9 and ax, 0xfffc               ax=0007 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=fee0 sp=fee0
+0588dc pop bp                       ax=0004 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=fee0 sp=fee0
+0588dd retf                         ax=0004 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee2
+05abf2 add sp, 2                    ax=0004 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee6
+05abf5 mov word ptr [bp + 0xe], ax  ax=0004 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee8
+05abf8 xor si, si                   ax=0004 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=fee8
+05abfa jmp 0x5acbe                  ax=0004 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0004 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0000 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0000 bx=0000 dx=0037 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=0000 bx=0000 dx=0000 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=0000 bx=0000 dx=2410 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=0000 bx=0000 dx=2410 si=0000 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac19 jmp 0x5acbd                  ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbd inc si                       ax=0000 bx=1a76 dx=2410 si=0000 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0000 bx=1a76 dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=1a76 dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0001 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0001 bx=1a76 dx=0037 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=0037 bx=1a76 dx=0000 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=0037 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=0037 bx=1a76 dx=2410 si=0001 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=0037 bx=1a76 dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=0037 bx=1aad dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0000 bx=1aad dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0000 bx=1aad dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac19 jmp 0x5acbd                  ax=0000 bx=1aad dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbd inc si                       ax=0000 bx=1aad dx=2410 si=0001 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0000 bx=1aad dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=1aad dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0002 bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0002 bx=1aad dx=0037 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=006e bx=1aad dx=0000 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=006e bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=006e bx=1aad dx=2410 si=0002 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=006e bx=1a76 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=006e bx=1ae4 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0000 bx=1ae4 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0000 bx=1ae4 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac19 jmp 0x5acbd                  ax=0000 bx=1ae4 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbd inc si                       ax=0000 bx=1ae4 dx=2410 si=0002 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0000 bx=1ae4 dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=1ae4 dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0003 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0003 bx=1ae4 dx=0037 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=00a5 bx=1ae4 dx=0000 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=00a5 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=00a5 bx=1ae4 dx=2410 si=0003 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=00a5 bx=1a76 dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=00a5 bx=1b1b dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0000 bx=1b1b dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0000 bx=1b1b dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac19 jmp 0x5acbd                  ax=0000 bx=1b1b dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbd inc si                       ax=0000 bx=1b1b dx=2410 si=0003 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0000 bx=1b1b dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=1b1b dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0004 bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0004 bx=1b1b dx=0037 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=00dc bx=1b1b dx=0000 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=00dc bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=00dc bx=1b1b dx=2410 si=0004 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=00dc bx=1a76 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=00dc bx=1b52 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0000 bx=1b52 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0000 bx=1b52 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac19 jmp 0x5acbd                  ax=0000 bx=1b52 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbd inc si                       ax=0000 bx=1b52 dx=2410 si=0004 di=a5a5 es=9c80 bp=feee sp=fee8
+05acbe mov ax, 0x2410               ax=0000 bx=1b52 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc1 mov es, ax                   ax=2410 bx=1b52 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+05acc3 cmp word ptr es:[0x9097], si ax=2410 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05acc8 jbe 0x5accd                  ax=2410 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05acca jmp 0x5abfd                  ax=2410 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05abfd mov ax, si                   ax=2410 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05abff mov dx, 0x37                 ax=0005 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05ac02 imul dx                      ax=0005 bx=1b52 dx=0037 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05ac04 mov dx, 0x2410               ax=0113 bx=1b52 dx=0000 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05ac07 mov es, dx                   ax=0113 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05ac09 les bx, ptr es:[0x908e]      ax=0113 bx=1b52 dx=2410 si=0005 di=a5a5 es=2410 bp=feee sp=fee8
+05ac0e add bx, ax                   ax=0113 bx=1a76 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac10 mov al, byte ptr es:[bx + 0x1a] ax=0113 bx=1b89 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac14 cmp al, byte ptr [bp + 0xc]  ax=0100 bx=1b89 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+05ac17 je 0x5ac1c                   ax=0100 bx=1b89 dx=2410 si=0005 di=a5a5 es=9c80 bp=feee sp=fee8
+===== OURS DIFF
+0f9c00 nop                          ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=1234 sp=fef0
+0f9c01 push bp                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=1234 sp=fef0
+0f9c02 mov bp, sp                   ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=1234 sp=feee
+0f9c04 push si                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feee
+0f9c05 push di                      ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feec
+0f9c06 mov di, 0xffff               ax=0000 bx=0000 dx=0000 si=5a5a di=a5a5 es=2410 bp=feee sp=feea
+0f9c09 mov ax, word ptr [bp + 0xe]  ax=0000 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=feea
+0f9c0c push ax                      ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=feea
+0f9c0d lcall 0x2379, 0x43           ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee8
+0237d3 ljmp 0x588d:0                ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee4
+0588d0 push bp                      ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee4
+0588d1 mov bp, sp                   ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee2
+0588d3 mov ax, word ptr [bp + 6]    ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=fee2 sp=fee2
+0588d6 add ax, 2                    ax=0005 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=fee2 sp=fee2
+0588d9 and ax, 0xfffc               ax=0007 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=fee2 sp=fee2
+0588dc pop bp                       ax=0004 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=fee2 sp=fee2
+0588dd retf                         ax=0004 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee4
+0f9c12 add sp, 2                    ax=0004 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=fee8
+0f9c15 mov word ptr [bp + 0xe], ax  ax=0004 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=feea
+0f9c18 xor si, si                   ax=0004 bx=0000 dx=0000 si=5a5a di=ffff es=2410 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=0004 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=0000 bx=0000 dx=0000 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=0000 bx=0000 dx=2410 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=0000 bx=0000 dx=2410 si=0000 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=0000 bx=1a76 dx=2410 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=0000 bx=1a76 dx=2410 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=0000 bx=1a76 dx=2400 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=0000 bx=1a76 dx=2400 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=0000 bx=1a76 dx=2400 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=0000 bx=1a76 dx=2400 si=0000 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=0000 bx=1a76 dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=0000 bx=1a76 dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1a76 dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1a76 dx=2400 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1a76 dx=2400 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1a76 dx=2400 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=0037 bx=1a76 dx=2400 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=0037 bx=1a76 dx=2410 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=0037 bx=1a76 dx=2410 si=0001 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=0037 bx=1a76 dx=2410 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=0037 bx=1aad dx=2410 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=0037 bx=1aad dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=0037 bx=1aad dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=0037 bx=1aad dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=0037 bx=1aad dx=2400 si=0001 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=0037 bx=1aad dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=0037 bx=1aad dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1aad dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1aad dx=2400 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1aad dx=2400 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1aad dx=2400 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=006e bx=1aad dx=2400 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=006e bx=1aad dx=2410 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=006e bx=1aad dx=2410 si=0002 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=006e bx=1a76 dx=2410 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=006e bx=1ae4 dx=2410 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=006e bx=1ae4 dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=006e bx=1ae4 dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=006e bx=1ae4 dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=006e bx=1ae4 dx=2400 si=0002 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=006e bx=1ae4 dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=006e bx=1ae4 dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1ae4 dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1ae4 dx=2400 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1ae4 dx=2400 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1ae4 dx=2400 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=00a5 bx=1ae4 dx=2400 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=00a5 bx=1ae4 dx=2410 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=00a5 bx=1ae4 dx=2410 si=0003 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=00a5 bx=1a76 dx=2410 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=00a5 bx=1b1b dx=2410 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=00a5 bx=1b1b dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=00a5 bx=1b1b dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=00a5 bx=1b1b dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=00a5 bx=1b1b dx=2400 si=0003 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=00a5 bx=1b1b dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=00a5 bx=1b1b dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1b1b dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1b1b dx=2400 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1b1b dx=2400 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1b1b dx=2400 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=00dc bx=1b1b dx=2400 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=00dc bx=1b1b dx=2410 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=00dc bx=1b1b dx=2410 si=0004 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=00dc bx=1a76 dx=2410 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=00dc bx=1b52 dx=2410 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=00dc bx=1b52 dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=00dc bx=1b52 dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=00dc bx=1b52 dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=00dc bx=1b52 dx=2400 si=0004 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=00dc bx=1b52 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=00dc bx=1b52 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1b52 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1b52 dx=2400 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1b52 dx=2400 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1b52 dx=2400 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=0113 bx=1b52 dx=2400 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=0113 bx=1b52 dx=2410 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=0113 bx=1b52 dx=2410 si=0005 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=0113 bx=1a76 dx=2410 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=0113 bx=1b89 dx=2410 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c3c cmp dl, byte ptr [bp + 0xc]  ax=0113 bx=1b89 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c3f je 0xf9c44                   ax=0113 bx=1b89 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9c41 jmp 0xf9cc1                  ax=0113 bx=1b89 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9cc1 inc si                       ax=0113 bx=1b89 dx=2400 si=0005 di=ffff es=9c80 bp=feee sp=feea
+0f9cc2 jmp 0xf9c1a                  ax=0113 bx=1b89 dx=2400 si=0006 di=ffff es=9c80 bp=feee sp=feea
+0f9c1a mov ax, 0x2410               ax=0113 bx=1b89 dx=2400 si=0006 di=ffff es=9c80 bp=feee sp=feea
+0f9c1d mov es, ax                   ax=2410 bx=1b89 dx=2400 si=0006 di=ffff es=9c80 bp=feee sp=feea
+0f9c1f cmp si, word ptr es:[0x9097] ax=2410 bx=1b89 dx=2400 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c24 jb 0xf9c29                   ax=2410 bx=1b89 dx=2400 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c29 imul ax, si, 0x37            ax=2410 bx=1b89 dx=2400 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c2c mov dx, 0x2410               ax=014a bx=1b89 dx=2400 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c2f mov es, dx                   ax=014a bx=1b89 dx=2410 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c31 les bx, ptr es:[0x908e]      ax=014a bx=1b89 dx=2410 si=0006 di=ffff es=2410 bp=feee sp=feea
+0f9c36 add bx, ax                   ax=014a bx=1a76 dx=2410 si=0006 di=ffff es=9c80 bp=feee sp=feea
+0f9c38 mov dl, byte ptr es:[bx + 0x1a] ax=014a bx=1bc0 dx=2410 si=0006 di=ffff es=9c80 bp=feee sp=feea

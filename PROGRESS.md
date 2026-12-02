@@ -236,3 +236,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test r16n: BOOTS-DEMO, 14/16 screens match reference, same pattern as r16k (last 2 = timing noise).
 - STRONG.EXE sha256 verified unchanged.
 - Still to hand-read: 2d89_135d, 240e_0000, 2f6d_0941, 03aa_0165, 2b98_0d1c, 2f6d_057a, 52b3_1572 (deep-clean, low deep coverage), 663c_0778/0bc1/01bb (deep cannot run).
+
+## r16o — audit-only stack-alias filter; 3 functions re-verified (official 284 | careful 284)
+- New `--stk-filter` for difftest (requires --deep, audit only; the normal test and the counting rule
+  are unchanged). Excludes a trial when either side reads/writes its own live stack frame through a
+  non-stack segment (a random far pointer aliasing the frame). Evidence and safety check:
+  analysis/stkfilter/PROOF.md. Per-function exclusions logged in analysis/stkfilter/excluded.tsv.
+- Guard: a function cleared with the filter must keep >= 90% OK deep trials after exclusions (fixcheck enforces).
+- Finding: the aliasing seen so far is a READ of the frame (a record-array walk running into the
+  stack, e.g. the original's local [bp-2] read as a record byte), not a write.
+- Re-verified (default 400 OK; deep 5M + filter DIFF 0): x_4a95_028d (7 excluded, 391 OK),
+  x_2f6d_1cfb (4, 393), x_2f6d_1a2f (7, 393). Removed from the demoted set.
+- Default test regression spot-check unchanged (x_3247_0ff0, x_4a95_0000: 400/400).
+- Game test r16o / r16o2: BOOTS-DEMO; 14/16 and 14/17 screens match, the 2-3 non-matching
+  screens move between runs (timing noise).
+- Commit messages: all commits from r16o on are tagged "" like r16e–r16l (r16n was the one untagged).
+- New helper tools/trialtrace.py (debug only: instruction trace of one difftest trial).

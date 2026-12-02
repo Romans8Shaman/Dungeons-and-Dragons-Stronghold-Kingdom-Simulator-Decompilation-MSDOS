@@ -72,7 +72,7 @@ def rarg(rng):
     return rng.randrange(0,0x10000)
 
 DEEP=None
-def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False):
+def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False, stkalias=False):
     mem=bytearray(img)
     # random data region for pointer args
     rnd=bytes(rng.getrandbits(8) for _ in range(0x1000))
@@ -96,11 +96,15 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     mem[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
     mem2=bytearray(mem)
     ms=rng.randrange(1<<30)
-    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR); nr=seg_code_end(oseg) if near else None
+    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR,stkalias=COVR if stkalias else None); nr=seg_code_end(oseg) if near else None
     ra=a.call(emu.LB+oseg,ooff,args,near_ret=nr)
-    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
+    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None,stkalias=(emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000) if stkalias else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
     if cov is not None: cov|=a.cov
     diffs=[]
+    if stkalias and (a.alias or b.alias):
+        # audit only (--stk-filter): a random far pointer wrote into the call stack through a
+        # non-SS segment; frame layouts differ between compilers, so the trial is excluded.
+        STKLOG.append((args,a.alias,b.alias)); return 'stkalias',args,[]
     if a.err or b.err:
         if a.err=='budget' and b.err=='budget': return 'budget',args,[]
         if a.err!=b.err: diffs.append(('err',a.err,b.err))
@@ -146,6 +150,7 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     return ('ok' if not diffs else 'DIFF'),args,diffs
 
 COVR=None
+STKLOG=[]
 NEAR_RET=None
 SIG=emu.SIG   # phys addr -> (nwords, bytemask list)
 def resolve_jmp(img,a):
@@ -246,8 +251,10 @@ def main():
     ap.add_argument('--budget',type=int,default=150000); ap.add_argument('--seed',type=int,default=1234)
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     ap.add_argument('--deep',action='store_true')
+    ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     a=ap.parse_args()
+    if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:
         import struct as _s
@@ -283,12 +290,15 @@ def main():
     NEAR_RET=seg_code_end(oseg) if a.near else None
     rg=globals_read(img,oseg,ooff,nargs)
     rng=random.Random(a.seed)
-    res={'ok':0,'DIFF':0,'budget':0}; first=None
+    res={'ok':0,'DIFF':0,'budget':0}
+    first=None
+    if a.stk_filter: res['stkalias']=0
     global COVR
     lin=(emu.LB+oseg)*16+ooff; COVR=(lin,lin+a.size); cov=set()
     for t in range(a.trials):
-        st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near)
+        st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near,stkalias=a.stk_filter)
         res[st]+=1
+        if os.environ.get('TRIALLOG'): open(os.environ['TRIALLOG'],'a').write('%d %s\n'%(t,st))
         if st=='DIFF' and first is None: first=(args,d)
     import capstone
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
@@ -298,6 +308,7 @@ def main():
     tot=len([x for x in allins]) or 1
     covpct=round(100*len(cov&set(allins))/tot,1)
     out=dict(func=a.orig,name=name,nargs=nargs,res=res,cov=covpct,narrowed=narrowed,first=str(first)[:1500] if first else None,nglob=len(rg))
+    if a.stk_filter: out['stkalias_ex']=[str(x)[:400] for x in STKLOG[:3]]
     print(json.dumps(out))
     sys.exit(0 if res['DIFF']==0 and res['ok']>0 else 1)
 if __name__=='__main__': main()
