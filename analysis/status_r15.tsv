@@ -293,7 +293,7 @@ x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
 x_3247_1d87	compile	src/auto/x_3247_1d87.c(19): Warning! W102: Type mismatch (warning) | src/auto/x_3247_1d87.c(19): Not
-x_3247_1f5b	compile	src/auto/x_3247_1f5b.c(23): Warning! W102: Type mismatch (warning) | src/auto/x_3247_1f5b.c(23): Not
+x_3247_1f5b	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_3247_1ffe	skip:artifact:unaff_SS	
 x_3247_2301	compile	src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning) | src/auto/x_3247_2301.c(72): Not
 x_3247_25dd	skip:nodef	
@@ -413,7 +413,7 @@ x_3ce8_0dbe	skip:artifact:unaff_SS
 x_3ce8_1095	skip:artifact:unaff_SS	
 x_3ce8_1146	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_3ce8_118b	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_3ce8_11cb	skip:artifact:unaff_SS	
+x_3ce8_11cb	PASS	ok=400 diff=0 budget=0 cov=93.8
 x_3ce8_125c	PASS	ok=400 diff=0 budget=0 cov=60.0
 x_3ce8_1296	skip:artifact:in_DX	
 x_3ce8_17c7	DEMOTED	ok=215 diff=0 budget=185 cov=92.5
@@ -698,7 +698,7 @@ x_5c75_04f2	skip:artifact:unaff_SS
 x_5c75_0643	PASS	ok=400 diff=0 budget=0 cov=68.0
 x_5c75_0736	PASS	ok=400 diff=0 budget=0 cov=74.4
 x_5c75_078f	skip:artifact:unaff_SS	
-x_5c75_0850	compile	src/auto/x_5c75_0850.c(22): Warning! W102: Type mismatch (warning) | src/auto/x_5c75_0850.c(22): Not
+x_5c75_0850	PASS	ok=222 diff=0 budget=178 cov=91.8
 x_5c75_08df	skip:artifact:extraout_AH	
 x_5c75_1f25	DIFF	ok=360 diff=28 budget=12 cov=41.9
 x_5e8c_0000	skip:artifact:extraout_AH	
@@ -706,7 +706,7 @@ x_5e8c_013a	skip:nodef
 x_5e8c_01a9	skip:artifact:extraout_AH	
 x_5e8c_0322	PASS	ok=200 diff=0 budget=200 cov=84.6
 x_5e8c_035f	PASS	ok=200 diff=0 budget=200 cov=88.6
-x_5ed7_0000	skip:artifact:in_DX	
+x_5ed7_0000	PASS	ok=373 diff=0 budget=27 cov=90.0
 x_5ed7_009b	skip:artifact:in_DX	
 x_5ed7_01c5	skip:artifact:in_DX	
 x_5ed7_02f7	skip:nodef	

@@ -555,3 +555,25 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - **official 307 = careful 307 of 771.** STRONG.EXE hash OK.
 - Next: fix x_5c75_0850's frame; read the 4 demoted filter logs; then x_58f5_011e/01ac,
   x_3ce8_11cb, x_3aff_0ad6, x_59bd_1be0 (next smallest).
+
+### r16z part 3, 8:14-8:40 ET
+
+- +4 functions (default + deep clean; game test r16zK 160 s: BOOTS-DEMO, demo_cmp 16/16):
+  - x_5c75_0850 (from wip): volatile u32 local gives the original's 4-byte frame -> deep clean.
+  - x_3ce8_11cb: building part total; p's bytes and the t[] lookup through BX-only pragma helpers
+    so no SI/DI is saved and the 7-byte table copy lands at bp-0xa like the original's.
+  - x_5ed7_0000: pool node allocator (p left uninitialised on the fatal path, frame matches).
+  - x_3247_1f5b: label x; DX/AH = s_06b3's segment as the original leaves them.
+- **official 311 = careful 311 of 771.** STRONG.EXE hash OK.
+- Parked (src/manual_wip/*.r16z.c): x_59bd_1be0 (AX/DX leak from stub callees plus Watcom
+  spilling temps; best 383 OK / 1 DIFF), x_5236_0121 (the real printf f_0000_2747 reads the word
+  above its arguments = the original's saved DI, and its int 21h writes depend on SI/DI; needs the
+  frame order push si/di after the locals).
+- Skipped: x_58f5_011e/01ac and x_5c75_0000 wait for the timer to tick (never in the harness,
+  all budget); x_3aff_0ad6 is not a real entry (starts mid-instruction).
+- Filter re-runs of the 4 demoted: x_3247_1aae and x_3ce8_17c7 were killed by the kernel OOM
+  killer (exit 137, one python at 12 GB): 400 deep trials with --stk-filter-callees keep too much
+  trace data. x_3ce8_1146 still running, x_2d89_1a01 queued. Fix needed: run the filter in chunks
+  (e.g. 4 x 100 trials with different seeds) or drop per-trial traces once a trial is classified.
+- Next: chunked/leaner filter runs for the 4; frame-order trick for x_5236_0121; then the next
+  smallest unconverted functions (status_r15.tsv, >= 165 bytes).
