@@ -82,6 +82,9 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   data. It is stricter than the default, used only for auditing, and never for counting.
 - Low-coverage list (cov < 50%): 34 functions, 29 of them from r7. See the list made from verified.tsv.
 
+- Found the armor-class culprit: x_2b98_0c1e (r7, ability modifier -3..+3). It read the far
+  unit-pointer table (seg s_117a) through DGROUP. Hand-fixed; passes default and --deep.
+
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
 2. Low-coverage PASSes (cov < 50%) are the main risk; review them by hand.
