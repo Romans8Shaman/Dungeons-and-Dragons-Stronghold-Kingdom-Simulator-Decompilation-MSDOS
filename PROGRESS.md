@@ -739,3 +739,13 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   pointer's memmove (up to 32 KB) overwrites overlay code / the stack -> parked.
 - **official 329 = careful 329 of 771.** STRONG.EXE hash OK. Game test for this state: r16zB3
   manifest (= current manifest_pass) 16/16.
+
+### r16z part 11, 11:28-11:36 ET
+
+- **x_5176_029f counted** under the owner's documented exception (PROOF.md r16z part 11; file
+  header): handler count random 0..3, code pointers fixed at the RTL dummy 1000:08a5, --keys.
+  fixcheck r16zC default + deep clean; game test r16zC: BOOTS-DEMO, demo_cmp 16/16.
+- x_2786_0345 check: with it, demo frames 119-130 differ from the runs without it only in the
+  walking-unit area of the village screen (bbox x 170-221, y 126-151; 408 pixels), the same in
+  both runs; all later screens match. Still demoted until a timing check settles it.
+- **official 330 = careful 330 of 771.** STRONG.EXE hash OK.

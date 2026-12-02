@@ -108,3 +108,11 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   longer used for counted functions. x_375a_1196: d47fa=0-ff0,d47fc=2410. x_2f6d_26bd: d9097=0-40
   (+ --budget 2000000 both sides) -> 4 DIFF, demoted. x_354f_1175: --budget 2000000 both sides,
   default and deep (fixcheck r16zY).
+
+### r16z part 11: documented exception - fixed code addresses in plants
+- Owner decision (2026-12-02 11:27 ET): the random-range rule applies to data values. A pointer to
+  code whose only realistic value in the real game is a fixed routine address is program state, and
+  may be planted with that fixed address, provided every data-like value (counts, sizes, offsets)
+  stays randomized. Still counted only if it also passes the demo game test.
+- Used for x_5176_029f: d8516 (atexit count) = random 0..3; atexit entries d9418/d941c/d9420 and
+  exit vectors d861a/d861e/d8622 = 1000:08a5 (the RTL dummy routine, the value in the image).

@@ -160,7 +160,7 @@ x_2786_0159	compile	src/auto/x_2786_0159.c(18): Warning! W124: Comparison result
 x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
-x_2786_0345	PASS	ok=342 diff=0 budget=58 cov=88.9
+x_2786_0345	DEMOTED	ok=342 diff=0 budget=58 cov=88.9
 x_2786_03a6	skip:artifact:in_DX	
 x_2786_049f	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2786_04c4	PASS	ok=400 diff=0 budget=0 cov=77.3
@@ -570,7 +570,7 @@ x_5176_0077	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_5176_009f	skip:nodef	
 x_5176_01cc	DIFF	ok=0 diff=400 budget=0 cov=83.3
 x_5176_021e	PASS	ok=400 diff=0 budget=0 cov=93.2
-x_5176_029f	DEMOTED	ok=6 diff=0 budget=394 cov=93.2
+x_5176_029f	PASS	ok=6 diff=0 budget=394 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
 x_5176_046a	skip:artifact:extraout_AH	
 x_5176_0a81	DIFF	ok=77 diff=170 budget=153 cov=92.5
