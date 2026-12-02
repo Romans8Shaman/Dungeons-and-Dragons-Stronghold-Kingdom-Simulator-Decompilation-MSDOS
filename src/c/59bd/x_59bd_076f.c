@@ -1,8 +1,10 @@
+/* sks: ret=void near=0 */
+/* r15: regenerated with current g2c (r8+ fixes) to replace a deep-suspect r7 C */
 #include "ghidra.h"
 extern char FAR s_0726[];
 #define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
-extern s8 FAR g_8ffe;
-extern s8 FAR g_9096;
+extern u8 FAR g_8ffe;
+extern u8 FAR g_9096;
 extern int FN f_12f8_002f();
 extern int FN f_12f8_0048();
 extern int FN f_1315_0070();

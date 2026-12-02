@@ -212,7 +212,7 @@ x_2b98_120b	PASS	ok=400 diff=0 budget=0 cov=98.7
 x_2b98_15bd	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2b98_16cd	PASS	ok=400 diff=0 budget=0 cov=93.6
 x_2b98_177f	skip:artifact:extraout_AH	
-x_2b98_196b	PASS	ok=400 diff=0 budget=0 cov=50.0 DEEP-SUSPECT
+x_2b98_196b	PASS	ok=400 diff=0 budget=0 cov=50.0
 x_2b98_19e0	skip:artifact:in_DX	
 x_2b98_1ad8	skip:artifact:in_DX	
 x_2b98_1bc1	PASS	ok=400 diff=0 budget=0 cov=85.7
@@ -255,7 +255,7 @@ x_2f6d_05df	PASS	ok=362 diff=0 budget=38 cov=94.0
 x_2f6d_0685	compile	src/auto/x_2f6d_0685.c(47): Warning! W131: No prototype found for function 'func_0x00031481' | 
 x_2f6d_082f	PASS	ok=400 diff=0 budget=0 cov=90.9
 x_2f6d_0880	PASS	ok=400 diff=0 budget=0 cov=64.3
-x_2f6d_0894	PASS	ok=400 diff=0 budget=0 cov=91.0 DEEP-SUSPECT
+x_2f6d_0894	PASS	ok=400 diff=0 budget=0 cov=91.0
 x_2f6d_0941	PASS	ok=400 diff=0 budget=0 cov=23.9
 x_2f6d_0ade	PASS	ok=400 diff=0 budget=0 cov=94.5
 x_2f6d_0c2a	DIFF	ok=303 diff=80 budget=17 cov=12.1
@@ -288,7 +288,7 @@ x_3247_0e17	skip:multi-farseg
 x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_3247_10a3	skip:nodef	
 x_3247_16a5	skip:multi-farseg	
-x_3247_1aae	PASS	ok=362 diff=0 budget=38 cov=55.7 DEEP-SUSPECT
+x_3247_1aae	PASS	ok=362 diff=0 budget=38 cov=55.7
 x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
@@ -303,7 +303,7 @@ x_3247_28fa	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_3247_2961	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2a0e	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2ab9	PASS	ok=400 diff=0 budget=0 cov=90.3
-x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6 DEEP-SUSPECT
+x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
 x_3247_2d75	PASS	ok=400 diff=0 budget=0 cov=32.3 DEEP-SUSPECT
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
 x_354f_01b2	skip:artifact:in_DX	
@@ -438,7 +438,7 @@ x_3ce8_330c	DIFF	ok=1 diff=200 budget=199 cov=69.9
 x_403f_0000	DIFF	ok=342 diff=58 budget=0 cov=96.4
 x_403f_0119	DIFF	ok=2 diff=398 budget=0 cov=76.7
 x_403f_015c	PASS	ok=400 diff=0 budget=0 cov=74.1
-x_403f_018f	PASS	ok=400 diff=0 budget=0 cov=56.5 DEEP-SUSPECT
+x_403f_018f	PASS	ok=400 diff=0 budget=0 cov=56.5
 x_403f_0234	skip:artifact:unaff_DI	
 x_403f_0411	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_403f_056e	skip:nodef	
@@ -447,7 +447,7 @@ x_403f_1532	skip:multi-farseg
 x_403f_1674	skip:artifact:extraout_AH	
 x_403f_18b6	skip:multi-farseg	
 x_403f_197d	PASS	ok=400 diff=0 budget=0 cov=73.3
-x_403f_1991	PASS	ok=400 diff=0 budget=0 cov=47.9 DEEP-SUSPECT
+x_403f_1991	PASS	ok=400 diff=0 budget=0 cov=47.9
 x_403f_1ac1	skip:multi-farseg	
 x_403f_1ca4	DIFF	ok=392 diff=8 budget=0 cov=68.8
 x_403f_1d4a	DIFF	ok=304 diff=96 budget=0 cov=82.1
@@ -469,7 +469,7 @@ x_403f_510e	DIFF	ok=398 diff=2 budget=0 cov=95.1
 x_456d_0000	skip:nodef	
 x_456d_0487	skip:multi-farseg	
 x_456d_05db	DIFF	ok=310 diff=90 budget=0 cov=82.8
-x_456d_0617	PASS	ok=400 diff=0 budget=0 cov=96.6 DEEP-SUSPECT
+x_456d_0617	PASS	ok=400 diff=0 budget=0 cov=96.6
 x_456d_0768	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_456d_0863	skip:multi-farseg	
 x_456d_0a56	PASS	ok=400 diff=0 budget=0 cov=90.5
@@ -524,7 +524,7 @@ x_4c64_06f0	skip:artifact:extraout_AH
 x_4d16_0000	skip:artifact:unaff_SS	
 x_4d16_01ac	skip:artifact:unaff_SS	
 x_4d16_0404	skip:artifact:in_AX	
-x_4d16_04cd	PASS	ok=400 diff=0 budget=0 cov=90.2 DEEP-SUSPECT
+x_4d16_04cd	PASS	ok=400 diff=0 budget=0 cov=90.2
 x_4d16_052d	skip:artifact:extraout_AL	
 x_4d16_079d	PASS	ok=400 diff=0 budget=0 cov=85.2
 x_4d16_07d0	skip:artifact:in_AX	
@@ -615,14 +615,14 @@ x_5520_03bd	DIFF	ok=200 diff=200 budget=0 cov=22.1
 x_5520_0689	skip:artifact:unaff_SS	
 x_5520_10d5	skip:artifact:unaff_SS	
 x_5520_12ce	PASS	ok=400 diff=0 budget=0 cov=96.1
-x_566f_0000	PASS	ok=400 diff=0 budget=0 cov=78.6 DEEP-SUSPECT
+x_566f_0000	PASS	ok=400 diff=0 budget=0 cov=78.6
 x_566f_003d	skip:multi-farseg	
 x_566f_01b0	compile	src/auto/x_566f_01b0.c(77): Warning! W102: Type mismatch (warning) | src/auto/x_566f_01b0.c(77): Not
 x_566f_0393	PASS	ok=400 diff=0 budget=0 cov=82.9
 x_566f_03dd	skip:artifact:unaff_SS	
 x_566f_05ac	PASS	ok=400 diff=0 budget=0 cov=71.4
 x_566f_05c3	PASS	ok=400 diff=0 budget=0 cov=85.2
-x_56df_0000	PASS	ok=400 diff=0 budget=0 cov=16.5 DEEP-SUSPECT
+x_56df_0000	PASS	ok=400 diff=0 budget=0 cov=16.5
 x_5703_0000	PASS	ok=400 diff=0 budget=0 cov=65.7
 x_5703_004d	skip:artifact:extraout_AH	
 x_5703_026a	skip:multi-farseg	
@@ -641,7 +641,7 @@ x_57ca_0148	skip:artifact:in_DX
 x_57ca_0339	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_57ca_03fc	skip:artifact:in_DX	
 x_5833_0000	skip:artifact:in_DX	
-x_5833_00d1	PASS	ok=400 diff=0 budget=0 cov=76.7 DEEP-SUSPECT
+x_5833_00d1	PASS	ok=400 diff=0 budget=0 cov=76.7
 x_5833_0111	PASS	ok=400 diff=0 budget=0 cov=92.2
 x_5833_0180	skip:multi-farseg	
 x_58f5_0000	PASS	ok=339 diff=0 budget=61 cov=95.9
@@ -665,7 +665,7 @@ x_59bd_04a9	PASS	ok=400 diff=0 budget=0 cov=68.8
 x_59bd_04c0	skip:multi-farseg	
 x_59bd_05ad	PASS	ok=400 diff=0 budget=0 cov=95.8
 x_59bd_063f	skip:artifact:in_AX	
-x_59bd_076f	PASS	ok=400 diff=0 budget=0 cov=31.8 DEEP-SUSPECT
+x_59bd_076f	PASS	ok=400 diff=0 budget=0 cov=31.8
 x_59bd_0807	compile	src/auto/x_59bd_0807.c(21): Warning! W102: Type mismatch (warning) | src/auto/x_59bd_0807.c(21): Not
 x_59bd_08c2	skip:artifact:unaff_SS	
 x_59bd_0a45	PASS	ok=400 diff=0 budget=0 cov=93.5
@@ -724,11 +724,11 @@ x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_663c_0708	PASS	ok=400 diff=0 budget=0 cov=88.5
 x_663c_0742	PASS	ok=400 diff=0 budget=0 cov=80.8
 x_663c_0778	PASS	ok=400 diff=0 budget=0 cov=29.2
-x_663c_0904	PASS	ok=400 diff=0 budget=0 cov=87.0 DEEP-SUSPECT
-x_663c_0976	PASS	ok=400 diff=0 budget=0 cov=84.8 DEEP-SUSPECT
+x_663c_0904	PASS	ok=400 diff=0 budget=0 cov=87.0
+x_663c_0976	PASS	ok=400 diff=0 budget=0 cov=84.8
 x_663c_09c1	PASS	verified r7 DEEP-SUSPECT
 x_663c_0a02	compile	src/auto/x_663c_0a02.c(30): Warning! W200: 'uVar5' has been referenced but never assigned a value | 
-x_663c_0aea	PASS	ok=400 diff=0 budget=0 cov=90.8 DEEP-SUSPECT
+x_663c_0aea	PASS	ok=400 diff=0 budget=0 cov=90.8
 x_663c_0bc1	PASS	ok=400 diff=0 budget=0 cov=46.8
 x_663c_0c36	skip:multi-farseg	
 x_663c_0d61	skip:nodef	
@@ -747,7 +747,7 @@ x_663c_234a	skip:artifact:in_AX
 x_6893_0000	skip:artifact:in_DX	
 x_6c74_0000	DIFF	ok=366 diff=25 budget=9 cov=85.7
 x_6c74_004b	skip:artifact:unaff_SS	
-x_6c74_0b40	PASS	ok=400 diff=0 budget=0 cov=56.8 DEEP-SUSPECT
+x_6c74_0b40	PASS	ok=400 diff=0 budget=0 cov=56.8
 x_6c74_0b9c	skip:artifact:extraout_AH	
 x_6c74_2630	skip:artifact:unaff_BP	
 x_6c74_27f5	skip:artifact:in_AX	
