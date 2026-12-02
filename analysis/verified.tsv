@@ -1,5 +1,6 @@
 # name	trials_ok	cov%	ret_narrowed	c_sha256_16	source
 x_03aa_000b	400	77.5		97c1ac748a01e226	r7
+x_03aa_005b	400	97.1		1fa6d9af5afe6200	r16zI-manual
 x_03aa_0165	400	31.6	['ax', 'al']	30fe15f7c41b77ed	r7
 x_03aa_02ec	400	91.2		1883cfbe54bd8f49	r7
 x_1ed2_0000	393	92.9		2dc121fe3e96dc40	r7
@@ -203,6 +204,8 @@ x_403f_3d25	382	87.1		7d43c8adc0c7303b	r15e-manual
 x_403f_3eb1	382	88.5		7315e04c5d4ae50c	r15e-manual
 x_403f_3f3b	400	88.6		8a8d78642d31cd9c	r16j-manual
 x_403f_40ad	400	93.7	['ax', 'al']	b7b83fafebc8af75	r16q_40ad-manual
+x_403f_503d	400	95.1		d34c5cf30e1a35d7	r16zH-manual
+x_403f_510e	400	95.1		e5bbf63f3a1e57af	r16zH-manual
 x_456d_05db	400	82.8		7493cbbad51e3606	r16f-manual
 x_456d_0617	400	96.6		c690fff886a35e1f	r15-manual
 x_456d_0768	400	95.6		fd03ca52435185b6	r7
@@ -215,6 +218,7 @@ x_456d_2b82	384	77.3		d5c82db51d183f66	r7
 x_456d_2da3	400	91.4		9a87d546a75e879e	r9-manual
 x_456d_2e2b	400	82.6		d227fab701f73883	r7
 x_456d_3200	400	53.8		8ac6741a56957eed	r7
+x_488d_0196	400	94.4		dfb3757d082f9f4f	r16zI-manual
 x_488d_1eeb	400	50.0		da41a02d39f8dbd5	r7
 x_4a95_0000	400	24.0		2405e77873d18150	r16m-manual
 x_4a95_028d	400	21.9		e4d1776dff31754d	r16o-manual

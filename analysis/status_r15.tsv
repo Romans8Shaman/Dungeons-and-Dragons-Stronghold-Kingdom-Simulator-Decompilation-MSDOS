@@ -3,7 +3,7 @@ x_0301_000c	skip:nodef
 x_038e_014b	skip:artifact:swi	
 x_038e_01a6	DIFF	ok=242 diff=20 budget=138 cov=82.8
 x_03aa_000b	PASS	ok=400 diff=0 budget=0 cov=77.5
-x_03aa_005b	DIFF	ok=385 diff=15 budget=0 cov=97.1
+x_03aa_005b	PASS	ok=400 diff=0 budget=0 cov=97.1
 x_03aa_0165	PASS	ok=400 diff=0 budget=0 cov=31.6
 x_03aa_0266	DIFF	ok=5 diff=395 budget=0 cov=91.2
 x_03aa_02ec	PASS	ok=400 diff=0 budget=0 cov=91.2
@@ -413,7 +413,7 @@ x_3ce8_0dbe	skip:artifact:unaff_SS
 x_3ce8_1095	skip:artifact:unaff_SS	
 x_3ce8_1146	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_3ce8_118b	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_3ce8_11cb	PASS	ok=400 diff=0 budget=0 cov=93.8
+x_3ce8_11cb	PASS	verified r16zH-manual
 x_3ce8_125c	PASS	ok=400 diff=0 budget=0 cov=60.0
 x_3ce8_1296	skip:artifact:in_DX	
 x_3ce8_17c7	DEMOTED	ok=215 diff=0 budget=185 cov=92.5
@@ -464,8 +464,8 @@ x_403f_416e	DIFF	ok=158 diff=104 budget=138 cov=84.3
 x_403f_4576	skip:multi-farseg	
 x_403f_4975	skip:multi-farseg	
 x_403f_4dd9	skip:multi-farseg	
-x_403f_503d	DIFF	ok=398 diff=2 budget=0 cov=95.1
-x_403f_510e	DIFF	ok=398 diff=2 budget=0 cov=95.1
+x_403f_503d	PASS	ok=400 diff=0 budget=0 cov=95.1
+x_403f_510e	PASS	ok=400 diff=0 budget=0 cov=95.1
 x_456d_0000	skip:nodef	
 x_456d_0487	skip:multi-farseg	
 x_456d_05db	PASS	ok=400 diff=0 budget=0 cov=82.8
@@ -493,7 +493,7 @@ x_456d_2e4c	DIFF	ok=0 diff=382 budget=18 cov=41.5
 x_456d_2f90	skip:multi-farseg	
 x_456d_3200	PASS	ok=400 diff=0 budget=0 cov=53.8
 x_488d_000e	DIFF	ok=292 diff=1 budget=107 cov=76.2
-x_488d_0196	DIFF	ok=376 diff=24 budget=0 cov=94.4
+x_488d_0196	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_488d_026e	skip:artifact:unaff_SS	
 x_488d_0d5a	skip:multi-farseg	
 x_488d_1007	skip:multi-farseg	
@@ -698,7 +698,7 @@ x_5c75_04f2	skip:artifact:unaff_SS
 x_5c75_0643	PASS	ok=400 diff=0 budget=0 cov=68.0
 x_5c75_0736	PASS	ok=400 diff=0 budget=0 cov=74.4
 x_5c75_078f	skip:artifact:unaff_SS	
-x_5c75_0850	PASS	ok=222 diff=0 budget=178 cov=91.8
+x_5c75_0850	PASS	verified r16zI-manual
 x_5c75_08df	skip:artifact:extraout_AH	
 x_5c75_1f25	DIFF	ok=360 diff=28 budget=12 cov=41.9
 x_5e8c_0000	skip:artifact:extraout_AH	
@@ -706,7 +706,7 @@ x_5e8c_013a	skip:nodef
 x_5e8c_01a9	skip:artifact:extraout_AH	
 x_5e8c_0322	PASS	ok=200 diff=0 budget=200 cov=84.6
 x_5e8c_035f	PASS	ok=200 diff=0 budget=200 cov=88.6
-x_5ed7_0000	PASS	ok=373 diff=0 budget=27 cov=90.0
+x_5ed7_0000	PASS	verified r16zI-manual
 x_5ed7_009b	skip:artifact:in_DX	
 x_5ed7_01c5	skip:artifact:in_DX	
 x_5ed7_02f7	skip:nodef	
@@ -717,7 +717,7 @@ x_5ed7_733c	compile	src/auto/x_5ed7_733c.c(25): Warning! W102: Type mismatch (wa
 x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1
-x_663c_01bb	PASS	ok=331 diff=0 budget=69 cov=45.2
+x_663c_01bb	DEMOTED	ok=331 diff=0 budget=69 cov=45.2
 x_663c_02c1	DEMOTED	ok=400 diff=0 budget=0 cov=17.9
 x_663c_04d8	skip:artifact:unaff_SS	
 x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2

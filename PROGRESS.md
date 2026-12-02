@@ -788,3 +788,15 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_6c74_0000 deep at 20M budget still running; x_5176_0a81 written, default 243 / 0 / 157 budget,
   re-running at --budget 2000000.
 - **official 332 = careful 332 of 771.** STRONG.EXE hash OK.
+
+### r16z part 14, 12:26- ET (run logs now under analysis/runs, not /tmp)
+
+- **Counted (fixcheck r16zH/r16zI, default + deep 400/400 each):** x_403f_503d, x_403f_510e
+  (visible-diamond tests; the auto C compared signed values unsigned), x_488d_0196 (record value
+  sum; type table is s_095d, not g_908e's segment), x_03aa_005b (sprite-box hit test; far pointers
+  restored). Game test r16zI 16/16.
+- x_663c_01bb filter audit (analysis/runs/stk_r16z_663c_01bb.txt): its 4 deep DIFFs are
+  stack-alias (record table over the stack; 3 excluded), but one trial is one-sided budget at 2M
+  (the original is still looping over ~63k records) -> stays demoted for now.
+- x_1ed2_1662 parked (frees random far pointers; one-sided crash, 398 / 2).
+- **official 336 = careful 336 of 771.** STRONG.EXE hash OK.
