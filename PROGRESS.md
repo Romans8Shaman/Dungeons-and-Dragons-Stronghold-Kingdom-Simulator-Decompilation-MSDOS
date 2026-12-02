@@ -11,7 +11,8 @@ DIFF=0 with at least one OK trial over 400 trials.
 | r8 | ea226ae | 222 |
 | r9 | e5c4f10 | 267 |
 | tools | 887a256 | 267 (all re-verified) |
-| r10 | (this commit) | 275 |
+| r10 | f1a180b | 275 |
+| r11 | (see git log) | 275 (x_5236_01ed hand-fixed) |
 
 ## Installed (box)
 - apt: nasm, dosbox 0.74-3, imagemagick, openjdk-25-jdk-headless, python3-pip, python3-numpy
@@ -42,6 +43,12 @@ Result: the hybrid now gets past the boot and the first 4 demo screens, matching
 then goes black. At least one more verified function is wrong at game level. The next step is to
 bisect it with tools/demo_quick.sh (group manifests, compared against runs/ctl.seq, a local
 original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-sensitive).
+
+## r11
+- Demo bisect (8 groups, then singles) found x_5236_01ed (r7 g2c, a paragraph-block allocator).
+  Its C was wrong (difftest coverage 42%). It is replaced by hand-fixed C (DIFF=0/400).
+- The hybrid now shows 7 demo screens instead of 4. From screen 5 on, its screens differ from the
+  original and then it goes black, so at least one more culprit remains. Continue the bisect.
 
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.

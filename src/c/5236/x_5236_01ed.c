@@ -1,41 +1,33 @@
+/* sks: ret=dxax near=0 */
+/* r11: hand-fixed. Paragraph-block allocator: walks blocks (f_5236_0121), takes the
+   first free block (word 2 == 0) big enough for (n+0x13)>>4 paragraphs, splits off the rest
+   (f_5236_01b9) and returns seg:0004. The r7 g2c C was wrong (found by the DOSBox demo test). */
 #include "ghidra.h"
-extern u16 FAR g_0002;
-extern char FAR g_0004[];
 extern u16 FAR g_9266;
 extern int FN f_5236_0121();
 extern int FN f_5236_01b9();
 
-
-undefined2 FN x_5236_01ed(uint param_1,int param_2)
+u32 FN x_5236_01ed(u16 lo, u16 hi)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-  sdword sVar4;
-  
-  sVar4 = LXRSH(CONCAT22(param_2 + (uint)(0xffec < param_1),param_1 + 0x13),4);
-  uVar2 = (uint)sVar4;
-  uVar3 = 0;
-  while( true ) {
-    uVar3 = f_5236_0121(uVar3);
-    if (uVar3 == 0) {
-      return 0;
+  u16 paras, seg, sz, ns;
+  paras = (u16)LXRSH(((u32)hi << 16 | lo) + 0x13, 4);
+  seg = 0;
+  for (;;) {
+    seg = f_5236_0121(seg);
+    if (seg == 0) return 0;
+    if (seg >= g_9266) return 0;
+    if (*(u16 FAR*)MK_FP(seg, 2) != 0) continue;
+    sz = *(u16 FAR*)MK_FP(seg, 0);
+    if (paras > sz) continue;
+    *(u16 FAR*)MK_FP(seg, 0) = paras;
+    *(u16 FAR*)MK_FP(seg, 2) = *(u16 FAR*)MK_FP(seg, 8);
+    if (paras < sz) {
+      ns = seg + paras;
+      *(u16 FAR*)MK_FP(ns, 0) = sz - paras;
+      *(u16 FAR*)MK_FP(ns, 2) = 0;
+      *(u16 FAR*)MK_FP(ns, 8) = seg;
+      f_5236_01b9(ns);
     }
-    if (g_9266 <= uVar3) break;
-    uVar1 = *((uint FAR*)MK_FP((u16)((u32)(sVar4)>>16),(u16)(0x0)));
-    if ((*(int FAR*)&g_0002 == 0) && (uVar2 <= uVar1)) {
-      *((uint FAR*)MK_FP((u16)((u32)(sVar4)>>16),(u16)(0x0))) = uVar2;
-      *(undefined2 FAR*)&g_0002 =
-           *(undefined2 FAR*)((char FAR*)g_0004 + 4);
-      if (uVar2 < uVar1) {
-        *((int FAR*)MK_FP((u16)((u32)(sVar4)>>16),(u16)(0x0))) = uVar1 - uVar2;
-        *(undefined2 FAR*)&g_0002 = 0;
-        *(uint FAR*)((char FAR*)g_0004 + 4) = uVar3;
-        f_5236_01b9(uVar3 + uVar2);
-      }
-      return 4;
-    }
+    return (u32)seg << 16 | 4;
   }
-  return 0;
 }
-
