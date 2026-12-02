@@ -518,3 +518,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test r16y (final build = the r16x set): BOOTS-DEMO, 15 of 16 screens in order. STRONG.EXE hash OK.
 - Next: bisect the 4 game-test suspects one by one (demo with each alone); read the filter logs;
   the 4 demoted re-runs; x_6f7b_0000 crash cause.
+
+## r16z, Dec 2 2026, from 7:45 ET
+
+- **Screen 8 was timing, not the C.** Frame-level check (new tools/demo_cmp.py: every reference
+  screen of runs/ctl.seq looked up in the raw grabs, in order, held for any number of grabs):
+  in all 4 "bad" runs screen 8 (f03194d6dd) is there with identical pixels, held 2 grabs instead of
+  3, so stableseq (minimum 3) dropped it. The same happens without the 4 functions (r16zC, 160 s
+  run, under load) and the village screen 1a5d89afd4 is held only 2 grabs in every run, including
+  2 new runs of the original EXE (o1/o2_r16z). Longer recordings (160 s) show the 2nd demo loop
+  picks its kingdom by timing: the original EXE (both runs) and the build with the 4 functions show
+  the green kingdom, the build without them a desert one - so that is timing as well.
+  All runs: 16/16 reference screens present, in order, same pixels.
+- Game-test rule from now on: BOOTS-DEMO and demo_cmp 16/16 (screens held < 3 grabs are reported).
+- The 4 (x_375a_08d1, x_375a_0aa7, x_39f8_0863, x_59bd_29ea) are re-admitted (deep-clean and
+  game-clean; logged in analysis/demoted.tsv): **official 304 = careful 304 of 771**.
+  Game test of this exact build: r16zF (160 s), 16/16. STRONG.EXE hash OK.

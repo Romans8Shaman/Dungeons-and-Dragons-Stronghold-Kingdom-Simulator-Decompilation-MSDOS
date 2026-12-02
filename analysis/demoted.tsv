@@ -26,3 +26,7 @@ x_375a_08d1	r16y_a-manual	game test: screen f03194d6dd missing with any of them 
 x_375a_0aa7	r16y_c-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
 x_39f8_0863	r16y_c-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
 x_59bd_29ea	r16y_d-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
+x_375a_08d1	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present, held 2 grabs instead of 3; also seen without them and in the original EXE for the village screen); tools/demo_cmp.py 16/16	2026-12-02
+x_375a_0aa7	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present, held 2 grabs instead of 3; also seen without them and in the original EXE for the village screen); tools/demo_cmp.py 16/16	2026-12-02
+x_39f8_0863	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present, held 2 grabs instead of 3; also seen without them and in the original EXE for the village screen); tools/demo_cmp.py 16/16	2026-12-02
+x_59bd_29ea	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present, held 2 grabs instead of 3; also seen without them and in the original EXE for the village screen); tools/demo_cmp.py 16/16	2026-12-02

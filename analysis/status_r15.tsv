@@ -336,12 +336,12 @@ x_375a_06fe	PASS	ok=400 diff=0 budget=0 cov=76.9
 x_375a_0718	PASS	ok=400 diff=0 budget=0 cov=88.5
 x_375a_075a	skip:artifact:in_DX	
 x_375a_0822	skip:artifact:in_DX	
-x_375a_08d1	DEMOTED	ok=200 diff=0 budget=200 cov=74.5
+x_375a_08d1	PASS	ok=200 diff=0 budget=200 cov=74.5
 x_375a_0953	DIFF	ok=0 diff=200 budget=200 cov=94.7
 x_375a_09df	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_375a_0a10	DIFF	ok=399 diff=1 budget=0 cov=94.4
 x_375a_0a6a	PASS	ok=400 diff=0 budget=0 cov=82.1
-x_375a_0aa7	DEMOTED	ok=400 diff=0 budget=0 cov=93.9
+x_375a_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.9
 x_375a_0b26	PASS	ok=400 diff=0 budget=0 cov=66.7
 x_375a_0b38	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_375a_0b70	PASS	ok=400 diff=0 budget=0 cov=82.8
@@ -366,7 +366,7 @@ x_39f8_0000	DIFF	ok=156 diff=244 budget=0 cov=85.7
 x_39f8_0035	skip:artifact:in_DX	
 x_39f8_01da	skip:artifact:extraout_AH	
 x_39f8_081e	PASS	ok=200 diff=0 budget=200 cov=88.2
-x_39f8_0863	DEMOTED	ok=400 diff=0 budget=0 cov=69.6
+x_39f8_0863	PASS	ok=400 diff=0 budget=0 cov=69.6
 x_39f8_08da	DIFF	ok=149 diff=251 budget=0 cov=82.8
 x_39f8_090f	skip:artifact:extraout_AH	
 x_39f8_0f26	PASS	ok=200 diff=0 budget=200 cov=87.1
@@ -688,7 +688,7 @@ x_59bd_2084	skip:artifact:extraout_AH
 x_59bd_22cb	compile	src/auto/x_59bd_22cb.c(47): Error! E1011: Symbol '_local_8' has not been declared | src/auto/x_59bd_
 x_59bd_297d	PASS	ok=398 diff=0 budget=2 cov=73.7
 x_59bd_29a0	PASS	ok=400 diff=0 budget=0 cov=91.9
-x_59bd_29ea	DEMOTED	ok=400 diff=0 budget=0 cov=93.1
+x_59bd_29ea	PASS	ok=400 diff=0 budget=0 cov=93.1
 x_5c75_0000	compile	src/auto/x_5c75_0000.c(26): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_5c75_0000
 x_5c75_009b	skip:artifact:extraout_AH	
 x_5c75_0190	DIFF	ok=28 diff=172 budget=200 cov=90.3
