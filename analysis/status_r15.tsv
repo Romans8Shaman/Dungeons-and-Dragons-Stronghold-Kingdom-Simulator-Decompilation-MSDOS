@@ -79,7 +79,7 @@ x_20bf_028c	compile	src/auto/x_20bf_028c.c(38): Warning! W102: Type mismatch (wa
 x_20bf_04eb	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_20bf_050a	DIFF	ok=344 diff=46 budget=10 cov=95.3
 x_20bf_0634	DIFF	ok=347 diff=36 budget=17 cov=93.8
-x_20bf_06ea	DIFF	ok=357 diff=43 budget=0 cov=85.3
+x_20bf_06ea	PASS	ok=400 diff=0 budget=0 cov=85.3
 x_20bf_072b	compile	src/auto/x_20bf_072b.c(39): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_20bf_072b
 x_20bf_080b	skip:artifact:extraout_AH	
 x_20bf_08ef	compile	src/auto/x_20bf_08ef.c(30): Error! E1029: Expression must be 'pointer to ...' | 
@@ -333,7 +333,7 @@ x_375a_008f	DIFF	ok=370 diff=30 budget=0 cov=36.6
 x_375a_0470	skip:artifact:in_DX	
 x_375a_067b	DIFF	ok=3 diff=397 budget=0 cov=88.2
 x_375a_06fe	PASS	ok=400 diff=0 budget=0 cov=76.9
-x_375a_0718	DIFF	ok=358 diff=42 budget=0 cov=88.5
+x_375a_0718	PASS	ok=400 diff=0 budget=0 cov=88.5
 x_375a_075a	skip:artifact:in_DX	
 x_375a_0822	skip:artifact:in_DX	
 x_375a_08d1	skip:artifact:in_DX	
@@ -508,7 +508,7 @@ x_4a95_028d	PASS	ok=400 diff=0 budget=0 cov=21.9
 x_4a95_038d	compile	src/auto/x_4a95_038d.c(39): Error! E1082: Statement required after label | 
 x_4a95_0530	DIFF	ok=74 diff=291 budget=35 cov=97.0
 x_4a95_0722	PASS	ok=298 diff=0 budget=102 cov=95.3
-x_4a95_080f	DIFF	ok=340 diff=2 budget=58 cov=86.5
+x_4a95_080f	PASS	ok=400 diff=0 budget=0 cov=86.5
 x_4a95_085d	skip:artifact:unaff_DI	
 x_4a95_112d	PASS	ok=400 diff=0 budget=0 cov=90.0
 x_4a95_11cb	PASS	ok=400 diff=0 budget=0 cov=22.6
@@ -596,7 +596,7 @@ x_52b3_05d3	PASS	ok=400 diff=0 budget=0 cov=92.7
 x_52b3_065c	crash	
 x_52b3_06cd	skip:artifact:extraout_AH	
 x_52b3_12b7	PASS	ok=200 diff=0 budget=200 cov=93.4
-x_52b3_1353	DIFF	ok=340 diff=2 budget=58 cov=91.4
+x_52b3_1353	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_52b3_13a1	DIFF	ok=0 diff=200 budget=200 cov=78.1
 x_52b3_1572	PASS	ok=400 diff=0 budget=0 cov=47.0
 x_52b3_16a2	compile	src/auto/x_52b3_16a2.c(40): Warning! W102: Type mismatch (warning) | src/auto/x_52b3_16a2.c(40): Not

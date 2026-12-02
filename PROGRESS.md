@@ -181,10 +181,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   DOS call), x_5236_01b9, x_2ad5_034e (callees read caller registers).
   **Official 273, careful 273.** Game test unchanged.
 
+- r16g: **New functions (4):** x_20bf_06ea (string pixel width), x_375a_0718 (free a far block unless
+  it is the kept one; Borland leaves the offset in DX and the DOS free sees it, so the C pins DX),
+  x_4a95_080f, x_52b3_1353 (clear a flag in every record of a side). The last two are tested with
+  --budget 2000000 (header args=): at the default budget the original's slower loop runs out first, which
+  the harness counts as a DIFF; the bigger budget compares more trials, not fewer.
+  Parked: x_4f37_0aac, x_375a_0a10 (rare diffs where callees unwind the stack).
+  **Official 277, careful 277.** Game test unchanged.
+
 ## Next steps
-0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
-   or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.
-1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
-2. Low-coverage PASSes (cov < 50%) are the main risk; review them by hand.
-3. Keep adding hand-written C in short verified batches.
+1. Keep adding hand-written C in short verified batches (candidates: DIFF/compile rows of
+   analysis/status_r15.tsv, smallest first; parked attempts in src/manual_wip).
+2. Low-coverage PASSes (cov < 50%) are the main remaining risk; review them by hand.
+3. Revisit parked/demoted functions (src/manual_wip/*.r16.c) when time allows.
 4. Ideas for later: add Ghidra register signatures (in_DX 75, extraout_AH 46, unaff_SS 46).
