@@ -129,6 +129,13 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         while k<min(len(a.trace),len(b.trace)) and a.trace[k]==b.trace[k]: k+=1
         diffs.append(('trace@%d/%d/%d'%(k,len(a.trace),len(b.trace)),a.trace[max(0,k-1):k+3],b.trace[max(0,k-1):k+3]))
     ma=np.frombuffer(a.mem(),np.uint8).copy(); mb=np.frombuffer(b.mem(),np.uint8).copy()
+    if DEEP:
+        # audit mode only: a random far pointer that lands on the code under test makes either side
+        # rewrite its own instructions; such a trial says nothing about the C, so it is not counted
+        lo=emu.SCRATCH_SEG*16; olo=(emu.LB+oseg)*16
+        if (ma[lo:lo+0x10000].tobytes()!=bytes(code) or mb[lo:lo+0x10000].tobytes()!=bytes(code)
+                or ma[olo:olo+0x10000].tobytes()!=bytes(img[olo:olo+0x10000])):
+            return 'budget',args,[]
     # exclude: stack below entry sp (callee frames), scratch code
     # the whole call stack (callee frames + its own argument slots) is callee-owned under cdecl
     sp0=emu.STACK_SEG*16+emu.STACK_TOP

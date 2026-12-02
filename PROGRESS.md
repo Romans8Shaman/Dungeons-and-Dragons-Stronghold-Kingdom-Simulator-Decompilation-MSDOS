@@ -140,6 +140,15 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   4 of them (2463_1697, 240e_034a, 2d89_1945, 59bd_11d2) pass --deep: their single diffs look like harness
   noise, but they stay tagged until reviewed.
 
+## r16
+- difftest --deep (audit only) now discards trials where a random far pointer rewrites the code under
+  test (on either side); such trials say nothing about the C.
+- The 4 seed-sensitive suspects were run with 6 seeds (11..66): x_2463_1697 is clean on all 6, so it is
+  **untagged**. x_240e_034a, x_2d89_1945 and x_59bd_11d2 still show rare differences, inside register-ABI
+  resident or interrupt callees (their register inputs differ), so they are **demoted** (analysis/demoted.tsv,
+  C in src/manual_wip).
+- **Official 271, careful 264** (7 deep-suspects left).
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

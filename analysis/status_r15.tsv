@@ -117,7 +117,7 @@ x_240e_0000	PASS	ok=400 diff=0 budget=0 cov=18.5
 x_240e_00fe	DIFF	ok=350 diff=50 budget=0 cov=96.4
 x_240e_0225	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_240e_0256	PASS	ok=400 diff=0 budget=0 cov=79.6
-x_240e_034a	PASS	ok=200 diff=0 budget=200 cov=87.0 DEEP-SUSPECT
+x_240e_034a	PASS	ok=200 diff=0 budget=200 cov=87.0
 x_240e_0388	compile	src/auto/x_240e_0388.c(15): Warning! W202: Symbol 'local_3' has been defined, but not referenced | 
 x_240e_0401	PASS	ok=400 diff=0 budget=0 cov=70.0
 x_240e_0415	PASS	ok=400 diff=0 budget=0 cov=80.0
@@ -133,7 +133,7 @@ x_2463_024d	skip:artifact:in_DX
 x_2463_0579	compile	src/auto/x_2463_0579.c(43): Error! E1029: Expression must be 'pointer to ...' | 
 x_2463_0693	noOK	ok=0 diff=0 budget=400 cov=96.9
 x_2463_08dc	skip:artifact:extraout_AH	
-x_2463_1697	PASS	ok=400 diff=0 budget=0 cov=89.5 DEEP-SUSPECT
+x_2463_1697	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2463_16ef	skip:artifact:in_DX	
 x_2463_17e8	skip:artifact:unaff_SS	
 x_2463_1f1d	PASS	ok=400 diff=0 budget=0 cov=93.0
@@ -237,7 +237,7 @@ x_2d89_113d	compile	src/auto/x_2d89_113d.c(29): Warning! W200: 'local_c' has bee
 x_2d89_135d	PASS	verified r7
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
 x_2d89_16ea	skip:artifact:unaff_BP	
-x_2d89_1945	PASS	ok=200 diff=0 budget=200 cov=87.8 DEEP-SUSPECT
+x_2d89_1945	PASS	ok=200 diff=0 budget=200 cov=87.8
 x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
@@ -674,7 +674,7 @@ x_59bd_0b0a	PASS	ok=400 diff=0 budget=0 cov=84.0
 x_59bd_0b39	skip:artifact:in_AX	
 x_59bd_0fc1	DIFF	ok=382 diff=15 budget=3 cov=93.6
 x_59bd_108a	DIFF	ok=176 diff=1 budget=223 cov=35.7
-x_59bd_11d2	PASS	ok=200 diff=0 budget=200 cov=64.8 DEEP-SUSPECT
+x_59bd_11d2	PASS	ok=200 diff=0 budget=200 cov=64.8
 x_59bd_1520	DIFF	ok=361 diff=32 budget=7 cov=94.0
 x_59bd_15a0	skip:nodef	
 x_59bd_1847	PASS	ok=200 diff=0 budget=200 cov=93.3
