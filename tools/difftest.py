@@ -129,6 +129,7 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
             v=vr[0] if len(vr)==1 else rng.randint(vr[0],vr[1])
             if kind=='d': mem[(emu.LB+0x1410)*16+k:(emu.LB+0x1410)*16+k+2]=v.to_bytes(2,'little')
             elif kind=='a': mem[k:k+2]=v.to_bytes(2,'little')
+            elif kind=='f': mem[k>>16:(k>>16)+(k&0xffff)]=bytes([v&0xff])*(k&0xffff)  # r16z: fPHYS<<16|LEN=V fills LEN bytes at phys PHYS with byte V
             elif kind=='r':
                 if k<len(args): args[k]=v
             else:
@@ -348,7 +349,7 @@ def main():
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
-    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, V or a range LO-HI (random per trial), each in 70%% of trials')
+    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), fPPPPPLLLL=V (fill LLLL bytes at phys PPPPP with byte V), rI=V (arg word I); hex, V or a range LO-HI (random per trial), each in 70%% of trials')
     a=ap.parse_args()
     global PLANT, PTRHI
     PTRHI=a.ptr_hi
@@ -417,6 +418,7 @@ def main():
         allins.append(ins.address)
     tot=len([x for x in allins]) or 1
     covpct=round(100*len(cov&set(allins))/tot,1)
+    if os.environ.get('COVDUMP'): open(os.environ['COVDUMP'],'w').write(' '.join('%x'%(x-(emu.LB+oseg)*16) for x in allins if x not in cov)+'\n')  # audit (r16z): uncovered offsets
     out=dict(func=a.orig,name=name,nargs=nargs,res=res,cov=covpct,narrowed=narrowed,first=str(first)[:1500] if first else None,nglob=len(rg))
     if a.stk_filter: out['stkalias_ex']=[str(x)[:400] for x in STKLOG[:3]]
     print(json.dumps(out))

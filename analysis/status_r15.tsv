@@ -292,7 +292,7 @@ x_3247_1aae	DEMOTED	ok=362 diff=0 budget=38 cov=55.7
 x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
-x_3247_1d87	compile	src/auto/x_3247_1d87.c(19): Warning! W102: Type mismatch (warning) | src/auto/x_3247_1d87.c(19): Not
+x_3247_1d87	PASS	ok=400 diff=0 budget=0 cov=69.3
 x_3247_1f5b	PASS	verified r16zJ-manual
 x_3247_1ffe	skip:artifact:unaff_SS	
 x_3247_2301	compile	src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning) | src/auto/x_3247_2301.c(72): Not
@@ -505,7 +505,7 @@ x_488d_1eeb	PASS	ok=400 diff=0 budget=0 cov=50.0
 x_4a95_0000	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_4a95_00ff	skip:nodef	
 x_4a95_028d	PASS	ok=400 diff=0 budget=0 cov=21.9
-x_4a95_038d	compile	src/auto/x_4a95_038d.c(39): Error! E1082: Statement required after label | 
+x_4a95_038d	PASS	ok=381 diff=0 budget=19 cov=90.0
 x_4a95_0530	PASS	ok=361 diff=0 budget=39 cov=97.0
 x_4a95_0722	PASS	ok=298 diff=0 budget=102 cov=95.3
 x_4a95_080f	PASS	ok=400 diff=0 budget=0 cov=86.5
@@ -659,7 +659,7 @@ x_59bd_016b	PASS	ok=400 diff=0 budget=0 cov=92.6
 x_59bd_01e7	PASS	ok=400 diff=0 budget=0 cov=88.0
 x_59bd_0229	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_59bd_0246	PASS	ok=400 diff=0 budget=0 cov=58.3
-x_59bd_0256	compile	src/auto/x_59bd_0256.c(24): Warning! W102: Type mismatch (warning) | src/auto/x_59bd_0256.c(24): Not
+x_59bd_0256	PASS	ok=400 diff=0 budget=0 cov=85.9
 x_59bd_0422	PASS	ok=400 diff=0 budget=0 cov=94.2
 x_59bd_04a9	PASS	ok=400 diff=0 budget=0 cov=68.8
 x_59bd_04c0	skip:multi-farseg	

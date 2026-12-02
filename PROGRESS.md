@@ -983,3 +983,22 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   buffer sees DX 4 bytes off because of our SI/DI saves); x_354f_02fb and x_52b3_01a4 (default
   pass; deep: SI/DI leak into a callee's int 66h, then crash on random far data).
 - **official 368 = careful 368 of 771; difftest-only 1 (x_0403_0782).**
+- Second batch (fixcheck r16zC3 / r16zC4 / r16zC5, default + deep, OK/DIFF/budget):
+  x_4a95_038d (make a side have `want` objects at a cell; --plant object count g_9097 0..200, since
+  random counts up to 65535 ran out of budget on one side) 381/0/19, deep 364/0/36;
+  x_59bd_0256 (remove a unit from the unit list) 400/0/0, deep 400/0/0;
+  x_3247_1d87 (unit footprint check on the occupancy layers) 400/0/0 (cov 93.8), deep 400/0/0.
+  Its first fixcheck (C4) had no plant and only 69% coverage: the first layer compare always
+  failed, so the full-match paths never ran. Re-run C5 with a plant (unit 4 at a real position,
+  its layer cells filled with its id + 1). New plant kind for this, audit only:
+  fPPPPPLLLL=V fills LLLL bytes at phys PPPPP with byte V (tools/difftest.py). Also new:
+  COVDUMP=file makes difftest write the uncovered instruction offsets (audit only).
+  Game test r16zC3 (with 4a95_038d) BOOTS-DEMO 16/16.
+- Parked too: x_2f6d_251d (game tick: one DIFF each run inside the huge callee f_2f6d_1082 on
+  random data; a filter run would take ~9 min); x_2f6d_0685 (memory-only DIFFs, cause not found
+  in the time-box); x_52b3_1837 / x_52b3_16a2 (frame matched, but a callee's int 66h sees our
+  CX/SI/DI); x_3ce8_2bc4 (the original saves SI after `sub sp`, Watcom before, so a sprintf
+  call's 10-word stack view differs); x_1ed2_0d35 (callee writes through random pointers in deep).
+  x_354f_0000 skipped (reads an uninitialised local).
+  Game test r16zC4 (all 9 new functions this part) BOOTS-DEMO, demo_cmp 16/16.
+- **official 371 = careful 371 of 771; difftest-only 1 (x_0403_0782).**
