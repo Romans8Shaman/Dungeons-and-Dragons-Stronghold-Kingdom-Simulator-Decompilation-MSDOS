@@ -9,5 +9,5 @@ extra=$(echo "$hdr" | sed -n 's/.*args=\(.*\)$/\1/p')
 mkdir -p build/stkrerun; o=build/stkrerun/$n.obj
 tools/cc.sh "$c" $o >/dev/null 2>&1 || { echo "$n compile FAILED"; exit 1; }
 echo "$n start $(date) ret=$ret extra=$extra $*"
-python3 tools/difftest.py ${n:2:4}:${n:7:4} $o --ret $ret --trials 400 --deep --stk-filter-callees $extra "$@" 2>&1 | tail -3
-echo "$n end $(date)"
+python3 tools/difftest.py ${n:2:4}:${n:7:4} $o --ret $ret --trials 400 --deep --stk-filter-callees $extra "$@" 2>&1 | tail -3; st=${PIPESTATUS[0]}
+echo "$n end $(date) difftest exit=$st"

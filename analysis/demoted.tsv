@@ -22,3 +22,7 @@ x_3247_1aae	r15-manual	deep-suspect, not fixed	2026-12-02
 x_3ce8_1146	r7	deep-suspect, not fixed	2026-12-02
 x_3ce8_17c7	r7	deep-suspect, not fixed	2026-12-02
 x_52b3_22fd	r9-manual	deep-suspect, not fixed	2026-12-02
+x_375a_08d1	r16y_a-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
+x_375a_0aa7	r16y_c-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
+x_39f8_0863	r16y_c-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02
+x_59bd_29ea	r16y_d-manual	game test: screen f03194d6dd missing with any of them (r16y), pass difftest+deep	2026-12-02

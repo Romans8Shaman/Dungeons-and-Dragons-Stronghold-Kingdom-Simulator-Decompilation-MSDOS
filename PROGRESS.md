@@ -491,3 +491,30 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Next: the --stk-filter-callees runs of x_375a_0953 and the 4 demoted functions (one at a time with
   tools/stk_rerun.sh); register pinning for x_6f7b_0000 and x_375a_08d1; more small functions
   (x_375a_0aa7, x_57ca_008a, x_39f8_0863 need register pinning around DOS calls).
+
+## r16y, Dec 2 2026, 7:10-7:47 ET
+
+- Register pinning (pragmas) written for x_6f7b_0000, x_375a_08d1 and 6 more functions; techniques:
+  frames laid out like the original's (buffers at the same bp offsets, same depth, so the DOS calls
+  get the same addresses), registers read back after a callee with no-code pragmas (value [cx] etc.)
+  and kept in a volatile frame array, SI/DI loaded with the original's values (or the saved entry SI
+  re-read from bp-2) right before each call, and the RTL copy f_0000_094f called with CX as the original.
+- All of these pass the normal test (400 trials, 0 DIFF). Deep test: x_375a_08d1, x_375a_0aa7,
+  x_39f8_0863, x_59bd_29ea pass (official went to 304). x_375a_0aa7 and x_4d16_0fd2 use --plant in
+  their test header to reach the inner path (coverage 43% -> 94% and 57% -> 87%).
+- **Game test caught them:** with those 4 in the build, reference screen 8 (f03194d6dd) is missing in
+  4 out of 4 runs (also with only x_375a_08d1 removed, and with only the other 3 removed); without
+  all 4 it is back (15 of 16, as before). So at least one in each group changes the game; all 4 are
+  taken out (tools/demote.py, reason logged in analysis/demoted.tsv; C in src/manual_wip/*.r16y.c).
+  **Count stays official 300 = careful 300 of 771.** Bisecting them is the first next step.
+- Parked (src/manual_wip/*.r16y.c): x_6f7b_0000 (deep 38 DIFF, was 135: crashes into random code;
+  filter run started 7:24 ET), x_57ca_008a / x_57ca_0000 (deep 7 DIFFs each, after the close),
+  x_4d16_0fd2 (deep 6 DIFFs, an argument word read from the buffer), x_354f_120d (4 DIFFs: DI),
+  x_223c_01b2 (normal 123 OK / 0 DIFF, 277 budget; deep not run).
+- Filter jobs (tools/stk_rerun.sh, one at a time, nohup): x_375a_0953 ended at 7:24 ET without a
+  result line (killed, probably memory: 400 vsprintf trials with the all-code filter); a 3-trial run
+  works. stk_rerun.sh now logs the difftest exit status. x_6f7b_0000 (new code) is running,
+  x_57ca_008a queued after it; logs analysis/runs/stk_r16y_*.log.
+- Game test r16y (final build = the r16x set): BOOTS-DEMO, 15 of 16 screens in order. STRONG.EXE hash OK.
+- Next: bisect the 4 game-test suspects one by one (demo with each alone); read the filter logs;
+  the 4 demoted re-runs; x_6f7b_0000 crash cause.
