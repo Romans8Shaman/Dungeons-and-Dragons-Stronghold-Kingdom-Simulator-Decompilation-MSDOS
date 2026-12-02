@@ -930,3 +930,10 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     memory diffs). fixcheck r16zAD default 200/0/200, deep 264/0/136 -> **re-counted**.
   - Audit: none of the 257 byte helpers in counted sources contains a hard-coded segment value.
 - Game test r16zAE 16/16. **official 357 = careful 357 of 771; difftest-only 1.**
+- Step 3, int 16h leaks: x_59bd_108a. The original never touches CX, so f_59bd_11d2 sees whatever
+  sprintf left, or the caller's CX. Watcom uses CX for the far record segment, and with the
+  globals made DS-relative it uses CX for the cell bound instead. No CX-free form found in the
+  time; parked, with the DS-relative / bound-first draft in src/manual_wip. x_5236_04ec not reached.
+- Step 4 (more small functions): not reached this round.
+- Next: x_59bd_108a (bound via an AX-valued helper so no CX temp), x_5236_04ec (BX/DX at the
+  callee's int 16h), room for x_0403_0782, then small functions.

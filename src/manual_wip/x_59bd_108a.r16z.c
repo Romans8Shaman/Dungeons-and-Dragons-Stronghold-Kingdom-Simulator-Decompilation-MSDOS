@@ -7,8 +7,8 @@
 #include "ghidra.h"
 extern u8 FAR * volatile FAR g_908e;
 extern volatile u16 FAR g_9097;
-extern volatile u16 FAR g_899d;
-extern volatile u16 FAR g_899f;
+extern volatile u16 __near g_899d;
+extern volatile u16 __near g_899f;
 extern volatile u8 FAR g_00d9;
 extern volatile u8 FAR g_9096;
 extern char FAR s_095d[];
@@ -20,8 +20,12 @@ void FN x_59bd_108a(void)
   char buf[0x50];
   uint i;
   for (i = 0; i < g_9097; i++) {
-    if (g_899f - 2 > *(u16 FAR*)(g_908e + i * 0x37)) continue;
-    if (g_899f + 1 < *(u16 FAR*)(g_908e + i * 0x37)) continue;
+    u16 v;
+    /* the cell bound first, then the record (les): no CX temp, which f_59bd_11d2 would see */
+    v = g_899f - 2;
+    if (v > *(u16 FAR*)(g_908e + i * 0x37)) continue;
+    v = g_899f + 1;
+    if (v < *(u16 FAR*)(g_908e + i * 0x37)) continue;
     if (*(u16 FAR*)(g_908e + i * 0x37 + 2) != g_899d) continue;
     g_908e[i * 0x37 + 0xd]++;
     if (g_908e[i * 0x37 + 0xd] >= 0x2a) g_908e[i * 0x37 + 0xd] = 0;
