@@ -434,3 +434,30 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Not reached: x_73f0_036e/0000 rewrite.
 - Next: finish the --stk-filter-callees re-run of the 4 demoted functions; x_73f0_036e/0000 rewrite;
   x_6f7b_0000 / x_77fd_00f1 with the new filter (their deep diffs included stack unwinding).
+
+## r16w, Dec 2 2026, 6:05-6:40 ET
+
+- **Count: official 296 = careful 296 of 771** (was 290 at r16v). 6 new functions, all passing the
+  normal test (400 OK, 0 DIFF) and the deep test, with no filter needed:
+  x_375a_004e (pinned registers for the RTL callee), x_2f6d_21ef (LDIV percentage, capped at 0x50),
+  x_2463_01c8 (getcwd/strcpy/strcat), x_5c75_0736 (memmove + VGA pixel remap, `args=--budget 2000000`),
+  x_4f37_03d3 (message toggle; g2c passed the message bytes, not their address; AL = DGROUP seg low byte),
+  x_59bd_016b (32-bit counter add; g2c read the s_095d table through the wrong segment).
+- **Parked (src/manual_wip/*.r16w.c, pass the normal test, fail deep):**
+  x_3aff_0721 / x_3aff_077a (3 and 8 deep DIFFs, all trials where one side hits the step budget and the
+  other doesn't; even with --budget 2000000), x_1ed2_1d7c (16 deep DIFFs on BP/SP: stack unwinding,
+  needs a --stk-filter-callees run that timed out under load). Earlier in this run, also parked:
+  x_5176_01cc, x_456d_1803, x_2463_016c, x_2ad5_0761, x_354f_1288, x_223c_0239, x_6c74_0000
+  (deep test cannot run x_6c74_0000: every trial hits the budget).
+- **Steps 1 and 3 (re-run 4 demoted functions and x_6f7b_0000 / x_77fd_00f1 with --stk-filter-callees): not finished.**
+  The first runs crashed: emu._stkchk raised KeyError 'fs' (random bytes run as code can decode to
+  fs:/gs: or 32-bit register forms; Run._R16 had no entry for them). Fixed in tools/emu.py: fs/gs are
+  added and operands using registers outside the 16-bit set are skipped (this checks fewer accesses,
+  so it can only exclude fewer trials, never more). The re-runs then ran out of the 15-minute cap and
+  the box was loaded (manual_one's 900 s timeout cut off x_77fd_00f1 and x_1ed2_1d7c). Status unchanged:
+  the 4 stay demoted, x_6f7b_0000 / x_77fd_00f1 stay parked.
+- Game test r16w: BOOTS-DEMO; 15 of the 16 reference screens in order (screen 7 shows a different frame,
+  the known timing noise). STRONG.EXE hash OK.
+- Next: rerun the 6 filter jobs one at a time (each needs ~15-20 min alone); give x_3aff_0721/077a a
+  faster loop or a higher deep budget; keep adding small functions (x_59bd_1520, x_375a_067b,
+  x_2f6d_23ab, x_375a_0953, x_57ca_008a are next in size order); the 73f0 rewrites later.

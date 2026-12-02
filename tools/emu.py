@@ -62,7 +62,7 @@ class Run:
     _dis={}
     _R16={'ax':UC_X86_REG_AX,'bx':UC_X86_REG_BX,'cx':UC_X86_REG_CX,'dx':UC_X86_REG_DX,'si':UC_X86_REG_SI,
           'di':UC_X86_REG_DI,'bp':UC_X86_REG_BP,'sp':UC_X86_REG_SP,'ds':UC_X86_REG_DS,'es':UC_X86_REG_ES,
-          'ss':UC_X86_REG_SS,'cs':UC_X86_REG_CS}
+          'ss':UC_X86_REG_SS,'cs':UC_X86_REG_CS,'fs':UC_X86_REG_FS,'gs':UC_X86_REG_GS}
     def _stkchk(s,mu,addr,size,u):
         code=bytes(mu.mem_read(addr,size)); key=(addr,code)
         ops=Run._dis.get(key)
@@ -81,6 +81,9 @@ class Run:
                     ops.append((sg,b,ix,m.disp,o.size,acc or '?',ins.mnemonic+' '+ins.op_str))
             Run._dis[key]=ops
         for sg,b,ix,disp,sz,acc,txt in ops:
+            # r16w: random bytes run as code can decode to 32-bit forms (fs:/gs:, eax...);
+            # registers outside the 16-bit set are skipped instead of crashing the run
+            if sg not in Run._R16 or (b and b not in Run._R16) or (ix and ix not in Run._R16): continue
             sv=mu.reg_read(Run._R16[sg])
             if sv==STACK_SEG: continue
             off=disp+(mu.reg_read(Run._R16[b]) if b else 0)+(mu.reg_read(Run._R16[ix]) if ix else 0)

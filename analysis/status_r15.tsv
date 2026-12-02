@@ -127,7 +127,7 @@ x_2463_009a	PASS	ok=400 diff=0 budget=0 cov=90.0
 x_2463_00fe	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_2463_0132	PASS	ok=400 diff=0 budget=0 cov=88.0
 x_2463_016c	DIFF	ok=200 diff=200 budget=0 cov=55.3
-x_2463_01c8	skip:artifact:in_DX	
+x_2463_01c8	PASS	ok=400 diff=0 budget=0 cov=91.8
 x_2463_023c	PASS	ok=400 diff=0 budget=0 cov=58.3
 x_2463_024d	skip:artifact:in_DX	
 x_2463_0579	compile	src/auto/x_2463_0579.c(43): Error! E1029: Expression must be 'pointer to ...' | 
@@ -265,7 +265,7 @@ x_2f6d_1a2f	PASS	ok=400 diff=0 budget=0 cov=13.6
 x_2f6d_1bfc	PASS	ok=400 diff=0 budget=0 cov=23.1
 x_2f6d_1cfb	PASS	ok=400 diff=0 budget=0 cov=29.5
 x_2f6d_1db1	compile	src/auto/x_2f6d_1db1.c(32): Warning! W131: No prototype found for function 'func_0x0004f8bc' | 
-x_2f6d_21ef	compile	src/auto/x_2f6d_21ef.c(13): Warning! W131: No prototype found for function 'func_0x0004fb21' | 
+x_2f6d_21ef	PASS	ok=380 diff=0 budget=20 cov=90.5
 x_2f6d_2252	PASS	ok=400 diff=0 budget=0 cov=95.1
 x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
 x_2f6d_23ab	DIFF	ok=0 diff=400 budget=0 cov=95.2
@@ -328,7 +328,7 @@ x_354f_1ae8	skip:artifact:unaff_SS
 x_354f_1d0f	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_354f_1d55	skip:artifact:unaff_SS	
 x_375a_0000	DIFF	ok=0 diff=400 budget=0 cov=87.9
-x_375a_004e	DIFF	ok=0 diff=400 budget=0 cov=83.3
+x_375a_004e	PASS	ok=400 diff=0 budget=0 cov=83.3
 x_375a_008f	DIFF	ok=370 diff=30 budget=0 cov=36.6
 x_375a_0470	skip:artifact:in_DX	
 x_375a_067b	DIFF	ok=3 diff=397 budget=0 cov=88.2
@@ -545,7 +545,7 @@ x_4f37_007e	DIFF	ok=14 diff=364 budget=22 cov=95.2
 x_4f37_0176	PASS	ok=229 diff=0 budget=171 cov=92.3
 x_4f37_01af	PASS	ok=400 diff=0 budget=0 cov=73.3
 x_4f37_0251	DIFF	ok=80 diff=259 budget=61 cov=95.6
-x_4f37_03d3	DIFF	ok=0 diff=400 budget=0 cov=81.5
+x_4f37_03d3	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_4f37_0456	compile	src/auto/x_4f37_0456.c(50): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0456.c(50): Not
 x_4f37_0634	skip:artifact:extraout_AH	
 x_4f37_0813	compile	src/auto/x_4f37_0813.c(34): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0813.c(34): Not
@@ -655,7 +655,7 @@ x_58f5_04c6	skip:artifact:extraout_AH
 x_59bd_0000	PASS	ok=400 diff=0 budget=0 cov=78.6
 x_59bd_0017	PASS	ok=400 diff=0 budget=0 cov=78.6
 x_59bd_002e	DIFF	ok=17 diff=383 budget=0 cov=95.4
-x_59bd_016b	DIFF	ok=72 diff=328 budget=0 cov=92.6
+x_59bd_016b	PASS	ok=400 diff=0 budget=0 cov=92.6
 x_59bd_01e7	PASS	ok=400 diff=0 budget=0 cov=88.0
 x_59bd_0229	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_59bd_0246	PASS	ok=400 diff=0 budget=0 cov=58.3
@@ -696,7 +696,7 @@ x_5c75_02ab	PASS	ok=343 diff=0 budget=57 cov=67.2
 x_5c75_033e	skip:nodef	
 x_5c75_04f2	skip:artifact:unaff_SS	
 x_5c75_0643	PASS	ok=400 diff=0 budget=0 cov=68.0
-x_5c75_0736	noOK	ok=0 diff=0 budget=400 cov=66.7
+x_5c75_0736	PASS	ok=400 diff=0 budget=0 cov=74.4
 x_5c75_078f	skip:artifact:unaff_SS	
 x_5c75_0850	compile	src/auto/x_5c75_0850.c(22): Warning! W102: Type mismatch (warning) | src/auto/x_5c75_0850.c(22): Not
 x_5c75_08df	skip:artifact:extraout_AH	
