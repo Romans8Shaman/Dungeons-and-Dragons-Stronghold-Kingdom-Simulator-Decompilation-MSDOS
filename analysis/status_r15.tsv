@@ -206,7 +206,7 @@ x_2b98_0cef	PASS	ok=400 diff=0 budget=0 cov=87.5
 x_2b98_0d1c	PASS	ok=400 diff=0 budget=0 cov=39.1
 x_2b98_0d4d	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_2b98_0d82	DIFF	ok=194 diff=6 budget=200 cov=93.9
-x_2b98_1035	DIFF	ok=0 diff=210 budget=190 cov=91.3
+x_2b98_1035	PASS	ok=236 diff=0 budget=164 cov=100.0
 x_2b98_11c1	PASS	ok=400 diff=0 budget=0 cov=65.5
 x_2b98_120b	PASS	ok=400 diff=0 budget=0 cov=98.7
 x_2b98_15bd	PASS	ok=400 diff=0 budget=0 cov=95.6
@@ -548,7 +548,7 @@ x_4f37_0251	DIFF	ok=80 diff=259 budget=61 cov=95.6
 x_4f37_03d3	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_4f37_0456	PASS	ok=304 diff=0 budget=96 cov=94.8
 x_4f37_0634	skip:artifact:extraout_AH	
-x_4f37_0813	compile	src/auto/x_4f37_0813.c(34): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0813.c(34): Not
+x_4f37_0813	PASS	ok=234 diff=0 budget=166 cov=98.3
 x_4f37_0aac	PASS	ok=269 diff=0 budget=131 cov=87.1
 x_4f37_0aef	skip:artifact:in_DX	
 x_4f37_0c76	skip:artifact:extraout_AH	

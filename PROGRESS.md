@@ -1125,3 +1125,20 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   until planted (draft and note in src/manual_wip/x_2b98_1035.r16z.c).
 - Game test r16zGA (adds x_52b3_24c2, 150 s): BOOTS-DEMO, demo_cmp 16/16.
 - **official 397 = careful 397 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 25 (the export, 17:26- ET): steps 1-3, batch r16zH
+- Step 1: x_2b98_1035 planted (k = 0|1, unit byte +0x30 = c|d|0|1|2 with +0x31 = fe for the
+  last-frame case, unit table pointer 7000:0000 filled with 0x70 so frames sit at 7070:7070,
+  filled with 0xff there for the "no loop" byte; covcheck c17/c18: all own code reached).
+  Counted r16zH1: default 236/0/164, deep 242/0/158.
+- Step 2: x_4f37_0813 (two-state text button): DX at the picture call must hold the screen
+  offset (rm_set_dx in the low pointer word); planted caption first byte %/@/other. Counted
+  r16zH1: default 234/0/166, deep 219/0/181 (covcheck c19: all own code reached; note showasm
+  stops at 0a10 for this one, the rest checked from the raw coverage files).
+- Parked: x_5520_03bd (coverage 22%: needs cursor keystrokes), x_220a_0000 (exit path: both
+  sides run on into random memory after f_0000_08fd).
+- Tool note: a `static` helper function in a draft does not link (one function per object); use
+  macros. An RTL register helper must be declared `__far` (not FN) or its #pragma aux parm list
+  is ignored (Watcom pushed the shift count).
+- Game test r16zH2 (adds x_2b98_1035, x_4f37_0813; 150 s): BOOTS-DEMO, demo_cmp 16/16.
+- **official 399 = careful 399 of 771; difftest-only 1 (x_0403_0782).**
