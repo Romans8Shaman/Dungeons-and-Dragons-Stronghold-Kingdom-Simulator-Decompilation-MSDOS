@@ -176,7 +176,7 @@ x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
 x_2ad5_026f	DEMOTED	ok=400 diff=0 budget=0 cov=27.4
 x_2ad5_032e	PASS	ok=400 diff=0 budget=0 cov=81.2
-x_2ad5_034e	PASS	ok=400 diff=0 budget=0 cov=86.4
+x_2ad5_034e	PASS	verified r16zZ-manual
 x_2ad5_037e	skip:artifact:in_AX	
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
@@ -362,12 +362,12 @@ x_38b6_05f2	skip:artifact:unaff_SS
 x_38b6_0bf4	skip:artifact:unaff_SI	
 x_38b6_1022	PASS	ok=400 diff=0 budget=0 cov=42.0
 x_38b6_1092	skip:multi-farseg	
-x_39f8_0000	PASS	ok=400 diff=0 budget=0 cov=85.7
+x_39f8_0000	PASS	verified r16zZ-manual
 x_39f8_0035	skip:artifact:in_DX	
 x_39f8_01da	skip:artifact:extraout_AH	
 x_39f8_081e	PASS	ok=200 diff=0 budget=200 cov=88.2
 x_39f8_0863	PASS	ok=400 diff=0 budget=0 cov=69.6
-x_39f8_08da	PASS	ok=400 diff=0 budget=0 cov=82.8
+x_39f8_08da	PASS	verified r16zZ-manual
 x_39f8_090f	skip:artifact:extraout_AH	
 x_39f8_0f26	PASS	ok=200 diff=0 budget=200 cov=87.1
 x_3aff_0000	skip:artifact:unaff_SS	
@@ -498,7 +498,7 @@ x_488d_026e	skip:artifact:unaff_SS
 x_488d_0d5a	skip:multi-farseg	
 x_488d_1007	skip:multi-farseg	
 x_488d_112e	skip:artifact:extraout_AH	
-x_488d_181d	DIFF	ok=163 diff=237 budget=0 cov=93.8
+x_488d_181d	PASS	ok=400 diff=0 budget=0 cov=93.8
 x_488d_190b	DIFF	ok=307 diff=2 budget=91 cov=35.2
 x_488d_1bff	DIFF	ok=398 diff=2 budget=0 cov=38.5
 x_488d_1eeb	PASS	ok=400 diff=0 budget=0 cov=50.0
@@ -574,11 +574,11 @@ x_5176_029f	PASS	ok=190 diff=0 budget=210 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
 x_5176_046a	skip:artifact:extraout_AH	
 x_5176_0a81	PASS	ok=400 diff=0 budget=0 cov=92.5
-x_5236_0000	PASS	ok=400 diff=0 budget=0 cov=81.5
+x_5236_0000	PASS	verified r16zZ-manual
 x_5236_0039	skip:artifact:in_DX	
 x_5236_00b1	PASS	ok=400 diff=0 budget=0 cov=87.8
 x_5236_0121	PASS	verified r16zL-manual
-x_5236_01b9	PASS	ok=400 diff=0 budget=0 cov=82.8
+x_5236_01b9	PASS	verified r16zZ-manual
 x_5236_01ed	DEMOTED	ok=400 diff=0 budget=0 cov=42.1
 x_5236_02a4	DIFF	ok=395 diff=5 budget=0 cov=48.2
 x_5236_04ec	DIFF	ok=378 diff=22 budget=0 cov=51.9

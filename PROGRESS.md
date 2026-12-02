@@ -895,4 +895,11 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     For int 16h AH=0/1 BX and DX are not inputs; whether the compare may ignore them needs proof
     (per function / AH) before any change - not done, bar unchanged.
 - Game test r16zX (demo_quick with resident patching, current manifest) 16/16.
+- After commit e8cfb9e: **official 353 = careful 353** (that commit message said 354 by mistake).
+- Counted: x_488d_181d (1-in-8 random age step: rand 0000:0ce1, long shift 0000:0a72, long divide
+  0000:09c4 declared `parm routine` since it pops its 8 argument bytes); fixcheck r16zZ default
+  400/0, deep 400/0, cov 94%. Game test r16zZ 16/16 (resident patching on).
+- 0403_01b2 / _0203 / _0318 (CF-returning overlay-manager asm: DS switching, repe cmpsb, div loops)
+  looked at: no C-level structure to recover beyond byte helpers, and they must fit in place;
+  skipped for now.
 - **official 354 = careful 354 of 771; difftest-only 1 (x_0403_0782).**
