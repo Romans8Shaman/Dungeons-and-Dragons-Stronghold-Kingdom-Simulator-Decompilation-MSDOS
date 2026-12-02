@@ -1,4 +1,4 @@
-/* sks: ret=ax near=0 args=--plant d9097=30 */
+/* sks: ret=ax near=0 args=--plant d9097=0-40 --budget 2000000 */
 /* r16z: for every record i < DGROUP 0x9097 of the table at far pointer 0x908e (0x37 bytes
    each) whose far pointer at +0 passes f_136f_0034, up to k = f_2f6d_0894(i) times:
    f_1322_003e(i, b, 0) with b = record byte 0x0c - 2 when its bit 0 is set, else 0; stop early when

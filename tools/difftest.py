@@ -122,8 +122,9 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         # audit only (r16q, --plant): steer trials into rarely reached branches by
         # writing chosen words (pK=V: at offset K of every far-pointer arg; dA=V: DGROUP word A).
         ptrs=[(args[i],args[i+1]) for i in range(len(args)-1) if pb<=args[i+1]<pb+0x1000 and args[i]<0xff0]
-        for kind,k,v in PLANT:
+        for kind,k,vr in PLANT:
             if rng.random()<0.3: continue
+            v=vr[0] if len(vr)==1 else rng.randint(vr[0],vr[1])
             if kind=='d': mem[(emu.LB+0x1410)*16+k:(emu.LB+0x1410)*16+k+2]=v.to_bytes(2,'little')
             elif kind=='a': mem[k:k+2]=v.to_bytes(2,'little')
             elif kind=='r':
@@ -323,11 +324,12 @@ def main():
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
-    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
+    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, V or a range LO-HI (random per trial), each in 70%% of trials')
     a=ap.parse_args()
     global PLANT, PTRHI
     PTRHI=a.ptr_hi
-    if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),int(e.split('=')[1],16)) for e in a.plant.split(',')]
+    # r16z: V may be a range LO-HI (hex): a fresh random value in [LO,HI] each trial
+    if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),tuple(int(x,16) for x in e.split('=')[1].split('-'))) for e in a.plant.split(',')]
     global STKCALLEES
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)

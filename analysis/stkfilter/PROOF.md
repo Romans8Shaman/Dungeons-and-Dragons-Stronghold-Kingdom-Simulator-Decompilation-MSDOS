@@ -102,3 +102,9 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
 - x_354f_1175: deep --budget 2000000 (both sides): 313 OK / 50 DIFF (real AL leak, fixed, re-run).
 - x_3ce8_17c7: deep --budget 2000000 with the callee filter: 213 OK / 0 DIFF / 3 excl / 400 -> fails
   the 90% guard; not counted.
+
+### r16z part 8: randomized plants
+- --plant values may be ranges LO-HI (hex), drawn per trial from the trial RNG; fixed values are no
+  longer used for counted functions. x_375a_1196: d47fa=0-ff0,d47fc=2410. x_2f6d_26bd: d9097=0-40
+  (+ --budget 2000000 both sides) -> 4 DIFF, demoted. x_354f_1175: --budget 2000000 both sides,
+  default and deep (fixcheck r16zY).

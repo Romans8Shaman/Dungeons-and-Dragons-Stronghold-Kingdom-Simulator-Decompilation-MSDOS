@@ -32,3 +32,5 @@ x_39f8_0863	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present
 x_59bd_29ea	-	RE-ADMITTED r16z: the screen-8 miss is grab timing (screen present, held 2 grabs instead of 3; also seen without them and in the original EXE for the village screen); tools/demo_cmp.py 16/16	2026-12-02
 x_5176_029f	r16zM-manual	deep-suspect, not fixed	2026-12-02
 x_5176_029f	-	SUSPECT r16z: with --keys (random keystrokes for int 16h) default 183 OK / 0 DIFF / 217 budget, cov 93%, but deep 169 OK / 1 DIFF (Esc path: exit f_0000_08fd runs differently afterwards); out of the count	2026-12-02
+x_2f6d_26bd	r16zX-manual	deep-suspect, not fixed	2026-12-02
+x_2f6d_26bd	-	SUSPECT r16z: with a randomized plant (d9097=0-40) and --budget 2000000 both sides, deep 376 OK / 4 DIFF (f_136f_0034 gets a different record pointer: SI/DI seen by callees likely differ); the fixed-value plant run (d9097=30) is not relied on; out of the count	2026-12-02

@@ -176,7 +176,7 @@ x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
 x_2ad5_026f	DEMOTED	ok=400 diff=0 budget=0 cov=27.4
 x_2ad5_032e	PASS	ok=400 diff=0 budget=0 cov=81.2
-x_2ad5_034e	DIFF	ok=314 diff=72 budget=14 cov=86.4
+x_2ad5_034e	PASS	ok=400 diff=0 budget=0 cov=86.4
 x_2ad5_037e	skip:artifact:in_AX	
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
@@ -271,7 +271,7 @@ x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
 x_2f6d_23ab	PASS	ok=400 diff=0 budget=0 cov=95.2
 x_2f6d_2430	DIFF	ok=5 diff=383 budget=12 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
-x_2f6d_26bd	PASS	ok=381 diff=0 budget=19 cov=81.5
+x_2f6d_26bd	DEMOTED	ok=381 diff=0 budget=19 cov=81.5
 x_2f6d_277b	DEMOTED	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
@@ -317,7 +317,7 @@ x_354f_0c98	skip:artifact:unaff_SS
 x_354f_10a8	PASS	ok=244 diff=0 budget=156 cov=76.5
 x_354f_10c5	PASS	ok=400 diff=0 budget=0 cov=83.9
 x_354f_1104	skip:artifact:unaff_SS	
-x_354f_1175	skip:artifact:in_DX	
+x_354f_1175	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_354f_120d	skip:artifact:in_DX	
 x_354f_1288	DIFF	ok=15 diff=250 budget=135 cov=94.0
 x_354f_1303	skip:artifact:in_DX	
@@ -362,12 +362,12 @@ x_38b6_05f2	skip:artifact:unaff_SS
 x_38b6_0bf4	skip:artifact:unaff_SI	
 x_38b6_1022	PASS	ok=400 diff=0 budget=0 cov=42.0
 x_38b6_1092	skip:multi-farseg	
-x_39f8_0000	DIFF	ok=156 diff=244 budget=0 cov=85.7
+x_39f8_0000	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_39f8_0035	skip:artifact:in_DX	
 x_39f8_01da	skip:artifact:extraout_AH	
 x_39f8_081e	PASS	ok=200 diff=0 budget=200 cov=88.2
 x_39f8_0863	PASS	ok=400 diff=0 budget=0 cov=69.6
-x_39f8_08da	DIFF	ok=149 diff=251 budget=0 cov=82.8
+x_39f8_08da	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_39f8_090f	skip:artifact:extraout_AH	
 x_39f8_0f26	PASS	ok=200 diff=0 budget=200 cov=87.1
 x_3aff_0000	skip:artifact:unaff_SS	
@@ -574,11 +574,11 @@ x_5176_029f	DEMOTED	ok=6 diff=0 budget=394 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
 x_5176_046a	skip:artifact:extraout_AH	
 x_5176_0a81	DIFF	ok=77 diff=170 budget=153 cov=92.5
-x_5236_0000	DIFF	ok=0 diff=400 budget=0 cov=81.5
+x_5236_0000	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_5236_0039	skip:artifact:in_DX	
 x_5236_00b1	PASS	ok=400 diff=0 budget=0 cov=87.8
 x_5236_0121	PASS	ok=400 diff=0 budget=0 cov=91.9
-x_5236_01b9	DIFF	ok=175 diff=225 budget=0 cov=82.8
+x_5236_01b9	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_5236_01ed	DEMOTED	ok=400 diff=0 budget=0 cov=42.1
 x_5236_02a4	DIFF	ok=395 diff=5 budget=0 cov=48.2
 x_5236_04ec	DIFF	ok=378 diff=22 budget=0 cov=51.9

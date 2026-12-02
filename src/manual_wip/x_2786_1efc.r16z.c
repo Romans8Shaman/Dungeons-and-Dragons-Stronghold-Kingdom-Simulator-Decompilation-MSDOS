@@ -20,6 +20,11 @@ u16 get_si(void);
 /* pop si after the free (DX:AX kept) */
 u32 rest_si_ret(void);
 #pragma aux rest_si_ret = 0x5e value [dx ax] modify exact [sp];
+void set_ax(u16 v);
+#pragma aux set_ax = parm [ax] modify exact [];
+void dx_si(void);
+#pragma aux dx_si = 0x8b 0xd6 modify exact [dx];
+/* f_2786_0995 starts with AX = DGROUP segment and DX = the buffer segment, as in the original */
 u32 FN x_2786_1efc(void)
 {
   void FAR * volatile b;
@@ -29,6 +34,7 @@ u32 FN x_2786_1efc(void)
   W(0x448) = get_si();
   W(0x466) = get_si();
   W(0x898e) = 0x22;
+  dx_si(); set_ax(DGSEG);
   f_2786_0995();
   W(0x898e) = 0x23;
   f_2786_0313(MK_DG(0x440));

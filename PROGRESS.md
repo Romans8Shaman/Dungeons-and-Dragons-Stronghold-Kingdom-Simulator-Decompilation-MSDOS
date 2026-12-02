@@ -676,3 +676,30 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Next: x_354f_1175 v2 result -> fixcheck; plant the exit vectors for x_5176_029f; x_2786_1efc
   SI/DI after f_2786_0995; 17c7 more coverage (plant to cut budget trials); next small functions
   (x_20bf_0634 analysed: AX/DX/AH leaks into the draw callee need helpers).
+
+### r16z part 8, 10:30-10:58 ET
+
+- **Plant guard (new rule): planted values are randomized.** difftest --plant now accepts a range
+  `dA=LO-HI` (hex): a fresh random value each trial (still in 70% of trials). Re-ran both recent
+  fixed-value plants:
+  - x_375a_1196 with d47fa=0-ff0 (random list-head offset): deep found 1 DIFF (BX: the C loaded
+    the pointer/flag through BX). Fixed (pointer init/test through AX/DX as the original, 0x2a4e
+    via a DS-relative near global g_2a4e) -> default 326 / 0, deep 348 / 0, cov 91.5%; fixcheck
+    r16zY passed. Kept.
+  - x_2f6d_26bd with d9097=0-40 + --budget 2000000 (both sides): deep 376 OK / 4 DIFF (a callee
+    gets a different record pointer) -> **demoted** (suspect, analysis/demoted.tsv), source in
+    src/manual_wip/x_2f6d_26bd.r16z.c. The fixed-value result is no longer relied on.
+- x_354f_1175 (AL-leak fix): fixcheck r16zY with --budget 2000000 both sides: default + deep clean
+  (deep 363 OK / 0 DIFF / 37 budget). **Counted.**
+- +5 new (fixcheck r16zZ, default + deep clean): x_2ad5_034e (input pending? DS flags),
+  x_39f8_0000 / x_39f8_08da (write-all wrappers, n in SI below the local), x_5236_01b9 (segment
+  store, v in DI / s in SI), x_5236_0000 (range check + message, cmp si with DS globals so AX
+  reaches getkey unchanged).
+- Filter runs: x_5176_029f (--keys, deep, callee filter): 176 OK / 0 DIFF / 224 budget / 0 excl ->
+  fails the 90% guard, stays demoted. x_2786_1efc (AX/DX set before f_2786_0995 as the original;
+  2M both sides) filter run still in the background (analysis/runs/stk_r16z6_x_2786_1efc.log).
+- Parked (src/manual_wip, *.r16z.c): x_038e_01a6 (1 DIFF: random dest overwrites original code),
+  x_20bf_0000 (memcpy over the stack via random pointers), x_223c_0879 (writes corrupt the
+  original's code: invalid instruction), x_2b98_0079 (callee reads uninitialised stack).
+- Game test r16zZ 160 s: BOOTS-DEMO, demo_cmp 16/16. STRONG.EXE hash OK.
+- **official 326 = careful 326 of 771.**
