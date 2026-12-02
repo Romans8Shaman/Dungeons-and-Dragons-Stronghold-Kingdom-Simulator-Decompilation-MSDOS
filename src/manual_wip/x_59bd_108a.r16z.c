@@ -1,4 +1,4 @@
-/* sks: ret=void near=0 args=--plant d9097=0-21c */
+/* sks: ret=void near=0 args=--plant d9097=1-8,d908e=0,d9090=8000,d899f=2-1f,d899d=0-7,a80000=0-1f,a80002=0-7,a80037=0-1f,a80039=0-7,a8006e=0-1f,a80070=0-7,a800a5=0-1f,a800a7=0-7,a800dc=0-1f,a800de=0-7,a80113=0-1f,a80115=0-7,a8014a=0-1f,a8014c=0-7,a80181=0-1f,a80183=0-7 */
 /* r16z: cycle the type of every record (0x37 bytes, far g_908e) at x in [g_899f-2,
    g_899f+1] (unsigned) and y == g_899d: type byte +0x0d += 1, wrapping to 0 at >= 0x2a, and show
    its name (sprintf f_1337_007a of DS:0x6f33 with the long at s_095d:(type*0x95 + 0x26fa) into an

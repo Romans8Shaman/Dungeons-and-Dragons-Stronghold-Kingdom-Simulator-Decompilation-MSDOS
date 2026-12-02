@@ -862,3 +862,37 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Not reached: x_2f6d_2430 frame fix, realistic plants for x_59bd_108a / x_5236_04ec,
   x_488d_181d (RTL long helpers whose stack args are not popped).
 - **official 353 = careful 353 of 771** (356 - 3 demoted).
+
+### r16z part 17 (the export, 13:53-14:30 ET)
+- Shaman 13:53: strict - resident (main-program) functions the game test does not execute go to a
+  **difftest-only bucket** (analysis/difftest_only.txt; tools/status.py leaves them out of official
+  and careful and prints the bucket size). First commit: 7 in the bucket, official 346.
+- **Resident patching now works** (tools/patch_resident.py, run by tools/demo_quick.sh after
+  build_exe.py; SKS_NORES=1 skips): the C is linked at the function's own offset and overwrites the
+  original's start when it fits in the original's extent (next Ghidra function start); MZ
+  relocations inside the overwritten bytes are dropped and the C's segment fixups added as new MZ
+  relocations (header slack 290 bytes; 1832 -> 1828 entries). Far fixups to overlay code would go to
+  the overlay's resident stub segment (none needed so far). A function that does not fit must be in
+  the difftest-only bucket or the build stops.
+  - Game test r16zU (prebuilt, tools/demo_exe.sh) with 6 resident functions in: 16/16.
+  - Negative controls, same build: x_03aa_0266 -> `retf` 7/16; x_0403_07aa -> `ret` 0/16. So the
+    patched resident code really runs in the demo.
+  - 6 back in the count: x_03aa_000b, _005b, _0165, _0266, _02ec, x_0403_07aa.
+  - x_0403_0782 stays difftest-only: its C is 40 bytes (Watcom's cmp + sub) vs the original's 28,
+    and the bytes after it belong to another function. Next: put non-fitting resident C in a free
+    gap (or an appended segment) behind a 5-byte far jmp / 3-byte near jmp.
+- Counted: x_2f6d_2430 (unit step; the parameters made volatile so Watcom keeps no SI/DI and the
+  frame matches the original's [bp-8..-1]); fixcheck r16zV default 400/0, deep 316/0/84.
+- Realistic plants tried:
+  - x_59bd_108a: records at a fixed heap block (g_908e = 8000:0, the harness's pointer-data area),
+    1-8 records, cell (g_899f 2-1f, g_899d 0-7) and record x 0-1f / y 0-7 random: coverage 35.7% ->
+    100%; default 192/0/208 budget, but deep 187/5: registers at int 16h in callee f_59bd_11d2
+    differ (CX 0 vs 0x8000) -> parked.
+  - x_5236_04ec: a 4-block heap (8000, 8010, 8030, 8070, end 80f0, owners random 0/1, n 1-7f0;
+    ret fixed to dxax): default 399/0, cov 93.7%; deep 332/55: BX/DX at int 16h inside a callee
+    differ -> parked.
+  - Both (and the 3 demotions in part 16) fail on registers a BIOS/driver int sees inside a callee.
+    For int 16h AH=0/1 BX and DX are not inputs; whether the compare may ignore them needs proof
+    (per function / AH) before any change - not done, bar unchanged.
+- Game test r16zX (demo_quick with resident patching, current manifest) 16/16.
+- **official 354 = careful 354 of 771; difftest-only 1 (x_0403_0782).**

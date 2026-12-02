@@ -1,0 +1,23 @@
+#!/bin/bash
+# demo_exe.sh <prebuilt EXE> (r16z, else as demo_quick.sh) <tag> <display> [sec] : build hybrid from manifest, boot attract demo,
+# report max frame brightness (demo reached => BOOTS-DEMO)\n# and how many stable demo frames match the local original-EXE run (runs/ctl.seq).
+cd /workspace/stronghold_ks
+EXE=$1; TAG=$2; D=$3; SEC=${4:-35}
+cp "$EXE" build/q_$TAG.EXE || { echo "$TAG BUILD-FAIL"; exit 1; }
+rm -rf testdir/q_$TAG runs/q_$TAG; mkdir -p testdir/q_$TAG
+cp -r testdir/orig/STRONG testdir/q_$TAG/; cp build/q_$TAG.EXE testdir/q_$TAG/STRONG/STRONG.EXE
+tools/record.sh testdir/q_$TAG runs/q_$TAG $D $SEC >/dev/null 2>&1
+MX=0; for f in $(ls runs/q_$TAG/fr | awk 'NR%8==0'); do
+  v=$(convert runs/q_$TAG/fr/$f -colorspace gray -format '%[fx:int(mean*100)]' info:); [ $v -gt $MX ] && MX=$v; done
+[ $MX -ge 20 ] && R=BOOTS-DEMO || R=NO-DEMO
+python3 tools/stableseq.py runs/q_$TAG > runs/q_$TAG.seq
+SQ=$(python3 - runs/q_$TAG.seq <<'PY'
+import sys
+a=open('runs/ctl.seq').read().split(); b=open(sys.argv[1]).read().split()
+n=min(len(a),len(b)); k=0
+while k<n and a[k]==b[k]: k+=1
+print('seq=%d prefix=%d'%(len(b),k))
+PY
+)
+echo "$TAG maxbright=$MX $R $SQ"
+rm -rf testdir/q_$TAG

@@ -203,3 +203,16 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
 - Counted: x_4a95_0530 (order records of a side to (key, y) via f_4a95_028d modes 2/1/0),
   fixcheck r16zR default 361/0/39, deep 302/0/98 (both-sided budget), cov 97%. Game test r16zR
   16/16.
+
+### r16z part 16: resident patching, difftest-only bucket, plants
+- Difftest-only bucket (analysis/difftest_only.txt), not counted. Resident functions enter the game
+  build through tools/patch_resident.py (in place, MZ relocations rewritten). Game test r16zU 16/16
+  with 6 in; negative controls 03aa_0266 -> retf 7/16 and 0403_07aa -> ret 0/16 (the patched code
+  runs). Game test r16zX (integrated) 16/16. x_0403_0782 does not fit (40 > 28 bytes) -> bucket.
+- Plant log: x_59bd_108a `--plant d9097=1-8,d908e=0,d9090=8000,d899f=2-1f,d899d=0-7` + record x/y
+  of records 0-7 at phys 80000+i*37h (x 0-1f, y 0-7). The fixed g_908e (heap block at the harness's
+  pointer-data area) is a documented fixed-address exception; count/cell/coordinates random. Deep
+  187 OK / 5 DIFF -> not counted.
+  x_5236_04ec `--plant d9264=8000,d9262=80f0,a80000=10,a80002=0-1,a80100=20,a80102=0-1,
+  a80300=40,a80302=0-1,a80700=80,a80702=0-1,r0=1-7f0,r1=0` (fixed 4-block heap layout, random
+  owners and size) -> deep 332 / 55 DIFF -> not counted. No budgets raised this part.

@@ -24,7 +24,7 @@ void drop10(void);
 #pragma aux drop10 = 0x83 0xc4 0x0a modify exact [sp];
 u8 rd_al(void);
 #pragma aux rd_al = value [al] modify exact [];
-void FN x_2f6d_2430(int FAR *u, u8 dir)
+void FN x_2f6d_2430(int FAR * volatile u, volatile u8 dir)
 {
   volatile struct { u8 side; u8 start; int x; int y0; int x0; } l;
   l.side = s_095d[(u16)((u8 FAR*)u)[0xd] * 0x95 + 0x26d6];

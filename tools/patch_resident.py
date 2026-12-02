@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""patch_resident.py IN.EXE OUT.EXE LIST (r16z): put verified C for RESIDENT (main-program)
+functions into a hybrid EXE built by build_exe.py. In place: the C (linked at the function's own
+offset) overwrites the start of the original function when it fits in the original's extent
+(next Ghidra function start); MZ relocations inside the overwritten bytes are dropped and the
+C's segment fixups are added as new MZ relocations (the header has slack for them). Functions
+that do not fit are reported and skipped. LIST lines: <name> <obj>."""
+import sys, os, struct, bisect
+ROOT='/workspace/stronghold_ks'
+inp, outp, lst = sys.argv[1:4]
+# build_exe.py's segment table + normalize/remap hooks (its top part only; it reads the original)
+src=open(ROOT+'/tools/build_exe.py').read().split("man=[l.split()")[0]
+g={'__file__':ROOT+'/tools/build_exe.py','__name__':'be'}; exec(compile(src,'build_exe_top','exec'),g)
+omf=g['omf']; segs=g['segs']; seg_index=g['seg_index']
+d=bytearray(open(inp,'rb').read())
+crlc,hdrp=struct.unpack_from('<HH',d,6); relo=struct.unpack_from('<H',d,0x18)[0]; hdr=hdrp*16
+rels=[struct.unpack_from('<HH',d,relo+4*i) for i in range(crlc)]
+starts=sorted({(int(p[1].split(':')[0],16)-0x1000)*16+int(p[1].split(':')[1],16)
+               for p in (l.rstrip('\n').split('\t') for l in open(ROOT+'/ghidra_out/data_v3.tsv')) if p[0]=='F'})
+DG=0x1410
+DTO={l.split()[0] for l in open(ROOT+'/analysis/difftest_only.txt') if l.strip() and not l.startswith('#')}
+done=[]
+for l in open(lst):
+    if not l.strip(): continue
+    name,obj=l.split()
+    sg,of=int(name[2:6],16),int(name[7:11],16); lin=sg*16+of
+    ext=starts[bisect.bisect_right(starts,lin)]-lin
+    omf.SAME_SEG=sg
+    try: r=omf.link([obj],base_off=of)          # Watcom helpers only when the C needs them
+    except omf.LinkError: r=omf.link([obj,ROOT+'/build/wchelp.obj'],base_off=of)
+    c=bytearray(r['code'])
+    pn='_'+name if '_'+name in r['publics'] else name
+    if r['publics'][pn]!=of or len(c)>ext:
+        print('SKIP',name,'C',len(c),'> original',ext,'or entry not first')
+        if name not in DTO: raise SystemExit(name+' does not fit and is not in analysis/difftest_only.txt')
+        continue
+    new=[]
+    for at,t in r['segfix']:
+        if t[0]=='far':
+            v=t[1]
+            if v in g['flat2idx']: v=segs[seg_index(v)][0]   # overlay target -> its resident stub segment
+        elif t[0]=='dg': v=DG
+        elif t[0]=='code': v=sg
+        struct.pack_into('<H',c,at-of,(struct.unpack_from('<H',c,at-of)[0]+v)&0xffff)
+        new.append((at,sg))
+    lo,hi=lin,lin+len(c)
+    drop=[x for x in rels if lo<=x[1]*16+x[0]<hi]
+    rels=[x for x in rels if not lo<=x[1]*16+x[0]<hi]+new
+    d[hdr+lin:hdr+lin+len(c)]=c
+    done.append((name,len(c),ext,len(drop),len(new)))
+if relo+4*len(rels)>hdr: raise SystemExit('relocation table does not fit in the header')
+for i,(o,s) in enumerate(rels): struct.pack_into('<HH',d,relo+4*i,o,s)
+struct.pack_into('<H',d,6,len(rels))
+open(outp,'wb').write(d)
+print('patched',done,'relocs',crlc,'->',len(rels))

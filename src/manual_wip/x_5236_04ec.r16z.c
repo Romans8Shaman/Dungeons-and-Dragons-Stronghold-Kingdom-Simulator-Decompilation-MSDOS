@@ -1,4 +1,4 @@
-/* sks: ret=ax near=0 args= */
+/* sks: ret=dxax near=0 args=--plant d9264=8000,d9262=80f0,a80000=10,a80002=0-1,a80100=20,a80102=0-1,a80300=40,a80302=0-1,a80700=80,a80702=0-1,r0=1-7f0,r1=0 */
 /* r16z: far-heap allocate n bytes (paragraph blocks). need = (n + 0x13) >> 4 paragraphs
    (long shift through the runtime helper 0000:0a93). Walk the blocks (f_5236_0121(prev) -> next
    segment, 0 at the end) and take the LAST free one (owner word +2 == 0) whose size (+0) >= need.
