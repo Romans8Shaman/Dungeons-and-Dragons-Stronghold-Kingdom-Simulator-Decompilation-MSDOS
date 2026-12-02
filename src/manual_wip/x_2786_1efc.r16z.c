@@ -1,4 +1,4 @@
-/* sks: ret=dxax near=0 */
+/* sks: ret=dxax near=0 args=--budget 2000000 */
 /* r16z: redraw through an off-screen buffer: allocate 0xfa0f bytes (f_1337_0043), take its
    normalised segment (f_12cb_0025, DX) as the drawing segment of both screen descriptors (DGROUP
    0x448 and 0x466, the original keeps it in SI), draw with mode 0x898e = 0x22 (f_2786_0995) then

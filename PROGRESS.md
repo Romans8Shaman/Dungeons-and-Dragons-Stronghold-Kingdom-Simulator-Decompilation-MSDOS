@@ -651,3 +651,28 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - **official 317 = careful 317 of 771.**
 - Next: deep run of x_354f_1175 (--budget 2000000 both sides); the 2 deep DIFFs of the new 17c7
   (DI/BP differ after a callee: frame/register leak); x_2786_1efc; x_5176_029f Esc path.
+
+### r16z part 7, 10:02-10:30 ET
+
+- +4 functions (default + deep clean, fixcheck r16zX; game test r16zX 160 s: BOOTS-DEMO, demo_cmp
+  16/16): x_3aff_0eda (node allocator, RTL register-call pragmas), x_59bd_0807 (splash damage),
+  x_375a_1196 (free memory; header --plant points the node list at DGROUP 0 so the walk is covered:
+  default 333 OK / 0 DIFF, deep 367 / 0, cov 94%; SI saved below the 4-byte local and DX:AX/AH left
+  as the original leaves them; the 0x2a4e test is DS-relative so AH is kept), x_2f6d_26bd (record
+  loop; header --plant d9097=30 keeps the record count small so both sides finish: default 381 / 0,
+  deep 371 / 0, cov 95%. At the default count, --budget 2000000 on both sides still left 11 trials
+  where only the original ran out, so the plant was used instead; no bar lowered).
+- x_354f_1175 deep (--budget 2000000 both sides): 313 OK / 50 DIFF. Cause: f_0000_2225 (close)
+  sees AL left by the last read/free; the C clobbered AX in the loop test. Fixed (AX kept around the
+  test, push di / zero si by hand) -> deep 2M re-run in the background
+  (analysis/runs/m_r16z_354f_1175_deep2M_v2.txt); parked until it passes default + deep.
+- x_3ce8_17c7 (new C) filter re-run at --budget 2000000 deep: 213 OK / 0 DIFF / 184 budget / 3
+  stack-alias exclusions -> 53% OK, fails the 90% guard -> stays parked (the 2 deep DIFFs are gone).
+- x_2786_1efc at --budget 2000000: 230 OK / 1 DIFF (the C side runs into a CPU fault after
+  f_2786_0995: SI/DI differ) -> parked. x_5176_029f: the Esc path calls the RTL exit, which runs the
+  atexit table (DGROUP 0x8516 / 0x9418) and far vectors 0x861a/0x861e/0x8622 from random memory, so
+  it executes garbage code that reads the stack -> stays demoted; fix needs planting those vectors.
+- **official 321 = careful 321 of 771.** STRONG.EXE hash OK.
+- Next: x_354f_1175 v2 result -> fixcheck; plant the exit vectors for x_5176_029f; x_2786_1efc
+  SI/DI after f_2786_0995; 17c7 more coverage (plant to cut budget trials); next small functions
+  (x_20bf_0634 analysed: AX/DX/AH leaks into the draw callee need helpers).

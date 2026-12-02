@@ -94,3 +94,11 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
 - emu.py fix (r16z): unicorn reports a bogus instruction size for undecodable bytes; the alias hook
   read that many bytes (GBs, OOM) and perturbed the run. Clamped to 15 bytes. Exclusion decisions
   are made only from decoded instructions, as before.
+
+### r16z part 7 budget/plant log
+- x_2f6d_26bd: --budget 2000000 (both sides) tried deep: 309 OK / 11 DIFF (only the original ran
+  out) -> not used; the header now plants d9097=30 (record count) instead, both default budgets.
+- x_2786_1efc: --budget 2000000 (both sides) default: 230 OK / 1 DIFF -> parked, not counted.
+- x_354f_1175: deep --budget 2000000 (both sides): 313 OK / 50 DIFF (real AL leak, fixed, re-run).
+- x_3ce8_17c7: deep --budget 2000000 with the callee filter: 213 OK / 0 DIFF / 3 excl / 400 -> fails
+  the 90% guard; not counted.

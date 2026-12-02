@@ -271,7 +271,7 @@ x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
 x_2f6d_23ab	PASS	ok=400 diff=0 budget=0 cov=95.2
 x_2f6d_2430	DIFF	ok=5 diff=383 budget=12 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
-x_2f6d_26bd	compile	src/auto/x_2f6d_26bd.c(26): Warning! W131: No prototype found for function 'func_0x0004ff64' | 
+x_2f6d_26bd	PASS	ok=381 diff=0 budget=19 cov=81.5
 x_2f6d_277b	DEMOTED	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
@@ -350,7 +350,7 @@ x_375a_0cf8	skip:artifact:in_DX
 x_375a_0e9b	skip:artifact:in_DX	
 x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
 x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
-x_375a_1196	DIFF	ok=141 diff=59 budget=200 cov=52.1
+x_375a_1196	PASS	ok=333 diff=0 budget=67 cov=78.9
 x_375a_1254	DEMOTED	ok=400 diff=0 budget=0 cov=39.2
 x_375a_12dc	compile	src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared | src/auto/x_375a
 x_38b6_0000	PASS	ok=310 diff=0 budget=90 cov=76.5
@@ -386,7 +386,7 @@ x_3aff_09ce	skip:artifact:in_DX
 x_3aff_0ad6	skip:artifact:in_AX	
 x_3aff_0b75	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_3aff_0b9c	skip:artifact:extraout_AH	
-x_3aff_0eda	compile	src/auto/x_3aff_0eda.c(29): Warning! W102: Type mismatch (warning) | src/auto/x_3aff_0eda.c(29): Not
+x_3aff_0eda	PASS	ok=375 diff=0 budget=25 cov=95.0
 x_3aff_0f95	PASS	ok=317 diff=0 budget=83 cov=82.1
 x_3aff_0fd0	skip:artifact:in_DX	
 x_3aff_10ea	PASS	ok=400 diff=0 budget=0 cov=87.5
@@ -666,7 +666,7 @@ x_59bd_04c0	skip:multi-farseg
 x_59bd_05ad	PASS	ok=400 diff=0 budget=0 cov=95.8
 x_59bd_063f	skip:artifact:in_AX	
 x_59bd_076f	PASS	ok=400 diff=0 budget=0 cov=31.8
-x_59bd_0807	compile	src/auto/x_59bd_0807.c(21): Warning! W102: Type mismatch (warning) | src/auto/x_59bd_0807.c(21): Not
+x_59bd_0807	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_59bd_08c2	skip:artifact:unaff_SS	
 x_59bd_0a45	PASS	ok=400 diff=0 budget=0 cov=93.5
 x_59bd_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.0
