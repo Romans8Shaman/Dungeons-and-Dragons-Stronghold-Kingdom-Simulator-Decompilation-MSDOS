@@ -14,7 +14,7 @@ DIFF=0 with at least one OK trial over 400 trials.
 | r10 | f1a180b | 275 |
 | r11 | c33edc4 | 275 (x_5236_01ed hand-fixed) |
 | r12 | ccdfb58 | 275 (x_3ce8_023a hand-fixed) |
-| r13 | (see git log) | 275 (x_2d89_06a2 hand-fixed) |
+| r13 | c86d82c | 275 (x_2d89_06a2 hand-fixed) |
 
 ## Installed (box)
 - apt: nasm, dosbox 0.74-3, imagemagick, openjdk-25-jdk-headless, python3-pip, python3-numpy
@@ -70,6 +70,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   bisect the 8 groups once more.
 - Lesson: low-coverage PASSes are where the wrong functions are. All 4 wrong functions found so far
   were r7 g2c output with coverage of 16 to 42%, or a return width that was too narrow.
+
+## r14 (in progress)
+- Mid-demo mismatch: NOT noise. A second original-EXE run (runs/ctl2.seq) matches the reference
+  exactly through the middle screens. The hybrid shows "ARMOR CLASS 8" where the original shows
+  "ARMOR CLASS 5" on a unit card, and demo sprites are placed differently. At least one more verified
+  function is wrong. Bisect pending (8 groups, then singles; a group is good if its run contains
+  the original's mid hashes f03194d6dd 426d22e79f 23acfb4997 7b5be93ee7 f2df3fb2d8).
+- New audit mode: `difftest.py --deep` (also DIFFTEST_EXTRA=--deep for reverify.sh/manual_one.sh)
+  randomizes every far data segment and DGROUP so table walks and far-pointer chases reach real
+  data. It is stricter than the default, used only for auditing, and never for counting.
+- Low-coverage list (cov < 50%): 34 functions, 29 of them from r7. See the list made from verified.tsv.
 
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.

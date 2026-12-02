@@ -71,11 +71,19 @@ def rarg(rng):
     if c<0.8: return rng.randrange(0,64)
     return rng.randrange(0,0x10000)
 
+DEEP=None
 def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False):
     mem=bytearray(img)
     # random data region for pointer args
     rnd=bytes(rng.getrandbits(8) for _ in range(0x1000))
     for k in range(16): mem[0x80000+k*0x1000:0x81000+k*0x1000]=rnd
+    if DEEP and randglob:
+        # audit mode (r14): randomize whole data segments so far-pointer chases and
+        # table walks reach non-zero data. Stricter than the default; not used for counting.
+        for lo,hi in DEEP:
+            r=rng.randbytes(hi-lo)
+            if rng.random()<0.5: r=bytes(x&3 for x in r)
+            mem[lo:hi]=r
     if randglob:
         for a in randglob:
             if rng.random()<0.5: mem[a]=rng.getrandbits(8) if rng.random()<0.5 else rng.choice((0,1,2,0xff))
@@ -230,7 +238,18 @@ def main():
     ap.add_argument('--ret',default='ax'); ap.add_argument('--nargs',type=int)
     ap.add_argument('--budget',type=int,default=150000); ap.add_argument('--seed',type=int,default=1234)
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
+    ap.add_argument('--deep',action='store_true')
     a=ap.parse_args()
+    global DEEP
+    if a.deep:
+        import struct as _s
+        d=open('/workspace/stronghold_ks/original/STRONG/STRONG.EXE','rb').read()
+        cblp,cp=_s.unpack_from('<2H',d,2); size=(cp-1)*512+cblp
+        _,_,segtab,nseg=_s.unpack_from('<4sIII',d,size)
+        DEEP=[]
+        for i in range(nseg):
+            sg,mx,fl,mn=_s.unpack_from('<HHHH',d,segtab+8*i)
+            if fl==0 and sg!=0x1d5a: lo=(emu.LB+sg)*16; DEEP.append((lo,lo+max(mx,16)))
     oseg,ooff=[int(x,16) for x in a.orig.split(':')]
     # r9: the callee scan uses the Ghidra body only. func_size() adds 8 bytes of slack,
     # which could pick up the NEXT function's first call (often a call back to this function),

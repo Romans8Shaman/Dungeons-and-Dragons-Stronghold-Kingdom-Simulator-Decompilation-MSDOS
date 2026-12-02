@@ -13,7 +13,7 @@ one() {
   mkdir -p build/reverify
   tools/cc.sh $c build/reverify/$n.obj >/dev/null 2>&1 || { echo "{\"name\":\"$n\",\"stage\":\"compile\"}"; return; }
   NEAR=""; [ "$near" = "True" ] && NEAR="--near"
-  r=$(timeout 900 python3 tools/difftest.py ${n:2:4}:${n:7:4} build/reverify/$n.obj --ret $ret $NEAR --trials $T 2>&1 | tail -1)
+  r=$(timeout 900 python3 tools/difftest.py ${n:2:4}:${n:7:4} build/reverify/$n.obj --ret $ret $NEAR --trials $T $DIFFTEST_EXTRA 2>&1 | tail -1)
   echo "{\"name\":\"$n\",\"stage\":\"test\",\"r\":$(echo "$r" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))')}"
 }
 export -f one

@@ -15,5 +15,5 @@ if ! err=$(tools/cc.sh $src build/manual/$name.obj 2>&1); then
   echo "{\"name\":\"$name\",\"stage\":\"compile\",\"source\":\"manual\",\"err\":$(echo "$err" | head -6 | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()[:1000]))')}"; exit 1; fi
 NEAR=""; [ "$near" = "1" ] && NEAR="--near"
 seg=${name:2:4}; off=${name:7:4}
-r=$(timeout 900 python3 tools/difftest.py $seg:$off build/manual/$name.obj --ret $ret $NEAR --trials ${2:-${TRIALS:-400}} $extra 2>&1 | tail -1)
+r=$(timeout 900 python3 tools/difftest.py $seg:$off build/manual/$name.obj --ret $ret $NEAR --trials ${2:-${TRIALS:-400}} $extra $DIFFTEST_EXTRA 2>&1 | tail -1)
 echo "{\"name\":\"$name\",\"stage\":\"test\",\"source\":\"manual\",\"r\":$(echo "$r" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()))')}"
