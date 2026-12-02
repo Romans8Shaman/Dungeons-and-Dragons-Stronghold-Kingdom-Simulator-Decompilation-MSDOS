@@ -22,7 +22,7 @@ for n in sys.argv[1:]:
         r=' R' if any(s*16+ins.address+k in rel for k in range(ins.size)) else ''
         print('  %04x  %-14s %s %s%s'%(ins.address,ins.bytes.hex(),ins.mnemonic,ins.op_str,r))
     p=ROOT+'/src/auto/%s.c'%n
-    if os.path.exists(p): print(open(p).read())
+    if os.path.exists(p): print(''.join(open(p).readlines()[:int(os.environ.get('CLINES','50'))]))
     else:
         p=ROOT+'/ghidra_out/code_v3/%08x.c'%lin
-        if os.path.exists(p): print(open(p).read())
+        if os.path.exists(p): print(''.join(open(p).readlines()[:int(os.environ.get('CLINES','50'))]))

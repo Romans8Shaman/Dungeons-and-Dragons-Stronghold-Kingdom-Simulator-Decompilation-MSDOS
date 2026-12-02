@@ -7,16 +7,18 @@ ver={}
 for l in open('/workspace/stronghold_ks/analysis/verified.tsv'):
     if l.startswith('#'): continue
     p=l.rstrip('\n').split('\t'); ver[p[0]]=p[5] if len(p)>5 else 'r7'
-def nm_of_file(f):
-    lin=int(f[:-2],16); s=lin//16-0x1000
-    # ghidra file names are linear addresses; recover seg from data table is ambiguous -> keep file
-    return f
+F2N={}
+for l in open('/workspace/stronghold_ks/ghidra_out/data_v3.tsv'):
+    p=l.rstrip('\n').split('\t')
+    if p[0]=='F':
+        sg,of=p[1].split(':'); F2N['%08x.c'%int(p[2],16)]='x_%04x_%s'%(int(sg,16)-0x1000,of)
+def nm_of_file(f): return F2N.get(f,f)
 st={}
 for f in sys.argv[2:]:
     for l in open(f):
         try: j=json.loads(l)
         except Exception: continue
-        if 'skip' in j: st.setdefault(j['file'],('skip:'+j['skip'],'')); continue
+        if 'skip' in j: st.setdefault(nm_of_file(j['file']),('skip:'+j['skip'],'')); continue
         n=j['name']
         if j['stage']=='compile': st[n]=('compile',j.get('err','').replace('\n',' | ')[:100]); continue
         try: r=json.loads(j['r'])

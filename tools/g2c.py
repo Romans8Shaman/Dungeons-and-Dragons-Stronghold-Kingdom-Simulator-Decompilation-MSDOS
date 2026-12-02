@@ -31,7 +31,7 @@ for l in open(sorted(__import__('glob').glob(ROOT+'/ghidra_out/funcs_v*.tsv'))[-
 
 # r8: undefined1 globals are zero-extended by the Borland code (mov al,[g]; mov ah,0),
 # so map them to u8 (was s8). Signed uses carry an explicit (char) cast from Ghidra.
-TYPEMAP={'undefined1':'u8','undefined2':'u16','undefined4':'u32','uint':'u16','int':'s16','char':'char','byte':'u8',
+TYPEMAP={'undefined1':('s8' if os.environ.get('G2C_S8') else 'u8'),'undefined2':'u16','undefined4':'u32','uint':'u16','int':'s16','char':'char','byte':'u8',
          'ushort':'u16','short':'s16','long':'s32','ulong':'u32','word':'u16','dword':'u32','bool':'u8','uchar':'u8'}
 def gtype(lin):
     d=DATA.get(lin)

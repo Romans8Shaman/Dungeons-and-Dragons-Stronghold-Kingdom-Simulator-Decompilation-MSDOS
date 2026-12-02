@@ -232,7 +232,12 @@ def main():
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     a=ap.parse_args()
     oseg,ooff=[int(x,16) for x in a.orig.split(':')]
+    # r9: the callee scan uses the Ghidra body only. func_size() adds 8 bytes of slack,
+    # which could pick up the NEXT function's first call (often a call back to this function),
+    # putting this function's own entry on the watch list (false trace DIFFs, never false PASS).
+    auto_size=a.size is None
     if a.size is None: a.size=func_size(oseg,ooff)
+    scan_size=a.size-8 if auto_size else a.size
     name=a.name or 'x_%04x_%04x'%(oseg,ooff)
     img=emu.image()
     code,coff=place(a.objs,name,oseg)
@@ -254,7 +259,7 @@ def main():
     global COVR
     lin=(emu.LB+oseg)*16+ooff; COVR=(lin,lin+a.size); cov=set()
     for t in range(a.trials):
-        st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,a.size),mock=(t%4>=2),cov=cov,near=a.near)
+        st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near)
         res[st]+=1
         if st=='DIFF' and first is None: first=(args,d)
     import capstone
