@@ -749,3 +749,22 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   walking-unit area of the village screen (bbox x 170-221, y 126-151; 408 pixels), the same in
   both runs; all later screens match. Still demoted until a timing check settles it.
 - **official 330 = careful 330 of 771.** STRONG.EXE hash OK.
+
+### r16z part 12, 11:36-11:48 ET
+
+- x_2786_0345 timing check: a third run with it, under CPU load (2 busy loops plus difftest jobs;
+  r16zD), shifted earlier frames (frame 119 now matched the runs without it) but frame 130 was
+  again the variant village screen f2f583afd3 instead of reference f03194d6dd (15/16). So 3/3 runs
+  with it vs 2/2 without it differ there, only in the walking-unit area (unit positions; a third
+  soldier visible). Likely the emulated instruction count of the blit shifting the scripted
+  animation phase, but not proven -> stays demoted.
+- x_2f6d_26bd: the one real DIFF left after the filter (chunk seed 1235) is a different record
+  pointer passed to f_136f_0034 at event 127; no register or frame difference found -> demoted.
+- x_6c74_0000: not retried (no deep trial finishes even at 2M).
+- New, parked (src/manual_wip/*.r16z.c): x_354f_1288 (free a pointer array: at 2M both sides
+  368 / 6 DIFF, deep 312 / 2; the frees of random pointers corrupt the original's code, invalid
+  instruction), x_223c_0239 (sprite rows: 2M default 348 / 0, deep 349 / 1 - the first row
+  copy writes into the stack (later call arguments become frame values): stack-alias class, and
+  87% OK would fail the filter guard anyway).
+- **official 330 = careful 330 of 771.** No new function counted after part 11 (game test r16zC
+  16/16 is the current state).
