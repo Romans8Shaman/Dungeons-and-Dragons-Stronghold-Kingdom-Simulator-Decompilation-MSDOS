@@ -695,7 +695,7 @@ x_5c75_0190	DIFF	ok=28 diff=172 budget=200 cov=90.3
 x_5c75_02ab	PASS	ok=343 diff=0 budget=57 cov=67.2
 x_5c75_033e	skip:nodef	
 x_5c75_04f2	skip:artifact:unaff_SS	
-x_5c75_0643	PASS	ok=400 diff=0 budget=0 cov=68.0 DEEP-SUSPECT
+x_5c75_0643	PASS	ok=400 diff=0 budget=0 cov=68.0
 x_5c75_0736	noOK	ok=0 diff=0 budget=400 cov=66.7
 x_5c75_078f	skip:artifact:unaff_SS	
 x_5c75_0850	compile	src/auto/x_5c75_0850.c(22): Warning! W102: Type mismatch (warning) | src/auto/x_5c75_0850.c(22): Not
@@ -726,7 +726,7 @@ x_663c_0742	PASS	ok=400 diff=0 budget=0 cov=80.8
 x_663c_0778	PASS	ok=400 diff=0 budget=0 cov=29.2
 x_663c_0904	PASS	ok=400 diff=0 budget=0 cov=87.0
 x_663c_0976	PASS	ok=400 diff=0 budget=0 cov=84.8
-x_663c_09c1	PASS	verified r7 DEEP-SUSPECT
+x_663c_09c1	PASS	ok=400 diff=0 budget=0 cov=89.3
 x_663c_0a02	compile	src/auto/x_663c_0a02.c(30): Warning! W200: 'uVar5' has been referenced but never assigned a value | 
 x_663c_0aea	PASS	ok=400 diff=0 budget=0 cov=90.8
 x_663c_0bc1	PASS	ok=400 diff=0 budget=0 cov=46.8

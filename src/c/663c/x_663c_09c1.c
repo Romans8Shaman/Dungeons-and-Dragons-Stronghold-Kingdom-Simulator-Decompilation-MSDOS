@@ -1,21 +1,13 @@
+/* sks: ret=dxax near=0 */
+/* r15: hand-fixed (deep-suspect): 32-bit value at +0x56 of unit n (far pointer table s_117a)
+   plus f_663c_0904(n). The original pushes n with AH = high byte of the word at +0x58. */
 #include "ghidra.h"
 extern char FAR s_117a[];
-#define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
-extern int FN f_663c_0904();
+extern s32 FN f_663c_0904();
 
-
-int FN x_663c_09c1(byte param_1)
+s32 FN x_663c_09c1(u8 n)
 {
-  undefined2 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined2 uVar4;
-  
-  uVar4 = (undefined2)((ulong)*(undefined4 FAR*)((uint)param_1 << 2) >> 0x10);
-  iVar3 = (int)*(undefined4 FAR*)((uint)param_1 << 2);
-  uVar1 = *((undefined2 FAR*)MK_S117a(iVar3 + 0x58));
-  iVar3 = *((int FAR*)MK_S117a(iVar3 + 0x56));
-  iVar2 = f_663c_0904(CONCAT11((char)((uint)uVar1 >> 8),param_1),iVar3,uVar1);
-  return iVar3 + iVar2;
+  u8 FAR *u = ((u8 FAR* FAR*)s_117a)[n];
+  s32 v = *(s32 FAR*)(u + 0x56);
+  return v + f_663c_0904((u16)(u[0x59] << 8) | n);
 }
-

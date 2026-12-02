@@ -1,37 +1,28 @@
+/* sks: ret=void near=0 */
+/* r15: hand-fixed (deep-suspect). Around the view origin (g_899f,g_899d), every map cell that
+   passes f_12ef_002a and whose terrain record (s_095d, +0x12c) has a non-zero step gets the cell value
+   t + step, where t is the cell's terrain byte from g_8995. */
 #include "ghidra.h"
-extern u32 FAR g_8995;
+extern u8 FAR * FAR g_8995;
+extern u8 FAR * FAR g_8a0d;
 extern u16 FAR g_899d;
 extern u16 FAR g_899f;
-extern u32 FAR g_8a0d;
+extern char FAR s_095d[];
 extern int FN f_12ef_002a();
-
 
 void FN x_5c75_0643(void)
 {
-  byte bVar1;
-  char cVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  undefined2 uVar6;
-  int local_a;
-  
-  for (local_a = -10; local_a < 0xb; local_a = local_a + 1) {
-    for (iVar5 = -0x14; iVar5 < 3; iVar5 = iVar5 + 1) {
-      iVar3 = g_899f + local_a;
-      iVar4 = g_899d + iVar5;
-      cVar2 = f_12ef_002a(iVar3,iVar4);
-      if (cVar2 != '\0') {
-        uVar6 = (undefined2)((ulong)g_8a0d >> 0x10);
-        bVar1 = *(byte FAR*)((int)g_8995 +
-                         *((int FAR*)MK_FP((u16)((u32)(g_8a0d)>>16),(u16)((int)g_8a0d + iVar3 * 0x78 + iVar4 * 2))) * 9);
-        if (*(char FAR*)((uint)bVar1 * 0x27 + 300) != '\0') {
-          *((int FAR*)MK_FP((u16)((u32)(g_8a0d)>>16),(u16)((int)g_8a0d + iVar3 * 0x78 + iVar4 * 2))) =
-               (uint)bVar1 + (uint)*(byte FAR*)((uint)bVar1 * 0x27 + 300);
-        }
-      }
+  int dy, dx, x, y;
+  u8 t, st;
+  for (dy = -10; dy <= 10; dy++) {
+    for (dx = -0x14; dx <= 2; dx++) {
+      x = g_899f + dy;
+      y = g_899d + dx;
+      if ((u8)f_12ef_002a(x, y) == 0) continue;
+      t = g_8995[*(int FAR*)(g_8a0d + x * 0x78 + y * 2) * 9];
+      st = ((u8 FAR*)s_095d)[t * 0x27 + 0x12c];
+      if (st == 0) continue;
+      *(u16 FAR*)(g_8a0d + x * 0x78 + y * 2) = t + st;
     }
   }
-  return;
 }
-

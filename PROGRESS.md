@@ -125,6 +125,8 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   caller's SI). x_2ad5_0648 is **demoted** (analysis/demoted.tsv, C kept in src/demoted and src/manual_wip).
   **Official 274, careful 261.**
 
+- r15h: x_5c75_0643 and x_663c_09c1 hand-fixed. **Official 274, careful 263.**
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.
