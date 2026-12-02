@@ -725,3 +725,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_3ce8_17c7: not changed (its budget trials come from the whole-screen callees).
 - Game test r16zA 160 s: BOOTS-DEMO, demo_cmp 16/16. STRONG.EXE hash OK.
 - **official 329 = careful 329 of 771.**
+
+### r16z part 10, 11:15-11:28 ET
+
+- x_2786_0345 (VGA rectangle copy): default 342 / 0, deep 340 / 0, fixcheck r16zB passed - but
+  the game test then missed reference screen f03194d6dd in two runs (r16zB, r16zB2: 15/16); the
+  same manifest without it gives 16/16 (r16zB3). Not game-clean -> **demoted** (suspect).
+- x_2f6d_26bd callee-filter run (2M both sides, random count plant): 381 OK / 1 DIFF / 3 excl ->
+  still 1 real DIFF; stays demoted.
+- x_6c74_0000: deep at 2M with the count planted 1..8: 0 OK / 400 budget -> parked (needs a
+  cheaper f_1363_0039 path or a larger budget for both sides).
+- x_2ad5_0761 (paragraph-align a buffer): default 396 / 2 DIFF, deep 390 / 1: the random
+  pointer's memmove (up to 32 KB) overwrites overlay code / the stack -> parked.
+- **official 329 = careful 329 of 771.** STRONG.EXE hash OK. Game test for this state: r16zB3
+  manifest (= current manifest_pass) 16/16.

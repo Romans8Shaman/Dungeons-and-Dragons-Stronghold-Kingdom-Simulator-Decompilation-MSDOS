@@ -160,7 +160,7 @@ x_2786_0159	compile	src/auto/x_2786_0159.c(18): Warning! W124: Comparison result
 x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
-x_2786_0345	DIFF	ok=202 diff=140 budget=58 cov=88.9
+x_2786_0345	PASS	ok=342 diff=0 budget=58 cov=88.9
 x_2786_03a6	skip:artifact:in_DX	
 x_2786_049f	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2786_04c4	PASS	ok=400 diff=0 budget=0 cov=77.3
@@ -532,7 +532,7 @@ x_4d16_0960	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_4d16_0a05	skip:artifact:extraout_AH	
 x_4d16_0cc2	skip:artifact:extraout_AH	
 x_4d16_0fd2	PASS	verified r16zA-manual
-x_4d16_105e	PASS	ok=394 diff=0 budget=6 cov=85.5
+x_4d16_105e	PASS	verified r16zB-manual
 x_4d16_10ea	skip:artifact:extraout_AH	
 x_4d16_1beb	DIFF	ok=326 diff=51 budget=23 cov=95.5
 x_4d16_1c94	compile	src/auto/x_4d16_1c94.c(30): Warning! W102: Type mismatch (warning) | src/auto/x_4d16_1c94.c(30): Not
