@@ -348,7 +348,7 @@ x_375a_0b70	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_375a_0ba8	skip:artifact:in_DX	
 x_375a_0cf8	skip:artifact:in_DX	
 x_375a_0e9b	skip:artifact:in_DX	
-x_375a_10ac	DEMOTED	ok=213 diff=0 budget=187 cov=93.0
+x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
 x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_375a_1196	PASS	ok=333 diff=0 budget=67 cov=78.9
 x_375a_1254	DEMOTED	ok=400 diff=0 budget=0 cov=39.2
@@ -595,7 +595,7 @@ x_52b3_0411	skip:artifact:extraout_AH
 x_52b3_05d3	PASS	ok=400 diff=0 budget=0 cov=92.7
 x_52b3_065c	crash	
 x_52b3_06cd	skip:artifact:extraout_AH	
-x_52b3_12b7	DEMOTED	ok=200 diff=0 budget=200 cov=93.4
+x_52b3_12b7	PASS	ok=200 diff=0 budget=200 cov=93.4
 x_52b3_1353	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_52b3_13a1	DIFF	ok=0 diff=200 budget=200 cov=78.1
 x_52b3_1572	PASS	ok=400 diff=0 budget=0 cov=47.0

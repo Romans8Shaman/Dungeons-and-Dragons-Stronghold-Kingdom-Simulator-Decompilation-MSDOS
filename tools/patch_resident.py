@@ -18,6 +18,26 @@ rels=[struct.unpack_from('<HH',d,relo+4*i) for i in range(crlc)]
 starts=sorted({(int(p[1].split(':')[0],16)-0x1000)*16+int(p[1].split(':')[1],16)
                for p in (l.rstrip('\n').split('\t') for l in open(ROOT+'/ghidra_out/data_v3.tsv')) if p[0]=='F'})
 DG=0x1410
+sys.path.insert(0,ROOT+'/tools'); import retuse
+CALLT=set(retuse.all_calls())
+from capstone import x86_const as X86C
+def body_end(lin):
+    # end of the original function's code reached from its entry: follow jumps, stop at returns
+    seen=set(); todo=[lin]; hi=lin
+    while todo:
+        k=todo.pop()
+        while k not in seen and k-lin<0x2000:
+            seen.add(k)
+            ins=next(retuse.MD.disasm(retuse.IMG[k:k+16],k),None)
+            if ins is None: break
+            hi=max(hi,k+ins.size); m=ins.mnemonic
+            if m in ('ret','retf','iret','ljmp'): break
+            if (m.startswith('j') or m.startswith('loop')) and ins.operands and ins.operands[0].type==X86C.X86_OP_IMM:
+                todo.append(ins.operands[0].imm)
+                if m=='jmp': break
+            elif m=='jmp': break   # indirect jump: stop (conservative)
+            k+=ins.size
+    return hi
 DTO={l.split()[0] for l in open(ROOT+'/analysis/difftest_only.txt') if l.strip() and not l.startswith('#')}
 done=[]
 for l in open(lst):
@@ -25,6 +45,11 @@ for l in open(lst):
     name,obj=l.split()
     sg,of=int(name[2:6],16),int(name[7:11],16); lin=sg*16+of
     ext=starts[bisect.bisect_right(starts,lin)]-lin
+    # r16z: a Ghidra function start is not the only entry: e.g. 0403:07c2 (a far routine right
+    # after x_0403_07aa) has no Ghidra function. Any call target inside also ends the extent.
+    inside=[t for t in CALLT if lin<t<lin+ext]
+    if inside: ext=min(inside)-lin
+    ext=min(ext,body_end(lin)-lin)   # and never past the original's own code (recursive descent)
     omf.SAME_SEG=sg
     try: r=omf.link([obj],base_off=of)          # Watcom helpers only when the C needs them
     except omf.LinkError: r=omf.link([obj,ROOT+'/build/wchelp.obj'],base_off=of)

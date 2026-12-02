@@ -908,3 +908,25 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   fixcheck r16zAA default 200/0/200, deep 265/0/135, game test r16zAB 16/16 -> **re-counted**. x_375a_10ac (SI at the int)
   and x_52b3_12b7 (BX/CX/DX/SI) not reached.
 - **official 355 = careful 355 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 18 (the export, 14:19-14:55 ET)
+- Step 1, x_0403_0782 into a free gap: **not feasible yet.** A near-called routine must stay in
+  CS 0403's 64K window above 0403:0000. Within it there is no free room: the segment ends
+  11 bytes before the next one, and the only patched neighbour (x_0403_07aa) fills its original
+  exactly. Finding that also showed the 78-byte "extent" of 07aa was wrong: 0403:07c2 is a separate
+  far routine with no Ghidra function. tools/patch_resident.py now caps the extent at the
+  original's own code end (recursive descent from the entry, stopping at returns) and at any call
+  target. The resulting EXE is byte-identical to the r16zAB one, so nothing had been clobbered.
+  The C cannot get to <= 28 bytes: Watcom has no flag-returning value, so `sub; jae` turns into
+  `cmp; jb; sub`. Ways forward: decompile more 0403 code with smaller C, to free room for a jump
+  target, or load an extra segment.
+- Step 2, register leaks (int 66h):
+  - x_375a_10ac: p kept in its argument slot, counter in SI, null test via `mov ax,[bp+6]; or
+    ax,[bp+8]` (BX untouched) and the list step as the original's les/mov sequence (AX = segment,
+    DX = offset, no DI). fixcheck r16zAC default 213/0/187, deep 223/0/177 -> **re-counted**.
+  - x_52b3_12b7: record pointer loads as the original's (AX = k*0x34, DX = segment, ES:BX); the
+    segment is loaded by the C (`mov dx,seg s_0726`, relocated). A first try hard-coded 0x726 in
+    the helper bytes, which is wrong after load relocation (DX 0x1726 vs 0x726 in the trace, plus
+    memory diffs). fixcheck r16zAD default 200/0/200, deep 264/0/136 -> **re-counted**.
+  - Audit: none of the 257 byte helpers in counted sources contains a hard-coded segment value.
+- Game test r16zAE 16/16. **official 357 = careful 357 of 771; difftest-only 1.**

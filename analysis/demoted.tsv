@@ -43,3 +43,5 @@ x_3247_1c16	r16z deep re-test (dxcf audit): 197 OK / 68 DIFF / 135 budget; regis
 x_375a_10ac	r16z deep re-test (dxcf audit): 211 OK / 15 DIFF / 174 budget; registers at a callee int 66h differ, not stack-alias	deep-suspect, not fixed	2026-12-02
 x_52b3_12b7	r16z deep re-test (dxcf audit): 206 OK / 58 DIFF / 136 budget; registers at a callee int 66h differ, not stack-alias	deep-suspect, not fixed	2026-12-02
 x_3247_1c16	r16zAA re-counted: the int 66h ES difference came from Watcom loading ES for the FAR-declared g_1d05; declared __near (DS-relative) so ES stays as strlen leaves it, as in the original; fixcheck r16zAA default 200/0/200, deep 265/0/135	re-counted	2026-12-02
+x_375a_10ac	r16zAC re-counted: register-exact (SI counter, BX-free null test, original list-step loads); deep 223/0/177	re-counted	2026-12-02
+x_52b3_12b7	r16zAD re-counted: record pointer loads as the original (AX, DX = seg, ES:BX); deep 264/0/136	re-counted	2026-12-02
