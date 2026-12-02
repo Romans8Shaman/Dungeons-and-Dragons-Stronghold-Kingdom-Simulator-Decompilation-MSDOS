@@ -402,7 +402,14 @@ def main():
     first=None
     if a.stk_filter: res['stkalias']=0
     global COVR
-    lin=(emu.LB+oseg)*16+ooff; COVR=(lin,lin+a.size); cov=set()
+    lin=(emu.LB+oseg)*16+ooff; covsz=a.size
+    # r16z: the coverage window also reaches the function's last instruction found by
+    # recursive descent (tools/fnextent.py), in case Ghidra's body size is short; audit only
+    try:
+        import fnextent; _r=fnextent.reach(name)
+        if _r: covsz=max(covsz,_r[-1]-ooff+8)
+    except Exception: pass
+    COVR=(lin,lin+covsz); cov=set()
     for t in range(a.trials):
         st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near,stkalias=a.stk_filter)
         res[st]+=1
@@ -415,7 +422,7 @@ def main():
     import capstone
     md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
     allins=[]
-    for ins in md.disasm(bytes(img[lin:lin+a.size]),lin):
+    for ins in md.disasm(bytes(img[lin:lin+covsz]),lin):
         allins.append(ins.address)
     tot=len([x for x in allins]) or 1
     covpct=round(100*len(cov&set(allins))/tot,1)

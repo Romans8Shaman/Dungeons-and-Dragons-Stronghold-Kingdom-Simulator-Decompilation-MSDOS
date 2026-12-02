@@ -1155,3 +1155,16 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - **official 400 = careful 400 of 771; difftest-only 1 (x_0403_0782).**
 - Correction: x_20bf_028c's budget DIFFs are the C running out of budget (the DIFF tuple is
   (original, C) = (None, 'budget')), not the original; still parked.
+
+## Part 26 (r16z, 2026-12-02 17:53 ET) - coverage tool reads each function's full extent
+- Bug: covcheck took a function's code from showasm, which stopped at the first ret within 0x200
+  bytes, so code after an early ret (x_4f37_0813: listing ended a10, function ends aab) was never
+  checked. Also the COVDUMP window in difftest was the Ghidra size + 8, which could be short too.
+- Fix: new tools/fnextent.py (recursive descent from the entry, following jumps and cs: jump tables,
+  bounded by the next known function start). covcheck.sh now checks every reachable instruction;
+  difftest's COVDUMP window extends to fnextent's last instruction (callee scan unchanged);
+  showasm.py lists the full extent.
+- Re-check of all 15 counted covchecked functions against the full extent: no hidden gaps. Four had
+  a short old listing (x_03aa_0372 to 591, x_2463_2101 to 233d, x_2d89_0e03 to 1044, x_4f37_0813
+  to aab); re-run (c20) with the new tools: unreached-in-both inside own code = none for all four.
+  Of the 401 verified functions only x_403f_0411 ends at the old window edge (its final retf).

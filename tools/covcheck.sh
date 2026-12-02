@@ -13,16 +13,17 @@ for n in "$@"; do python3 - $TAG $n <<'PY'
 import sys,subprocess,re,json
 tag,n=sys.argv[1:]
 d=set(open(f'analysis/runs/cov_{tag}_{n}_def.txt').read().split()); e=set(open(f'analysis/runs/cov_{tag}_{n}_deep.txt').read().split())
-asm=subprocess.run(['python3','tools/showasm.py',n],capture_output=True,text=True).stdout
-offs=[int(m.group(1),16) for m in re.finditer(r'^([0-9a-f]+): ',asm,re.M)]
-end=max(offs) if offs else 0
+# r16z: the function's full extent by recursive descent (tools/fnextent.py); showasm
+# stopped at the first ret within 0x200 bytes and missed later code (x_4f37_0813)
+sys.path.insert(0,'tools'); import fnextent
+own=set(fnextent.reach(n)); end=max(own) if own else 0
 both=sorted((int(x,16) for x in d&e),key=int)
-inside=[x for x in both if x<=end]
+inside=[x for x in both if x in own]
 res=[]
 for k in ('def','deep'):
     t=open(f'analysis/runs/cov_{tag}_{n}_{k}_run.txt').read()
     m=re.search(r'res\\\\?": (\{[^}]*\}).*?cov\\\\?": ([0-9.]+)',t); res.append(m.group(0)[:90] if m else t[:120])
 rr=[re.search(r'"res\\\\?": (\{[^}]*\})',open(f'analysis/runs/cov_{tag}_{n}_{k}_run.txt').read().replace('\\\\','')) for k in ('def','deep')]
-print(n,'| def',rr[0] and rr[0].group(1),'deep',rr[1] and rr[1].group(1),'| unreached in both runs, inside own code (to %x):'%end,' '.join('%x'%x for x in inside) or 'none')
+print(n,'| def',rr[0] and rr[0].group(1),'deep',rr[1] and rr[1].group(1),'| unreached in both runs, inside own code (reachable, to %x):'%end,' '.join('%x'%x for x in inside) or 'none')
 PY
 done
