@@ -13,7 +13,8 @@ DIFF=0 with at least one OK trial over 400 trials.
 | tools | 887a256 | 267 (all re-verified) |
 | r10 | f1a180b | 275 |
 | r11 | c33edc4 | 275 (x_5236_01ed hand-fixed) |
-| r12 | (see git log) | 275 (x_3ce8_023a hand-fixed) |
+| r12 | ccdfb58 | 275 (x_3ce8_023a hand-fixed) |
+| r13 | (see git log) | 275 (x_2d89_06a2 hand-fixed) |
 
 ## Installed (box)
 - apt: nasm, dosbox 0.74-3, imagemagick, openjdk-25-jdk-headless, python3-pip, python3-numpy
@@ -58,6 +59,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - The hybrid no longer stalls: it runs the whole 90 s demo loop back to the title screen. The demo
   screens from #5 on still differ from the original (bisect group g2 pending).
 - Systemic risk: functions verified with ret=ax that really return DX:AX. Worth a scan.
+
+## r13
+- The demo bisect (group g2, then singles) found x_2d89_06a2 (r7, mini-map unit markers). Its C read
+  a far-pointer unit table (seg s_117a) and the far map grid g_8a09 through the wrong segments.
+  difftest coverage was 16%. Hand-fixed (DIFF=0/400).
+- Full 90 s demo vs the local original run: the first 6 stable screens match, 5 middle screens
+  differ, and the last 5 screens (through the return to the title) match again. The middle part may
+  be timing noise (two original-EXE runs also differ there) or one more culprit. Check by eye or
+  bisect the 8 groups once more.
+- Lesson: low-coverage PASSes are where the wrong functions are. All 4 wrong functions found so far
+  were r7 g2c output with coverage of 16 to 42%, or a return width that was too narrow.
 
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
