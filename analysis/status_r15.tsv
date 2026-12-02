@@ -268,7 +268,7 @@ x_2f6d_1db1	compile	src/auto/x_2f6d_1db1.c(32): Warning! W131: No prototype foun
 x_2f6d_21ef	PASS	ok=380 diff=0 budget=20 cov=90.5
 x_2f6d_2252	PASS	ok=400 diff=0 budget=0 cov=95.1
 x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
-x_2f6d_23ab	DIFF	ok=0 diff=400 budget=0 cov=95.2
+x_2f6d_23ab	PASS	ok=400 diff=0 budget=0 cov=95.2
 x_2f6d_2430	DIFF	ok=5 diff=383 budget=12 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
 x_2f6d_26bd	compile	src/auto/x_2f6d_26bd.c(26): Warning! W131: No prototype found for function 'func_0x0004ff64' | 
@@ -331,7 +331,7 @@ x_375a_0000	DIFF	ok=0 diff=400 budget=0 cov=87.9
 x_375a_004e	PASS	ok=400 diff=0 budget=0 cov=83.3
 x_375a_008f	DIFF	ok=370 diff=30 budget=0 cov=36.6
 x_375a_0470	skip:artifact:in_DX	
-x_375a_067b	DIFF	ok=3 diff=397 budget=0 cov=88.2
+x_375a_067b	PASS	ok=400 diff=0 budget=0 cov=88.2
 x_375a_06fe	PASS	ok=400 diff=0 budget=0 cov=76.9
 x_375a_0718	PASS	ok=400 diff=0 budget=0 cov=88.5
 x_375a_075a	skip:artifact:in_DX	
@@ -566,7 +566,7 @@ x_50b7_05a5	skip:artifact:extraout_AH
 x_50b7_0a5e	PASS	ok=400 diff=0 budget=0 cov=93.2
 x_5176_0000	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_5176_003b	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_5176_0077	skip:artifact:extraout_AH	
+x_5176_0077	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_5176_009f	skip:nodef	
 x_5176_01cc	DIFF	ok=0 diff=400 budget=0 cov=83.3
 x_5176_021e	PASS	ok=400 diff=0 budget=0 cov=93.2
@@ -675,7 +675,7 @@ x_59bd_0b39	skip:artifact:in_AX
 x_59bd_0fc1	DIFF	ok=382 diff=15 budget=3 cov=93.6
 x_59bd_108a	DIFF	ok=176 diff=1 budget=223 cov=35.7
 x_59bd_11d2	DEMOTED	ok=200 diff=0 budget=200 cov=64.8
-x_59bd_1520	DIFF	ok=361 diff=32 budget=7 cov=94.0
+x_59bd_1520	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_59bd_15a0	skip:nodef	
 x_59bd_1847	PASS	ok=200 diff=0 budget=200 cov=93.3
 x_59bd_18c6	compile	src/auto/x_59bd_18c6.c(39): Error! E1029: Expression must be 'pointer to ...' | 

@@ -461,3 +461,20 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Next: rerun the 6 filter jobs one at a time (each needs ~15-20 min alone); give x_3aff_0721/077a a
   faster loop or a higher deep budget; keep adding small functions (x_59bd_1520, x_375a_067b,
   x_2f6d_23ab, x_375a_0953, x_57ca_008a are next in size order); the 73f0 rewrites later.
+
+## r16x, Dec 2 2026, from 6:38 ET
+
+- Box check: no stray difftest/dosbox/python processes from this project were left (the two Xvfb
+  servers and the python helpers belong to the box itself); nothing killed.
+- New tool tools/stk_rerun.sh NAME CFILE [args]: one --deep --stk-filter-callees run of a C file,
+  meant for nohup with a log in analysis/runs (ignored by git). First run: x_6f7b_0000
+  (log analysis/runs/stk_r16x_6f7b_0000.log), started 6:38 ET.
+- Commit 1: **official 300 = careful 300** (+4): x_2f6d_23ab (step loop; the pushed byte args carry
+  the high byte of the last f_1379_0043 result), x_375a_067b (lseek wrapper; registers pinned for the
+  DOS call, address taken so DX:AX reproduced), x_5176_0077 ("file exists": open + close, AX/SI/CX/DX
+  pinned for close), x_59bd_1520 (init sequence; SI = 5 for the mouse callees).
+- Parked (src/manual_wip/*.r16x.c): x_5236_05aa (deep: 15 DIFFs, registers left by stubbed printf),
+  x_5236_0039 (memcpy chunk loop; random pointers overwrite the stack, 124 DIFFs), x_2786_1e76
+  (1 DIFF in 400: one byte just below the frame, the allocated buffer aliasing the stack).
+- Game test r16x: BOOTS-DEMO; 15 of the 16 reference screens in order (village screen missing, the
+  known timing noise). STRONG.EXE hash OK.
