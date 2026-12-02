@@ -100,6 +100,13 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   stable frames, meaning the units move differently. One wrong function remains, probably among the
   value-diff suspects. The unit cards (armor class) now match.
 
+## r15: two numbers from now on
+- Decision (Shaman, via parent): keep the --deep suspects in the official count for now, tag them, and
+  always report two numbers: **official** (passes the project rule) and **careful** (official minus
+  deep-suspects). A suspect that can't be fixed gets demoted (tools/demote.py, logged in analysis/demoted.tsv).
+- analysis/deep_suspects.txt lists the suspects. tools/status.py tags them DEEP-SUSPECT and prints both
+  numbers (runs used: analysis/status_runs.txt).
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

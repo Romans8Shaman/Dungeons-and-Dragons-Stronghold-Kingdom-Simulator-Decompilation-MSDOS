@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """status.py OUT.tsv RUN.jsonl [MANUAL.jsonl...] : per-function status table like status_r7.tsv.
 A function listed in analysis/verified.tsv is PASS (column 3 = source) even if the latest
-run of the auto pipeline did not pass it (its verified C is kept in src/c). r8."""
+run of the auto pipeline did not pass it (its verified C is kept in src/c). r8.
+analysis/deep_suspects.txt (difftest --deep value differences) tags PASS rows DEEP-SUSPECT and
+the careful count leaves them out (r15)."""
 import json,sys,collections
 ver={}
 for l in open('/workspace/stronghold_ks/analysis/verified.tsv'):
@@ -29,11 +31,15 @@ for f in sys.argv[2:]:
         else: s='DIFF'
         if n in st and st[n][0]=='PASS': continue
         st[n]=(s,d)
+SUS=set(l.split()[0] for l in open('/workspace/stronghold_ks/analysis/deep_suspects.txt') if l.strip() and not l.startswith('#'))
 for n,src in ver.items():
     if n not in st or st[n][0]!='PASS': st[n]=('PASS','verified '+src)
+    if n in SUS: st[n]=('PASS',st[n][1]+' DEEP-SUSPECT')
 c=collections.Counter(v[0] for v in st.values())
 with open(sys.argv[1],'w') as o:
     o.write('# function_or_ghidra_file\tstatus\tdetail   (latest status; PASS = in analysis/verified.tsv)\n')
     for k in sorted(st): o.write('%s\t%s\t%s\n'%(k,st[k][0],st[k][1]))
 for k,v in c.most_common(): print(v,k)
 print('total',sum(c.values()))
+ns=len([n for n in ver if n in SUS])
+print('official verified',len(ver),'| careful (minus %d deep-suspect)'%ns,len(ver)-ns)
