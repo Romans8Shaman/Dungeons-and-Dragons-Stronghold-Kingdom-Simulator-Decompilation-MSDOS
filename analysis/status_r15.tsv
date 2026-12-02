@@ -250,7 +250,7 @@ x_2f6d_0362	PASS	ok=400 diff=0 budget=0 cov=78.1
 x_2f6d_0451	PASS	ok=345 diff=0 budget=55 cov=69.7
 x_2f6d_0540	PASS	ok=374 diff=0 budget=26 cov=93.3
 x_2f6d_057a	PASS	ok=400 diff=0 budget=0 cov=41.7
-x_2f6d_0585	DIFF	ok=349 diff=1 budget=50 cov=88.9
+x_2f6d_0585	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_2f6d_05df	PASS	ok=362 diff=0 budget=38 cov=94.0
 x_2f6d_0685	compile	src/auto/x_2f6d_0685.c(47): Warning! W131: No prototype found for function 'func_0x00031481' | 
 x_2f6d_082f	PASS	ok=400 diff=0 budget=0 cov=90.9
@@ -315,7 +315,7 @@ x_354f_0664	DIFF	ok=265 diff=69 budget=66 cov=92.3
 x_354f_0706	skip:artifact:unaff_SS	
 x_354f_0c98	skip:artifact:unaff_SS	
 x_354f_10a8	skip:nodef	
-x_354f_10c5	DIFF	ok=244 diff=156 budget=0 cov=83.9
+x_354f_10c5	PASS	ok=400 diff=0 budget=0 cov=83.9
 x_354f_1104	skip:artifact:unaff_SS	
 x_354f_1175	skip:artifact:in_DX	
 x_354f_120d	skip:artifact:in_DX	
@@ -325,7 +325,7 @@ x_354f_144e	PASS	ok=312 diff=0 budget=88 cov=75.0
 x_354f_1470	PASS	ok=348 diff=0 budget=52 cov=81.5
 x_354f_14b1	skip:artifact:in_DX	
 x_354f_1ae8	skip:artifact:unaff_SS	
-x_354f_1d0f	DIFF	ok=290 diff=110 budget=0 cov=88.9
+x_354f_1d0f	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_354f_1d55	skip:artifact:unaff_SS	
 x_375a_0000	DIFF	ok=0 diff=400 budget=0 cov=87.9
 x_375a_004e	DIFF	ok=0 diff=400 budget=0 cov=83.3
@@ -349,7 +349,7 @@ x_375a_0ba8	skip:artifact:in_DX
 x_375a_0cf8	skip:artifact:in_DX	
 x_375a_0e9b	skip:artifact:in_DX	
 x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
-x_375a_1133	DIFF	ok=236 diff=164 budget=0 cov=89.7
+x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_375a_1196	DIFF	ok=141 diff=59 budget=200 cov=52.1
 x_375a_1254	PASS	ok=400 diff=0 budget=0 cov=39.2
 x_375a_12dc	compile	src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared | src/auto/x_375a
@@ -375,7 +375,7 @@ x_3aff_010c	DIFF	ok=0 diff=393 budget=7 cov=69.4
 x_3aff_01f8	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_3aff_024e	PASS	ok=400 diff=0 budget=0 cov=72.2
 x_3aff_0276	DIFF	ok=4 diff=396 budget=0 cov=93.9
-x_3aff_032c	DIFF	ok=4 diff=396 budget=0 cov=94.4
+x_3aff_032c	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_3aff_03cd	DIFF	ok=0 diff=400 budget=0 cov=95.6
 x_3aff_04a7	DIFF	ok=0 diff=400 budget=0 cov=98.0
 x_3aff_0721	skip:artifact:in_DX	
@@ -436,7 +436,7 @@ x_3ce8_2ed5	skip:artifact:in_AX
 x_3ce8_30d0	skip:artifact:in_AX	
 x_3ce8_330c	DIFF	ok=1 diff=200 budget=199 cov=69.9
 x_403f_0000	DIFF	ok=342 diff=58 budget=0 cov=96.4
-x_403f_0119	DIFF	ok=2 diff=398 budget=0 cov=76.7
+x_403f_0119	PASS	ok=400 diff=0 budget=0 cov=76.7
 x_403f_015c	PASS	ok=400 diff=0 budget=0 cov=74.1
 x_403f_018f	PASS	ok=400 diff=0 budget=0 cov=56.5
 x_403f_0234	skip:artifact:unaff_DI	
@@ -483,7 +483,7 @@ x_456d_184e	skip:artifact:extraout_AH
 x_456d_1e87	skip:nodef	
 x_456d_1ea9	skip:multi-farseg	
 x_456d_23d8	skip:multi-farseg	
-x_456d_2937	DIFF	ok=342 diff=5 budget=53 cov=90.6
+x_456d_2937	PASS	ok=347 diff=0 budget=53 cov=90.6
 x_456d_29a2	skip:multi-farseg	
 x_456d_2b82	PASS	ok=384 diff=0 budget=16 cov=77.3
 x_456d_2b9e	DIFF	ok=397 diff=3 budget=0 cov=31.2
@@ -516,7 +516,7 @@ x_4a95_12de	skip:multi-farseg
 x_4a95_173b	skip:multi-farseg	
 x_4a95_18cc	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_4a95_1929	PASS	ok=400 diff=0 budget=0 cov=23.2
-x_4a95_1b48	DIFF	ok=362 diff=38 budget=0 cov=72.9
+x_4a95_1b48	PASS	ok=400 diff=0 budget=0 cov=72.9
 x_4c64_0000	skip:artifact:unaff_SS	
 x_4c64_031f	skip:artifact:unaff_SS	
 x_4c64_0687	skip:artifact:in_AX	
@@ -584,10 +584,10 @@ x_5236_02a4	DIFF	ok=395 diff=5 budget=0 cov=48.2
 x_5236_04ec	DIFF	ok=378 diff=22 budget=0 cov=51.9
 x_5236_05aa	DIFF	ok=142 diff=258 budget=0 cov=90.2
 x_5236_0600	skip:artifact:in_DX	
-x_52b3_0000	DIFF	ok=399 diff=1 budget=0 cov=55.3
+x_52b3_0000	PASS	ok=400 diff=0 budget=0 cov=55.3
 x_52b3_0088	PASS	ok=400 diff=0 budget=0 cov=61.0
 x_52b3_00f8	PASS	ok=308 diff=0 budget=92 cov=88.5
-x_52b3_013d	DIFF	ok=399 diff=1 budget=0 cov=60.5
+x_52b3_013d	PASS	ok=400 diff=0 budget=0 cov=60.5
 x_52b3_01a4	skip:artifact:in_DX	
 x_52b3_02db	PASS	ok=392 diff=0 budget=8 cov=92.7
 x_52b3_0367	skip:nodef	

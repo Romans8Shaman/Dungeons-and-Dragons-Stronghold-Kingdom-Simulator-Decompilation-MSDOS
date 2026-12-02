@@ -189,6 +189,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   Parked: x_4f37_0aac, x_375a_0a10 (rare diffs where callees unwind the stack).
   **Official 277, careful 277.** Game test unchanged.
 
+- r16h/i: **New functions (10):** x_354f_10c5 (write a line to a file; SI pinned for the DOS call),
+  x_375a_1133, x_52b3_013d, x_52b3_0000 (unit rank), x_403f_0119 (side name, far pointer return),
+  x_354f_1d0f (number from digits), x_2f6d_0585 (record lookup, far pointer; --budget 2000000),
+  x_456d_2937, x_3aff_032c, x_4a95_1b48. All pass default + deep.
+  Parked: x_663c_215a (deep test cannot run it: every trial hits the budget), x_73f0_1711 (original
+  fails in the harness), x_2b98_0079, x_20bf_0000, x_5236_0000, x_038e_01a6 (register leaks or
+  random pointers hitting the stack/code).
+  Tip: functions with no RTL/DOS calls (no `lcall 0,`) convert far more easily.
+  **Official 287, careful 287.** Game test: boots, all comparable demo screens match (the village screen
+  matched this run too).
+
 ## Next steps
 1. Keep adding hand-written C in short verified batches (candidates: DIFF/compile rows of
    analysis/status_r15.tsv, smallest first; parked attempts in src/manual_wip).
