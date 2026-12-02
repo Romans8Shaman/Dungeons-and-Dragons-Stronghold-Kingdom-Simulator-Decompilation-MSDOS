@@ -71,6 +71,15 @@ def rarg(rng):
     if c<0.8: return rng.randrange(0,64)
     return rng.randrange(0,0x10000)
 
+def ptrbase(oseg):
+    # r16s: see run_trial
+    if oseg is None: return 0x8000
+    import json
+    for o in json.load(open(os.path.join(emu.ROOT,'analysis/overlays.json')))['overlays']:
+        if o['flatseg']==oseg:
+            lo=(emu.LB+oseg)*16
+            if lo<0x90000 and lo+o['codesize']>0x80000: return 0xB000
+    return 0x8000
 DEEP=None
 OVL_CODE_LO=(0x1000+0x1e00)*16
 PLANT=None
@@ -78,7 +87,13 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     mem=bytearray(img)
     # random data region for pointer args
     rnd=bytes(rng.getrandbits(8) for _ in range(0x1000))
-    for k in range(16): mem[0x80000+k*0x1000:0x81000+k*0x1000]=rnd
+    # r16s: the random pointer-data region (normally phys 0x80000-0x8ffff, segs 8000-8f00)
+    # lies on top of the flat image's last overlays (flat segs 6f7b, 73f0, 77fd, phys 0x7f7b0-0x87930),
+    # so testing a function in those overlays ran random bytes instead of the original code.
+    # For such functions only, the region moves to phys 0xb0000 (segs b000-bf00). Same RNG draws;
+    # every other function is tested exactly as before.
+    pb=ptrbase(oseg)
+    for k in range(16): mem[pb*16+k*0x1000:pb*16+0x1000+k*0x1000]=rnd
     if DEEP and randglob:
         # audit mode (r14): randomize whole data segments so far-pointer chases and
         # table walks reach non-zero data. Stricter than the default; not used for counting.
@@ -98,12 +113,12 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     args=[]
     while len(args)<nargs:
         if rng.random()<0.15 and len(args)+2<=nargs:
-            args+= [rng.randrange(0,0xff0), 0x8000+rng.randrange(0,16)*0x100]
+            args+= [rng.randrange(0,0xff0), pb+rng.randrange(0,16)*0x100]
         else: args.append(rarg(rng))
     if PLANT:
         # audit only (r16q, --plant): steer trials into rarely reached branches by
         # writing chosen words (pK=V: at offset K of every far-pointer arg; dA=V: DGROUP word A).
-        ptrs=[(args[i],args[i+1]) for i in range(len(args)-1) if 0x8000<=args[i+1]<0x9000 and args[i]<0xff0]
+        ptrs=[(args[i],args[i+1]) for i in range(len(args)-1) if pb<=args[i+1]<pb+0x1000 and args[i]<0xff0]
         for kind,k,v in PLANT:
             if rng.random()<0.3: continue
             if kind=='d': mem[(emu.LB+0x1410)*16+k:(emu.LB+0x1410)*16+k+2]=v.to_bytes(2,'little')

@@ -1,0 +1,2 @@
+{"name":"x_456d_1e87","stage":"test","source":"manual","r":"{\"func\": \"456d:1e87\", \"name\": \"x_456d_1e87\", \"nargs\": 6, \"res\": {\"ok\": 314, \"DIFF\": 0, \"budget\": 86}, \"cov\": 76.2, \"narrowed\": null, \"first\": null, \"nglob\": 23142}\n"}
+{"name":"x_4f37_1527","stage":"test","source":"manual","r":"{\"func\": \"4f37:1527\", \"name\": \"x_4f37_1527\", \"nargs\": 5, \"res\": {\"ok\": 220, \"DIFF\": 0, \"budget\": 180}, \"cov\": 81.0, \"narrowed\": null, \"first\": null, \"nglob\": 38}\n"}

@@ -313,3 +313,33 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test r16r: BOOTS-DEMO, 16 of 17 stable screens match the original run in order. STRONG.EXE hash OK.
 - Next candidates (by size): x_456d_1e87, x_4f37_1527, x_5176_0077, x_73f0_0849, x_6c74_27f5,
   x_375a_09df, x_663c_2226, x_403f_1d4a, x_2463_233e.
+
+## r16s — harness fix for the last overlays; +5 new (official 292 | careful 292)
+- New (default 400 DIFF 0; deep DIFF 0, no stack-alias filter):
+  x_456d_1e87 (wrapper: f_456d_184e(a..f, 1), DX:AX passed through; deep 1M: 314 OK),
+  x_4f37_1527 (wrapper: f_4f37_1398(a..e, &flag) with a local flag byte = 0; deep 1M: 220 OK),
+  x_73f0_0849 (slot i of the s_06b3 word table is zero; out of range AL=0 and AH/DX keep the caller's
+  values, so the C takes DX:AX on entry; deep 2M: 400 OK),
+  x_73f0_1711 (record flag test; g2c C hand-read against the disassembly; deep 2M: 400 OK),
+  x_77fd_0000 (text row loop; g2c C hand-read; deep 2M: 389 OK).
+- **Harness bug found and fixed (tools/difftest.py, ptrbase).** The random pointer-data region at phys
+  0x80000-0x8ffff (pointer args in segs 8000-8f00) sits on top of the flat image's last overlays
+  (flat segs 6f7b, 73f0, 77fd = phys 0x7f7b0-0x87930). Testing a function there ran random bytes
+  instead of the original code, which is why no 73f0/77fd function had ever passed (x_73f0_1711 was
+  parked in r16h as "original fails in the harness"). For functions in those 3 overlays only, the region
+  now moves to phys 0xb0000 (segs b000-bf00); same RNG draws. Every other function is tested exactly as
+  before (spot check x_354f_10a8: DIFF 0, same as r16r).
+  Known remaining weakness: other functions that *call into* those 3 overlays still see their callee
+  code overwritten by the region in the default test (both sides alike); left as is so earlier results
+  stay comparable. Worth a later re-check of callers of 6f7b/73f0/77fd functions.
+- With the fix, auto (g2c) runs in 73f0/77fd (analysis/runs/auto_r16s_ovhi.jsonl): 73f0_036e and
+  73f0_1711 and 77fd_0000 pass default; 73f0_0000 (1 DIFF) and 73f0_06dc (7 DIFF) differ only where the
+  original runs out of budget (retry with --budget); 73f0_1753 has a real call-argument DIFF.
+  73f0_036e/0000 are large and use the s_0726 record pattern that hid wrong-segment bugs before:
+  hand-read before counting.
+- Game test r16s: BOOTS-DEMO; 14 of the 16 reference screens appear in order. The two that differ are the
+  known timing-noise ones: the village screen with walking units (430f… instead of 1a5d…, as in r16r)
+  and the screen after it (f031…), which r16q also missed. STRONG.EXE hash OK.
+- Next candidates: x_73f0_0000 / x_73f0_06dc (retry with --budget, then hand-read), x_73f0_036e
+  (hand-read), x_375a_09df, x_663c_2226, x_403f_1d4a, x_2463_233e, plus the other 6f7b/73f0/77fd rows
+  (skips/compile) now that they can be tested.
