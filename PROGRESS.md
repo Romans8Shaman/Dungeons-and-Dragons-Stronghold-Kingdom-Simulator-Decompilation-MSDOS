@@ -937,3 +937,9 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Step 4 (more small functions): not reached this round.
 - Next: x_59bd_108a (bound via an AX-valued helper so no CX temp), x_5236_04ec (BX/DX at the
   callee's int 16h), room for x_0403_0782, then small functions.
+- Step 4: counted x_0403_079e (overlay header paragraphs (ES:[8] + 0x11) >> 4, register
+  convention; 12 bytes, fits in place exactly). fixcheck r16zAF with --cmp-dxcf --cmp-regs, default
+  and deep 400/0. (The coverage figure, 55.6%, also counts code past its ret; all 5 of its own
+  instructions run in every trial.) Game test r16zAG 16/16. Sabotage control: same EXE with 079e
+  -> `ret` at once: 0/16, so the patched code runs in the demo.
+- **official 358 = careful 358 of 771; difftest-only 1 (x_0403_0782).**

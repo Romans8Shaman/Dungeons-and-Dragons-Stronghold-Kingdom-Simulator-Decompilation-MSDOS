@@ -34,7 +34,7 @@ x_0403_0732	skip:artifact:unaff_ES
 x_0403_0750	skip:artifact:in_CX	
 x_0403_075c	skip:artifact:in_AX	
 x_0403_0782	DIFFTEST-ONLY	ok=400 diff=0 budget=0 cov=84.6
-x_0403_079e	skip:artifact:unaff_ES	
+x_0403_079e	PASS	ok=400 diff=0 budget=0 cov=55.6
 x_0403_07aa	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_0403_07f8	skip:artifact:in_CX	
 x_0403_0890	compile	src/auto/x_0403_0890.c(12): Warning! W102: Type mismatch (warning) | src/auto/x_0403_0890.c(12): Not
