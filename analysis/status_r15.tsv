@@ -126,7 +126,7 @@ x_2463_0000	PASS	ok=309 diff=0 budget=91 cov=92.5
 x_2463_009a	PASS	ok=400 diff=0 budget=0 cov=90.0
 x_2463_00fe	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_2463_0132	PASS	ok=400 diff=0 budget=0 cov=88.0
-x_2463_016c	DIFF	ok=200 diff=200 budget=0 cov=55.3
+x_2463_016c	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2463_01c8	PASS	ok=400 diff=0 budget=0 cov=91.8
 x_2463_023c	PASS	ok=400 diff=0 budget=0 cov=58.3
 x_2463_024d	skip:artifact:in_DX	
@@ -160,7 +160,7 @@ x_2786_0159	compile	src/auto/x_2786_0159.c(18): Warning! W124: Comparison result
 x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
-x_2786_0345	DEMOTED	ok=342 diff=0 budget=58 cov=88.9
+x_2786_0345	PASS	ok=342 diff=0 budget=58 cov=88.9
 x_2786_03a6	skip:artifact:in_DX	
 x_2786_049f	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2786_04c4	PASS	ok=400 diff=0 budget=0 cov=77.3
@@ -737,7 +737,7 @@ x_663c_1754	skip:artifact:unaff_SS
 x_663c_1ba2	PASS	ok=400 diff=0 budget=0 cov=69.2
 x_663c_1bb3	skip:artifact:unaff_SS	
 x_663c_20e8	skip:artifact:in_AX	
-x_663c_215a	DIFF	ok=301 diff=99 budget=0 cov=93.2
+x_663c_215a	PASS	ok=400 diff=0 budget=0 cov=93.2
 x_663c_21d3	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_663c_21f1	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_663c_2226	skip:artifact:in_AX	

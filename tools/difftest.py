@@ -189,7 +189,10 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         # rewrite its own instructions; such a trial says nothing about the C, so it is not counted
         lo=emu.SCRATCH_SEG*16; olo=(emu.LB+oseg)*16
         if (ma[lo:lo+0x10000].tobytes()!=bytes(code) or mb[lo:lo+0x10000].tobytes()!=bytes(code)
-                or ma[olo:olo+0x10000].tobytes()!=bytes(img[olo:olo+0x10000])):
+                or ma[olo:olo+0x10000].tobytes()!=bytes(mem[olo:olo+0x10000])):
+            # r16z: compared with the trial's own starting bytes (not the pristine image): the
+            # 64K window after the code can hold data segments that --deep itself randomized, which
+            # made every trial of such functions (e.g. 663c:215a) look self-modifying
             return 'budget',args,[]
     # exclude: stack below entry sp (callee frames), scratch code
     # the whole call stack (callee frames + its own argument slots) is callee-owned under cdecl

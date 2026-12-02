@@ -116,3 +116,36 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   stays randomized. Still counted only if it also passes the demo game test.
 - Used for x_5176_029f: d8516 (atexit count) = random 0..3; atexit entries d9418/d941c/d9420 and
   exit vectors d861a/d861e/d8622 = 1000:08a5 (the RTL dummy routine, the value in the image).
+
+### r16z part 13: game-test timing variant proven for x_2786_0345
+- With x_2786_0345 the demo test showed 15/16: reference screen f03194d6dd (village, frame ~130)
+  replaced by f2f583afd3 in all 3 runs (r16zB, r16zB2, r16zD under CPU load); without it 16/16.
+  The two frames differ only in the walking-unit area (bbox x 170-221, y 126-151).
+- Proof that this is timing, not content: the ORIGINAL STRONG.EXE (unmodified, hash-checked copy)
+  run with DOSBox cycles=fixed 9000 instead of 10000 (tools/run_dosbox.sh SKS_CYCLES, new option,
+  default unchanged) shows f2f583afd3 at frame 132, held 3 grabs, pixel-identical to the frame of
+  the r16zB run, and is likewise 15/16 with only f03194d6dd missing (runs/cyc_9000). At cycles
+  11000 the original shows f03194d6dd (16/16, runs/cyc_11000). So the variant is an animation
+  phase the original itself produces when its instruction timing shifts; every other reference
+  screen matches in order. Owner rule (11:48 ET): proven -> counted.
+- Acceptance for builds containing x_2786_0345: demo_cmp 16/16, or 15/16 where the only missing
+  screen is f03194d6dd and f2f583afd3 is present in its place.
+
+### r16z part 13: --deep self-modification check fixed
+- The --deep check "the original's 64K code window must be unchanged after the run" compared that
+  window with the pristine image. For code segments whose 64K window reaches regions the trial
+  itself randomizes (the pointer region at 0x80000, deep-randomized data segments), every trial was
+  wrongly classed as self-modifying ('budget'), e.g. 663c:215a deep 0 OK / 400 budget. It now
+  compares with the trial's own starting bytes (the emulator works on a copy, so a real rewrite is
+  still caught). This only turns wrongly excluded trials into compared ones; no bar lowered. The 22
+  counted functions whose window is affected (analysis/runs/deepwin_affected_r16z.txt: 03aa x3,
+  663c x18, 6c74_0b40) are re-run deep under the fixed check (audit_r16z_deepwin.jsonl); any DIFF
+  -> demoted.
+  Result (12:00 ET): 21 of 22 clean (DIFF 0; two with 4-5 budget trials, all >= 98% OK);
+  x_663c_01bb 396 OK / 4 DIFF (a record word passed to f_1379_0043 differs, 0xa5a5 vs 0x00ff) ->
+  demoted.
+- Game tests after this: r16zE (manifest still containing x_663c_01bb, run under 2 background
+  difftest jobs) 15/16 with a third village-frame variant 020ebdadb6 at frame 130 (neither
+  f03194d6dd nor f2f583afd3) -> NOT accepted. r16zG with the current manifest (01bb removed;
+  x_2786_0345, x_663c_215a, x_2463_016c in) 16/16 straight, so the current count does not rely on
+  the 15/16 rule.

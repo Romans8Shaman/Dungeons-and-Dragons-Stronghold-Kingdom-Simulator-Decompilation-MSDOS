@@ -1,6 +1,7 @@
 #!/bin/bash
 # Usage: run_dosbox.sh <gamedir(containing STRONG/)> <outdir> <display> [exe]
 # Starts DOSBox on a private Xvfb display. Original folder is never used directly.
+# SKS_CYCLES (r16z): optional fixed cycle count (default 10000), for timing checks.
 set -e
 mkdir -p "$2"; GD=$(readlink -f "$1"); OUT=$(readlink -f "$2"); DISP=$3; EXE=${4:-STRONG.EXE}
 mkdir -p "$OUT"
@@ -21,7 +22,7 @@ scaler=none
 [cpu]
 core=normal
 cputype=auto
-cycles=fixed 10000
+cycles=fixed ${SKS_CYCLES:-10000}
 [mixer]
 nosound=false
 rate=22050

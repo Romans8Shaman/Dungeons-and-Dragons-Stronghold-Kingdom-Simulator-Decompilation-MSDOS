@@ -1,4 +1,4 @@
-/* sks: ret=ax near=0 args=--plant d90e6=1-8 --budget 2000000 */
+/* sks: ret=ax near=0 args=--plant d90e6=1-8 --budget 20000000 */
 /* r16z: for every j < DGROUP byte 0x90e6, call f_1363_0039(j, &flag) ten times; then, when
    any call set flag, f_12ef_0039(). As in the original: flag at bp-2 and j at bp-1 (2-byte local),
    the inner counter in SI saved below it, and j is pushed with AH = high byte of the flag's

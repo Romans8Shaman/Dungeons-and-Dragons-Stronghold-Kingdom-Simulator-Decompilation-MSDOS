@@ -36,3 +36,5 @@ x_2f6d_26bd	r16zX-manual	deep-suspect, not fixed	2026-12-02
 x_2f6d_26bd	-	SUSPECT r16z: with a randomized plant (d9097=0-40) and --budget 2000000 both sides, deep 376 OK / 4 DIFF (f_136f_0034 gets a different record pointer: SI/DI seen by callees likely differ); the fixed-value plant run (d9097=30) is not relied on; out of the count	2026-12-02
 x_2786_0345	r16zB-manual	deep-suspect, not fixed	2026-12-02
 x_2786_0345	-	SUSPECT r16z: default + deep clean (342/0, 340/0) but game test with it misses reference screen f03194d6dd twice (r16zB, r16zB2: 15/16); without it 16/16 (r16zB3); out of the count	2026-12-02
+x_663c_01bb	r16p-manual	deep-suspect, not fixed	2026-12-02
+x_663c_01bb	r16z deep (after deep-window fix) 396 OK / 4 DIFF: callee arg read from a record differs (0xa5a5 vs 0x00ff), aliasing between *out and the record table suspected

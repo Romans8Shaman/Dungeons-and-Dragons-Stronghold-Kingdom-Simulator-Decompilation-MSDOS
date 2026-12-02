@@ -768,3 +768,23 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   87% OK would fail the filter guard anyway).
 - **official 330 = careful 330 of 771.** No new function counted after part 11 (game test r16zC
   16/16 is the current state).
+
+### r16z part 13, 11:48-12:05 ET
+
+- **x_2786_0345 counted**: the original EXE itself at cycles=9000 (runs/cyc_9000) shows the variant
+  village frame f2f583afd3 at frame 132, held 3 grabs, pixel-identical to the frame of the runs
+  with x_2786_0345 (15/16, only f03194d6dd missing); at 11000 16/16. Proof in PROOF.md part 13.
+  run_dosbox.sh takes SKS_CYCLES (default 10000 unchanged).
+- difftest --deep self-modification check fixed (compared with the pristine image instead of the
+  trial's own start; PROOF.md part 13). Re-audit of the 22 affected counted functions: 21 clean,
+  **x_663c_01bb demoted** (4 DIFF).
+- **x_663c_215a counted** (was 0 OK / 400 budget deep only because of that check), fixcheck r16zE.
+- **x_2463_016c counted** (change drive; path's first word planted as random char + ':'),
+  fixcheck r16zF default + deep 400/400.
+- Game test r16zE (old manifest with 01bb, loaded box) 15/16 with a third variant frame -> not
+  accepted; r16zG (current manifest) **16/16**.
+- x_375a_0a10 parked (default 399 / 1 DIFF: freeing random cached pointers crashes the original);
+  x_2f6d_26bd v3 (no stack traffic in its helper) still 376 / 4 deep -> stays demoted (wip).
+- x_6c74_0000 deep at 20M budget still running; x_5176_0a81 written, default 243 / 0 / 157 budget,
+  re-running at --budget 2000000.
+- **official 332 = careful 332 of 771.** STRONG.EXE hash OK.
