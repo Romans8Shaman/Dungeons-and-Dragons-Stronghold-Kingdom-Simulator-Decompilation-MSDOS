@@ -800,3 +800,14 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   (the original is still looping over ~63k records) -> stays demoted for now.
 - x_1ed2_1662 parked (frees random far pointers; one-sided crash, 398 / 2).
 - **official 336 = careful 336 of 771.** STRONG.EXE hash OK.
+- **Counted (fixcheck r16zJ/r16zK, default + deep):** x_2b98_093e (nearest enemy unit; unit
+  pointer is far, not s_0726), x_5176_0a81 (low-memory report; `--budget 2000000` both sides; CX =
+  DS on entry to exit() as in the original's pop cx), x_456d_0f39 (map direction bits;
+  register-exact pushes with AH left over), x_59bd_0fc1 (map object value step + sprintf),
+  x_20bf_0634 (text fit-and-draw; SI/DI/CX kept as the original has them for the callee),
+  x_03aa_0266 (17x17 cursor blit from s_124a), x_3ce8_22b3 (record count in level range;
+  `--budget 5000000` both sides: the original is slower on ~64k records). Game test r16zK
+  (manifest with all of them) 16/16.
+- x_6c74_0000 deep at 20M: 0 OK / 400 budget (both sides; never finishes) -> stays parked.
+- x_488d_000e parked (O(n^2) over records: one-sided budget at 2M).
+- **official 343 = careful 343 of 771.** STRONG.EXE hash OK.

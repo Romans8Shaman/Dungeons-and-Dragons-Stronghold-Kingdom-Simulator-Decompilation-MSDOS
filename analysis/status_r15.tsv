@@ -5,7 +5,7 @@ x_038e_01a6	DIFF	ok=242 diff=20 budget=138 cov=82.8
 x_03aa_000b	PASS	ok=400 diff=0 budget=0 cov=77.5
 x_03aa_005b	PASS	ok=400 diff=0 budget=0 cov=97.1
 x_03aa_0165	PASS	ok=400 diff=0 budget=0 cov=31.6
-x_03aa_0266	DIFF	ok=5 diff=395 budget=0 cov=91.2
+x_03aa_0266	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_03aa_02ec	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_03aa_0372	compile	src/auto/x_03aa_0372.c(32): Warning! W124: Comparison result always 0 | 
 x_0403_000d	skip:artifact:swi	
@@ -78,7 +78,7 @@ x_20bf_021a	PASS	ok=200 diff=0 budget=200 cov=88.1
 x_20bf_028c	compile	src/auto/x_20bf_028c.c(38): Warning! W102: Type mismatch (warning) | src/auto/x_20bf_028c.c(38): Not
 x_20bf_04eb	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_20bf_050a	DIFF	ok=344 diff=46 budget=10 cov=95.3
-x_20bf_0634	DIFF	ok=347 diff=36 budget=17 cov=93.8
+x_20bf_0634	PASS	ok=383 diff=0 budget=17 cov=93.8
 x_20bf_06ea	PASS	ok=400 diff=0 budget=0 cov=85.3
 x_20bf_072b	compile	src/auto/x_20bf_072b.c(39): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_20bf_072b
 x_20bf_080b	skip:artifact:extraout_AH	
@@ -193,7 +193,7 @@ x_2b98_0079	DIFF	ok=283 diff=76 budget=41 cov=88.0
 x_2b98_00b7	PASS	ok=400 diff=0 budget=0 cov=70.6
 x_2b98_00ce	PASS	ok=400 diff=0 budget=0 cov=56.6
 x_2b98_0426	DIFF	ok=374 diff=26 budget=0 cov=40.7
-x_2b98_093e	DIFF	ok=375 diff=25 budget=0 cov=97.3
+x_2b98_093e	PASS	ok=400 diff=0 budget=0 cov=97.3
 x_2b98_0a53	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2b98_0a8d	PASS	ok=400 diff=0 budget=0 cov=70.0
 x_2b98_0a9f	PASS	ok=400 diff=0 budget=0 cov=81.2
@@ -293,7 +293,7 @@ x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
 x_3247_1d87	compile	src/auto/x_3247_1d87.c(19): Warning! W102: Type mismatch (warning) | src/auto/x_3247_1d87.c(19): Not
-x_3247_1f5b	PASS	ok=400 diff=0 budget=0 cov=91.4
+x_3247_1f5b	PASS	verified r16zJ-manual
 x_3247_1ffe	skip:artifact:unaff_SS	
 x_3247_2301	compile	src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning) | src/auto/x_3247_2301.c(72): Not
 x_3247_25dd	skip:nodef	
@@ -422,7 +422,7 @@ x_3ce8_1b1d	PASS	ok=400 diff=0 budget=0 cov=76.9
 x_3ce8_1b51	PASS	ok=69 diff=0 budget=331 cov=62.3
 x_3ce8_1bee	skip:nodef	
 x_3ce8_217a	PASS	ok=400 diff=0 budget=0 cov=96.5
-x_3ce8_22b3	DIFF	ok=340 diff=1 budget=59 cov=85.5
+x_3ce8_22b3	PASS	ok=400 diff=0 budget=0 cov=96.0
 x_3ce8_23fc	skip:nodef	
 x_3ce8_26f6	skip:artifact:unaff_SS	
 x_3ce8_2acd	skip:artifact:unaff_BP	
@@ -476,7 +476,7 @@ x_456d_0a56	PASS	ok=400 diff=0 budget=0 cov=90.5
 x_456d_0aba	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_456d_0af5	skip:artifact:unaff_SI	
 x_456d_0cdf	skip:artifact:in_CX	
-x_456d_0f39	DIFF	ok=303 diff=97 budget=0 cov=94.7
+x_456d_0f39	PASS	ok=400 diff=0 budget=0 cov=94.7
 x_456d_1005	compile	src/auto/x_456d_1005.c(35): Warning! W102: Type mismatch (warning) | src/auto/x_456d_1005.c(35): Not
 x_456d_1803	PASS	ok=258 diff=0 budget=142 cov=87.2
 x_456d_184e	skip:artifact:extraout_AH	
@@ -573,7 +573,7 @@ x_5176_021e	PASS	ok=400 diff=0 budget=0 cov=93.2
 x_5176_029f	PASS	ok=6 diff=0 budget=394 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
 x_5176_046a	skip:artifact:extraout_AH	
-x_5176_0a81	DIFF	ok=77 diff=170 budget=153 cov=92.5
+x_5176_0a81	PASS	ok=400 diff=0 budget=0 cov=92.5
 x_5236_0000	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_5236_0039	skip:artifact:in_DX	
 x_5236_00b1	PASS	ok=400 diff=0 budget=0 cov=87.8
@@ -672,7 +672,7 @@ x_59bd_0a45	PASS	ok=400 diff=0 budget=0 cov=93.5
 x_59bd_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_59bd_0b0a	PASS	ok=400 diff=0 budget=0 cov=84.0
 x_59bd_0b39	skip:artifact:in_AX	
-x_59bd_0fc1	DIFF	ok=382 diff=15 budget=3 cov=93.6
+x_59bd_0fc1	PASS	ok=390 diff=0 budget=10 cov=93.6
 x_59bd_108a	DIFF	ok=176 diff=1 budget=223 cov=35.7
 x_59bd_11d2	DEMOTED	ok=200 diff=0 budget=200 cov=64.8
 x_59bd_1520	PASS	ok=400 diff=0 budget=0 cov=94.0

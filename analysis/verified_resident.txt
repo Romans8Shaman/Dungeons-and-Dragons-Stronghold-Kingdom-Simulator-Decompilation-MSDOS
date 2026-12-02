@@ -1,4 +1,5 @@
 x_03aa_000b /workspace/stronghold_ks/build/c/x_03aa_000b.obj
 x_03aa_005b /workspace/stronghold_ks/build/c/x_03aa_005b.obj
 x_03aa_0165 /workspace/stronghold_ks/build/c/x_03aa_0165.obj
+x_03aa_0266 /workspace/stronghold_ks/build/c/x_03aa_0266.obj
 x_03aa_02ec /workspace/stronghold_ks/build/c/x_03aa_02ec.obj
