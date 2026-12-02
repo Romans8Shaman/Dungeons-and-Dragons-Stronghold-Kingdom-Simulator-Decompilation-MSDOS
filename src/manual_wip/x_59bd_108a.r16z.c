@@ -15,6 +15,8 @@ extern char FAR s_095d[];
 extern long FN f_1337_007a();
 extern int FN f_12c4_003e();
 extern int FN f_59bd_11d2();
+u16 ld_899f(void);   /* mov dx,[899fh] (DS-relative g_899f) into DX, so no CX temp */
+#pragma aux ld_899f = 0x8b 0x16 0x9f 0x89 value [dx] modify exact [dx];
 void FN x_59bd_108a(void)
 {
   char buf[0x50];
@@ -22,9 +24,9 @@ void FN x_59bd_108a(void)
   for (i = 0; i < g_9097; i++) {
     u16 v;
     /* the cell bound first, then the record (les): no CX temp, which f_59bd_11d2 would see */
-    v = g_899f - 2;
+    v = ld_899f() - 2;
     if (v > *(u16 FAR*)(g_908e + i * 0x37)) continue;
-    v = g_899f + 1;
+    v = ld_899f() + 1;
     if (v < *(u16 FAR*)(g_908e + i * 0x37)) continue;
     if (*(u16 FAR*)(g_908e + i * 0x37 + 2) != g_899d) continue;
     g_908e[i * 0x37 + 0xd]++;

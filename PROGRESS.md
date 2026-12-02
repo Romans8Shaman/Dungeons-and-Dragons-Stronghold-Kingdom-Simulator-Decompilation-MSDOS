@@ -943,3 +943,22 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   instructions run in every trial.) Game test r16zAG 16/16. Sabotage control: same EXE with 079e
   -> `ret` at once: 0/16, so the patched code runs in the demo.
 - **official 358 = careful 358 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 19 (the export, 14:41-15:15 ET): throughput round (8-minute time-box per function)
+- Steps 1-2 time-boxed. x_59bd_108a: Watcom still copies the cell bound into CX, even when it is
+  loaded through a DX helper; parked. x_5236_04ec: not tried (time-box). x_0403_0782 parked.
+- Worklist: analysis/runs/smallest_r16z.txt (uncounted functions by size, wip/demoted marked).
+- Counted (fixcheck r16zB1 / r16zB3, default + deep):
+  x_2f6d_0000 (2x2 map block free test; 0x3c x 0x94 word map g_8a09) 400/0, deep 400/0;
+  x_663c_20e8 (object up to 3 cells left of *x within its type's reach) 400/0, deep 398/0/2;
+  x_2b98_1c26 (find an enemy record for a unit, mark it, report) 400/0, deep 399/0/1;
+  x_4d16_0404 (unit vs record type-flag rule) 400/0, deep 400/0.
+  Game test r16zB4 16/16.
+- Parked after the time-box: x_375a_075a / x_375a_0822 (alloc / realloc with retry; default pass;
+  deep: DX at a callee int 66h differs even with n volatile), x_2786_1db4 and x_58f5_023a (default
+  pass; deep has crash trials in callees, i.e. random far pointers; filter run below).
+- Filter run (fixcheck r16zB5, deep --stk-filter-callees): x_2786_1db4 203/5/190 (2 excluded),
+  x_58f5_023a 216/1/182 (1 excluded). There are still DIFFs from one-sided callee crashes (invalid
+  instruction on random far data), so both stay parked (src/manual_wip). Note: this filter run
+  took 9 minutes because of the budget-heavy callees, which is too slow for the time-box.
+- **official 362 = careful 362 of 771; difftest-only 1 (x_0403_0782).**
