@@ -134,7 +134,7 @@ x_2463_0579	compile	src/auto/x_2463_0579.c(43): Error! E1029: Expression must be
 x_2463_0693	noOK	ok=0 diff=0 budget=400 cov=96.9
 x_2463_08dc	skip:artifact:extraout_AH	
 x_2463_1697	PASS	ok=400 diff=0 budget=0 cov=89.5
-x_2463_16ef	skip:artifact:in_DX	
+x_2463_16ef	PASS	ok=200 diff=0 budget=200 cov=95.1
 x_2463_17e8	skip:artifact:unaff_SS	
 x_2463_1f1d	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_2463_1fa9	PASS	ok=400 diff=0 budget=0 cov=58.3
@@ -213,7 +213,7 @@ x_2b98_15bd	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2b98_16cd	PASS	ok=400 diff=0 budget=0 cov=93.6
 x_2b98_177f	skip:artifact:extraout_AH	
 x_2b98_196b	PASS	ok=400 diff=0 budget=0 cov=50.0
-x_2b98_19e0	skip:artifact:in_DX	
+x_2b98_19e0	PASS	ok=200 diff=0 budget=200 cov=95.1
 x_2b98_1ad8	skip:artifact:in_DX	
 x_2b98_1bc1	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_2b98_1bf5	PASS	ok=400 diff=0 budget=0 cov=88.9
@@ -243,7 +243,7 @@ x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
 x_2f6d_0000	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2f6d_007e	PASS	ok=400 diff=0 budget=0 cov=89.1
-x_2f6d_00d8	skip:artifact:in_AX	
+x_2f6d_00d8	PASS	ok=400 diff=0 budget=0 cov=96.5
 x_2f6d_01ec	PASS	ok=400 diff=0 budget=0 cov=90.0
 x_2f6d_027d	PASS	ok=400 diff=0 budget=0 cov=77.2
 x_2f6d_0362	PASS	ok=400 diff=0 budget=0 cov=78.1
@@ -260,7 +260,7 @@ x_2f6d_0941	PASS	ok=400 diff=0 budget=0 cov=23.9
 x_2f6d_0ade	PASS	ok=400 diff=0 budget=0 cov=94.5
 x_2f6d_0c2a	DIFF	ok=303 diff=80 budget=17 cov=12.1
 x_2f6d_1082	skip:artifact:unaff_SS	
-x_2f6d_18fe	compile	src/auto/x_2f6d_18fe.c(41): Warning! W131: No prototype found for function 'func_0x0004fb21' | src/a
+x_2f6d_18fe	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_1a2f	PASS	ok=400 diff=0 budget=0 cov=13.6
 x_2f6d_1bfc	PASS	ok=400 diff=0 budget=0 cov=23.1
 x_2f6d_1cfb	PASS	ok=400 diff=0 budget=0 cov=29.5
@@ -308,7 +308,7 @@ x_3247_2d75	DEMOTED	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
 x_354f_01b2	skip:artifact:in_DX	
 x_354f_02fb	DIFF	ok=0 diff=200 budget=200 cov=95.8
-x_354f_0404	compile	src/auto/x_354f_0404.c(22): Error! E1010: Type mismatch | src/auto/x_354f_0404.c(23): Error! E1010: 
+x_354f_0404	PASS	ok=394 diff=0 budget=6 cov=97.3
 x_354f_0533	PASS	ok=339 diff=0 budget=61 cov=78.9
 x_354f_055b	skip:artifact:unaff_SS	
 x_354f_0664	PASS	ok=373 diff=0 budget=27 cov=92.3
@@ -458,7 +458,7 @@ x_403f_3d25	PASS	ok=382 diff=0 budget=18 cov=87.1
 x_403f_3dc7	skip:multi-farseg	
 x_403f_3eb1	PASS	ok=382 diff=0 budget=18 cov=88.5
 x_403f_3f3b	PASS	ok=400 diff=0 budget=0 cov=88.6
-x_403f_3f8d	DIFF	ok=385 diff=1 budget=14 cov=89.3
+x_403f_3f8d	PASS	ok=386 diff=0 budget=14 cov=89.3
 x_403f_40ad	PASS	ok=399 diff=0 budget=1 cov=93.7
 x_403f_416e	DIFF	ok=158 diff=104 budget=138 cov=84.3
 x_403f_4576	skip:multi-farseg	

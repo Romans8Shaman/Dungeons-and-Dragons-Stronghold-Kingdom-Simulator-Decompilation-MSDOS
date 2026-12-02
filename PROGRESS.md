@@ -962,3 +962,24 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   instruction on random far data), so both stay parked (src/manual_wip). Note: this filter run
   took 9 minutes because of the budget-heavy callees, which is too slow for the time-box.
 - **official 362 = careful 362 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 20 (the export, 15:08- ET): parallel screening round
+- Box: 8 cores, 16 GB. New tools/screen.sh TAG NAME... runs default + deep difftests for drafts
+  in the background, at most 6 at a time, each capped at DIFFTEST_RSS_CAP_MB=1000 (about 65 MB
+  used per run); tools/scr_show.sh TAG prints the results. Only screens run in parallel with a
+  fixcheck; one fixcheck at a time as before. Screens are not counted; the fixcheck is.
+- Counted (fixcheck r16zC1 / r16zC2, default + deep, OK/DIFF/budget):
+  x_2463_16ef (allocate the game tables) 200/0/200, deep 229/0/171;
+  x_2b98_19e0 (panel rebuild) 200/0/200, deep 200/0/200;
+  x_2f6d_00d8 (2x2 flatness check on the height layer) 400/0/0, deep 400/0/0;
+  x_403f_3f8d (walk-path check, alternating x/y steps) 386/0/14, deep 392/0/8;
+  x_2f6d_18fe (slot status line) 400/0/0, deep 392/0/8;
+  x_354f_0404 (menu click hit test; --plant mouse x 0..0x30, y 0..0xc7, buttons 0/1, n 1..12,
+  base 0..8; without the plant coverage was 32%) 394/0/6, deep 397/0/3.
+  Game test r16zC2 (all of them, resident patching on): BOOTS-DEMO, demo_cmp 16/16.
+  No budget raises and no stack-alias filter this round.
+- Parked (src/manual_wip, notes in the files): x_20bf_050a (deep: SI/DI at callee DOS ints
+  differ, Watcom register choice); x_59bd_063f (deep 1 DIFF: a callee's DOS write of a stack
+  buffer sees DX 4 bytes off because of our SI/DI saves); x_354f_02fb and x_52b3_01a4 (default
+  pass; deep: SI/DI leak into a callee's int 66h, then crash on random far data).
+- **official 368 = careful 368 of 771; difftest-only 1 (x_0403_0782).**
