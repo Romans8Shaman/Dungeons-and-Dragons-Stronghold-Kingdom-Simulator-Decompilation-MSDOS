@@ -34,13 +34,40 @@ def image():
         m=bytearray(MEMSZ); im=load_image(); m[LB*16:LB*16+len(im)]=im; _IMG=m
     return _IMG
 
+class TraceBuf:
+    """r16z: memory-bounded call/int/port trace. Keeps the first KEEP events as a list (for
+    DIFF reports) and a running SHA-1 over the repr of every event plus the count, so two traces
+    compare equal exactly when the full event sequences are equal (up to SHA-1 collisions).
+    A trial that does millions of OUTs no longer holds millions of tuples (filter runs hit 4 GB+)."""
+    KEEP=4000
+    def __init__(s):
+        import hashlib
+        s.head=[]; s.n=0; s.h=hashlib.sha1()
+    def append(s,e):
+        if e[0]=='call' and e[2]:
+            # same normalisation difftest applied afterwards: far pointers into the stack -> 'STK'
+            w=list(e[2])
+            for q in range(len(w)-1):
+                if w[q+1]==STACK_SEG and 0xE000<=w[q]<=STACK_TOP: w[q]='STK'
+            e=(e[0],e[1],tuple(w))
+        if s.n<s.KEEP: s.head.append(e)
+        s.h.update(repr(e).encode()); s.n+=1
+    def __len__(s): return s.n
+    def __eq__(s,o): return isinstance(o,TraceBuf) and s.n==o.n and s.h.digest()==o.h.digest()
+    def __ne__(s,o): return not s.__eq__(o)
+    def __getitem__(s,k): return s.head[k]
+    def __iter__(s): return iter(s.head)
+
 class Run:
-    def __init__(s, mem, budget=2_000_000, inport=None, watch=(), mock=None, cover=None, stkalias=None):
+    def __init__(s, mem, budget=2_000_000, inport=None, watch=(), mock=None, cover=None, stkalias=None, keys=None):
         s.mu=Uc(UC_ARCH_X86, UC_MODE_16)
         s.mu.mem_map(0, 0x200000)
         s.mu.mem_write(0, bytes(mem))
-        s.trace=[]; s.budget=budget; s.n=0; s.err=None
+        s.trace=TraceBuf(); s.budget=budget; s.n=0; s.err=None
         s.inval=0
+        # r16z: optional keyboard feed (audit option --keys): int 16h AH=0/10h returns these
+        # keys in order, then Enter (0x1c0d); without it every int returns AX=0 as before
+        s.keys=list(keys) if keys is not None else None
         s.mock=mock   # None or random.Random: mocked callees return random AX/DX
         s.mu.hook_add(UC_HOOK_INTR, s._intr)
         for a in watch: s.mu.hook_add(UC_HOOK_CODE, s._watch, None, a, a)
@@ -60,16 +87,22 @@ class Run:
         s.stk_entry_only = bool(stkalias and len(stkalias)>2 and stkalias[2]=='callees'); s.sp_entry=None
         if stkalias: s.mu.hook_add(UC_HOOK_CODE, s._stkchk, None, stkalias[0], stkalias[1]-1)
     _dis={}
+    _md=None
     _R16={'ax':UC_X86_REG_AX,'bx':UC_X86_REG_BX,'cx':UC_X86_REG_CX,'dx':UC_X86_REG_DX,'si':UC_X86_REG_SI,
           'di':UC_X86_REG_DI,'bp':UC_X86_REG_BP,'sp':UC_X86_REG_SP,'ds':UC_X86_REG_DS,'es':UC_X86_REG_ES,
           'ss':UC_X86_REG_SS,'cs':UC_X86_REG_CS,'fs':UC_X86_REG_FS,'gs':UC_X86_REG_GS}
     def _stkchk(s,mu,addr,size,u):
+        # r16z: for an undecodable instruction unicorn reports a bogus size (e.g. ~3.9e9);
+        # reading that much allocated GBs per call (the filter runs' OOM). x86 instructions are <= 15 bytes.
+        if size>15: size=15
         code=bytes(mu.mem_read(addr,size)); key=(addr,code)
         ops=Run._dis.get(key)
         if ops is None:
             import capstone
             from capstone import x86 as cx
-            md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16); md.detail=True
+            # r16z: one shared disassembler (a new Cs per instruction leaked GBs in filter runs)
+            md=Run._md
+            if md is None: md=Run._md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16); md.detail=True
             ops=[]
             ins=next(md.disasm(code,addr),None)
             if ins is not None and ins.mnemonic!='lea':
@@ -121,7 +154,10 @@ class Run:
         s.trace.append(('int',intno,tuple(r)))
         # return CF=0 via IRET frame flags on stack (unicorn already pushed? no: real-mode INTR hook replaces the int)
         # deterministic response: AX=0, clear carry
-        mu.reg_write(UC_X86_REG_AX, 0)
+        ax=0
+        if intno==0x16 and s.keys is not None and (r[0]>>8) in (0,0x10):
+            ax=s.keys.pop(0) if s.keys else 0x1c0d
+        mu.reg_write(UC_X86_REG_AX, ax)
         fl=mu.reg_read(UC_X86_REG_EFLAGS); mu.reg_write(UC_X86_REG_EFLAGS, fl & ~1)
     def _in(s,mu,port,size,u):
         s.inval^=0xffff

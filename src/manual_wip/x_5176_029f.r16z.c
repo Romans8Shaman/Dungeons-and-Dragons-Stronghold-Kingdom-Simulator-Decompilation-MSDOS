@@ -1,4 +1,4 @@
-/* sks: ret=al near=0 */
+/* sks: ret=al near=0 args=--keys */
 /* r16z: read a line of up to 0x41 characters into p from the keyboard (f_12a6_0057 = key):
    Esc prints DS:5e4f and exits (f_0000_08fd(0)); Enter ends (AL = 0x0d); Backspace (0x0e08) with
    text prints DS:5e51 and removes the last character, then returns (AL = printf's AL); any key that

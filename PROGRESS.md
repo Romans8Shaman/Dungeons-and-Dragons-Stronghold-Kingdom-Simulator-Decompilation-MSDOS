@@ -606,3 +606,30 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Next: find what makes single filter trials allocate GBs (likely the per-instruction alias hook
   over all code with 2M-instruction budgets) and fix it at the source; x_2786_1efc; next smallest
   (x_354f_0664, x_354f_1175, x_59bd_199c, x_20bf_0a41).
+
+### r16z part 5, 9:02-9:30 ET
+
+- **Root cause of the filter runs' memory blow-up found and fixed** (tools/emu.py): for an
+  undecodable instruction unicorn hands the code hook a bogus size (~3.9e9); the stack-alias hook
+  read that many bytes (mem_read) -> 3.9-7.8 GB per call. Now clamped to 15 bytes (max x86 length).
+  Found with tracemalloc (peak 7.7 GB at emu.py _stkchk mem_read). One 17c7 filter trial: 7813 MB ->
+  107 MB peak, and its result now matches the unfiltered run (budget) - the giant read had also
+  perturbed the run. Also: emu.TraceBuf keeps the first 4000 trace events plus a SHA-1 and count of
+  the whole call/int/port sequence (equal exactly when the full sequences are equal), so long
+  OUT-heavy trials stay small; checked: known-DIFF files still DIFF (59bd_1be0 wip 32, 5236_0121
+  old 86), passing ones still pass. The RSS cap and chunking stay as a safety net.
+  The 4 demoted re-runs restarted at 9:08 ET on the fixed code (analysis/runs/stk_r16z3_<name>.log,
+  order 17c7, 3247_1aae, 3ce8_1146, 2d89_1a01); 17c7 is still running (chunks under 2.5 GB).
+- **x_5176_029f strengthened, then taken out.** New audit option difftest --keys (emu: int 16h
+  returns a per-trial random key list - printable keys, Backspace, sometimes Esc, then Enter; own
+  RNG so trial data are unchanged), set in its header. Default 183 OK / 0 DIFF / 217 budget (the
+  budget ones are mock trials with a stubbed getkey), cov 93%. Deep: 169 OK / 1 DIFF in the Esc
+  path (the RTL exit f_0000_08fd runs differently afterwards). Tagged SUSPECT, demoted
+  (analysis/demoted.tsv), source in src/manual_wip/x_5176_029f.r16z.c.
+- +3 functions (default + deep clean; game test r16zS 160 s: BOOTS-DEMO, demo_cmp 16/16):
+  x_3aff_0276 (3x3 dword block copy), x_59bd_199c (frame redraw; DX = DGROUP segment before the
+  first drawing call, picture pointers pushed from memory as in the original), x_20bf_0a41 (text
+  draw; segment arg in SI saved below the 1-byte flag local, DX from the last callee).
+- **official 316 = careful 316 of 771.** STRONG.EXE hash OK.
+- Next: read the 4 filter results; x_2786_1efc (1 DIFF); x_5176_029f Esc path; next smallest
+  (x_354f_0664, x_354f_1175, x_3247_03ac).

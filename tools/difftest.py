@@ -85,6 +85,7 @@ PTRHI=False
 DEEP=None
 OVL_CODE_LO=(0x1000+0x1e00)*16
 PLANT=None
+KEYS=False
 def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False, stkalias=False):
     mem=bytearray(img)
     # random data region for pointer args
@@ -136,9 +137,17 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     # r16v: --stk-filter-callees checks every instruction executed (the function and all its
     # callees, both sides), not only the function's own code
     sa_o=ALLCODE if STKCALLEES else COVR; sa_c=ALLCODE if STKCALLEES else (emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000)
-    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR,stkalias=sa_o if stkalias else None); nr=seg_code_end(oseg) if near else None
+    keys=None
+    if KEYS:
+        # audit option --keys (r16z): the same random keystrokes for both sides (own RNG, so
+        # the trial data are unchanged): printable keys, Backspace, sometimes Esc, then Enter
+        kr=random.Random(ms^0x5eed); keys=[]
+        for _ in range(kr.randrange(0,90)):
+            c=kr.random()
+            keys.append(0x0e08 if c<0.15 else 0x011b if c<0.17 else kr.choice((0x1e61,0x3062,0x0231,0x3920,0x1c0d if kr.random()<0.05 else 0x1f73,kr.randrange(0,0x10000))))
+    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR,stkalias=sa_o if stkalias else None,keys=keys); nr=seg_code_end(oseg) if near else None
     ra=a.call(emu.LB+oseg,ooff,args,near_ret=nr)
-    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None,stkalias=sa_c if stkalias else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
+    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None,stkalias=sa_c if stkalias else None,keys=keys); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
     if cov is not None: cov|=a.cov
     diffs=[]
     if stkalias and (a.alias or b.alias):
@@ -167,10 +176,11 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
                 e=(e[0],e[1],tuple(w))
             o.append(e)
         return o
-    a.trace=ntr(a.trace); b.trace=ntr(b.trace)
+    # r16z: emu.TraceBuf already applies this normalisation as events arrive
+    if not isinstance(a.trace,emu.TraceBuf): a.trace=ntr(a.trace); b.trace=ntr(b.trace)
     if a.trace!=b.trace:
         k=0
-        while k<min(len(a.trace),len(b.trace)) and a.trace[k]==b.trace[k]: k+=1
+        while k<min(len(a.trace),len(b.trace),emu.TraceBuf.KEEP) and a.trace[k]==b.trace[k]: k+=1
         diffs.append(('trace@%d/%d/%d'%(k,len(a.trace),len(b.trace)),a.trace[max(0,k-1):k+3],b.trace[max(0,k-1):k+3]))
     ma=np.frombuffer(a.mem(),np.uint8).copy(); mb=np.frombuffer(b.mem(),np.uint8).copy()
     if DEEP:
@@ -310,6 +320,7 @@ def main():
     ap.add_argument('--ptr-hi',action='store_true',help='audit only (r16t): put the pointer-data region at b000 for every function, so callee code in overlays 6f7b/73f0/77fd stays intact')
     ap.add_argument('--stk-filter-callees',action='store_true',help='audit only (r16v, requires --deep): like --stk-filter, but callee instructions are checked too')
     ap.add_argument('--rss-cap-mb',type=int,default=int(os.environ.get('DIFFTEST_RSS_CAP_MB','0')),help='abort (exit 3) above this RSS (r16z)')
+    ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
@@ -320,6 +331,7 @@ def main():
     global STKCALLEES
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)
+    global KEYS; KEYS=a.keys
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:
