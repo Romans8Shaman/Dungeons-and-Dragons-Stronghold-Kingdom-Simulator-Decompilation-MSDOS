@@ -118,6 +118,13 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 
 - r15e: x_403f_3d25 and x_403f_3eb1 hand-fixed (terrain table in s_095d). **Official 275, careful 262.**
 
+- r15f: the village-screen bisect found x_3247_0b05. Its r7 C hard-coded the flat-image segment 0x1726
+  instead of the relocated segment of s_0726, which is right in the test harness and wrong in the real
+  EXE. A search found the same bug in 4 more (x_59bd_076f, x_59bd_29a0, x_2f6d_05df: fixed, pass
+  default+deep; x_2ad5_0648: rewritten, but --deep still differs because a register-ABI callee sees the
+  caller's SI). x_2ad5_0648 is **demoted** (analysis/demoted.tsv, C kept in src/demoted and src/manual_wip).
+  **Official 274, careful 261.**
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

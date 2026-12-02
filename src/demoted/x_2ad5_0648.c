@@ -1,4 +1,7 @@
+/* sks: ret=void near=0 */
+/* r15: the r7 C hard-coded the flat-image segment 0x1703; in the real EXE it is the relocated segment of s_0703 (found by the DOSBox village-screen bisect). */
 #include "ghidra.h"
+#define SEGOF(s) ((u16)((u32)(void FAR*)(s) >> 16))
 extern char FAR s_0703[];
 #define MK_S0703(x) ((void FAR*)(s_0703 + (u16)(x)))
 extern u16 FAR g_07a2;
@@ -41,7 +44,7 @@ void FN x_2ad5_0648(byte param_1,int param_2)
       f_1337_0070(g_07a2,g_07a4);
     }
     g_07a2 = 0;
-    iVar3 = 0x1703;
+    iVar3 = SEGOF(s_0703);
     iVar2 = f_1337_007f(*(undefined2 FAR*)((uint)param_1 * 4),
                                 ((undefined2 FAR*)((uint)param_1 * 4))[1]);
     g_07a2 = CONCAT22(iVar3,iVar2);

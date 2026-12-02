@@ -17,6 +17,8 @@ with open(R+'/analysis/demoted.tsv','a') as log:
         if os.path.exists(c): shutil.move(c,R+'/src/demoted/%s.c'%n)
         log.write('%s\t%s\tdeep-suspect, not fixed\t%s\n'%(n,r.split('\t')[5] if len(r.split('\t'))>5 else '',datetime.date.today()))
 sus=R+'/analysis/deep_suspects.txt'
-open(sus,'w').write(''.join(l for l in open(sus) if l.split()[0] not in names) if os.path.exists(sus) else '')
+if os.path.exists(sus):
+    left=[l for l in open(sus) if l.split() and l.split()[0] not in names]
+    open(sus,'w').write(''.join(left))
 subprocess.run(['python3',R+'/tools/merge_verified.py','demote'],check=True)
 print('demoted',len(gone))
