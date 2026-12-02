@@ -577,3 +577,32 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   (e.g. 4 x 100 trials with different seeds) or drop per-trial traces once a trial is classified.
 - Next: chunked/leaner filter runs for the 4; frame-order trick for x_5236_0121; then the next
   smallest unconverted functions (status_r15.tsv, >= 165 bytes).
+
+### r16z part 4, 8:37-9:05 ET
+
+- **Memory-safe filter runs.** The old chain was stopped (x_3ce8_1146 running, x_2d89_1a01 queued).
+  - tools/difftest.py: `--rss-cap-mb N` (or env DIFFTEST_RSS_CAP_MB): a watchdog thread exits with
+    status 3 and "RSS-CAP" once the process passes N MB; plus gc.collect() after each trial
+    (Unicorn instances sit in hook reference cycles; 30-trial test: 372 -> 241 MB peak). Same rng,
+    same trials, same results. (ulimit -v cannot be used: Unicorn reserves 1 GB+ virtual per run.)
+  - tools/stk_rerun.sh: 400 trials as 4 chunks of 100 (seeds 1234..1237), at most 2 at a time, each
+    capped at 2500 MB; a capped chunk counts as failed; the summary applies the same 90% OK guard
+    (OK*10 >= 9*all trials incl. budget and excluded) and DIFF 0. fixchecks now also run with
+    DIFFTEST_RSS_CAP_MB=3000. Worst case for the box: about 5 GB.
+  - First result: x_3ce8_1146: chunk 0 = 67 OK / 0 DIFF / 33 budget / 0 excluded; chunks 1-3 hit the
+    cap (single trials jump past 4 GB within a second). FAIL either way (budget alone breaks the 90%
+    guard). The cap held: box memory stayed under 5 GB used. x_3ce8_17c7, x_3247_1aae, x_2d89_1a01
+    are running/queued in the same chain (analysis/runs/stk_r16z2_<name>.log).
+- +3 functions (default + deep clean; game test r16zN 160 s: BOOTS-DEMO, demo_cmp 16/16):
+  - x_5236_0121 (step 2): SI/DI saved by hand after the 8-byte locals as in the original, s in SI,
+    next block in DI (all moves via AX so Watcom does not save them itself), header reads without BX
+    and DS-relative tests without DX - the real printf and the fatal path see the same registers.
+  - x_4d16_0960: random matching entry; list read/written through BX-only helpers (frame as orig).
+  - x_5176_029f: keyboard line input; length in SI, printf args popped into CX as in the original
+    (most trials run out of budget waiting for Enter: 6 OK / 0 DIFF / 394 budget).
+- Parked: x_2786_1efc (1 DIFF of 400 with --budget 2000000: a callee path diverges after
+  f_2786_0995; SI pinned, frame matches) - src/manual_wip/x_2786_1efc.r16z.c.
+- **official 314 = careful 314 of 771.** STRONG.EXE hash OK.
+- Next: find what makes single filter trials allocate GBs (likely the per-instruction alias hook
+  over all code with 2M-instruction budgets) and fix it at the source; x_2786_1efc; next smallest
+  (x_354f_0664, x_354f_1175, x_59bd_199c, x_20bf_0a41).

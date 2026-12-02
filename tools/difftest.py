@@ -3,7 +3,7 @@
 Runs the original function and the compiled replacement on identical randomized
 states and compares: return regs, preserved regs (si,di,bp,ds), SP balance,
 interrupt/port trace, and all memory except the callee's own stack frame."""
-import sys, os, struct, random, argparse, json
+import sys, os, struct, random, argparse, json, gc
 sys.path.insert(0, os.path.dirname(__file__))
 import emu, omf
 import numpy as np
@@ -285,6 +285,20 @@ def globals_read(img,oseg,ooff,nargs):
         r.call(emu.LB+oseg,ooff,[rarg(rng) for _ in range(nargs)],near_ret=NEAR_RET)
     return sorted(reads)
 
+def _rss_guard(cap_mb):
+    """r16z: memory guard for long audit runs. A watchdog thread reads this process's RSS
+    every second and exits with status 3 (printing RSS-CAP) when it passes cap_mb, so a runaway
+    trial cannot take the box's memory. Set with --rss-cap-mb or DIFFTEST_RSS_CAP_MB."""
+    import threading, time
+    pg=os.sysconf('SC_PAGE_SIZE')
+    def w():
+        while True:
+            try: rss=int(open('/proc/self/statm').read().split()[1])*pg>>20
+            except Exception: rss=0
+            if rss>cap_mb:
+                sys.stdout.write('RSS-CAP %d MB > %d MB, aborted\n'%(rss,cap_mb)); sys.stdout.flush(); os._exit(3)
+            time.sleep(1)
+    threading.Thread(target=w,daemon=True).start()
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('orig'); ap.add_argument('objs',nargs='+')
@@ -295,6 +309,7 @@ def main():
     ap.add_argument('--deep',action='store_true')
     ap.add_argument('--ptr-hi',action='store_true',help='audit only (r16t): put the pointer-data region at b000 for every function, so callee code in overlays 6f7b/73f0/77fd stays intact')
     ap.add_argument('--stk-filter-callees',action='store_true',help='audit only (r16v, requires --deep): like --stk-filter, but callee instructions are checked too')
+    ap.add_argument('--rss-cap-mb',type=int,default=int(os.environ.get('DIFFTEST_RSS_CAP_MB','0')),help='abort (exit 3) above this RSS (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
@@ -304,6 +319,7 @@ def main():
     if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),int(e.split('=')[1],16)) for e in a.plant.split(',')]
     global STKCALLEES
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
+    if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:
@@ -348,6 +364,10 @@ def main():
     for t in range(a.trials):
         st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near,stkalias=a.stk_filter)
         res[st]+=1
+        # r16z: each trial's two Unicorn instances sit in reference cycles (code hooks bound
+        # to the Run object); collect them now so long --deep/--stk-filter runs do not grow to GBs.
+        # Results are unchanged (same rng sequence, same trials).
+        gc.collect()
         if os.environ.get('TRIALLOG'): open(os.environ['TRIALLOG'],'a').write('%d %s\n'%(t,st))
         if st=='DIFF' and first is None: first=(args,d)
     import capstone
