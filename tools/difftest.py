@@ -73,6 +73,7 @@ def rarg(rng):
 
 def ptrbase(oseg):
     # r16s: see run_trial
+    if PTRHI: return 0xB000
     if oseg is None: return 0x8000
     import json
     for o in json.load(open(os.path.join(emu.ROOT,'analysis/overlays.json')))['overlays']:
@@ -80,6 +81,7 @@ def ptrbase(oseg):
             lo=(emu.LB+oseg)*16
             if lo<0x90000 and lo+o['codesize']>0x80000: return 0xB000
     return 0x8000
+PTRHI=False
 DEEP=None
 OVL_CODE_LO=(0x1000+0x1e00)*16
 PLANT=None
@@ -286,11 +288,13 @@ def main():
     ap.add_argument('--budget',type=int,default=150000); ap.add_argument('--seed',type=int,default=1234)
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     ap.add_argument('--deep',action='store_true')
+    ap.add_argument('--ptr-hi',action='store_true',help='audit only (r16t): put the pointer-data region at b000 for every function, so callee code in overlays 6f7b/73f0/77fd stays intact')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
     a=ap.parse_args()
-    global PLANT
+    global PLANT, PTRHI
+    PTRHI=a.ptr_hi
     if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),int(e.split('=')[1],16)) for e in a.plant.split(',')]
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP

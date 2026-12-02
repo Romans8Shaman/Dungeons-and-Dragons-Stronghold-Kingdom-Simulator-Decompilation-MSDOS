@@ -343,3 +343,42 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Next candidates: x_73f0_0000 / x_73f0_06dc (retry with --budget, then hand-read), x_73f0_036e
   (hand-read), x_375a_09df, x_663c_2226, x_403f_1d4a, x_2463_233e, plus the other 6f7b/73f0/77fd rows
   (skips/compile) now that they can be tested.
+
+## r16t — +3 new; caller audit for the last overlays; 7 deep-suspects (official 295 | careful 288)
+- New (default 400 DIFF 0; deep 2M DIFF 0, no stack-alias filter):
+  x_375a_09df (sprintf-style wrapper: f_0000_2ca1(buf, fmt, &args), returns buf; deep 392 OK),
+  x_403f_1d4a (long * (100 + pct) / 100, unsigned; the g2c C sign-extended pct, which was its r15
+  DIFF; deep 400 OK), x_2463_233e (cell (x, y) of the far grid g_8a05; AH reproduced; deep 400 OK).
+- Tried and parked (src/manual_wip/*.r16t.c):
+  - x_73f0_06dc: hand-written (the g2c C read the record through s_0726). Default 399/400: the one
+    diff is on the rare hi < lo path, inside the fatal-error routine f_12ce_0020, whose output depends
+    on the caller's stack frame layout (registers already pinned: SI, DI, AX, BX, DX).
+  - x_663c_2226: default 400/400, but like the other 663c functions the deep test cannot run it
+    (every trial hits the budget), so it cannot be cleared.
+  - x_6f7b_0000, x_77fd_0083, x_77fd_00f1 (now testable after the r16s fix): default DIFF 0, deep
+    differs: register values leaking into DOS/mouse interrupts inside callees and callees unwinding
+    the stack. Same class as earlier parked functions.
+  - x_73f0_036e / x_73f0_0000 (878 bytes each, near-identical): read by hand. The g2c C is wrong in
+    3 ways (record fields read through s_0726 instead of the record's own segment; s_0726 side-table
+    reads at b*0x34-5 built with segment 0; it still passed the default test at 58% coverage). A
+    rewrite also has to reproduce AH/DX at 4 exits, which depend on the path taken (callers can see DX).
+    Not started; good next target.
+- **Caller audit of overlays 6f7b/73f0/77fd** (new audit-only option `difftest.py --ptr-hi`: the
+  pointer-data region goes to b000 for every function, so callee code in those overlays stays intact;
+  new tools/audit_list.sh runs reverify.sh's per-function test on a list).
+  - 22 verified functions reach those overlays through calls at any depth
+    (analysis/hi_overlay_callers_r16t.txt).
+  - Default test with --ptr-hi: 22/22 DIFF 0. Nothing turned out wrong because of the overlay bug.
+  - Deep test (budget 2M) with --ptr-hi: 15 clean; 7 show differences: x_3247_1aae (1), x_2d89_1a01 (1),
+    x_3ce8_1146 (2), x_3ce8_17c7 (2), x_52b3_22fd (5), x_52b3_1a9b (37), x_5703_042b (53).
+  - Control (same deep test without --ptr-hi) for 5 of them shows the same differences (3247_1aae 2,
+    3ce8_17c7 2, 52b3_1a9b 32, 52b3_22fd 1, 5703_042b 54), so they are **not** caused by the overlay
+    bug. They are older gaps that this deep run exposes. (Possible cause: reverify.sh's path for
+    non-manual functions does not carry per-function test options, and these may never have had a deep
+    run at this budget.) Per the r15 rule they are **tagged deep-suspect** (analysis/deep_suspects.txt)
+    until each is either cleared or demoted. Nothing demoted yet: no function was shown to be wrong.
+- Game test r16t (295-function build): BOOTS-DEMO; 15 of the 16 reference screens appear in order. Only
+  the village screen (known timing noise) is missing. STRONG.EXE hash OK.
+- Run logs stay out of git from here on (.gitignore covers runs/), as in commits before r16s.
+- Next: look into the 7 deep-suspects first (x_5703_042b and x_52b3_1a9b have many diffs, so those are
+  most likely real bugs); then the x_73f0_036e/0000 rewrite; then the parked register-leak functions.
