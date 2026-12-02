@@ -382,3 +382,32 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Run logs stay out of git from here on (.gitignore covers runs/), as in commits before r16s.
 - Next: look into the 7 deep-suspects first (x_5703_042b and x_52b3_1a9b have many diffs, so those are
   most likely real bugs); then the x_73f0_036e/0000 rewrite; then the parked register-leak functions.
+
+## r16u — the 7 r16t deep-suspects resolved: 1 fixed, 6 demoted (official 289 | careful 289)
+- **x_52b3_1a9b fixed** (default 400 DIFF 0; deep 2M DIFF 0, 358 OK, no filter). The C was right, but
+  the callee f_1322_0075 makes BIOS calls that see the caller's registers. The C now hands it the
+  original's AX = BX = k*0x34, DX = ES = segment of s_0726, and CX/SI/DI untouched; the argument word
+  is pushed by a one-instruction pragma so no extra register gets used.
+- **x_5703_042b: real bug found, then demoted.** The r7 C read the unit pointer table at segment 0
+  instead of s_117a. Rewritten (src/manual_wip/x_5703_042b.r16u.c): deep diffs went from 54 to 1. The
+  last one is a callee (f_5703_030a) whose random map pointer lands on the caller's stack frame
+  (phys 0x9fef5), which differs between compilers. The stack-alias filter only checks the function's
+  own instructions, not its callees, so it can't exclude that trial: demoted per the rule. Possible
+  later decision for Shaman: extend the audit-only filter to callees (would need its own proof).
+- **Demoted (not cleared by the deep test, with or without --stk-filter; 0 exclusions each):**
+  x_3247_1aae (overlay-manager int 3F calls see different registers), x_2d89_1a01 (1-5 DGROUP byte
+  diffs), x_3ce8_1146 and x_3ce8_17c7 (callees unwinding the stack: SP/BP/DI differ), x_52b3_22fd
+  (register leak into BIOS calls deep inside f_52b3_1c9f's chain, plus budget). Their C is kept in
+  src/demoted (and src/manual_wip/*.r16u.c for the hand-written one).
+  Demoting only puts the original code back in the build, so it can't make the game less correct.
+- deep_suspects.txt is empty again: **official = careful = 289.**
+- Tools: trialtrace.py gets TRIAL=-2 (first DIFF trial), FROM=k (don't trace earlier trials; the old
+  version ran out of memory on long deep runs) and LOGMAX.
+- Game test r16u (after the fix) and r16u2 (after the demotions): BOOTS-DEMO. r16u: 15 of the 16
+  reference screens in order (only the village screen missing). r16u2: 14 of 16 (village screen and
+  the one after it missing, as in r16q). Both are the known timing noise. STRONG.EXE hash OK.
+- Not reached this run: the x_73f0_036e/0000 rewrite and the parked retries.
+- Next: (1) x_73f0_036e/0000 rewrite (notes in r16t); (2) parked register-leak functions using the
+  1a9b technique (pin the registers the callee's interrupts see), starting with x_77fd_0083 (SI at
+  the first call), x_52b3_22fd, x_6f7b_0000; (3) decide whether to extend the stack-alias filter to
+  callees, which would likely clear x_5703_042b's corrected C.

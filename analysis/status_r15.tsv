@@ -238,7 +238,7 @@ x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
 x_2d89_16ea	skip:artifact:unaff_BP	
 x_2d89_1945	DEMOTED	ok=200 diff=0 budget=200 cov=87.8
-x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3 DEEP-SUSPECT
+x_2d89_1a01	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
 x_2f6d_0000	skip:artifact:in_AX	
@@ -288,7 +288,7 @@ x_3247_0e17	skip:multi-farseg
 x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_3247_10a3	skip:nodef	
 x_3247_16a5	skip:multi-farseg	
-x_3247_1aae	PASS	ok=362 diff=0 budget=38 cov=55.7 DEEP-SUSPECT
+x_3247_1aae	DEMOTED	ok=362 diff=0 budget=38 cov=55.7
 x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
@@ -411,12 +411,12 @@ x_3ce8_056e	skip:artifact:extraout_AH
 x_3ce8_0d7b	PASS	ok=400 diff=0 budget=0 cov=90.9
 x_3ce8_0dbe	skip:artifact:unaff_SS	
 x_3ce8_1095	skip:artifact:unaff_SS	
-x_3ce8_1146	PASS	ok=200 diff=0 budget=200 cov=90.3 DEEP-SUSPECT
+x_3ce8_1146	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_3ce8_118b	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_3ce8_11cb	skip:artifact:unaff_SS	
 x_3ce8_125c	PASS	ok=400 diff=0 budget=0 cov=60.0
 x_3ce8_1296	skip:artifact:in_DX	
-x_3ce8_17c7	PASS	ok=215 diff=0 budget=185 cov=92.5 DEEP-SUSPECT
+x_3ce8_17c7	DEMOTED	ok=215 diff=0 budget=185 cov=92.5
 x_3ce8_1835	skip:artifact:unaff_SS	
 x_3ce8_1b1d	PASS	ok=400 diff=0 budget=0 cov=76.9
 x_3ce8_1b51	PASS	ok=69 diff=0 budget=331 cov=62.3
@@ -603,10 +603,10 @@ x_52b3_16a2	compile	src/auto/x_52b3_16a2.c(40): Warning! W102: Type mismatch (wa
 x_52b3_1837	compile	src/auto/x_52b3_1837.c(37): Warning! W102: Type mismatch (warning) | src/auto/x_52b3_1837.c(37): Not
 x_52b3_1997	PASS	ok=400 diff=0 budget=0 cov=91.5
 x_52b3_1a19	PASS	ok=400 diff=0 budget=0 cov=93.1
-x_52b3_1a9b	PASS	ok=361 diff=0 budget=39 cov=77.8 DEEP-SUSPECT
+x_52b3_1a9b	PASS	ok=361 diff=0 budget=39 cov=77.8
 x_52b3_1abe	skip:multi-farseg	
 x_52b3_1c9f	skip:artifact:extraout_AH	
-x_52b3_22fd	PASS	ok=395 diff=0 budget=5 cov=83.3 DEEP-SUSPECT
+x_52b3_22fd	DEMOTED	ok=395 diff=0 budget=5 cov=83.3
 x_52b3_232d	skip:artifact:in_DX	
 x_52b3_24c2	DIFF	ok=0 diff=400 budget=0 cov=89.7
 x_5520_0000	skip:multi-farseg	
@@ -627,7 +627,7 @@ x_5703_0000	PASS	ok=400 diff=0 budget=0 cov=65.7
 x_5703_004d	skip:artifact:extraout_AH	
 x_5703_026a	skip:multi-farseg	
 x_5703_030a	skip:multi-farseg	
-x_5703_042b	PASS	ok=370 diff=0 budget=30 cov=95.5 DEEP-SUSPECT
+x_5703_042b	DEMOTED	ok=370 diff=0 budget=30 cov=95.5
 x_5703_048f	PASS	ok=400 diff=0 budget=0 cov=85.3
 x_5703_04e5	PASS	ok=400 diff=0 budget=0 cov=65.1
 x_5703_058d	skip:artifact:unaff_SS	

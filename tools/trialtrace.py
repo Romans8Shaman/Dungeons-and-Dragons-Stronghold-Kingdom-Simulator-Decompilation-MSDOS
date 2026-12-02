@@ -9,8 +9,9 @@ target=json.loads(os.environ.get('TARGET','null')); LOG={}; TIDX=int(os.environ.
 orig_init=emu.Run.__init__
 def init(s,mem,*a,**k):
     orig_init(s,mem,*a,**k); s.log=[]
+    if CNT[0]<int(os.environ.get('FROM','0')): return   # r16u: FROM=k skips tracing earlier trials (memory)
     def h(mu,addr,size,u):
-        if len(s.log)<4000:
+        if len(s.log)<int(os.environ.get('LOGMAX','4000')):
             r=[mu.reg_read(x) for x in (UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_DX,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_ES,UC_X86_REG_BP,UC_X86_REG_SP)]
             s.log.append((addr,bytes(mu.mem_read(addr,size)),r))
     s.mu.hook_add(UC_HOOK_CODE,h)
@@ -25,7 +26,7 @@ def rt(*a,**k):
     del RUNS[:]
     st,args,d=ort(*a,**k)
     CNT[0]+=1
-    if (TIDX>=0 and CNT[0]-1==TIDX) or (TIDX<0 and list(args)==target):
+    if (TIDX>=0 and CNT[0]-1==TIDX) or (TIDX==-2 and st=='DIFF') or (TIDX==-1 and list(args)==target):  # TRIAL=-2: first DIFF (r16u)
         md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16)
         for nm,r in zip(('ORIG','OURS'),RUNS):
             print('=====',nm,st)
