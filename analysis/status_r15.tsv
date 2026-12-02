@@ -298,7 +298,7 @@ x_3247_1ffe	skip:artifact:unaff_SS
 x_3247_2301	compile	src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning) | src/auto/x_3247_2301.c(72): Not
 x_3247_25dd	skip:nodef	
 x_3247_26bc	skip:nodef	
-x_3247_288b	PASS	verified r7 DEEP-SUSPECT
+x_3247_288b	PASS	ok=400 diff=0 budget=0 cov=88.0
 x_3247_28fa	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_3247_2961	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2a0e	PASS	ok=400 diff=0 budget=0 cov=93.3
@@ -628,8 +628,8 @@ x_5703_004d	skip:artifact:extraout_AH
 x_5703_026a	skip:multi-farseg	
 x_5703_030a	skip:multi-farseg	
 x_5703_042b	PASS	ok=370 diff=0 budget=30 cov=95.5
-x_5703_048f	PASS	ok=400 diff=0 budget=0 cov=85.3 DEEP-SUSPECT
-x_5703_04e5	PASS	verified r7 DEEP-SUSPECT
+x_5703_048f	PASS	ok=400 diff=0 budget=0 cov=85.3
+x_5703_04e5	PASS	ok=400 diff=0 budget=0 cov=65.1
 x_5703_058d	skip:artifact:unaff_SS	
 x_5703_073e	skip:artifact:in_DX	
 x_5703_09b9	DIFF	ok=384 diff=16 budget=0 cov=89.9

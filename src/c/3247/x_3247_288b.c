@@ -1,24 +1,17 @@
+/* sks: ret=al near=0 */
+/* r15: hand-fixed (deep-suspect): g_8a09 is a FAR map grid (0x94 words per row). */
 #include "ghidra.h"
 extern u16 FAR g_899d;
 extern u16 FAR g_899f;
-extern u16 FAR g_8a09;
+extern u8 FAR * FAR g_8a09;
 extern int FN f_1379_0043();
 
-
-
-
-bool FN x_3247_288b(void)
+u8 FN x_3247_288b(void)
 {
-  int iVar1;
-  uint uVar2;
-  byte local_3;
-  
-  uVar2 = 0;
-  iVar1 = f_1379_0043(g_899f);
-  for (local_3 = 0; local_3 < 4; local_3 = local_3 + 1) {
-    uVar2 = uVar2 | *(uint FAR*)((int)g_8a09 + g_899d * 0x128 +
-                              (iVar1 + (uint)local_3) * 2 + -4) & 0x3000;
-  }
-  return uVar2 == 0x3000;
+  u16 acc = 0;
+  int c = f_1379_0043(g_899f);
+  u8 i;
+  for (i = 0; i < 4; i++)
+    acc |= *(u16 FAR*)(g_8a09 + g_899d * 0x128 + (u16)(c + i) * 2 - 4) & 0x3000;
+  return acc == 0x3000;
 }
-
