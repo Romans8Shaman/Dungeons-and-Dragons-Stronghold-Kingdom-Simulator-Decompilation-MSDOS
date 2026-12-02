@@ -75,7 +75,7 @@ x_1ed2_1d7c	compile	src/auto/x_1ed2_1d7c.c(21): Warning! W131: No prototype foun
 x_20bf_0000	DIFF	ok=217 diff=15 budget=168 cov=100.0
 x_20bf_0035	skip:artifact:in_DX	
 x_20bf_021a	PASS	ok=200 diff=0 budget=200 cov=88.1
-x_20bf_028c	compile	src/auto/x_20bf_028c.c(38): Warning! W102: Type mismatch (warning) | src/auto/x_20bf_028c.c(38): Not
+x_20bf_028c	PASS	ok=400 diff=0 budget=0 cov=61.2
 x_20bf_04eb	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_20bf_050a	PASS	ok=390 diff=0 budget=10 cov=95.3
 x_20bf_0634	PASS	ok=383 diff=0 budget=17 cov=93.8
@@ -611,7 +611,7 @@ x_52b3_232d	skip:artifact:in_DX
 x_52b3_24c2	PASS	ok=383 diff=0 budget=17 cov=89.7
 x_5520_0000	skip:multi-farseg	
 x_5520_00d8	skip:multi-farseg	
-x_5520_03bd	DIFF	ok=200 diff=200 budget=0 cov=22.1
+x_5520_03bd	PASS	ok=400 diff=0 budget=0 cov=94.2
 x_5520_0689	skip:artifact:unaff_SS	
 x_5520_10d5	skip:artifact:unaff_SS	
 x_5520_12ce	PASS	ok=400 diff=0 budget=0 cov=96.1

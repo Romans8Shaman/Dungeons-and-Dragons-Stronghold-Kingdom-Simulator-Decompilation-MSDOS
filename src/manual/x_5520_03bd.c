@@ -1,4 +1,4 @@
-/* sks: ret=al near=0 */
+/* sks: ret=al near=0 args=--key-set 1c0d|4800|4838|4900|4939|5000|5032|5100|5133|4b00|4b34|4700|4737|4d00|4d36|4f00|4f31|1352|1372|2348|2368|1655|1675|011b|1e61|3920 */
 /* r16z: keyboard step for a cursor at (*px, *py): f_130c_004d; no key waiting
    (f_12a6_0061) -> 0. Else read keys (f_12bb_007a) until none is left and act on the last:
    Enter -> *res = 1; arrows move by 8 (x) / 3 (y), Home/End/PgUp/PgDn by 0x20 / 0x18, keeping x on
@@ -45,6 +45,3 @@ out:
   rm_rest_si_();
   return r;
 }
-/* PARKED r16z: screen b29 default 400/0/0, deep 314/0/86, but coverage only 22%: no trial gets a
-   cursor key (key-waiting and key-read callees return 0 or random words). Needs a keystroke feed
-   with the cursor/NumLock codes before it can count. */

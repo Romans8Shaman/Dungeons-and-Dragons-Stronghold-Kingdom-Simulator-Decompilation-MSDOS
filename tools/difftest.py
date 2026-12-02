@@ -86,6 +86,7 @@ DEEP=None
 OVL_CODE_LO=(0x1000+0x1e00)*16
 PLANT=None
 KEYS=False
+KEYSET=None  # r16z: --key-set V|W|...: keystrokes drawn from these scan/ASCII words
 CMPDXCF=False   # r16z: --cmp-dxcf
 CMPREGS=False   # r16z: --cmp-regs
 def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget, watch=(), mock=False, cov=None, near=False, stkalias=False):
@@ -145,7 +146,11 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     # callees, both sides), not only the function's own code
     sa_o=ALLCODE if STKCALLEES else COVR; sa_c=ALLCODE if STKCALLEES else (emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000)
     keys=None
-    if KEYS:
+    if KEYSET:
+        # audit option --key-set (r16z): random sequence (0-12 keys) from the given words,
+        # identical for both sides (own RNG)
+        kr=random.Random(ms^0x5eed); keys=[kr.choice(KEYSET) for _ in range(kr.randrange(0,13))]
+    elif KEYS:
         # audit option --keys (r16z): the same random keystrokes for both sides (own RNG, so
         # the trial data are unchanged): printable keys, Backspace, sometimes Esc, then Enter
         kr=random.Random(ms^0x5eed); keys=[]
@@ -349,6 +354,7 @@ def main():
     ap.add_argument('--cmp-dx',action='store_true',help='like --cmp-dxcf but DX only, for functions with DX- but no CF-reading callers (r16z)')
     ap.add_argument('--cmp-regs',action='store_true',help='also compare BX, CX and ES at return (r16z)')
     ap.add_argument('--cmp-dxcf',action='store_true',help='also compare DX and the carry flag at return (r16z)')
+    ap.add_argument('--key-set',default=None,help='audit: feed int 16h a random sequence of these hex key words, V|W|... (r16z)')
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
@@ -369,7 +375,7 @@ def main():
     global STKCALLEES
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)
-    global KEYS; KEYS=a.keys
+    global KEYS, KEYSET; KEYS=a.keys; KEYSET=[int(x,16) for x in a.key_set.split('|')] if a.key_set else None
     global CMPDXCF; CMPDXCF='dx' if a.cmp_dx else a.cmp_dxcf
     global CMPREGS; CMPREGS=a.cmp_regs
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')

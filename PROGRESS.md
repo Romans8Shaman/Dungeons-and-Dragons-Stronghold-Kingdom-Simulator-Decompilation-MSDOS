@@ -1197,3 +1197,13 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   both sides up to and into the fatal handler.
 - x_403f_0411: the byte at 56d beyond the old COVDUMP window is only the final retf (straight
   line after 56b/56c), so its coverage result stands.
+
+## Part 29 (r16z, 2026-12-02 ~18:29 ET) - batch: x_20bf_028c, x_5520_03bd
+- x_20bf_028c: identical --budget 8000000 both sides (logged in PROOF.md part 16); fixcheck f62 pass.
+- x_5520_03bd: new difftest --key-set (random key sequences from the function's own key codes);
+  coverage 22% -> 94%; fixcheck f63 pass.
+- Game tests with both in: g31, g32, g33 each 15/16, the only missing screen f03194d6dd replaced by
+  f2f583afd3 (frames 130-132, held 2-3 grabs) - the village animation phase the ORIGINAL EXE itself
+  shows at cycles 9000 (PROOF.md part 13, runs/cyc_9000). Accepted under the part 13 rule (15/16
+  with only f03194d6dd missing and f2f583afd3 in its place); no other screen differs. Counted.
+  Count 404 official + 1 difftest-only.

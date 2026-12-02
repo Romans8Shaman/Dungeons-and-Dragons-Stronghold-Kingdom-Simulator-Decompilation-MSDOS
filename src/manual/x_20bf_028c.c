@@ -1,4 +1,4 @@
-/* sks: ret=void near=0 */
+/* sks: ret=void near=0 args=--plant d0430=a000 */
 /* r16z: draw character c of font f at the text position (g_0430:g_042e*0x140+g_042c) in
    colour col: CR, LF and ^Z are ignored; 0x7f erases one cell from image g_9268; c -= 0x20, and
    above 0x60 printf("<g_02f5>", c) + f_12a6_0057 (fatal). Else h = f[0] rows, width w = f[c+0xc1],
@@ -79,12 +79,3 @@ void FN x_20bf_028c(volatile u8 c, u8 FAR * volatile f, volatile u8 col)
 out:
   rm_rest_sidi();
 }
-/* PARKED r16z (17:00 ET): default 5 / deep 3 DIFF, all trials where the original runs out of the
-   instruction budget and the C finishes (random fonts give glyphs up to 255x255). Still 6+6 at
-   --budget 600000. Next: plant realistic glyph sizes (font far pointer arg is random, so needs a
-   pointer plant) or a much larger identical budget raise. */
-/* Correction r16z (17:50 ET): the DIFF tuples read ('err', original, C) = (None, 'budget'): it is
-   the C that runs out of budget (slower per pixel: volatile far pointer bumps), not the
-   original. Retry with the screen segment planted (d0430=a000): default 387/2/11, deep 374/9/17,
-   same kind. Next: tighter pixel loop (pointer offsets in registers via helpers) or an identical
-   budget raise large enough for 255x255 glyphs (logged). */

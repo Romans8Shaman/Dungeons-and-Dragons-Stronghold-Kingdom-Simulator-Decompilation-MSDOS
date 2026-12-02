@@ -230,3 +230,18 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
     offset), `!d90be=9000-9c00` (pool segment: free memory above the image, 0x88130, and below the
     harness stack at 9000:E000). Screen b44: default 400/0/0, deep 333/0/67, cov 97.9%;
     fixcheck f61 pass.
+
+### r16z part 16: budget raise for x_20bf_028c; key-set feed for x_5520_03bd
+- x_20bf_028c (font glyph draw): --budget 8000000 on BOTH sides, default and deep (fixcheck f62:
+  DIFFTEST_EXTRA and DEEP_EXTRA both "--budget 8000000"). At the default 2M budget the C ran out on
+  glyphs up to 255x255 (random font) while the original finished. With the raise: default 400/0/0
+  (cov 61.2%), deep 394/0/6 (cov 97.7%). Plant d0430=a000 (screen segment, as x_1ed2_10c7).
+- x_5520_03bd (cursor-key handler): new audit option --key-set V|W|...: each trial feeds int 16h a
+  random sequence of 0-12 keys drawn from the set, the same for both sides (own RNG, trial data
+  unchanged). Set = the 22 cursor/NumLock/letter codes the function switches on plus Enter, Esc,
+  'a', space. Coverage 22% -> default 94.2% / deep 92.7%; default 400/0/0, deep 309/0/91; fixcheck
+  f63 pass.
+- Game tests for this batch (x_20bf_028c, x_5520_03bd added): g31/g32/g33 each 15/16 with only
+  f03194d6dd missing and the proven original-EXE variant f2f583afd3 in its place (part 13 rule);
+  accepted. (Earlier g27's 020ebdadb6 variant is NOT a proven variant; x_2d89_0472 was kept on g28
+  and g29 16/16 instead.)
