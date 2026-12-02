@@ -40,11 +40,17 @@ DEM=set(l.split('\t')[0] for l in open('/workspace/stronghold_ks/analysis/demote
 for n in list(st):
     if st[n][0]=='PASS' and n not in ver:
         st[n]=('DEMOTED' if n in DEM else 'PASS-unmerged', st[n][1])
-c=collections.Counter(v[0] for v in st.values())
+# r16z: difftest-only bucket (passes difftest, not executed by the game test) - not counted
+DTO=set(l.split()[0] for l in open('/workspace/stronghold_ks/analysis/difftest_only.txt') if l.strip() and not l.startswith('#'))
+for n in ver:
+    if n in DTO: st[n]=('DIFFTEST-ONLY',st[n][1])
 with open(sys.argv[1],'w') as o:
     o.write('# function_or_ghidra_file\tstatus\tdetail   (latest status; PASS = in analysis/verified.tsv)\n')
     for k in sorted(st): o.write('%s\t%s\t%s\n'%(k,st[k][0],st[k][1]))
+c=collections.Counter(v[0] for v in st.values())
 for k,v in c.most_common(): print(v,k)
 print('total',sum(c.values()))
-ns=len([n for n in ver if n in SUS])
-print('official verified',len(ver),'| careful (minus %d deep-suspect)'%ns,len(ver)-ns)
+cnt=[n for n in ver if n not in DTO]
+ns=len([n for n in cnt if n in SUS])
+print('official verified',len(cnt),'| careful (minus %d deep-suspect)'%ns,len(cnt)-ns,
+      '| difftest-only (not game-tested, not counted)',len([n for n in ver if n in DTO]))

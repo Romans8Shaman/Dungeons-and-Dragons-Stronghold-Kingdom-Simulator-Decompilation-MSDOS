@@ -1,0 +1,10 @@
+# r16z (Shaman 13:53 ET): functions that pass difftest (default + deep) but that the game test
+# does not execute (resident / main-program code; the hybrid builder only patches overlay code).
+# Kept in analysis/verified.tsv (their C still builds) but NOT in the official / careful count.
+x_03aa_000b
+x_03aa_005b
+x_03aa_0165
+x_03aa_0266
+x_03aa_02ec
+x_0403_0782
+x_0403_07aa
