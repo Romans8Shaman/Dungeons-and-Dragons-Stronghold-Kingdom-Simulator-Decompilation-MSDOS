@@ -627,7 +627,7 @@ x_5703_0000	PASS	ok=400 diff=0 budget=0 cov=65.7
 x_5703_004d	skip:artifact:extraout_AH	
 x_5703_026a	skip:multi-farseg	
 x_5703_030a	skip:multi-farseg	
-x_5703_042b	DEMOTED	ok=370 diff=0 budget=30 cov=95.5
+x_5703_042b	PASS	ok=370 diff=0 budget=30 cov=95.5
 x_5703_048f	PASS	ok=400 diff=0 budget=0 cov=85.3
 x_5703_04e5	PASS	ok=400 diff=0 budget=0 cov=65.1
 x_5703_058d	skip:artifact:unaff_SS	

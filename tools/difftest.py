@@ -133,9 +133,12 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
     mem[emu.SCRATCH_SEG*16:emu.SCRATCH_SEG*16+0x10000]=code
     mem2=bytearray(mem)
     ms=rng.randrange(1<<30)
-    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR,stkalias=COVR if stkalias else None); nr=seg_code_end(oseg) if near else None
+    # r16v: --stk-filter-callees checks every instruction executed (the function and all its
+    # callees, both sides), not only the function's own code
+    sa_o=ALLCODE if STKCALLEES else COVR; sa_c=ALLCODE if STKCALLEES else (emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000)
+    a=emu.Run(mem,budget,watch=watch,mock=random.Random(ms) if mock else None,cover=COVR,stkalias=sa_o if stkalias else None); nr=seg_code_end(oseg) if near else None
     ra=a.call(emu.LB+oseg,ooff,args,near_ret=nr)
-    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None,stkalias=(emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000) if stkalias else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
+    b=emu.Run(mem2,budget,watch=watch,mock=random.Random(ms) if mock else None,stkalias=sa_c if stkalias else None); rb=b.call(emu.SCRATCH_SEG,coff,args,near_ret=nr)
     if cov is not None: cov|=a.cov
     diffs=[]
     if stkalias and (a.alias or b.alias):
@@ -188,6 +191,8 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
 
 COVR=None
 STKLOG=[]
+STKCALLEES=False
+ALLCODE=(0,0x200000,'callees')
 NEAR_RET=None
 SIG=emu.SIG   # phys addr -> (nwords, bytemask list)
 def resolve_jmp(img,a):
@@ -289,6 +294,7 @@ def main():
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     ap.add_argument('--deep',action='store_true')
     ap.add_argument('--ptr-hi',action='store_true',help='audit only (r16t): put the pointer-data region at b000 for every function, so callee code in overlays 6f7b/73f0/77fd stays intact')
+    ap.add_argument('--stk-filter-callees',action='store_true',help='audit only (r16v, requires --deep): like --stk-filter, but callee instructions are checked too')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), rI=V (arg word I); hex, each in 70%% of trials')
@@ -296,6 +302,8 @@ def main():
     global PLANT, PTRHI
     PTRHI=a.ptr_hi
     if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),int(e.split('=')[1],16)) for e in a.plant.split(',')]
+    global STKCALLEES
+    if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.stk_filter and not a.deep: sys.exit('--stk-filter is audit-only and requires --deep')
     global DEEP
     if a.deep:

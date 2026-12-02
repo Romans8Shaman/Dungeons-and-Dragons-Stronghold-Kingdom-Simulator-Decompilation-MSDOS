@@ -40,3 +40,41 @@ far the access is a READ of the frame (the record walk runs into the stack), not
 ## Counting guard
 A function cleared with the filter must still have >= 360 of 400 deep trials OK (90%) after
 exclusions, plus DIFF 0, on top of the usual default-test pass.
+
+# Extension: callees too (--deep --stk-filter-callees), r16v
+
+Decision (Shaman, via parent, Dec 2 2026): widen the audit-only filter to callees under the same
+conditions. Still audit only: the normal test and the counting rule are unchanged; a function
+cleared with it must still pass the normal test (400 trials, DIFF 0) and keep >= 90% OK deep trials
+after exclusions (tools/fixcheck.sh enforces this and logs every exclusion count in excluded.tsv).
+
+## What changes
+- The same code hook now runs on every instruction executed by either side (the function and all its
+  callees), not only the function's own code.
+- The checked window is narrower than in the r16o filter: from the current SP up to the SP at entry
+  (exclusive), i.e. only frames built after entry (the function's own locals/saved registers and the
+  frames of its callees), whose addresses depend on the compiler's frame layout. The harness-built
+  argument frame and return address above the entry SP are identical on both sides and are no longer
+  a reason to exclude. (A first try with the old window up to SS:FFFF also excluded reads of
+  SS:FF8B..FF91, above the frame; the narrower window drops those.)
+- An access through SS itself (sv == stack segment, e.g. a far pointer to a local) is never counted.
+
+## Real case: x_5703_042b (r16u rewrite), 400 deep trials, budget 2M
+Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-callees; .tl = per-trial status).
+| run | ok | DIFF | budget | excluded |
+|---|---|---|---|---|
+| no filter | 372 | 1 | 27 | - |
+| --stk-filter-callees | 368 | 0 | 27 | 5 (were 4 ok, 1 DIFF) |
+- Safety check: every non-excluded trial has the same status in both runs (0 mismatches).
+- 368/400 = 92% OK >= 90% guard.
+- The one DIFF (traced with tools/trialtrace.py TRIAL=-2 FROM=374): the callee f_5703_030a walks the
+  far map grid through the random global pointer g_8995 = 9b12:xxxx and reads
+  9b12:4dd5 = linear 0x9FEF5, which is SS:FEF5, inside the live frames (SP = FEE6 in the callee;
+  entry SP = FEFC). The byte there is 04 in the original and 0B in ours, because Borland's frame
+  (sub sp,2 + local) and Watcom's (push si) put different data at that address. The callee then takes
+  a different branch (test es:[bx+0x121] on terrain entry 4 vs 0x0b) and writes a different value to
+  g_92ca: the reported mem diff at 0x2d3ca. This read is logged by the filter as an exclusion.
+- The other 4 excluded trials are the same kind: reads by callee code at 5703:0334..0400 (map walk in
+  f_5703_030a: 'mov al, es:[bx+2]', 'mov al, es:[bx]', 'push word es:[bx+4]', 'mov ax, es:[bx-4]')
+  through random far segments 95a5/909c/9beb that land on SS:FEE5..FEFB, all inside the frames below
+  the entry SP. All are reads; no writes into the frame were seen.

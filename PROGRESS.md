@@ -411,3 +411,26 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   1a9b technique (pin the registers the callee's interrupts see), starting with x_77fd_0083 (SI at
   the first call), x_52b3_22fd, x_6f7b_0000; (3) decide whether to extend the stack-alias filter to
   callees, which would likely clear x_5703_042b's corrected C.
+
+## r16v — stack-alias filter widened to callees; x_5703_042b back (official 290 | careful 290)
+- Decision (Shaman): widen the audit-only stack-alias filter to callees, same conditions.
+  New `difftest.py --stk-filter-callees` (audit only, requires --deep): the hook checks every
+  instruction executed by either side, and only the frames built after entry (current SP up to the
+  entry SP) count. Normal test and counting rule unchanged; 90% OK guard and per-function exclusion
+  log (analysis/stkfilter/excluded.tsv) as before. Proof and safety check:
+  analysis/stkfilter/PROOF.md (section "Extension: callees too") and analysis/stkfilter/callees/.
+- **x_5703_042b re-verified** with the r16u rewrite (unit table read through s_117a, not segment 0):
+  default 400 DIFF 0; deep 2M + --stk-filter-callees: 368 OK, DIFF 0, 5 excluded (92% >= 90%), all
+  5 being callee map-walk reads of the live frames. The old wrong C is replaced.
+- Demoted functions re-run with the new filter (partial, run stopped at the time limit):
+  x_52b3_22fd still 1 DIFF with 0 exclusions (a register leak, not stack aliasing): stays demoted.
+  x_3247_1aae, x_3ce8_17c7, x_2d89_1a01, x_3ce8_1146: not finished; to redo.
+- x_77fd_0083 retried with the register-pinning technique: Watcom still has to use CX/DI around the
+  pinned calls, and the callees' interrupts see CX and DI too, so it stays parked
+  (src/manual_wip/x_77fd_0083.r16v.c, notes inside).
+- Tools: emu.Run records the entry SP (sp_entry).
+- Game test r16v: BOOTS-DEMO; 15 of the 16 reference screens in order (only the village screen
+  missing: known timing noise). STRONG.EXE hash OK.
+- Not reached: x_73f0_036e/0000 rewrite.
+- Next: finish the --stk-filter-callees re-run of the 4 demoted functions; x_73f0_036e/0000 rewrite;
+  x_6f7b_0000 / x_77fd_00f1 with the new filter (their deep diffs included stack unwinding).

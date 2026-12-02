@@ -54,6 +54,10 @@ class Run:
         # than the stack segment, it is logged (= a random far pointer aliasing the call stack).
         # Uses a code hook only (memory-access hooks perturb unicorn 2.1.4 in 16-bit mode).
         s.alias=[]
+        # r16v: a 3rd element 'callees' (--stk-filter-callees) limits the checked window to the
+        # frames built after entry (current SP up to the entry SP), which are the only ones whose layout
+        # depends on the compiler; the harness-built argument frame above is identical on both sides.
+        s.stk_entry_only = bool(stkalias and len(stkalias)>2 and stkalias[2]=='callees'); s.sp_entry=None
         if stkalias: s.mu.hook_add(UC_HOOK_CODE, s._stkchk, None, stkalias[0], stkalias[1]-1)
     _dis={}
     _R16={'ax':UC_X86_REG_AX,'bx':UC_X86_REG_BX,'cx':UC_X86_REG_CX,'dx':UC_X86_REG_DX,'si':UC_X86_REG_SI,
@@ -83,7 +87,8 @@ class Run:
             lin=sv*16+(off&0xffff)
             # live frame only: from the current SP (this function's locals, saved registers,
             # return address) up to its argument slots; dead stack below SP is not counted
-            if STACK_SEG*16+mu.reg_read(UC_X86_REG_SP)<=lin+sz-1 and lin<=STACK_SEG*16+0xFFFF and len(s.alias)<8:
+            hi_=STACK_SEG*16+(s.sp_entry-1 if (s.stk_entry_only and s.sp_entry) else 0xFFFF)
+            if STACK_SEG*16+mu.reg_read(UC_X86_REG_SP)<=lin+sz-1 and lin<=hi_ and len(s.alias)<8:
                 s.alias.append((acc,hex(addr),txt,'%04x:%04x'%(sv,off&0xffff),hex(lin)))
     def _code(s,mu,addr,size,u):
         s.n+=1
@@ -127,7 +132,7 @@ class Run:
         words=list(args_words)+[]
         # push args right-to-left => memory order = args in order above return address
         frame=([RET_OFF,RET_SEG] if near_ret is None else [near_ret])+words
-        sp-=2*len(frame)
+        sp-=2*len(frame); s.sp_entry=sp
         mu.mem_write(STACK_SEG*16+sp, struct.pack('<%dH'%len(frame),*frame))
         if near_ret is None:
             stop=RET_SEG*16+RET_OFF
