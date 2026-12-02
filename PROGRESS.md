@@ -206,6 +206,18 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   or the original's slow loop exceeding even the 2M budget).
   **Official 291, careful 291.** Game test: boots, all comparable screens match.
 
+- r16l: **Low-coverage review, part 1.** The 30 verified functions with default-test coverage < 50% were
+  re-run with --deep (analysis/runs/lowcov_deep_r16.jsonl), which reaches far more of their code.
+  - 7 are clean with high deep coverage (56df_0000, 2f6d_1bfc, 59bd_076f, 2b98_0c1e, 3ce8_044e,
+    403f_1991, 38b6_1022): OK.
+  - 7 are clean but deep coverage stays < 50% (2d89_135d, 240e_0000, 2f6d_0941, 03aa_0165, 2b98_0d1c,
+    2f6d_057a, 52b3_1572) and 3 cannot run under deep at all (663c_0778, 663c_0bc1, 663c_01bb): to read by hand.
+  - 13 show differences under deep and are now tagged **deep-suspect**: 4a95_1929, 4a95_0000, 2b98_1d0c
+    (wrong call arguments: likely real bugs), 4a95_028d, 2f6d_1a2f, 2f6d_1cfb, 3247_0ff0, 2ad5_026f (one
+    side loops or crashes), 1ed2_046b, 375a_1254, 5236_01ed, 1ed2_0573, 4a95_11cb (register leaks into
+    interrupts, stack unwinding or budget). Fix or demote next.
+  **Official 291, careful 278.**
+
 ## Next steps
 1. Keep adding hand-written C in short verified batches (candidates: DIFF/compile rows of
    analysis/status_r15.tsv, smallest first; parked attempts in src/manual_wip).

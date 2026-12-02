@@ -57,8 +57,8 @@ x_1ed2_01eb	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_1ed2_0217	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_1ed2_0245	PASS	ok=400 diff=0 budget=0 cov=71.4
 x_1ed2_025a	skip:nodef	
-x_1ed2_046b	PASS	ok=400 diff=0 budget=0 cov=19.8
-x_1ed2_0573	PASS	ok=400 diff=0 budget=0 cov=31.7
+x_1ed2_046b	PASS	ok=400 diff=0 budget=0 cov=19.8 DEEP-SUSPECT
+x_1ed2_0573	PASS	ok=400 diff=0 budget=0 cov=31.7 DEEP-SUSPECT
 x_1ed2_05e9	skip:artifact:in_DX	
 x_1ed2_0938	skip:artifact:in_DX	
 x_1ed2_0ad1	PASS	ok=400 diff=0 budget=0 cov=63.6
@@ -174,7 +174,7 @@ x_2786_1f99	skip:artifact:extraout_AH
 x_2786_306b	skip:artifact:in_AX	
 x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
-x_2ad5_026f	PASS	ok=400 diff=0 budget=0 cov=27.4
+x_2ad5_026f	PASS	ok=400 diff=0 budget=0 cov=27.4 DEEP-SUSPECT
 x_2ad5_032e	PASS	ok=400 diff=0 budget=0 cov=81.2
 x_2ad5_034e	DIFF	ok=314 diff=72 budget=14 cov=86.4
 x_2ad5_037e	skip:artifact:in_AX	
@@ -218,7 +218,7 @@ x_2b98_1ad8	skip:artifact:in_DX
 x_2b98_1bc1	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_2b98_1bf5	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_2b98_1c26	skip:artifact:in_AX	
-x_2b98_1d0c	PASS	ok=400 diff=0 budget=0 cov=27.3
+x_2b98_1d0c	PASS	ok=400 diff=0 budget=0 cov=27.3 DEEP-SUSPECT
 x_2b98_1da5	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2d89_0000	PASS	ok=350 diff=0 budget=50 cov=90.6
 x_2d89_005b	skip:artifact:in_DX	
@@ -261,9 +261,9 @@ x_2f6d_0ade	PASS	ok=400 diff=0 budget=0 cov=94.5
 x_2f6d_0c2a	DIFF	ok=303 diff=80 budget=17 cov=12.1
 x_2f6d_1082	skip:artifact:unaff_SS	
 x_2f6d_18fe	compile	src/auto/x_2f6d_18fe.c(41): Warning! W131: No prototype found for function 'func_0x0004fb21' | src/a
-x_2f6d_1a2f	PASS	ok=400 diff=0 budget=0 cov=13.6
+x_2f6d_1a2f	PASS	ok=400 diff=0 budget=0 cov=13.6 DEEP-SUSPECT
 x_2f6d_1bfc	PASS	ok=400 diff=0 budget=0 cov=23.1
-x_2f6d_1cfb	PASS	ok=400 diff=0 budget=0 cov=29.5
+x_2f6d_1cfb	PASS	ok=400 diff=0 budget=0 cov=29.5 DEEP-SUSPECT
 x_2f6d_1db1	compile	src/auto/x_2f6d_1db1.c(32): Warning! W131: No prototype found for function 'func_0x0004f8bc' | 
 x_2f6d_21ef	compile	src/auto/x_2f6d_21ef.c(13): Warning! W131: No prototype found for function 'func_0x0004fb21' | 
 x_2f6d_2252	PASS	ok=400 diff=0 budget=0 cov=95.1
@@ -285,7 +285,7 @@ x_3247_0b55	PASS	ok=400 diff=0 budget=0 cov=83.3
 x_3247_0b88	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_3247_0bb7	skip:artifact:unaff_SS	
 x_3247_0e17	skip:multi-farseg	
-x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0
+x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0 DEEP-SUSPECT
 x_3247_10a3	skip:nodef	
 x_3247_16a5	skip:multi-farseg	
 x_3247_1aae	PASS	ok=362 diff=0 budget=38 cov=55.7
@@ -351,7 +351,7 @@ x_375a_0e9b	skip:artifact:in_DX
 x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
 x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_375a_1196	DIFF	ok=141 diff=59 budget=200 cov=52.1
-x_375a_1254	PASS	ok=400 diff=0 budget=0 cov=39.2
+x_375a_1254	PASS	ok=400 diff=0 budget=0 cov=39.2 DEEP-SUSPECT
 x_375a_12dc	compile	src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared | src/auto/x_375a
 x_38b6_0000	PASS	ok=310 diff=0 budget=90 cov=76.5
 x_38b6_0027	PASS	ok=339 diff=0 budget=61 cov=80.0
@@ -502,20 +502,20 @@ x_488d_181d	DIFF	ok=163 diff=237 budget=0 cov=93.8
 x_488d_190b	DIFF	ok=307 diff=2 budget=91 cov=35.2
 x_488d_1bff	DIFF	ok=398 diff=2 budget=0 cov=38.5
 x_488d_1eeb	PASS	ok=400 diff=0 budget=0 cov=50.0
-x_4a95_0000	PASS	ok=400 diff=0 budget=0 cov=24.0
+x_4a95_0000	PASS	ok=400 diff=0 budget=0 cov=24.0 DEEP-SUSPECT
 x_4a95_00ff	skip:nodef	
-x_4a95_028d	PASS	ok=400 diff=0 budget=0 cov=21.9
+x_4a95_028d	PASS	ok=400 diff=0 budget=0 cov=21.9 DEEP-SUSPECT
 x_4a95_038d	compile	src/auto/x_4a95_038d.c(39): Error! E1082: Statement required after label | 
 x_4a95_0530	DIFF	ok=74 diff=291 budget=35 cov=97.0
 x_4a95_0722	PASS	ok=298 diff=0 budget=102 cov=95.3
 x_4a95_080f	PASS	ok=400 diff=0 budget=0 cov=86.5
 x_4a95_085d	skip:artifact:unaff_DI	
 x_4a95_112d	PASS	ok=400 diff=0 budget=0 cov=90.0
-x_4a95_11cb	PASS	ok=400 diff=0 budget=0 cov=22.6
+x_4a95_11cb	PASS	ok=400 diff=0 budget=0 cov=22.6 DEEP-SUSPECT
 x_4a95_12de	skip:multi-farseg	
 x_4a95_173b	skip:multi-farseg	
 x_4a95_18cc	PASS	ok=400 diff=0 budget=0 cov=93.3
-x_4a95_1929	PASS	ok=400 diff=0 budget=0 cov=23.2
+x_4a95_1929	PASS	ok=400 diff=0 budget=0 cov=23.2 DEEP-SUSPECT
 x_4a95_1b48	PASS	ok=400 diff=0 budget=0 cov=72.9
 x_4c64_0000	skip:artifact:unaff_SS	
 x_4c64_031f	skip:artifact:unaff_SS	
@@ -579,7 +579,7 @@ x_5236_0039	skip:artifact:in_DX
 x_5236_00b1	PASS	ok=400 diff=0 budget=0 cov=87.8
 x_5236_0121	DIFF	ok=42 diff=358 budget=0 cov=91.9
 x_5236_01b9	DIFF	ok=175 diff=225 budget=0 cov=82.8
-x_5236_01ed	PASS	ok=400 diff=0 budget=0 cov=42.1
+x_5236_01ed	PASS	ok=400 diff=0 budget=0 cov=42.1 DEEP-SUSPECT
 x_5236_02a4	DIFF	ok=395 diff=5 budget=0 cov=48.2
 x_5236_04ec	DIFF	ok=378 diff=22 budget=0 cov=51.9
 x_5236_05aa	DIFF	ok=142 diff=258 budget=0 cov=90.2
