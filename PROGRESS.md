@@ -478,3 +478,16 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   (1 DIFF in 400: one byte just below the frame, the allocated buffer aliasing the stack).
 - Game test r16x: BOOTS-DEMO; 15 of the 16 reference screens in order (village screen missing, the
   known timing noise). STRONG.EXE hash OK.
+- Filter re-run x_6f7b_0000 (tools/stk_rerun.sh, nohup, 6:38-7:06 ET): 208 OK, 135 DIFF, 27 budget,
+  30 excluded. Not a stack-alias case: the first DIFF is a register leak (BX/CX/SI/DI at the int 21
+  calls inside the callee 311232). Stays parked; needs the pinned-register technique.
+- Commit 2 (no new verified functions, so the build and game test of commit 1 still apply), parked
+  in src/manual_wip/*.r16x.c, all passing the normal test:
+  x_509c_0039 (deep: 2 DIFFs on BP/SP, 0 excluded by --stk-filter-callees),
+  x_375a_0953 (vsprintf ring buffer; frame and pushed buffer pointer now match the original; deep
+  2 DIFFs on IVT bytes 0xc8/0xc9; the filter run was stopped at the time limit),
+  x_375a_08d1 (allocation retry loop; deep 151 DIFFs, register leaks into the mouse/DOS calls).
+- Count stays **official 300 = careful 300 of 771**.
+- Next: the --stk-filter-callees runs of x_375a_0953 and the 4 demoted functions (one at a time with
+  tools/stk_rerun.sh); register pinning for x_6f7b_0000 and x_375a_08d1; more small functions
+  (x_375a_0aa7, x_57ca_008a, x_39f8_0863 need register pinning around DOS calls).
