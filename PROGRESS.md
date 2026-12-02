@@ -1,0 +1,50 @@
+# the export progress log (Stronghold decompile)
+
+Rules kept: original/ is read-only and STRONG.EXE sha256 aebde62f… is re-checked at every commit.
+Work is local git only, with no uploads. A function is counted only when tools/difftest.py gives
+DIFF=0 with at least one OK trial over 400 trials.
+
+## Numbers
+| point | commit | verified C functions / 771 |
+|---|---|---|
+| handoff (r7) | e7490b5 | 197 |
+| r8 | ea226ae | 222 |
+| r9 | e5c4f10 | 267 |
+| tools | 887a256 | 267 (all re-verified) |
+| r10 | (this commit) | 275 |
+
+## Installed (box)
+- apt: nasm, dosbox 0.74-3, imagemagick, openjdk-25-jdk-headless, python3-pip, python3-numpy
+- pip: unicorn 2.1.4, capstone 5.0.7, pefile. Exec bits were fixed on toolchain/ow and Ghidra.
+- The asm rebuild (tools/build_from_asm.py) is byte-identical to STRONG.EXE.
+
+## Method
+- Auto: Ghidra export, then g2c.py, then Watcom (tools/cc.sh), then difftest (Unicorn, 400 trials).
+- Hand-written C for what g2c can't do lives in src/manual (header `/* sks: ret=.. near=.. */`) and
+  goes through the same difftest (tools/manual_one.sh, tools/mtest.sh). merge_verified.py adds PASSes.
+- Failed attempts are kept in src/manual_wip and are not counted.
+
+## r10 findings (game-level test of the hybrid EXE in DOSBox)
+The hybrid EXE (original plus all verified C patched into the overlays) did NOT boot to the attract
+demo, even though every function passed difftest. This round found and fixed three causes:
+1. build_exe: far calls into an overlay must go through its VROOMM stub entry. Calls inside the same
+   overlay are now turned into push cs/call near (or jmp near for tail jumps). Ghidra's flat image
+   also shows some wrapped near calls (`call 0` from high offsets) as seg_prev:off; these are re-homed
+   (REMAP in build_exe).
+2. Stack frames: the VROOMM overlay manager walks the BP chain, so every function needs a plain
+   `push bp; mov bp,sp` frame. cc.sh now uses Watcom -of+, and tools/fixframes.py removes Watcom's
+   inc/dec bp marker. All 267 earlier functions were re-verified with the new code (reverify_r10:
+   267/267 DIFF=0).
+3. x_375a_1254 (r7, g2c) was WRONG: it read a far-pointer linked list through DGROUP. difftest
+   passed it because its loop never ran in the trials (39% coverage). It was replaced with hand-fixed
+   C (passes).
+Result: the hybrid now gets past the boot and the first 4 demo screens, matching the original, but
+then goes black. At least one more verified function is wrong at game level. The next step is to
+bisect it with tools/demo_quick.sh (group manifests, compared against runs/ctl.seq, a local
+original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-sensitive).
+
+## Next steps
+1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
+2. Low-coverage PASSes (cov < 50%) are the main risk; review them by hand.
+3. Keep adding hand-written C in short verified batches.
+4. Ideas for later: add Ghidra register signatures (in_DX 75, extraout_AH 46, unaff_SS 46).

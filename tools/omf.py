@@ -89,6 +89,8 @@ NRE=re.compile(r'^_?n_([0-9a-fA-F]{4})$')   # near function in the same segment
 
 class LinkError(Exception): pass
 NORMALIZE=None   # optional callable (seg,off)->(seg,off) for f_ names
+REMAP=None       # optional (seg,off)->(seg,off) applied first (flat-image address fix-ups)
+SAME_SEG=None    # flat segment of the overlay being linked into (same-overlay far calls -> near)
 
 def link(paths, codeseg_names=None, base_off=0, externs=None):
     """Concatenate all code (CODE class) segments of objs. Data segments must be empty.
@@ -130,6 +132,8 @@ def link(paths, codeseg_names=None, base_off=0, externs=None):
             m=FUNRE.match(nm)
             if m:
                 sg_,of_=int(m.group(1),16),int(m.group(2),16)
+                if REMAP: sg_,of_=REMAP(sg_,of_)
+                if sg_==SAME_SEG: return ('same',of_+disp)
                 if NORMALIZE: sg_,of_=NORMALIZE(sg_,of_)
                 return ('far',sg_,of_+disp)
             m=GRE.match(nm)
@@ -160,6 +164,18 @@ def link(paths, codeseg_names=None, base_off=0, externs=None):
                 p0=at-base_off-1
                 rel=tgt[1]-(at+4)
                 code[p0:p0+5]=b'\x90\x0e\xe8'+struct.pack('<h',rel)
+            elif loc==3 and tgt[0]=='same' and at-base_off>=1 and code[at-base_off-1]==0x9a:
+                # far call to a function of the same overlay (originally push cs; call near)
+                p0=at-base_off-1
+                rel=tgt[1]-(at+4)
+                code[p0:p0+5]=b'\x90\x0e\xe8'+struct.pack('<h',rel)
+            elif loc==3 and tgt[0]=='same' and at-base_off>=1 and code[at-base_off-1]==0xea:
+                # far tail-jump to a function of the same overlay -> jmp near
+                p0=at-base_off-1
+                rel=tgt[1]-(at+2)
+                code[p0:p0+5]=b'\xe9'+struct.pack('<h',rel)+b'\x90\x90'
+            elif tgt[0]=='same':
+                raise LinkError('non-call far reference into the same overlay at %x loc %d prev %s'%(at,loc,code[max(0,at-base_off-3):at-base_off+4].hex()))
             elif loc==3:  # ptr16:16
                 v={'code':lambda t:t[1],'dg':lambda t:t[1],'far':lambda t:t[2]}[tgt[0]](tgt)
                 struct.pack_into('<H',code,at-base_off,(struct.unpack_from('<H',code,at-base_off)[0]+v)&0xffff)

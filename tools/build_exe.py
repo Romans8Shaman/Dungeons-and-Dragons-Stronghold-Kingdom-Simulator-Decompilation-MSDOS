@@ -18,10 +18,12 @@ ovbase=size+16
 segs=[list(struct.unpack_from('<HHHH',d,segtab+8*i)) for i in range(nseg)]
 OV=json.load(open(ROOT+'/analysis/overlays.json'))
 flat2idx={o['flatseg']:o['idx'] for o in OV['overlays']}
+flat2ent={o['flatseg']:o['entries'] for o in OV['overlays']}
 code_segs=sorted([(s[0],i) for i,s in enumerate(segs) if s[2]==1])
 def seg_index(sg):
-    # r9: a direct far reference to an overlay's flat segment (same-overlay call,
-    # originally push cs / call near) relocates to that overlay's own segment-table entry
+    # a far reference to an overlay's flat segment (same-overlay call, originally
+    # push cs / call near) relocates to that overlay's stub (its segment-table entry);
+    # normalize() turns the offset into the stub's entry slot
     if sg in flat2idx: return flat2idx[sg]
     for i,s in enumerate(segs):
         if s[0]==sg and s[2]&3 in (1,3): return i
@@ -31,7 +33,12 @@ def seg_index(sg):
     raise KeyError(hex(sg))
 def normalize(sg,of):
     # map Ghidra-normalized resident seg:off to the containing resident code segment
-    if sg in flat2idx: return sg,of
+    if sg in flat2idx:
+        # VROOMM stub: 0x20-byte header, then 5-byte entries (int 3Fh; dw off; db 0).
+        # A far call must go through the stub entry, never to the raw overlay offset.
+        ents=flat2ent[sg]
+        if of not in ents: raise KeyError('far ref to non-entry %04x:%04x'%(sg,of))
+        return sg,0x20+5*ents.index(of)
     for i,s in enumerate(segs):
         if s[0]==sg and s[2] in (1,3,0): return sg,of
     lin=sg*16+of; best=None
@@ -40,6 +47,18 @@ def normalize(sg,of):
     if best is None: raise KeyError('no seg for %04x:%04x'%(sg,of))
     return best
 omf.NORMALIZE=normalize
+ovsize={o['flatseg']:o['codesize'] for o in OV['overlays']}
+def remap(sg,of):
+    # Ghidra's flat image can show a near call that wraps past offset 0xffff (e.g. call 0 from
+    # high in the segment) as seg_prev:off beyond seg_prev's code. Re-home such addresses to the
+    # overlay that really contains that linear address.
+    if sg in ovsize and of>=ovsize[sg]:
+        lin=sg*16+of
+        for fs,sz in ovsize.items():
+            if fs*16<=lin<fs*16+sz: return fs,lin-fs*16
+        raise KeyError('address %04x:%04x outside any overlay'%(sg,of))
+    return sg,of
+omf.REMAP=remap
 man=[l.split() for l in open(sys.argv[1]) if l.strip() and not l.startswith('#')]
 byov={}
 for name,obj in man:
@@ -62,6 +81,7 @@ for ov in ovs:
     code=ov['code']; base=(len(code)+15)&~15
     code+=b'\x90'*(base-len(code))
     objs=sorted({o for _,_,o in reps})
+    omf.SAME_SEG=[k for k,v in flat2idx.items() if v==ov['idx']][0]
     r=omf.link(objs+[ROOT+'/build/wchelp.obj'], base_off=base)
     newc=bytearray(r['code'])
     for at,t in r['segfix']:
