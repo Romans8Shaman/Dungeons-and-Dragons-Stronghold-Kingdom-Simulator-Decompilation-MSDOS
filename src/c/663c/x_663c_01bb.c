@@ -1,37 +1,25 @@
+/* sks: ret=ax near=0 args=--budget 2000000 */
+/* r16p: among records (0x37 bytes, far g_908e) at cell (key, y) whose type (byte 0x0d) has
+   a zero flag in s_095d:26d6 and whose owner byte 0x1a is > `min`, find the smallest owner; its
+   index goes to *out. Returns that owner, or 0xffff if none. The r7 C read byte 0x0d through DS and
+   the table through g_908e's segment (found by hand-reading). */
 #include "ghidra.h"
-extern u32 FAR g_908e;
-extern u16 FAR g_9097;
+extern u8 FAR * volatile FAR g_908e;
+extern volatile u16 FAR g_9097;
+extern char FAR s_095d[];
 extern int FN f_1379_0043();
-
-
-uint FN x_663c_01bb(int param_1,int param_2,int param_3,uint *param_4)
+uint FN x_663c_01bb(int min, int key, int y, uint FAR *out)
 {
-  int iVar1;
-  uint uVar2;
-  undefined2 uVar3;
-  byte local_3;
-  
-  local_3 = 0xff;
-  for (uVar2 = 0; uVar2 < g_9097; uVar2 = uVar2 + 1) {
-    iVar1 = f_1379_0043(*((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + uVar2 * 0x37))));
-    if (iVar1 == param_2) {
-      uVar3 = (undefined2)((ulong)g_908e >> 0x10);
-      iVar1 = (int)g_908e;
-      if ((((*((int FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 2))) == param_3) &&
-           (*((char FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((uint)*(byte *)(iVar1 + uVar2 * 0x37 + 0xd) * 0x95 + 0x26d6))) == '\0')) &&
-          (param_1 < (int)(uint)*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x1a))))) &&
-         (*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x1a))) < local_3)) {
-        local_3 = *((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar1 + uVar2 * 0x37 + 0x1a)));
-        *param_4 = uVar2;
-      }
-    }
+  uint i;
+  u8 best = 0xff;
+  for (i = 0; i < g_9097; i++) {
+    if (f_1379_0043(*(int FAR*)(g_908e + i * 0x37)) != key) continue;
+    if (*(int FAR*)(g_908e + i * 0x37 + 2) != y) continue;
+    if (s_095d[(u16)((u16)g_908e[i * 0x37 + 0xd] * 0x95 + 0x26d6)] != 0) continue;
+    if ((int)g_908e[i * 0x37 + 0x1a] <= min) continue;
+    if (g_908e[i * 0x37 + 0x1a] >= best) continue;
+    best = g_908e[i * 0x37 + 0x1a];
+    *out = i;
   }
-  if (local_3 == 0xff) {
-    uVar2 = 0xffff;
-  }
-  else {
-    uVar2 = (uint)local_3;
-  }
-  return uVar2;
+  return best == 0xff ? 0xffff : best;
 }
-

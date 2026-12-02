@@ -252,3 +252,20 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   screens move between runs (timing noise).
 - Commit messages: all commits from r16o on are tagged "" like r16e–r16l (r16n was the one untagged).
 - New helper tools/trialtrace.py (debug only: instruction trace of one difftest trial).
+
+## r16p — hand-reading finds a wrong-segment bug class (official 285 | careful 285)
+- x_4a95_11cb re-verified: hand-reading showed the r7 C read record byte 0x0d through DS and the
+  s_095d:26d6 side table through g_908e's segment. Rewritten; default 400 OK; deep 5M + stack filter
+  DIFF 0 (8 excluded, 379 OK >= 90%). Back in the verified set.
+- Scanned the whole verified set for the same pattern (a non-FAR pointer built from a record offset):
+  3 more hits, all rewritten from the disassembly:
+  - x_663c_16b2 (owner byte via DS, s_117a pointer table via g_908e's segment)
+  - x_663c_01bb (byte 0x0d / s_095d table, same as 11cb)
+  - x_5c75_02ab (same; fixcheck pending in the next step)
+  663c functions cannot run under the deep test (every trial hits the budget), so the two 663c
+  rewrites replace their old C on the normal test only (400/400 each); the count does not change.
+- Lesson: both the normal and deep tests passed the wrong C. On this path a random side byte almost
+  never equals the random table byte, so both versions return 0xff and the tests cannot tell them apart.
+  Hand-reading is still needed for low-coverage functions.
+- The other 6 demoted in r16n were re-run with the filter: real DIFFs remain (0 exclusions), so they stay demoted.
+- Game test r16p: BOOTS-DEMO, 15/17 screens match (timing noise, positions vary run to run). STRONG.EXE hash OK.

@@ -511,7 +511,7 @@ x_4a95_0722	PASS	ok=298 diff=0 budget=102 cov=95.3
 x_4a95_080f	PASS	ok=400 diff=0 budget=0 cov=86.5
 x_4a95_085d	skip:artifact:unaff_DI	
 x_4a95_112d	PASS	ok=400 diff=0 budget=0 cov=90.0
-x_4a95_11cb	DEMOTED	ok=400 diff=0 budget=0 cov=22.6
+x_4a95_11cb	PASS	ok=400 diff=0 budget=0 cov=22.6
 x_4a95_12de	skip:multi-farseg	
 x_4a95_173b	skip:multi-farseg	
 x_4a95_18cc	PASS	ok=400 diff=0 budget=0 cov=93.3
