@@ -85,6 +85,12 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Found the armor-class culprit: x_2b98_0c1e (r7, ability modifier -3..+3). It read the far
   unit-pointer table (seg s_117a) through DGROUP. Hand-fixed; passes default and --deep.
 
+- A systemic r7 g2c bug: `(int)*(undefined4 FAR*)p` cuts a far pointer down to its offset, and
+  r7's `s8` byte globals (counts such as g_90e6) sign-extend where the game uses unsigned bytes.
+  18 verified functions show the pointer pattern. After fixing both patterns, 3 pass default and
+  --deep and replace the old C (x_3ce8_0000, x_5703_0000, x_3ce8_044e). The other 15 still fail
+  --deep, and their attempts are parked in src/manual_wip.
+
 ## Next steps
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
 2. Low-coverage PASSes (cov < 50%) are the main risk; review them by hand.
