@@ -608,7 +608,7 @@ x_52b3_1abe	skip:multi-farseg
 x_52b3_1c9f	skip:artifact:extraout_AH	
 x_52b3_22fd	DEMOTED	ok=395 diff=0 budget=5 cov=83.3
 x_52b3_232d	skip:artifact:in_DX	
-x_52b3_24c2	DIFF	ok=0 diff=400 budget=0 cov=89.7
+x_52b3_24c2	PASS	ok=383 diff=0 budget=17 cov=89.7
 x_5520_0000	skip:multi-farseg	
 x_5520_00d8	skip:multi-farseg	
 x_5520_03bd	DIFF	ok=200 diff=200 budget=0 cov=22.1

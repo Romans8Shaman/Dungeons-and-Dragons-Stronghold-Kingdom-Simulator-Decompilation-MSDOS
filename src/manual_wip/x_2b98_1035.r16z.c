@@ -28,7 +28,8 @@ void FN x_2b98_1035(volatile u8 k, char FAR * volatile buf)
   L.st = TBL(L.u[0x12]);
   if (TBL(L.u[0x30]) == 0) L.tbl = g_9092;
   L.an = TBL(L.u[0x30]);
-  L.fr = f_1337_0025(*(volatile u32 FAR*)(L.tbl + L.u[0x30] * 4 + 0x58), ((volatile u8 FAR*)s_0726)[k * 0x34 + 0x31]);
+  L.fr = f_1337_0025((rm_set_dx((u16)((u32)(void FAR*)s_0726 >> 16)), *(volatile u16 FAR*)(L.tbl + L.u[0x30] * 4 + 0x58)),
+                     *(volatile u16 FAR*)(L.tbl + L.u[0x30] * 4 + 0x5a), ((volatile u8 FAR*)s_0726)[k * 0x34 + 0x31]);
   if (L.u[0x30] == 0xd) rm_set_si(W(L.u, 0x28));
   else if (L.u[0x30] == 0xc) rm_set_si(W(L.u, 0x28) - W(L.st, 0xd));
   else rm_set_si(W(L.u, 0x28) - (W(L.st, 0xd) >> 1));
@@ -46,3 +47,6 @@ void FN x_2b98_1035(volatile u8 k, char FAR * volatile buf)
 
 /* PARKED r16z (new draft, box): register mirror applied; screen b12: scr_b12_x_2b98_1035_deep.txt {'ok': 212, 'DIFF': 9, 'budget': 179} 93.5 ([7, 256, 7], [('trace@1/5/5', [('call', 296524, (0, 0, 1)), ('int', 22, (255, 418, 0, 5926, 9232, 37120, 11, 42405)), ('int', 16, (3, 418, 0, 5926, 9232, 371
    Deep DIFFs are register values (DX) at ints inside the callees; not traced further. */
+/* r16z step 2 (17:10 ET): DX at the f_1337_0025 call now holds s_0726's segment as in the original
+   (rm_set_dx in the low-word argument, evaluated last): screen b23 default 209/0/191, deep
+   220/0/180. Not counted yet: covcheck c16 shows 1114-1137 unreached in both runs -> plant next. */

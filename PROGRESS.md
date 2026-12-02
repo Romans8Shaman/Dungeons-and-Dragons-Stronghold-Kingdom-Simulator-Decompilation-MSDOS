@@ -1116,3 +1116,12 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test r16zG9 (all 5 new functions, resident patching on, 150 s): BOOTS-DEMO, demo_cmp 16/16.
   (r16zG8 recorded nothing: display given as ":97" instead of "97"; not a game result.)
 - **official 396 = careful 396 of 771; difftest-only 1 (x_0403_0782).**
+- Step 2 (DX fixes, one try each):
+  x_52b3_24c2: DX at f_12d3_0034 must be what memcpy left, but Watcom built the local's address in
+  DX; now the address comes from lea ax / mov ax,ss helpers. Counted r16zG6: default 383/0/17,
+  deep 310/0/90.
+  x_2b98_1035: DX at the f_1337_0025 call now s_0726's segment (as the original): screens b23
+  209/0/191, 220/0/180, but covcheck c16 shows 1114-1137 unreached in both runs -> not counted
+  until planted (draft and note in src/manual_wip/x_2b98_1035.r16z.c).
+- Game test r16zGA (adds x_52b3_24c2, 150 s): BOOTS-DEMO, demo_cmp 16/16.
+- **official 397 = careful 397 of 771; difftest-only 1 (x_0403_0782).**
