@@ -67,7 +67,7 @@ x_1ed2_0d35	compile	src/auto/x_1ed2_0d35.c(41): Error! E1029: Expression must be
 x_1ed2_0efd	PASS	ok=309 diff=0 budget=91 cov=98.3
 x_1ed2_10c7	compile	src/auto/x_1ed2_10c7.c(52): Warning! W131: No prototype found for function 'func_0x0003fc1d' | 
 x_1ed2_130a	skip:artifact:in_DX	
-x_1ed2_15d6	compile	src/auto/x_1ed2_15d6.c(27): Warning! W102: Type mismatch (warning) | src/auto/x_1ed2_15d6.c(27): Not
+x_1ed2_15d6	PASS	ok=400 diff=0 budget=0 cov=86.9
 x_1ed2_1662	DIFF	ok=397 diff=3 budget=0 cov=85.7
 x_1ed2_1759	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_1ed2_17b3	skip:artifact:extraout_AH	
@@ -531,8 +531,8 @@ x_4d16_07d0	skip:artifact:in_AX
 x_4d16_0960	skip:artifact:in_AX	
 x_4d16_0a05	skip:artifact:extraout_AH	
 x_4d16_0cc2	skip:artifact:extraout_AH	
-x_4d16_0fd2	skip:artifact:in_AX	
-x_4d16_105e	skip:artifact:in_AX	
+x_4d16_0fd2	PASS	ok=395 diff=0 budget=5 cov=87.0
+x_4d16_105e	PASS	ok=394 diff=0 budget=6 cov=85.5
 x_4d16_10ea	skip:artifact:extraout_AH	
 x_4d16_1beb	DIFF	ok=326 diff=51 budget=23 cov=95.5
 x_4d16_1c94	compile	src/auto/x_4d16_1c94.c(30): Warning! W102: Type mismatch (warning) | src/auto/x_4d16_1c94.c(30): Not

@@ -534,3 +534,24 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - The 4 (x_375a_08d1, x_375a_0aa7, x_39f8_0863, x_59bd_29ea) are re-admitted (deep-clean and
   game-clean; logged in analysis/demoted.tsv): **official 304 = careful 304 of 771**.
   Game test of this exact build: r16zF (160 s), 16/16. STRONG.EXE hash OK.
+
+### r16z part 2, 7:50-8:15 ET
+
+- Filter results (400 trials, --deep --stk-filter-callees):
+  - x_6f7b_0000: OK 309, DIFF 36, stack-alias excluded 29. Still 36 real DIFFs (crash in callee
+    code at 1b38:5c36 vs 1b38:5a5f after different `out` values), so it stays parked.
+  - x_57ca_008a: OK 381, DIFF 7, excluded 0. Not the stack-alias class: the value written by `out`
+    to port 0xea after the DOS call differs. Stays parked (src/manual_wip/x_57ca_008a.r16y.c).
+  - The 4 demoted re-runs (x_3247_1aae, x_3ce8_17c7, x_3ce8_1146, x_2d89_1a01) started 8:02 ET in
+    the background chain; logs analysis/runs/stk_r16z_<name>.log (not read yet).
+- New functions (default + deep clean, game test r16zG 160 s: BOOTS-DEMO, demo_cmp 16/16):
+  - x_1ed2_15d6 (busy check; full DX:AX reproduced, address taken).
+  - x_4d16_0fd2 (from wip): the real cause was the original popping only 8 of 10 argument bytes, so
+    the DGROUP 0x8ff7 word is f_12c4_0039's third word; done with push_w/pop_2, and the unit tests
+    are pragma byte helpers so no SI is saved (frame at bp-0xc8 as in the original).
+  - x_4d16_105e (sibling of 0fd2, address taken: AH kept from the callee / the caller).
+- Parked: x_5c75_0850 (default 222 OK / 0 DIFF; deep 17 DIFF: the original's frame is 4 bytes
+  deeper - needs a volatile u32 local for the f_1337_0020 result). src/manual_wip/x_5c75_0850.r16z.c.
+- **official 307 = careful 307 of 771.** STRONG.EXE hash OK.
+- Next: fix x_5c75_0850's frame; read the 4 demoted filter logs; then x_58f5_011e/01ac,
+  x_3ce8_11cb, x_3aff_0ad6, x_59bd_1be0 (next smallest).
