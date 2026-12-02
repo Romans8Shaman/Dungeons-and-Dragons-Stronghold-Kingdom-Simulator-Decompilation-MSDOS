@@ -42,3 +42,6 @@ void FN x_5c75_1f25(void)
 /* PARKED r16z: deep 0 DIFF; default 4 DIFF: call traces equal for the first 4000 events, total
    31425 vs 31427 events inside the f_12ff_0020 (=2b98:1ad8) calls. Next: trialtrace with a bigger
    LOGMAX to see whether it is a timer/instruction-count artifact or real. */
+/* r16z retry (17:44 ET) with the screen segment planted (d0430=a000): default 385/4/11, deep
+   394/1/5: both sides crash (invalid instruction) at different places inside the f_12ff_0020
+   calls. Still parked; next: trialtrace with a large LOGMAX. */

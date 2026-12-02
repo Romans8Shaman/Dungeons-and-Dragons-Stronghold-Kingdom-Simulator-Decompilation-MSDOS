@@ -1,0 +1,84 @@
+/* sks: ret=void near=0 */
+/* r16z: move sprite object o (unit record u = s_0726 + o[0x0c]*0x34, frame an =
+   (u+0x13)[u[0x12]]; f_12ce_0020(0x12) when it is null, with BX/DX as the original leaves them) towards its target u.w26 / u.w28 -
+   an.w0d/2 with the move limits of m (+0x0f x, +0x11 y), moving only when c[5] is set. Arrived
+   (both distances < 4, 16-bit abs) -> f_13d5_00a7(o, o[0x0c]), g_07e2 = 3 (before) or 5 (after
+   the move), f_2b98_0a53(o). Unless m[0x1c] bit 2: x speed is +-m.wf by the facing o[0x0b] when
+   dy != 0 or the target is behind. Off screen (o.w8 < -0x0e or > 0xe0) -> g_07e2 = 4, done.
+   Else animate: ++o[0x0e] up to m[0x1b], then loop to m[0x1a] or (0xff) finish with
+   g_07e2 = 6. x distance in a plain local (Watcom uses SI for it anyway); locals in its frame layout. */
+#include "ghidra.h"
+#include "regmirror.h"
+extern volatile u8 FAR s_0726[];
+extern volatile u8 __near g_07e2;
+extern int FN f_12ce_0020r(u16 bxv, u16 dxv, int code);
+u16 es_dx0(u16 seg);
+#pragma aux es_dx0 = 0x8e 0xc2 0x31 0xd2 parm [dx] value [dx] modify exact [es dx];
+#pragma aux f_12ce_0020r "_f_12ce_0020" parm caller [bx] [dx] modify [ax bx cx dx es];
+extern int FN f_13d5_00a7();
+extern int FN f_2b98_0a53();
+#define OB(k) (*(volatile u8 FAR*)(o + (k)))
+#define OW(k) (*(volatile int FAR*)(o + (k)))
+#define MW(k) (*(volatile int FAR*)(m + (k)))
+#define UW(k) (*(volatile int FAR*)(L.u + (k)))
+#define ABS4(v) ((int)((v) < 0 ? -(u16)(v) : (u16)(v)) < 4)
+void FN x_2b98_0d82(u8 FAR * volatile o, u8 FAR * volatile m, u8 FAR * volatile c)
+{
+  int sx;
+  volatile struct { int dy; u8 FAR *tbl; u8 FAR *u; u8 FAR *an; } L;
+  L.u = (u8 FAR*)s_0726 + o[0xc] * 0x34;
+  L.tbl = *(u8 FAR * volatile FAR*)(L.u + 0x13);
+  L.an = *(u8 FAR * volatile FAR*)(L.tbl + L.u[0x12] * 4);
+  if (L.an == 0) {
+    u16 bo = (u16)(u32)(void FAR*)L.tbl + L.u[0x12] * 4;
+    f_12ce_0020r(bo, es_dx0((u16)((u32)(void FAR*)L.tbl >> 16)), 0x12);
+  }
+  sx = UW(0x26) - OW(8);
+  L.dy = UW(0x28) - OB(0xa) - (*(volatile int FAR*)(L.an + 0xd) >> 1);
+  if (ABS4(sx) && ABS4(L.dy)) {
+    f_13d5_00a7(o, (u16)OB(0xc));
+    g_07e2 = 3;
+    f_2b98_0a53(o);
+    goto out;
+  }
+  if (-MW(0x11) > L.dy) L.dy = -MW(0x11);
+  else if (MW(0x11) < L.dy) L.dy = MW(0x11);
+  if (c[5] != 0) OB(0xa) = OB(0xa) + (u8)L.dy;
+  L.dy = UW(0x28) - OB(0xa) - (*(volatile int FAR*)(L.an + 0xd) >> 1);
+  if (MW(0xf) < sx) sx = MW(0xf);
+  else if (-MW(0xf) > sx) sx = -MW(0xf);
+  if ((m[0x1c] & 4) == 0) {
+    if (L.dy != 0 || ((s8)OB(0xb) == 0 && sx < 0) || (OB(0xb) != 0 && sx > 0)) {
+      if (OB(0xb) != 0) sx = -MW(0xf);
+      else sx = MW(0xf);
+    }
+  }
+  if (c[5] != 0) OW(8) += sx;
+  sx = UW(0x26) - OW(8);
+  L.dy = UW(0x28) - OB(0xa) - (*(volatile int FAR*)(L.an + 0xd) >> 1);
+  if (ABS4(sx) && ABS4(L.dy)) {
+    f_13d5_00a7(o, (u16)OB(0xc));
+    g_07e2 = 5;
+    f_2b98_0a53(o);
+    goto out;
+  }
+  if (OW(8) < -0xe || OW(8) > 0xe0) {
+    g_07e2 = 4;
+    f_2b98_0a53(o);
+    goto out;
+  }
+  OB(0xe)++;
+  if (OB(0xe) >= m[0x1b]) {
+    if (m[0x1a] != 0xff) OB(0xe) = m[0x1a];
+    else {
+      f_2b98_0a53(o);
+      g_07e2 = 6;
+    }
+  }
+out:;
+}
+/* PARKED r16z: screen b34 default 200/0/200, deep 238/4/158. The SI mirror was dropped (Watcom
+   uses SI as a temporary and clobbered it); the fatal call f_12ce_0020(0x12) now gets the
+   original's BX/DX/ES, but SI at that call is Watcom's temporary (0x0203) instead of the
+   caller's value, and the callee's output differs (DGROUP bytes 0x24319/a). Next: keep SI free
+   until that call (compute the BX value with an inline helper). */

@@ -65,7 +65,7 @@ x_1ed2_0ad1	PASS	ok=400 diff=0 budget=0 cov=63.6
 x_1ed2_0adf	skip:artifact:in_DX	
 x_1ed2_0d35	compile	src/auto/x_1ed2_0d35.c(41): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_1ed2_0d35
 x_1ed2_0efd	PASS	ok=309 diff=0 budget=91 cov=98.3
-x_1ed2_10c7	compile	src/auto/x_1ed2_10c7.c(52): Warning! W131: No prototype found for function 'func_0x0003fc1d' | 
+x_1ed2_10c7	PASS	ok=400 diff=0 budget=0 cov=98.6
 x_1ed2_130a	skip:artifact:in_DX	
 x_1ed2_15d6	PASS	verified r16zA-manual
 x_1ed2_1662	DIFF	ok=397 diff=3 budget=0 cov=85.7

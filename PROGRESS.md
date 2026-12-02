@@ -1142,3 +1142,14 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   is ignored (Watcom pushed the shift count).
 - Game test r16zH2 (adds x_2b98_1035, x_4f37_0813; 150 s): BOOTS-DEMO, demo_cmp 16/16.
 - **official 399 = careful 399 of 771; difftest-only 1 (x_0403_0782).**
+- Step 3: x_1ed2_10c7 traced (trialtrace, the one default DIFF): the line callee f_12a6_0101
+  draws into the random screen segment g_0430 (2a00 in that trial), which overwrote the
+  original's own code at 2ed2:1xxx (physical 2fffe..); the original then ran zeros and crashed.
+  A harness artifact (default mode doesn't screen self-modification; deep does). Planted the
+  screen segment to the real one (g_0430 = a000). Counted r16zH3: default 400/0/0, deep 316/0/84.
+- Parked: x_375a_12dc (DIFFs only after the fatal f_12ce_0020 returns under the mock and the
+  original frees an uninitialised local), x_2b98_0d82 (SI at the fatal call; see note).
+- Step 3: x_5c75_1f25 re-screened with the screen segment planted: still 4 default / 1 deep DIFF
+  (both sides crash at different points inside f_12ff_0020). Stays parked.
+- Game test r16zH4 (adds x_1ed2_10c7; 150 s): BOOTS-DEMO, demo_cmp 16/16.
+- **official 400 = careful 400 of 771; difftest-only 1 (x_0403_0782).**
