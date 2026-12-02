@@ -3,7 +3,7 @@
 # report max frame brightness (demo reached => BOOTS-DEMO)\n# and how many stable demo frames match the local original-EXE run (runs/ctl.seq).
 cd /workspace/stronghold_ks
 M=$1; TAG=$2; D=$3; SEC=${4:-35}
-python3 tools/build_exe.py "$M" build/q_$TAG.EXE >/dev/null || { echo "$TAG BUILD-FAIL"; exit 1; }
+SKS_PADONLY=$SKS_PADONLY python3 tools/build_exe.py "$M" build/q_$TAG.EXE >/dev/null || { echo "$TAG BUILD-FAIL"; exit 1; }
 rm -rf testdir/q_$TAG runs/q_$TAG; mkdir -p testdir/q_$TAG
 cp -r testdir/orig/STRONG testdir/q_$TAG/; cp build/q_$TAG.EXE testdir/q_$TAG/STRONG/STRONG.EXE
 tools/record.sh testdir/q_$TAG runs/q_$TAG $D $SEC >/dev/null 2>&1

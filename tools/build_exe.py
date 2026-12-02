@@ -95,7 +95,8 @@ for ov in ovs:
     for name,off,obj in reps:
         pn='_'+name if '_'+name in r['publics'] else name
         tgt=r['publics'][pn]
-        code[off:off+3]=b'\xe9'+struct.pack('<h',tgt-(off+3))
+        if not os.environ.get('SKS_PADONLY'):   # SKS_PADONLY=1: append code but keep original entries (timing control)
+            code[off:off+3]=b'\xe9'+struct.pack('<h',tgt-(off+3))
     stats.append((ov['idx'],len(reps),len(newc)))
 # rebuild overlay area
 # keep the original layout (and padding bytes) where nothing changed; shift later overlays

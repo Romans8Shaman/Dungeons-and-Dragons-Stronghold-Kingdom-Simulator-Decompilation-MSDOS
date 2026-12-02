@@ -1,76 +1,44 @@
+/* sks: ret=ax near=0 */
+/* r15: hand-fixed (deep-suspect). Picks a 0x37-byte record (far table g_908e, g_9097 entries)
+   for the strongest unit of each side (unit table s_117a, +0x3f side flag, +0x45 strength), starting
+   at a random index; falls back to a random index. */
 #include "ghidra.h"
-extern u32 FAR g_908e;
+extern char FAR s_117a[];
+extern u8 FAR * FAR g_908e;
 extern u16 FAR g_9097;
-extern s8 FAR g_90e6;
+extern u8 FAR g_90e6;
 extern int FN f_1337_005c();
 extern int FN f_136f_0034();
 
-
-uint FN x_3247_2d75(void)
+u16 FN x_3247_2d75(void)
 {
-  byte bVar1;
-  char cVar2;
-  int iVar3;
-  uint uVar4;
-  undefined2 uVar5;
-  byte local_9;
-  byte local_8;
-  byte local_7;
-  uint local_6;
-  uint local_4;
-  
-  local_4 = 0;
-  local_8 = 0xff;
-  local_6 = 0;
-  local_9 = 0xff;
-  for (local_7 = 0; local_7 < g_90e6; local_7 = local_7 + 1) {
-    if ((*(char FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x3f) == '\0') &&
-       (local_4 < *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x45))) {
-      local_8 = local_7;
-      local_4 = *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x45);
-    }
-    if ((*(char FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x3f) != '\0') &&
-       (local_6 < *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x45))) {
-      local_9 = local_7;
-      local_6 = *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_7 << 2) + 0x45);
-    }
+  u16 best0 = 0, best1 = 0, i, start;
+  u8 who0 = 0xff, who1 = 0xff, k;
+  u8 FAR *u, FAR *r;
+  for (k = 0; k < g_90e6; k++) {
+    u = ((u8 FAR* FAR*)s_117a)[k];
+    if (u[0x3f] == 0 && *(u16 FAR*)(u + 0x45) > best0) { who0 = k; best0 = *(u16 FAR*)(u + 0x45); }
+    u = ((u8 FAR* FAR*)s_117a)[k];
+    if (u[0x3f] != 0 && *(u16 FAR*)(u + 0x45) > best1) { who1 = k; best1 = *(u16 FAR*)(u + 0x45); }
   }
-  if ((local_9 != 0xff) && (0xe < local_6)) {
-    bVar1 = f_1337_005c(g_9097);
-    uVar4 = (uint)bVar1;
+  if (who1 != 0xff && best1 >= 0xf) {
+    start = (u8)f_1337_005c(g_9097);
+    i = start;
     do {
-      uVar5 = (undefined2)((ulong)g_908e >> 0x10);
-      iVar3 = (int)g_908e;
-      if ((*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37 + 0x1a))) == local_9) &&
-         (cVar2 = f_136f_0034(*((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37))),
-                                      *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37 + 2)))), cVar2 == '\0')) {
-        return uVar4;
-      }
-      uVar4 = uVar4 + 1;
-      if (g_9097 <= uVar4) {
-        uVar4 = 0;
-      }
-    } while (uVar4 != bVar1);
+      r = g_908e + i * 0x37;
+      if (r[0x1a] == who1 && (u8)f_136f_0034(*(u16 FAR*)r, *(u16 FAR*)(r + 2)) == 0) return i;
+      if (++i >= g_9097) i = 0;
+    } while (i != start);
   }
-  if ((local_8 != 0xff) && (0x1d < local_4)) {
-    bVar1 = f_1337_005c(g_9097);
-    uVar4 = (uint)bVar1;
+  if (who0 != 0xff && best0 >= 0x1e) {
+    start = (u8)f_1337_005c(g_9097);
+    i = start;
     do {
-      uVar5 = (undefined2)((ulong)g_908e >> 0x10);
-      iVar3 = (int)g_908e;
-      if (((*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37 + 0x1a))) == local_8) &&
-          (cVar2 = f_136f_0034(*((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37))),
-                                       *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar3 + uVar4 * 0x37 + 2)))), cVar2 == '\0'))
-         && ((*((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + uVar4 * 0x37 + 0x33))) & 3) == 0)) {
-        return uVar4;
-      }
-      uVar4 = uVar4 + 1;
-      if (g_9097 <= uVar4) {
-        uVar4 = 0;
-      }
-    } while (uVar4 != bVar1);
+      r = g_908e + i * 0x37;
+      if (r[0x1a] == who0 && (u8)f_136f_0034(*(u16 FAR*)r, *(u16 FAR*)(r + 2)) == 0
+          && ((g_908e + i * 0x37)[0x33] & 3) == 0) return i;
+      if (++i >= g_9097) i = 0;
+    } while (i != start);
   }
-  bVar1 = f_1337_005c(g_9097);
-  return (uint)bVar1;
+  return (u8)f_1337_005c(g_9097);
 }
-

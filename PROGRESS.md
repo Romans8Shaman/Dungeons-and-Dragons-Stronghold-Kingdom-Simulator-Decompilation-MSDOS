@@ -127,6 +127,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 
 - r15h: x_5c75_0643 and x_663c_09c1 hand-fixed. **Official 274, careful 263.**
 
+- r15i: x_3247_2d75 rewritten (the r7 C cut far pointers down to offsets). It passes default; --deep
+  differs only where the C side runs out of the instruction budget on a 5000-step loop. It stays tagged
+  deep-suspect (conservative).
+- Village screen: **timing noise, not a bad function.** Controls under the same load: the original EXE
+  sometimes misses the stable village frame (runs/q_e3, q_e10), and a build with all C appended but no
+  entry patched (SKS_PADONLY=1, same code as the original) sometimes hits it and sometimes misses it.
+  That screen's walking units and mouse cursor depend on timing. Every other demo screen matches the
+  original. New tools: demo_bisect.sh, plus SKS_PADONLY in build_exe/demo_quick.
+- **Official 274, careful 263** (11 deep-suspects left: x_2463_1697 x_2b98_00ce x_2d89_06a2 x_2f6d_277b
+  x_240e_034a x_2f6d_2997 x_3247_2d75 x_2d89_1945 x_403f_40ad x_663c_02c1 x_59bd_11d2). With another seed,
+  4 of them (2463_1697, 240e_034a, 2d89_1945, 59bd_11d2) pass --deep: their single diffs look like harness
+  noise, but they stay tagged until reviewed.
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.
