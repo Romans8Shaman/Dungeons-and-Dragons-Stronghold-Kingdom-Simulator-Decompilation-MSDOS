@@ -173,6 +173,14 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   The other DX hits are scratch (div remainder, imul high word, segment loads); no AL-vs-AX problems found.
   **Official 267, careful 267.** Game test unchanged (boots; all screens match except the timing-noise one).
 
+- r16f: status table now shows demoted functions as DEMOTED (it had still said PASS for them; counts were
+  always taken from verified.tsv). **New functions (6):** x_2786_049f, x_3ce8_01a3 (dice roll),
+  x_456d_05db, x_4f37_0176, x_375a_0b38 / x_375a_0b70 (retry a DOS call on sharing/network errors; the C
+  pins the result and error code in DI/SI because the RTL's DOS calls see those registers).
+  All pass default + deep. Parked in src/manual_wip/*.r16.c: x_39f8_0000, x_39f8_08da (AL leaks into a
+  DOS call), x_5236_01b9, x_2ad5_034e (callees read caller registers).
+  **Official 273, careful 273.** Game test unchanged.
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

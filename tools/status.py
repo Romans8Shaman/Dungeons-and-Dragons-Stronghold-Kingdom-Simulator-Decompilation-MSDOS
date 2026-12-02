@@ -35,6 +35,11 @@ SUS=set(l.split()[0] for l in open('/workspace/stronghold_ks/analysis/deep_suspe
 for n,src in ver.items():
     if n not in st or st[n][0]!='PASS': st[n]=('PASS','verified '+src)
     if n in SUS: st[n]=('PASS',st[n][1]+' DEEP-SUSPECT')
+# a run PASS that is not in verified.tsv is not counted: demoted (analysis/demoted.tsv) or never merged
+DEM=set(l.split('\t')[0] for l in open('/workspace/stronghold_ks/analysis/demoted.tsv') if l.strip() and not l.startswith('#'))
+for n in list(st):
+    if st[n][0]=='PASS' and n not in ver:
+        st[n]=('DEMOTED' if n in DEM else 'PASS-unmerged', st[n][1])
 c=collections.Counter(v[0] for v in st.values())
 with open(sys.argv[1],'w') as o:
     o.write('# function_or_ghidra_file\tstatus\tdetail   (latest status; PASS = in analysis/verified.tsv)\n')

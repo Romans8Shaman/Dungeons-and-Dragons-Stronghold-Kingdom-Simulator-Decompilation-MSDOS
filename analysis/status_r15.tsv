@@ -117,7 +117,7 @@ x_240e_0000	PASS	ok=400 diff=0 budget=0 cov=18.5
 x_240e_00fe	DIFF	ok=350 diff=50 budget=0 cov=96.4
 x_240e_0225	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_240e_0256	PASS	ok=400 diff=0 budget=0 cov=79.6
-x_240e_034a	PASS	ok=200 diff=0 budget=200 cov=87.0
+x_240e_034a	DEMOTED	ok=200 diff=0 budget=200 cov=87.0
 x_240e_0388	compile	src/auto/x_240e_0388.c(15): Warning! W202: Symbol 'local_3' has been defined, but not referenced | 
 x_240e_0401	PASS	ok=400 diff=0 budget=0 cov=70.0
 x_240e_0415	PASS	ok=400 diff=0 budget=0 cov=80.0
@@ -162,7 +162,7 @@ x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
 x_2786_0345	DIFF	ok=202 diff=140 budget=58 cov=88.9
 x_2786_03a6	skip:artifact:in_DX	
-x_2786_049f	DIFF	ok=366 diff=34 budget=0 cov=85.0
+x_2786_049f	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2786_04c4	PASS	ok=400 diff=0 budget=0 cov=77.3
 x_2786_04e9	skip:artifact:extraout_AH	
 x_2786_08ee	skip:multi-farseg	
@@ -180,7 +180,7 @@ x_2ad5_034e	DIFF	ok=314 diff=72 budget=14 cov=86.4
 x_2ad5_037e	skip:artifact:in_AX	
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
-x_2ad5_0648	PASS	ok=400 diff=0 budget=0 cov=18.9
+x_2ad5_0648	DEMOTED	ok=400 diff=0 budget=0 cov=18.9
 x_2ad5_0761	DIFF	ok=389 diff=10 budget=1 cov=92.3
 x_2ad5_07c2	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2ad5_081e	skip:artifact:in_DX	
@@ -227,7 +227,7 @@ x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_2d89_0255	compile	src/auto/x_2d89_0255.c(27): Warning! W200: 'local_c' has been referenced but never assigned a value 
 x_2d89_0472	compile	src/auto/x_2d89_0472.c(26): Warning! W124: Comparison result always 0 | 
-x_2d89_06a2	PASS	ok=400 diff=0 budget=0 cov=16.0
+x_2d89_06a2	DEMOTED	ok=400 diff=0 budget=0 cov=16.0
 x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
 x_2d89_08ee	compile	src/auto/x_2d89_08ee.c(52): Warning! W124: Comparison result always 0 | src/auto/x_2d89_08ee.c(55): 
 x_2d89_0c22	skip:artifact:extraout_AH	
@@ -237,7 +237,7 @@ x_2d89_113d	compile	src/auto/x_2d89_113d.c(29): Warning! W200: 'local_c' has bee
 x_2d89_135d	PASS	verified r7
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
 x_2d89_16ea	skip:artifact:unaff_BP	
-x_2d89_1945	PASS	ok=200 diff=0 budget=200 cov=87.8
+x_2d89_1945	DEMOTED	ok=200 diff=0 budget=200 cov=87.8
 x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
@@ -272,7 +272,7 @@ x_2f6d_23ab	DIFF	ok=0 diff=400 budget=0 cov=95.2
 x_2f6d_2430	DIFF	ok=5 diff=383 budget=12 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
 x_2f6d_26bd	compile	src/auto/x_2f6d_26bd.c(26): Warning! W131: No prototype found for function 'func_0x0004ff64' | 
-x_2f6d_277b	PASS	ok=330 diff=0 budget=70 cov=69.2
+x_2f6d_277b	DEMOTED	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
 x_2f6d_2a09	skip:artifact:unaff_SS	
@@ -304,7 +304,7 @@ x_3247_2961	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2a0e	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2ab9	PASS	ok=400 diff=0 budget=0 cov=90.3
 x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
-x_3247_2d75	PASS	ok=400 diff=0 budget=0 cov=32.3
+x_3247_2d75	DEMOTED	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
 x_354f_01b2	skip:artifact:in_DX	
 x_354f_02fb	DIFF	ok=0 diff=200 budget=200 cov=95.8
@@ -343,8 +343,8 @@ x_375a_0a10	DIFF	ok=399 diff=1 budget=0 cov=94.4
 x_375a_0a6a	PASS	ok=400 diff=0 budget=0 cov=82.1
 x_375a_0aa7	skip:artifact:in_DX	
 x_375a_0b26	PASS	ok=400 diff=0 budget=0 cov=66.7
-x_375a_0b38	DIFF	ok=0 diff=400 budget=0 cov=85.7
-x_375a_0b70	DIFF	ok=0 diff=400 budget=0 cov=82.8
+x_375a_0b38	PASS	ok=400 diff=0 budget=0 cov=85.7
+x_375a_0b70	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_375a_0ba8	skip:artifact:in_DX	
 x_375a_0cf8	skip:artifact:in_DX	
 x_375a_0e9b	skip:artifact:in_DX	
@@ -397,7 +397,7 @@ x_3aff_1820	skip:artifact:in_DX
 x_3ce8_0000	PASS	ok=400 diff=0 budget=0 cov=57.7
 x_3ce8_0081	skip:artifact:in_DX	
 x_3ce8_0166	PASS	ok=400 diff=0 budget=0 cov=89.3
-x_3ce8_01a3	DIFF	ok=300 diff=100 budget=0 cov=87.0
+x_3ce8_01a3	PASS	ok=400 diff=0 budget=0 cov=87.0
 x_3ce8_01d4	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_3ce8_023a	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_3ce8_029d	PASS	ok=400 diff=0 budget=0 cov=75.8
@@ -468,7 +468,7 @@ x_403f_503d	DIFF	ok=398 diff=2 budget=0 cov=95.1
 x_403f_510e	DIFF	ok=398 diff=2 budget=0 cov=95.1
 x_456d_0000	skip:nodef	
 x_456d_0487	skip:multi-farseg	
-x_456d_05db	DIFF	ok=310 diff=90 budget=0 cov=82.8
+x_456d_05db	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_456d_0617	PASS	ok=400 diff=0 budget=0 cov=96.6
 x_456d_0768	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_456d_0863	skip:multi-farseg	
@@ -542,7 +542,7 @@ x_4d16_1fe1	skip:artifact:extraout_AH
 x_4f37_0000	PASS	ok=10 diff=0 budget=390 cov=87.9
 x_4f37_0048	PASS	ok=369 diff=0 budget=31 cov=82.6
 x_4f37_007e	DIFF	ok=14 diff=364 budget=22 cov=95.2
-x_4f37_0176	DIFF	ok=228 diff=1 budget=171 cov=92.3
+x_4f37_0176	PASS	ok=229 diff=0 budget=171 cov=92.3
 x_4f37_01af	PASS	ok=400 diff=0 budget=0 cov=73.3
 x_4f37_0251	DIFF	ok=80 diff=259 budget=61 cov=95.6
 x_4f37_03d3	DIFF	ok=0 diff=400 budget=0 cov=81.5
@@ -674,7 +674,7 @@ x_59bd_0b0a	PASS	ok=400 diff=0 budget=0 cov=84.0
 x_59bd_0b39	skip:artifact:in_AX	
 x_59bd_0fc1	DIFF	ok=382 diff=15 budget=3 cov=93.6
 x_59bd_108a	DIFF	ok=176 diff=1 budget=223 cov=35.7
-x_59bd_11d2	PASS	ok=200 diff=0 budget=200 cov=64.8
+x_59bd_11d2	DEMOTED	ok=200 diff=0 budget=200 cov=64.8
 x_59bd_1520	DIFF	ok=361 diff=32 budget=7 cov=94.0
 x_59bd_15a0	skip:nodef	
 x_59bd_1847	PASS	ok=200 diff=0 budget=200 cov=93.3
@@ -718,7 +718,7 @@ x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1
 x_663c_01bb	PASS	ok=331 diff=0 budget=69 cov=45.2
-x_663c_02c1	PASS	ok=400 diff=0 budget=0 cov=17.9
+x_663c_02c1	DEMOTED	ok=400 diff=0 budget=0 cov=17.9
 x_663c_04d8	skip:artifact:unaff_SS	
 x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_663c_0708	PASS	ok=400 diff=0 budget=0 cov=88.5
