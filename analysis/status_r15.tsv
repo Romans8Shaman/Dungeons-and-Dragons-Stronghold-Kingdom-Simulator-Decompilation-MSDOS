@@ -376,7 +376,7 @@ x_3aff_01f8	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_3aff_024e	PASS	ok=400 diff=0 budget=0 cov=72.2
 x_3aff_0276	PASS	ok=400 diff=0 budget=0 cov=93.9
 x_3aff_032c	PASS	ok=400 diff=0 budget=0 cov=94.4
-x_3aff_03cd	DIFF	ok=0 diff=400 budget=0 cov=95.6
+x_3aff_03cd	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_3aff_04a7	DIFF	ok=0 diff=400 budget=0 cov=98.0
 x_3aff_0721	skip:artifact:in_DX	
 x_3aff_077a	skip:artifact:in_DX	
@@ -435,14 +435,14 @@ x_3ce8_2e70	skip:artifact:unaff_BP
 x_3ce8_2ed5	skip:artifact:in_AX	
 x_3ce8_30d0	skip:artifact:in_AX	
 x_3ce8_330c	DIFF	ok=1 diff=200 budget=199 cov=69.9
-x_403f_0000	DIFF	ok=342 diff=58 budget=0 cov=96.4
+x_403f_0000	PASS	ok=400 diff=0 budget=0 cov=96.4
 x_403f_0119	PASS	ok=400 diff=0 budget=0 cov=76.7
 x_403f_015c	PASS	ok=400 diff=0 budget=0 cov=74.1
 x_403f_018f	PASS	ok=400 diff=0 budget=0 cov=56.5
 x_403f_0234	skip:artifact:unaff_DI	
 x_403f_0411	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_403f_056e	skip:nodef	
-x_403f_1470	DIFF	ok=326 diff=74 budget=0 cov=81.2
+x_403f_1470	PASS	ok=400 diff=0 budget=0 cov=81.2
 x_403f_1532	skip:multi-farseg	
 x_403f_1674	skip:artifact:extraout_AH	
 x_403f_18b6	skip:multi-farseg	
@@ -528,7 +528,7 @@ x_4d16_04cd	PASS	ok=400 diff=0 budget=0 cov=90.2
 x_4d16_052d	skip:artifact:extraout_AL	
 x_4d16_079d	PASS	ok=400 diff=0 budget=0 cov=85.2
 x_4d16_07d0	skip:artifact:in_AX	
-x_4d16_0960	PASS	ok=400 diff=0 budget=0 cov=92.8
+x_4d16_0960	PASS	verified r16zM-manual
 x_4d16_0a05	skip:artifact:extraout_AH	
 x_4d16_0cc2	skip:artifact:extraout_AH	
 x_4d16_0fd2	PASS	verified r16zA-manual
@@ -570,7 +570,7 @@ x_5176_0077	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_5176_009f	skip:nodef	
 x_5176_01cc	DIFF	ok=0 diff=400 budget=0 cov=83.3
 x_5176_021e	PASS	ok=400 diff=0 budget=0 cov=93.2
-x_5176_029f	PASS	ok=6 diff=0 budget=394 cov=93.2
+x_5176_029f	PASS	ok=190 diff=0 budget=210 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
 x_5176_046a	skip:artifact:extraout_AH	
 x_5176_0a81	PASS	ok=400 diff=0 budget=0 cov=92.5
@@ -717,7 +717,7 @@ x_5ed7_733c	compile	src/auto/x_5ed7_733c.c(25): Warning! W102: Type mismatch (wa
 x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1
-x_663c_01bb	DEMOTED	ok=331 diff=0 budget=69 cov=45.2
+x_663c_01bb	PASS	ok=331 diff=0 budget=69 cov=45.2
 x_663c_02c1	DEMOTED	ok=400 diff=0 budget=0 cov=17.9
 x_663c_04d8	skip:artifact:unaff_SS	
 x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2
@@ -742,7 +742,7 @@ x_663c_21d3	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_663c_21f1	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_663c_2226	skip:artifact:in_AX	
 x_663c_2257	PASS	ok=400 diff=0 budget=0 cov=68.8
-x_663c_226e	DIFF	ok=393 diff=7 budget=0 cov=94.4
+x_663c_226e	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_663c_234a	skip:artifact:in_AX	
 x_6893_0000	skip:artifact:in_DX	
 x_6c74_0000	DIFF	ok=366 diff=25 budget=9 cov=85.7

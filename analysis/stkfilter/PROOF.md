@@ -149,3 +149,19 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   f03194d6dd nor f2f583afd3) -> NOT accepted. r16zG with the current manifest (01bb removed;
   x_2786_0345, x_663c_215a, x_2463_016c in) 16/16 straight, so the current count does not rely on
   the 15/16 rule.
+
+### r16z part 14: budget / plant log (all raises identical for the original and the C)
+- x_5176_0a81: --budget 2000000, default + deep (fixcheck r16zJ). At the default budget 157 trials
+  ran out on both sides (DOS exit path); no acceptance bar changed.
+- x_354f_0664: --budget 2000000, default + deep (fixcheck r16zL); default budget gave one-sided
+  'budget' only (the C slower on huge n before the SI/DI fix).
+- x_3ce8_22b3: --budget 5000000, default + deep (fixcheck r16zK). At 2M the original (slower per
+  record) still ran out on ~54k-record trials while the C finished -> a one-sided DIFF; at 5M both
+  finish (default 400/0, deep 361/0/39 both-sided budget).
+- x_663c_01bb: --budget 6000000 for the deep filter audit (stk_rerun, 397 OK / 3 stack-alias
+  excluded / 0 DIFF, guard 99%) and the formal fixcheck r16zM (default + deep --stk-filter-callees).
+  At 2M one trial ran out on the original's side only (~63k records).
+- x_488d_000e: --budget 2000000 tried: 309 OK / 15 DIFF (one-sided, original O(n^2) slower) ->
+  parked, not counted.
+- x_6c74_0000: deep --budget 20000000 (--plant d90e6=1-8): 0 OK / 400 both-sided budget -> parked.
+- x_2463_016c: --plant p0=3a00-3aff (path's first word = random character + ':'), randomized.

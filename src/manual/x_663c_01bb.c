@@ -1,4 +1,4 @@
-/* sks: ret=ax near=0 args=--budget 2000000 */
+/* sks: ret=ax near=0 args=--budget 6000000 */
 /* r16p: among records (0x37 bytes, far g_908e) at cell (key, y) whose type (byte 0x0d) has
    a zero flag in s_095d:26d6 and whose owner byte 0x1a is > `min`, find the smallest owner; its
    index goes to *out. Returns that owner, or 0xffff if none. The r7 C read byte 0x0d through DS and

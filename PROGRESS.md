@@ -817,3 +817,20 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_663c_01bb: filter audit at `--budget 6000000` both sides PASS (397 OK, 3 stack-alias excluded,
   0 DIFF; analysis/runs/stk_r16z_663c_01bb_6M.txt); formal fixcheck r16zM (deep with the filter)
   running; not counted yet.
+
+### r16z part 15, 13:00- ET
+
+- PROOF.md part 14: budget / plant log for this session's raises (all identical both sides).
+- **x_663c_01bb re-counted** (fixcheck r16zM: default + deep with the callee stack-alias filter at
+  `--budget 6000000`, guard met).
+- **Counted (fixcheck r16zN, default + deep):** x_3aff_03cd (animation entry reset; tables in
+  s_095d), x_663c_226e (fit string with ".."/"..."), x_403f_0000 (building-site test; AH as the
+  original leaves it), x_403f_1470 (player level byte; players via far table s_117a).
+  Game test r16zN 16/16.
+- Parked: x_59bd_108a (passes 195 / 0 / 205 budget but only 35.7% coverage: random records never
+  hit the selected cell, so the loop body is untested -> not counted). x_488d_000e re-run with a
+  realistic record-count plant (d9097=0-21c, the game's 540 limit) at --budget 20000000 both sides
+  (analysis/runs/m_r16z_x_488d_000e_plant_def.txt, running).
+- 0403 group (overlay manager: register in/out conventions, results in DX and the carry flag,
+  which the harness does not compare) skipped as not meaningfully testable.
+- **official 349 = careful 349 of 771.** STRONG.EXE hash OK.
