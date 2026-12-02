@@ -902,4 +902,9 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - 0403_01b2 / _0203 / _0318 (CF-returning overlay-manager asm: DS switching, repe cmpsb, div loops)
   looked at: no C-level structure to recover beyond byte helpers, and they must fit in place;
   skipped for now.
-- **official 354 = careful 354 of 771; difftest-only 1 (x_0403_0782).**
+- Next step 6 (int 66h register diffs of the 3 demoted): the trace records AX BX CX DX DS ES SI
+  DI at every int. x_3247_1c16: ES differed (original: whatever strlen left = the string's
+  segment; C: DGROUP, from Watcom loading ES for the FAR-declared g_1d05). Declared __near ->
+  fixcheck r16zAA default 200/0/200, deep 265/0/135, game test r16zAB 16/16 -> **re-counted**. x_375a_10ac (SI at the int)
+  and x_52b3_12b7 (BX/CX/DX/SI) not reached.
+- **official 355 = careful 355 of 771; difftest-only 1 (x_0403_0782).**

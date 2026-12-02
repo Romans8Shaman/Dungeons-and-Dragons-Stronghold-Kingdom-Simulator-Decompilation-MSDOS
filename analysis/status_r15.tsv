@@ -289,7 +289,7 @@ x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_3247_10a3	skip:nodef	
 x_3247_16a5	skip:multi-farseg	
 x_3247_1aae	DEMOTED	ok=362 diff=0 budget=38 cov=55.7
-x_3247_1c16	DEMOTED	ok=200 diff=0 budget=200 cov=91.7
+x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
 x_3247_1d87	compile	src/auto/x_3247_1d87.c(19): Warning! W102: Type mismatch (warning) | src/auto/x_3247_1d87.c(19): Not
