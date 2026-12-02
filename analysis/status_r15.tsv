@@ -80,9 +80,9 @@ x_20bf_04eb	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_20bf_050a	PASS	ok=390 diff=0 budget=10 cov=95.3
 x_20bf_0634	PASS	ok=383 diff=0 budget=17 cov=93.8
 x_20bf_06ea	PASS	ok=400 diff=0 budget=0 cov=85.3
-x_20bf_072b	compile	src/auto/x_20bf_072b.c(39): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_20bf_072b
+x_20bf_072b	PASS	ok=200 diff=0 budget=200 cov=82.2
 x_20bf_080b	skip:artifact:extraout_AH	
-x_20bf_08ef	compile	src/auto/x_20bf_08ef.c(30): Error! E1029: Expression must be 'pointer to ...' | 
+x_20bf_08ef	PASS	ok=342 diff=0 budget=58 cov=94.4
 x_20bf_09f5	PASS	ok=201 diff=0 budget=199 cov=86.4
 x_20bf_0a1b	PASS	ok=201 diff=0 budget=199 cov=83.3
 x_20bf_0a30	PASS	ok=400 diff=0 budget=0 cov=60.0
@@ -114,7 +114,7 @@ x_2391_0044	skip:nodef
 x_2391_03c4	PASS	ok=400 diff=0 budget=0 cov=92.3
 x_2391_0466	PASS	ok=400 diff=0 budget=0 cov=98.5
 x_240e_0000	PASS	ok=400 diff=0 budget=0 cov=18.5
-x_240e_00fe	DIFF	ok=350 diff=50 budget=0 cov=96.4
+x_240e_00fe	PASS	ok=400 diff=0 budget=0 cov=96.4
 x_240e_0225	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_240e_0256	PASS	ok=400 diff=0 budget=0 cov=79.6
 x_240e_034a	DEMOTED	ok=200 diff=0 budget=200 cov=87.0
@@ -130,7 +130,7 @@ x_2463_016c	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2463_01c8	PASS	ok=400 diff=0 budget=0 cov=91.8
 x_2463_023c	PASS	ok=400 diff=0 budget=0 cov=58.3
 x_2463_024d	skip:artifact:in_DX	
-x_2463_0579	compile	src/auto/x_2463_0579.c(43): Error! E1029: Expression must be 'pointer to ...' | 
+x_2463_0579	PASS	ok=200 diff=0 budget=200 cov=94.7
 x_2463_0693	noOK	ok=0 diff=0 budget=400 cov=96.9
 x_2463_08dc	skip:artifact:extraout_AH	
 x_2463_1697	PASS	ok=400 diff=0 budget=0 cov=89.5
@@ -156,7 +156,7 @@ x_2463_2ee2	skip:artifact:in_DX
 x_2786_0000	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_2786_0080	DIFF	ok=384 diff=16 budget=0 cov=91.4
 x_2786_0101	PASS	ok=400 diff=0 budget=0 cov=89.6
-x_2786_0159	compile	src/auto/x_2786_0159.c(18): Warning! W124: Comparison result always 0 | 
+x_2786_0159	PASS	ok=400 diff=0 budget=0 cov=94.8
 x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
@@ -197,7 +197,7 @@ x_2b98_093e	PASS	ok=400 diff=0 budget=0 cov=97.3
 x_2b98_0a53	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2b98_0a8d	PASS	ok=400 diff=0 budget=0 cov=70.0
 x_2b98_0a9f	PASS	ok=400 diff=0 budget=0 cov=81.2
-x_2b98_0ac0	DIFF	ok=284 diff=116 budget=0 cov=86.5
+x_2b98_0ac0	PASS	ok=400 diff=0 budget=0 cov=86.5
 x_2b98_0c1e	PASS	ok=400 diff=0 budget=0 cov=45.5
 x_2b98_0c7c	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2b98_0c9f	PASS	ok=400 diff=0 budget=0 cov=85.7
@@ -232,7 +232,7 @@ x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
 x_2d89_08ee	compile	src/auto/x_2d89_08ee.c(52): Warning! W124: Comparison result always 0 | src/auto/x_2d89_08ee.c(55): 
 x_2d89_0c22	skip:artifact:extraout_AH	
 x_2d89_0e03	compile	src/auto/x_2d89_0e03.c(29): Warning! W124: Comparison result always 0 | 
-x_2d89_1045	compile	src/auto/x_2d89_1045.c(19): Warning! W124: Comparison result always 0 | 
+x_2d89_1045	PASS	ok=400 diff=0 budget=0 cov=80.8
 x_2d89_113d	compile	src/auto/x_2d89_113d.c(29): Warning! W200: 'local_c' has been referenced but never assigned a value 
 x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
@@ -535,7 +535,7 @@ x_4d16_0fd2	PASS	verified r16zA-manual
 x_4d16_105e	PASS	verified r16zB-manual
 x_4d16_10ea	skip:artifact:extraout_AH	
 x_4d16_1beb	DIFF	ok=326 diff=51 budget=23 cov=95.5
-x_4d16_1c94	compile	src/auto/x_4d16_1c94.c(30): Warning! W102: Type mismatch (warning) | src/auto/x_4d16_1c94.c(30): Not
+x_4d16_1c94	PASS	ok=400 diff=0 budget=0 cov=96.7
 x_4d16_1d8e	skip:multi-farseg	
 x_4d16_1eb7	skip:multi-farseg	
 x_4d16_1fe1	skip:artifact:extraout_AH	
@@ -546,7 +546,7 @@ x_4f37_0176	PASS	ok=229 diff=0 budget=171 cov=92.3
 x_4f37_01af	PASS	ok=400 diff=0 budget=0 cov=73.3
 x_4f37_0251	DIFF	ok=80 diff=259 budget=61 cov=95.6
 x_4f37_03d3	PASS	ok=400 diff=0 budget=0 cov=81.5
-x_4f37_0456	compile	src/auto/x_4f37_0456.c(50): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0456.c(50): Not
+x_4f37_0456	PASS	ok=304 diff=0 budget=96 cov=94.8
 x_4f37_0634	skip:artifact:extraout_AH	
 x_4f37_0813	compile	src/auto/x_4f37_0813.c(34): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0813.c(34): Not
 x_4f37_0aac	PASS	ok=269 diff=0 budget=131 cov=87.1
@@ -678,7 +678,7 @@ x_59bd_11d2	DEMOTED	ok=200 diff=0 budget=200 cov=64.8
 x_59bd_1520	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_59bd_15a0	skip:nodef	
 x_59bd_1847	PASS	ok=200 diff=0 budget=200 cov=93.3
-x_59bd_18c6	compile	src/auto/x_59bd_18c6.c(39): Error! E1029: Expression must be 'pointer to ...' | 
+x_59bd_18c6	PASS	ok=200 diff=0 budget=200 cov=90.4
 x_59bd_199c	PASS	verified r16zR-manual
 x_59bd_1a4c	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_59bd_1aa1	PASS	ok=400 diff=0 budget=0 cov=96.8
@@ -691,7 +691,7 @@ x_59bd_29a0	PASS	ok=400 diff=0 budget=0 cov=91.9
 x_59bd_29ea	PASS	ok=400 diff=0 budget=0 cov=93.1
 x_5c75_0000	compile	src/auto/x_5c75_0000.c(26): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_5c75_0000
 x_5c75_009b	skip:artifact:extraout_AH	
-x_5c75_0190	DIFF	ok=28 diff=172 budget=200 cov=90.3
+x_5c75_0190	PASS	ok=200 diff=0 budget=200 cov=94.6
 x_5c75_02ab	PASS	ok=343 diff=0 budget=57 cov=67.2
 x_5c75_033e	skip:nodef	
 x_5c75_04f2	skip:artifact:unaff_SS	
@@ -727,7 +727,7 @@ x_663c_0778	PASS	ok=400 diff=0 budget=0 cov=29.2
 x_663c_0904	PASS	ok=400 diff=0 budget=0 cov=87.0
 x_663c_0976	PASS	ok=400 diff=0 budget=0 cov=84.8
 x_663c_09c1	PASS	ok=400 diff=0 budget=0 cov=89.3
-x_663c_0a02	compile	src/auto/x_663c_0a02.c(30): Warning! W200: 'uVar5' has been referenced but never assigned a value | 
+x_663c_0a02	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_663c_0aea	PASS	ok=400 diff=0 budget=0 cov=90.8
 x_663c_0bc1	PASS	ok=400 diff=0 budget=0 cov=46.8
 x_663c_0c36	skip:multi-farseg	
@@ -764,7 +764,7 @@ x_73f0_06dc	DIFF	ok=0 diff=400 budget=0 cov=61.4
 x_73f0_0849	PASS	ok=400 diff=0 budget=0 cov=87.5
 x_73f0_0874	skip:artifact:in_DX	
 x_73f0_1711	PASS	ok=400 diff=0 budget=0 cov=67.9
-x_73f0_1753	DIFF	ok=0 diff=400 budget=0 cov=66.7
+x_73f0_1753	PASS	ok=400 diff=0 budget=0 cov=96.9
 x_73f0_18c4	skip:nodef	
 x_73f0_1e09	skip:artifact:unaff_SS	
 x_77fd_0000	PASS	ok=378 diff=0 budget=22 cov=91.5

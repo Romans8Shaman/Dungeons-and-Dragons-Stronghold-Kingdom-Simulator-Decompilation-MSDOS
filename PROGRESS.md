@@ -1062,3 +1062,31 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_4f37_0456 (draw text list, new, mirrored): default 303/1 = a budget-border trial (our null
   skip loop is longer); with --budget 2000000 default 371/2, deep 345/1. Parked, not counted.
 - **official 378 = careful 378 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 23 (the export, 16:20- ET): throughput on new small functions (mirror recipe from the start)
+- Drafted in batches (screens b1-b12, run in parallel) with the register mirror from the start:
+  SI/DI loop variables through helpers, volatile params, locals as one struct in the original's
+  frame layout, DGROUP globals DS-relative where the original's registers matter (no ES/BX/DX
+  loads), far reads word by word where the original does (offset wrap at ffff).
+- Counted (fixcheck default / deep, OK/DIFF/budget):
+  r16zF1: x_2786_0159 400/0/0, 400/0/0; x_2d89_1045 400/0/0, 400/0/0; x_4d16_1c94 400/0/0,
+  395/0/5; x_663c_0a02 400/0/0, 388/0/12; x_240e_00fe 400/0/0, 400/0/0; x_20bf_08ef 342/0/58,
+  376/0/24.
+  r16zF2: x_20bf_072b 200/0/200, 203/0/197 (DX at the key test as the original; covcheck c5:
+  all own code reached).
+  r16zF3: x_73f0_1753 400/0/0, 400/0/0; x_59bd_18c6 200/0/200, 215/0/185 (covcheck c4 showed the
+  step-down loop never ran; planted g_8971 = 0..4 and slots g_90de mostly 0xff; c6: only a dead
+  jmp left).
+  r16zF4: x_2b98_0ac0 400/0/0, 396/0/4; x_2463_0579 200/0/200, 213/0/187 (covcheck c7: all own
+  code reached); x_4f37_0456 304/0/96, 274/0/126 (step 1: the skip over null entries is now a
+  helper with the original's 13 instructions per entry, so the budget-border trial is gone; no
+  budget raise).
+  r16zF5: x_5c75_0190 200/0/200, 215/0/185 (covcheck c8 showed the null-picture path unreached;
+  planted p = 0; c9: all own code reached).
+- Parked (notes in src/manual_wip/*.r16z.c): x_3aff_08ee (deep 1 DIFF, original crashes in a
+  callee), x_3aff_07d3 (deep 3 DIFFs on the fatal path), x_52b3_13a1 (deep 1 DIFF, original
+  crashes in a callee), x_2b98_1035 (deep 9), x_52b3_24c2 (deep 11). Skipped: x_2463_2d36 (always
+  out of budget: 35520 callee calls), x_2d89_1558 (large).
+- Steps 3/4 (x_566f_01b0, x_375a pair): not retried this round (time went to new functions).
+- Game test r16zF6 (all 13 new functions, resident patching on, 150 s): BOOTS-DEMO, demo_cmp 16/16.
+- **official 391 = careful 391 of 771; difftest-only 1 (x_0403_0782).**
