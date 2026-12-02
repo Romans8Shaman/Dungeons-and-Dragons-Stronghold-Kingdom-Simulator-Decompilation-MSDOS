@@ -844,3 +844,5 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   instruction; filter audit 310 OK / 5 DIFF, guard fails).
 - x_488d_000e with the realistic count plant at 20M both sides: default 380 OK / 0 DIFF / 20
   budget; deep run in progress (analysis/runs/m_r16z_x_488d_000e_plant_deep.txt).
+- x_2f6d_2430 drafted (src/manual_wip): Watcom saves SI/DI before the locals, which moves the
+  frame the register-exact push helper relies on; not tested yet.
