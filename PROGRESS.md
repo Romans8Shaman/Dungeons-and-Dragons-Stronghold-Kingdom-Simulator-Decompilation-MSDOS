@@ -1039,3 +1039,26 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Parked: x_566f_01b0 (sort of the build menu; default 1 DIFF from a mark written through a
   random pointer into the stack; our frame is 0x18 bytes vs 0x0c).
 - **official 377 = careful 377 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 22 (the export, 15:54- ET): coverage checks standard, more mirroring
+- New tools/covcheck.sh TAG NAME...: COVDUMP default + deep run (400 trials) per function and a
+  list of the offsets reached in neither run that lie inside the function's own code. **Standard
+  from now on for any counted function with ~50% or more budget-outs.**
+- Coverage check of last round's four (covcheck c1): x_52b3_01a4 (96.4%), x_52b3_1837 (96.5%),
+  x_52b3_16a2 (97.5%), x_354f_02fb (95.8%): in all four, every offset of their own code runs; the
+  unreached ones are past their retf. Kept.
+- Counted: x_3ce8_2bc4 (show message), register mirror: SI saved after the locals and used as
+  the record index through helpers, params volatile. First coverage check (c2) showed the
+  kind == 0xfe item-message paths (2d1f-2d73) never ran; planted kind = 0xfe|0-4, item =
+  0xff|0-3 (audit plant, documented in the file); check c3: only 2d1d (an unreachable jmp) left.
+  fixcheck r16zE2: default 200/0/200, deep 221/0/179. Game test r16zE7: BOOTS-DEMO, demo_cmp 16/16.
+  (Note: demo_quick must be given 150 s, as before; with the 35 s default even the original EXE
+  shows 9/16 - runs E2-E6 were that mistake, not a regression.)
+- x_566f_01b0 (2nd try): i/j in SI/DI, frame now the original's 0x0c bytes with the same layout,
+  swap as a helper: deep 229/0, default 267/1 (the original returns with SI/DI changed and stops
+  its second loop early; not explained). Parked again, notes in the file.
+- x_375a_075a: the fatal stub is traced fine (a plain n = 0 run of the original shows the call);
+  in the DIFF trial the original skips it after f_12f8_0039 runs with random globals. Parked.
+- x_4f37_0456 (draw text list, new, mirrored): default 303/1 = a budget-border trial (our null
+  skip loop is longer); with --budget 2000000 default 371/2, deep 345/1. Parked, not counted.
+- **official 378 = careful 378 of 771; difftest-only 1 (x_0403_0782).**

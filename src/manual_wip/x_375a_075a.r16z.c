@@ -44,3 +44,8 @@ void FAR * FN x_375a_075a(u32 n)
   return f_12a6_0025(((volatile u16 *)&p)[0], ((volatile u16 *)&p)[1]);
 }
 /* PARKED r16z: register mirror fixed the int 66h DX leak (deep 267/0 and 285/0 unplanted), but with the planted n = 0 / 0xfa0f paths: 075a default 229/2, deep 277/1; 0822 deep 250/1. In the n = 0 trials the original's trace shows no call for the fatal f_12ce_0020(0x1c) while ours does (our call target 0x320a0); needs a look at how that stub is traced. Not counted. */
+/* r16z (2nd look, 8 min): a plain run of the original with n = 0 does call the fatal
+   stub (trace: 0x3afbf(0), 0x320a0(28), then its int 21h output), so the stub is traced fine.
+   In the DIFF trial the original's trace goes 0x3afbf -> nested 0x4887c(0,0) -> malloc 0x11842(0,0)
+   without the fatal call, i.e. with the random globals f_12f8_0039 (or its nested 0x4887c) changes
+   what the original sees after it returns (stack write?). Not resolved; still parked. */

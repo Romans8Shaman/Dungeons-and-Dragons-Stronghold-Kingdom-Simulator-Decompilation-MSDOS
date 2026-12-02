@@ -428,7 +428,7 @@ x_3ce8_26f6	skip:artifact:unaff_SS
 x_3ce8_2acd	skip:artifact:unaff_BP	
 x_3ce8_2b09	skip:artifact:unaff_BP	
 x_3ce8_2bb2	skip:artifact:unaff_BP	
-x_3ce8_2bc4	compile	src/auto/x_3ce8_2bc4.c(45): Warning! W102: Type mismatch (warning) | src/auto/x_3ce8_2bc4.c(45): Not
+x_3ce8_2bc4	PASS	ok=200 diff=0 budget=200 cov=77.1
 x_3ce8_2d79	skip:artifact:unaff_SS	
 x_3ce8_2e2f	skip:artifact:in_BX	
 x_3ce8_2e70	skip:artifact:unaff_BP	
