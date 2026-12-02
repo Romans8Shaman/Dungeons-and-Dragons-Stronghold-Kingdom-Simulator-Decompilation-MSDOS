@@ -83,3 +83,8 @@ out:
    instruction budget and the C finishes (random fonts give glyphs up to 255x255). Still 6+6 at
    --budget 600000. Next: plant realistic glyph sizes (font far pointer arg is random, so needs a
    pointer plant) or a much larger identical budget raise. */
+/* Correction r16z (17:50 ET): the DIFF tuples read ('err', original, C) = (None, 'budget'): it is
+   the C that runs out of budget (slower per pixel: volatile far pointer bumps), not the
+   original. Retry with the screen segment planted (d0430=a000): default 387/2/11, deep 374/9/17,
+   same kind. Next: tighter pixel loop (pointer offsets in registers via helpers) or an identical
+   budget raise large enough for 255x255 glyphs (logged). */

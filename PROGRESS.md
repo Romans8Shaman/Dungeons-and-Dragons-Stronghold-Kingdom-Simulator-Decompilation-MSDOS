@@ -1107,7 +1107,7 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Found while drafting: f_22a6_* in a draft was a mis-read relocated segment (the disassembly
   shows +0x1000 segments in places); the call landed mid-function. Always take callee names from
   the auto C's extern list.
-- Parked (src/manual_wip/*.r16z.c with notes): x_20bf_028c (budget border, original slower on
+- Parked (src/manual_wip/*.r16z.c with notes): x_20bf_028c (budget border, the C slower on (corrected r16z part 25)
   huge random glyphs), x_1ed2_10c7 (1 default DIFF inside a callee given identical args),
   x_5c75_1f25 (4 default DIFFs deep inside f_12ff_0020's call trace). Skipped: x_5236_02a4 (heap
   realloc with RTL shift helper), x_38b6_0382 (callee segment unclear: 1337:005c vs auto's 12c4).
@@ -1153,3 +1153,5 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   (both sides crash at different points inside f_12ff_0020). Stays parked.
 - Game test r16zH4 (adds x_1ed2_10c7; 150 s): BOOTS-DEMO, demo_cmp 16/16.
 - **official 400 = careful 400 of 771; difftest-only 1 (x_0403_0782).**
+- Correction: x_20bf_028c's budget DIFFs are the C running out of budget (the DIFF tuple is
+  (original, C) = (None, 'budget')), not the original; still parked.
