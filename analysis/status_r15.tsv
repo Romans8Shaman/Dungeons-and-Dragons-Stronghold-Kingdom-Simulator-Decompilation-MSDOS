@@ -311,7 +311,7 @@ x_354f_02fb	DIFF	ok=0 diff=200 budget=200 cov=95.8
 x_354f_0404	compile	src/auto/x_354f_0404.c(22): Error! E1010: Type mismatch | src/auto/x_354f_0404.c(23): Error! E1010: 
 x_354f_0533	PASS	ok=339 diff=0 budget=61 cov=78.9
 x_354f_055b	skip:artifact:unaff_SS	
-x_354f_0664	DIFF	ok=265 diff=69 budget=66 cov=92.3
+x_354f_0664	PASS	ok=373 diff=0 budget=27 cov=92.3
 x_354f_0706	skip:artifact:unaff_SS	
 x_354f_0c98	skip:artifact:unaff_SS	
 x_354f_10a8	PASS	ok=244 diff=0 budget=156 cov=76.5
@@ -577,7 +577,7 @@ x_5176_0a81	PASS	ok=400 diff=0 budget=0 cov=92.5
 x_5236_0000	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_5236_0039	skip:artifact:in_DX	
 x_5236_00b1	PASS	ok=400 diff=0 budget=0 cov=87.8
-x_5236_0121	PASS	ok=400 diff=0 budget=0 cov=91.9
+x_5236_0121	PASS	verified r16zL-manual
 x_5236_01b9	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_5236_01ed	DEMOTED	ok=400 diff=0 budget=0 cov=42.1
 x_5236_02a4	DIFF	ok=395 diff=5 budget=0 cov=48.2

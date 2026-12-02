@@ -811,3 +811,9 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_6c74_0000 deep at 20M: 0 OK / 400 budget (both sides; never finishes) -> stays parked.
 - x_488d_000e parked (O(n^2) over records: one-sided budget at 2M).
 - **official 343 = careful 343 of 771.** STRONG.EXE hash OK.
+- **x_354f_0664 counted** (list rows: clear + print; video address is A000, not DS; i/n kept in
+  SI/DI as the callees reach DOS/BIOS with them; `--budget 2000000` both sides). fixcheck r16zL,
+  game test r16zL 16/16. **official 344 = careful 344.**
+- x_663c_01bb: filter audit at `--budget 6000000` both sides PASS (397 OK, 3 stack-alias excluded,
+  0 DIFF; analysis/runs/stk_r16z_663c_01bb_6M.txt); formal fixcheck r16zM (deep with the filter)
+  running; not counted yet.
