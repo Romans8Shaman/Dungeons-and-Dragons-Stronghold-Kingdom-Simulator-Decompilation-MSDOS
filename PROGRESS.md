@@ -91,7 +91,16 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   --deep and replace the old C (x_3ce8_0000, x_5703_0000, x_3ce8_044e). The other 15 still fail
   --deep, and their attempts are parked in src/manual_wip.
 
+- Full --deep audit of all 275 (analysis/runs/deep_r14.jsonl, summary in analysis/deep_suspects_r14.txt):
+  199 pass --deep. 36 show return-value or memory differences (likely wrong C, mostly r7 g2c). 36 show
+  only crash/budget/int-trace differences (often harness noise caused by the randomized RTL state).
+  Under the project rule the count stays 275; a conservative count without the 36 value-diff suspects is 239.
+- Hybrid demo: after the x_2b98_0c1e fix, the mid-demo unit cards match the original again
+  (group bisect showed only g1 at fault).
+
 ## Next steps
+0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
+   or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.
 1. Bisect the remaining demo stall (8 groups, then halves, then singles) and fix or drop the culprit.
 2. Low-coverage PASSes (cov < 50%) are the main risk; review them by hand.
 3. Keep adding hand-written C in short verified batches.
