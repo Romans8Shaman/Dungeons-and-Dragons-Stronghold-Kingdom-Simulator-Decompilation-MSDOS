@@ -588,7 +588,7 @@ x_52b3_0000	PASS	ok=400 diff=0 budget=0 cov=55.3
 x_52b3_0088	PASS	ok=400 diff=0 budget=0 cov=61.0
 x_52b3_00f8	PASS	ok=308 diff=0 budget=92 cov=88.5
 x_52b3_013d	PASS	ok=400 diff=0 budget=0 cov=60.5
-x_52b3_01a4	skip:artifact:in_DX	
+x_52b3_01a4	PASS	ok=201 diff=0 budget=199 cov=96.4
 x_52b3_02db	PASS	ok=392 diff=0 budget=8 cov=92.7
 x_52b3_0367	skip:nodef	
 x_52b3_0411	skip:artifact:extraout_AH	
@@ -599,8 +599,8 @@ x_52b3_12b7	PASS	ok=200 diff=0 budget=200 cov=93.4
 x_52b3_1353	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_52b3_13a1	DIFF	ok=0 diff=200 budget=200 cov=78.1
 x_52b3_1572	PASS	ok=400 diff=0 budget=0 cov=47.0
-x_52b3_16a2	compile	src/auto/x_52b3_16a2.c(40): Warning! W102: Type mismatch (warning) | src/auto/x_52b3_16a2.c(40): Not
-x_52b3_1837	compile	src/auto/x_52b3_1837.c(37): Warning! W102: Type mismatch (warning) | src/auto/x_52b3_1837.c(37): Not
+x_52b3_16a2	PASS	ok=200 diff=0 budget=200 cov=97.5
+x_52b3_1837	PASS	ok=200 diff=0 budget=200 cov=96.5
 x_52b3_1997	PASS	ok=400 diff=0 budget=0 cov=91.5
 x_52b3_1a19	PASS	ok=400 diff=0 budget=0 cov=93.1
 x_52b3_1a9b	PASS	ok=361 diff=0 budget=39 cov=77.8

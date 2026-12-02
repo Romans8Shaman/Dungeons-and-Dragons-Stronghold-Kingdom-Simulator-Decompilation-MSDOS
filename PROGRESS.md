@@ -1023,3 +1023,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   x_59bd_063f 400/0/0, deep 383/0/17 (was 1 deep DIFF).
   Game test r16zD2: BOOTS-DEMO, demo_cmp 16/16.
 - **official 374 = careful 374 of 771; difftest-only 1 (x_0403_0782).**
+- Second batch with the register mirror (fixcheck r16zD3 / r16zD4):
+  x_52b3_01a4 201/0/199, deep 224/0/176 (was 15 deep DIFFs): volatile params, pointer-is-set
+  tests and k*4 through AX helpers, picture pointer passed as two words;
+  x_52b3_1837 200/0/200, deep 202/0/198 and x_52b3_16a2 200/0/200, deep 202/0/198 (were 10 deep
+  DIFFs each): id read once into SI (saved after the locals, as the original), object-record
+  stores through helpers that index g_908e from SI with DX = DGROUP, unit stats pointer loaded as
+  two words so Watcom needs no SI.
+  Game test r16zD4 (with all six mirrored functions): BOOTS-DEMO, demo_cmp 16/16.
+- x_375a_075a / x_375a_0822: the mirror fixed the int 66h DX leak (deep 267/0, 285/0), but the
+  coverage check showed the n == 0 (fatal) and n == 0xfa0f / old == 0 paths never ran. With a
+  plant for them (new choice syntax V|W|X in --plant, audit only) there are 1-2 DIFFs: in n = 0
+  trials the original's trace has no call to the fatal f_12ce_0020 (stub to 220a:0000) while ours
+  does. Not counted; parked with notes.
+- Parked: x_566f_01b0 (sort of the build menu; default 1 DIFF from a mark written through a
+  random pointer into the stack; our frame is 0x18 bytes vs 0x0c).
+- **official 377 = careful 377 of 771; difftest-only 1 (x_0403_0782).**

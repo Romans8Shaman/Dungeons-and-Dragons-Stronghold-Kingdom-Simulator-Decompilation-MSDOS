@@ -126,7 +126,7 @@ def run_trial(img, oseg, ooff, code, coff, nargs, rng, randglob, retkind, budget
         ptrs=[(args[i],args[i+1]) for i in range(len(args)-1) if pb<=args[i+1]<pb+0x1000 and args[i]<0xff0]
         for kind,k,vr in PLANT:
             if rng.random()<0.3: continue
-            v=vr[0] if len(vr)==1 else rng.randint(vr[0],vr[1])
+            v=rng.choice(vr[1:]) if vr[0]=='|' else vr[0] if len(vr)==1 else rng.randint(vr[0],vr[1])
             if kind=='d': mem[(emu.LB+0x1410)*16+k:(emu.LB+0x1410)*16+k+2]=v.to_bytes(2,'little')
             elif kind=='a': mem[k:k+2]=v.to_bytes(2,'little')
             elif kind=='f': mem[k>>16:(k>>16)+(k&0xffff)]=bytes([v&0xff])*(k&0xffff)  # r16z: fPHYS<<16|LEN=V fills LEN bytes at phys PHYS with byte V
@@ -349,12 +349,13 @@ def main():
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
-    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), fPPPPPLLLL=V (fill LLLL bytes at phys PPPPP with byte V), rI=V (arg word I); hex, V or a range LO-HI (random per trial), each in 70%% of trials')
+    ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), fPPPPPLLLL=V (fill LLLL bytes at phys PPPPP with byte V), rI=V (arg word I); hex, V, a range LO-HI or a choice V|W|X (random per trial), each in 70%% of trials')
     a=ap.parse_args()
     global PLANT, PTRHI
     PTRHI=a.ptr_hi
     # r16z: V may be a range LO-HI (hex): a fresh random value in [LO,HI] each trial
-    if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),tuple(int(x,16) for x in e.split('=')[1].split('-'))) for e in a.plant.split(',')]
+    # r16z: V|W|X picks one of the listed values per trial
+    if a.plant: PLANT=[(e[0],int(e[1:].split('=')[0],16),(('|',)+tuple(int(x,16) for x in e.split('=')[1].split('|'))) if '|' in e else tuple(int(x,16) for x in e.split('=')[1].split('-'))) for e in a.plant.split(',')]
     global STKCALLEES
     if a.stk_filter_callees: a.stk_filter=True; STKCALLEES=True
     if a.rss_cap_mb: _rss_guard(a.rss_cap_mb)
