@@ -246,6 +246,7 @@ def main():
     ap.add_argument('--budget',type=int,default=150000); ap.add_argument('--seed',type=int,default=1234)
     ap.add_argument('--json',action='store_true'); ap.add_argument('--near',action='store_true'); ap.add_argument('--size',type=lambda x:int(x,0),default=None)
     ap.add_argument('--deep',action='store_true')
+    ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     a=ap.parse_args()
     global DEEP
     if a.deep:
@@ -277,6 +278,7 @@ def main():
             rk=retuse.ret_kind(oseg,ooff)
             order={'al':0,'ax':1,'dxax':2}
             if rk and order[rk]<order[a.ret]: narrowed=(a.ret,rk); a.ret=rk
+    if a.force_ret: narrowed=('force',a.force_ret); a.ret=a.force_ret
     global NEAR_RET
     NEAR_RET=seg_code_end(oseg) if a.near else None
     rg=globals_read(img,oseg,ooff,nargs)

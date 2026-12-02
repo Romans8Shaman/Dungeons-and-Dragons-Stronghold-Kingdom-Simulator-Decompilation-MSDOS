@@ -162,6 +162,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test (hybrid EXE, 90 s demo): boots, every demo screen matches the original runs except the
   village screen already shown to be timing noise (and 2 frames after the end of the reference runs).
 
+- r16e: **16- vs 32-bit return audit** (tools/retwidth.py, difftest --force-ret, results in
+  analysis/retwidth_r16.json, analysis/retwidth_risky.tsv, analysis/runs/retwidth_force_dxax.jsonl).
+  Method: (1) re-ran all 267 with DX:AX always compared; (2) for every function, checked whether the
+  original deliberately sets DX (or AH) just before returning; (3) read the epilogues of every hit.
+  Result: 9 functions really return a 32-bit far pointer in DX:AX but had been tested on AX only:
+  x_217e_0000 (its C even returned a constant 0: AX is always 0 there, DX is the real result),
+  x_2463_00fe, x_2463_0132, x_2463_009a, x_375a_06fe, x_59bd_0000, x_59bd_0017, x_59bd_04a9, x_5833_00d1.
+  All 9 rewritten to return far pointers (ret=dxax); they pass default + deep with DX:AX compared.
+  The other DX hits are scratch (div remainder, imul high word, segment loads); no AL-vs-AX problems found.
+  **Official 267, careful 267.** Game test unchanged (boots; all screens match except the timing-noise one).
+
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),
    or remove the ones that can't be fixed from verified.tsv. Then re-run the full demo compare.

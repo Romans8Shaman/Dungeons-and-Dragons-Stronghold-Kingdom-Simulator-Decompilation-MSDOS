@@ -1,16 +1,7 @@
+/* sks: ret=dxax near=0 */
+/* r16: returns a far pointer into DGROUP (DX:AX = DS:0x6e74 when k == 1, else DS:0x6e75). */
 #include "ghidra.h"
-
-
-undefined2 FN x_59bd_0017(int param_1)
+char FAR * FN x_59bd_0017(int k)
 {
-  undefined2 uVar1;
-  
-  if (param_1 == 1) {
-    uVar1 = 0x6e74;
-  }
-  else {
-    uVar1 = 0x6e75;
-  }
-  return uVar1;
+  return (char FAR*)MK_DG(k == 1 ? 0x6e74 : 0x6e75);
 }
-

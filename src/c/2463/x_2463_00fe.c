@@ -1,15 +1,11 @@
+/* sks: ret=dxax near=0 */
+/* r16: returns its far string argument (DX:AX), not just the offset.
+   Drops a trailing backslash from a path longer than 3 characters. */
 #include "ghidra.h"
 extern int FN f_0000_2d9b();
-
-
-int FN x_2463_00fe(undefined4 param_1)
+char FAR * FN x_2463_00fe(char FAR *path)
 {
-  int iVar1;
-  
-  iVar1 = f_0000_2d9b((int)param_1,(*(u16 FAR*)((u8 FAR*)&param_1 + 2)));
-  if ((3 < iVar1) && (*((char FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)((int)param_1 + iVar1 + -1))) == '\\')) {
-    *((undefined1 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)((int)param_1 + iVar1 + -1))) = 0;
-  }
-  return (int)param_1;
+  int n = f_0000_2d9b(path);
+  if (n > 3 && path[n - 1] == '\\') path[n - 1] = 0;
+  return path;
 }
-
