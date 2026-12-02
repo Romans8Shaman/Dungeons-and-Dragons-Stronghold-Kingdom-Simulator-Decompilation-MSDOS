@@ -26,7 +26,7 @@ uint FN x_403f_40ad(int *param_1,int *param_2,char param_3,uint param_4)
       iVar1 = *((int FAR*)MK_S11f2(local_4 * 0x12 + 4));
       uVar4 = 0;
       for (iVar3 = -2; iVar3 < 2; iVar3 = iVar3 + 1) {
-        uVar4 = uVar4 | *(uint FAR*)((int)g_8a09 + iVar1 * 0x128 + (iVar2 + iVar3) * 2);
+        uVar4 = uVar4 | *((uint FAR*)MK_S11f2((int)g_8a09 + iVar1 * 0x128 + (iVar2 + iVar3) * 2));
       }
       if ((param_4 & uVar4) == 0) {
         *param_1 = iVar2;

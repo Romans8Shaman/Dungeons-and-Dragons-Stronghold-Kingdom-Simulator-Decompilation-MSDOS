@@ -1,5 +1,5 @@
 #include "ghidra.h"
-extern s8 FAR g_2a7b;
+extern u8 FAR g_2a7b;
 extern int FN f_0000_2ca1();
 extern int FN f_0000_2d31();
 extern int FN f_375a_0822();
@@ -18,13 +18,13 @@ undefined2 FN x_375a_0953(undefined2 param_1,undefined2 param_2,undefined1 param
   local_6 = &param_3;
   local_8 = f_0000_2ca1(local_d0);
   iVar2 = local_8 + 1 >> 0xf;
-  uVar1 = f_375a_0822(*(undefined2 FAR*)((uint)g_2a7b * 4 + 0x2a5b),
-                        *(undefined2 FAR*)((uint)g_2a7b * 4 + 0x2a5d),local_8 + 1,iVar2,local_d0
+  uVar1 = f_375a_0822(*((undefined2 FAR*)MK_DG((uint)g_2a7b * 4 + 0x2a5b)),
+                        *((undefined2 FAR*)MK_DG((uint)g_2a7b * 4 + 0x2a5d)),local_8 + 1,iVar2,local_d0
                        );
   uVar1 = f_0000_2d31(uVar1,iVar2);
   uVar3 = (uint)g_2a7b;
   *((int FAR*)MK_DG(uVar3 * 4 + 0x2a5d)) = iVar2;
   *((undefined2 FAR*)MK_DG(uVar3 * 4 + 0x2a5b)) = uVar1;
-  return *(undefined2 FAR*)((uint)g_2a7b * 4 + 0x2a5b);
+  return *((undefined2 FAR*)MK_DG((uint)g_2a7b * 4 + 0x2a5b));
 }
 

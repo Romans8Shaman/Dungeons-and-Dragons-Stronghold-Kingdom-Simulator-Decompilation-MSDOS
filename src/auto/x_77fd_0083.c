@@ -12,9 +12,9 @@ void FN x_77fd_0083(byte param_1)
   char NP *pcVar4;
   
   pcVar4 = DGSEG;
-  iVar3 = f_1337_0020(*(undefined2 FAR*)((uint)param_1 * 4 + -0x6c70),
-                              *(undefined2 FAR*)((uint)param_1 * 4 + -0x6c6e));
-  uVar2 = *(undefined4 FAR*)((uint)param_1 * 4 + -0x6c70);
+  iVar3 = f_1337_0020(*((undefined2 FAR*)MK_DG((uint)param_1 * 4 + -0x6c70)),
+                              *((undefined2 FAR*)MK_DG((uint)param_1 * 4 + -0x6c6e)));
+  uVar2 = *((undefined4 FAR*)MK_DG((uint)param_1 * 4 + -0x6c70));
   iVar1 = *((int FAR*)MK_FP((u16)((u32)(uVar2)>>16),(u16)((int)uVar2 + 5)));
   if (iVar1 != 0) {
     *((undefined1 FAR*)MK_DG(iVar3 + iVar1 + -1)) = 0;

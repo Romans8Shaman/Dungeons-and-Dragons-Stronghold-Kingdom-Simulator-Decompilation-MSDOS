@@ -1,0 +1,34 @@
+src/auto/x_59bd_0807.c(21): Warning! W102: Type mismatch (warning)
+src/auto/x_59bd_0807.c(21): Note! I2003: source conversion type is 'int __far *'
+src/auto/x_59bd_0807.c(21): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_59bd_0807.c(25): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_59bd_0807.c(25): Error! E1009: Expecting ')' but found ','
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1009: Expecting ';' but found ')'
+src/auto/x_59bd_0807.c(26): Error! E1063: Missing operand
+src/auto/x_59bd_0807.c(26): Warning! W111: Meaningless use of an expression
+src/auto/x_59bd_0807.c(26): Error! E1147: Too many errors: compilation aborted

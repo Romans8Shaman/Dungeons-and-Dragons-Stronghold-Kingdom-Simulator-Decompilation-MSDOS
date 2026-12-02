@@ -37,12 +37,12 @@ void FN x_566f_01b0(undefined4 param_1,undefined4 param_2,int param_3,undefined1
     if (param_3 + -1 <= iVar13) break;
     bVar4 = f_566f_05ac(CONCAT11((char)((uint)(iVar13 * 2) >> 8),
                                    *((undefined1 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar13 * 2)))));
-    local_e = *(uint FAR*)((uint)bVar4 * 0x27 + 0x125);
+    local_e = *((uint FAR*)MK_S095d((uint)bVar4 * 0x27 + 0x125));
     iVar14 = iVar13;
     while (iVar14 = iVar14 + 1, iVar14 < param_3) {
       bVar4 = f_566f_05ac(CONCAT11((char)((uint)(iVar14 * 2) >> 8),
                                      *((undefined1 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar14 * 2)))));
-      if (*(uint FAR*)((uint)bVar4 * 0x27 + 0x125) < local_e) {
+      if (*((uint FAR*)MK_S095d((uint)bVar4 * 0x27 + 0x125)) < local_e) {
         uVar7 = *((undefined2 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar14 * 2)));
         *((undefined2 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar14 * 2))) = *((undefined2 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar13 * 2)));
         *((undefined2 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar13 * 2))) = uVar7;
@@ -59,7 +59,7 @@ void FN x_566f_01b0(undefined4 param_1,undefined4 param_2,int param_3,undefined1
         *puVar9 = uVar1;
         bVar4 = f_566f_05ac(CONCAT11((char)((uint)(iVar13 * 2) >> 8),
                                        *((undefined1 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar13 * 2)))));
-        local_e = *(uint FAR*)((uint)bVar4 * 0x27 + 0x125);
+        local_e = *((uint FAR*)MK_S095d((uint)bVar4 * 0x27 + 0x125));
       }
     }
     iVar13 = iVar13 + 1;
@@ -71,7 +71,7 @@ void FN x_566f_01b0(undefined4 param_1,undefined4 param_2,int param_3,undefined1
     }
     bVar4 = f_566f_05ac(CONCAT11((char)((uint)(iVar13 * 2) >> 8),
                                    *((undefined1 FAR*)MK_FP((u16)((u32)(param_1)>>16),(u16)(iVar11 + iVar13 * 2)))));
-    uVar3 = *(uint FAR*)((uint)bVar4 * 0x27 + 0x125);
+    uVar3 = *((uint FAR*)MK_S095d((uint)bVar4 * 0x27 + 0x125));
     puVar9 = ((undefined2 FAR*)MK_FP((u16)((u32)(param_2)>>16),(u16)(iVar12 + iVar13 * 4)));
     puVar8 = (undefined1 FAR*)*puVar9;
     local_c = (undefined1 FAR*)CONCAT22(puVar9[1],puVar8);

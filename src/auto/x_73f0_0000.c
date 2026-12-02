@@ -1,7 +1,7 @@
 #include "ghidra.h"
 extern char FAR s_0726[];
 #define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
-extern s8 FAR g_8ffe;
+extern u8 FAR g_8ffe;
 extern int FN f_12ff_007a();
 
 
@@ -23,12 +23,12 @@ undefined1 FN x_73f0_0000(int *param_1,undefined1 *param_2)
   
   uVar7 = (undefined2)((ulong)param_1 >> 0x10);
   piVar5 = (int FAR*)param_1;
-  if (*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1f) == '\0') {
+  if (*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1f) == '\0') {
     *param_2 = 0;
   }
   else {
-    cVar1 = *(char FAR*)((int)piVar5 + 0x2f);
-    piVar6 = (int FAR*)(*(int FAR*)((int)piVar5 + 0x13) + (uint)*((byte FAR*)MK_S0726(piVar5 + 9)) * 4);
+    cVar1 = *((char FAR*)MK_S0726((int)piVar5 + 0x2f));
+    piVar6 = (int FAR*)(*((int FAR*)MK_S0726((int)piVar5 + 0x13)) + (uint)*((byte FAR*)MK_S0726(piVar5 + 9)) * 4);
     iVar4 = piVar6[1];
     iVar2 = *piVar6;
     local_6 = piVar5[1] >> 1;
@@ -38,20 +38,20 @@ undefined1 FN x_73f0_0000(int *param_1,undefined1 *param_2)
     if (9 < local_6) {
       local_6 = 9;
     }
-    if (*(char FAR*)((int)piVar5 + 0xf) == '\0') {
+    if (*((char FAR*)MK_S0726((int)piVar5 + 0xf)) == '\0') {
       local_d = '\x01';
-      local_a = ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1e) +
+      local_a = ((int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1e) +
                  *((int FAR*)MK_S0726(iVar2 + 0x17)) + *param_1 >> 1) + -1;
-      local_c = local_a + ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1f) -
-                           (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1e) >> 1);
+      local_c = local_a + ((int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1f) -
+                           (int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1e) >> 1);
     }
     else {
       local_d = -1;
       local_a = ((-*((int FAR*)MK_S0726(iVar2 + 0x17)) -
-                 (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1e)) + *param_1 >> 1) +
+                 (int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1e)) + *param_1 >> 1) +
                 1;
-      local_c = local_a - ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1f) -
-                           (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x1e) >> 1);
+      local_c = local_a - ((int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1f) -
+                           (int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x1e) >> 1);
     }
     if (local_a < 0) {
       local_a = 0;
@@ -67,7 +67,7 @@ undefined1 FN x_73f0_0000(int *param_1,undefined1 *param_2)
     }
     for (; local_a != local_c; local_a = local_a + local_d) {
       for (local_8 = 0;
-          local_8 <= (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x20) >> 1;
+          local_8 <= (int)*(char FAR*)((int)*((undefined4 FAR*)MK_S0726((int)piVar5 + 0x1d)) + 0x20) >> 1;
           local_8 = local_8 + 1) {
         local_e = -1;
         while (((local_e < '\x02' && (local_8 != 0)) || ((local_e == -1 && (local_8 == 0))))) {

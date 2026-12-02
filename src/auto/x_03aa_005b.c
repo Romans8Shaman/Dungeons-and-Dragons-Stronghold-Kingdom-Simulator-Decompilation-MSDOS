@@ -1,7 +1,7 @@
 #include "ghidra.h"
 extern char FAR s_0726[];
 #define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
-extern s8 FAR g_8ffe;
+extern u8 FAR g_8ffe;
 
 
 int FN x_03aa_005b(int param_1,int param_2)

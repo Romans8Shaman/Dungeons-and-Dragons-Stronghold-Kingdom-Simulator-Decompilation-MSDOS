@@ -3,7 +3,7 @@ extern u16 FAR g_899d;
 extern u16 FAR g_899f;
 extern u32 FAR g_908e;
 extern u16 FAR g_9097;
-extern s8 FAR g_90de;
+extern u8 FAR g_90de;
 
 
 int FN x_2f6d_0451(byte param_1)

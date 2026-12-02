@@ -1,0 +1,6 @@
+src/auto/x_4f37_0456.c(50): Warning! W102: Type mismatch (warning)
+src/auto/x_4f37_0456.c(50): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_4f37_0456.c(50): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_4f37_0456.c(51): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_4f37_0456.c(61): Error! E1029: Expression must be 'pointer to ...'
+src/auto/x_4f37_0456.c(80): Warning! W124: Comparison result always 1

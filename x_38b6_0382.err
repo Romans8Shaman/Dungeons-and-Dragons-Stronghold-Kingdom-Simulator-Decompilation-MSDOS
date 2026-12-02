@@ -1,0 +1,3 @@
+src/auto/x_38b6_0382.c(47): Error! E1011: Symbol '_local_6' has not been declared
+src/auto/x_38b6_0382.c(47): Warning! W200: 'uStack_4' has been referenced but never assigned a value
+src/auto/x_38b6_0382.c(41): Warning! W200: 'local_6' has been referenced but never assigned a value

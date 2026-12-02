@@ -3,7 +3,7 @@ extern u16 FAR g_079e;
 extern u16 FAR g_07a0;
 extern u16 FAR g_07a2;
 extern u16 FAR g_07a4;
-extern s8 FAR g_2a4e;
+extern u8 FAR g_2a4e;
 extern u16 FAR g_47fa;
 extern u16 FAR g_47fc;
 extern u32 FAR g_9266;

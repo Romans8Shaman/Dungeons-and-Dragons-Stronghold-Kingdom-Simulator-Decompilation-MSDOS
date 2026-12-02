@@ -4,7 +4,7 @@ extern u16 FAR g_00e4;
 extern u16 FAR g_00e6;
 extern u16 FAR g_00e8;
 extern char FAR g_240d[];
-extern s8 FAR g_8980;
+extern u8 FAR g_8980;
 extern int FN f_354f_02fb();
 
 

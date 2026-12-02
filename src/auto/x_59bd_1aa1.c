@@ -1,8 +1,8 @@
 #include "ghidra.h"
-extern s8 FAR g_893c;
-extern s8 FAR g_8948;
-extern s8 FAR g_8954;
-extern s8 FAR g_8960;
+extern u8 FAR g_893c;
+extern u8 FAR g_8948;
+extern u8 FAR g_8954;
+extern u8 FAR g_8960;
 
 
 void FN x_59bd_1aa1(uint param_1)

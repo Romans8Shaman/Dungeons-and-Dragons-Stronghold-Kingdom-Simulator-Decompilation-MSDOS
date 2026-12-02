@@ -19,7 +19,7 @@ int FN x_73f0_06dc(int *param_1)
   
   uVar8 = (undefined2)((ulong)param_1 >> 0x10);
   piVar6 = (int FAR*)param_1;
-  piVar7 = (int FAR*)(*(int FAR*)((int)piVar6 + 0x13) + (uint)*((byte FAR*)MK_S0726(piVar6 + 9)) * 4);
+  piVar7 = (int FAR*)(*((int FAR*)MK_S0726((int)piVar6 + 0x13)) + (uint)*((byte FAR*)MK_S0726(piVar6 + 9)) * 4);
   iVar3 = piVar7[1];
   iVar1 = *piVar7;
   iVar2 = piVar6[1] >> 1;
@@ -46,7 +46,7 @@ int FN x_73f0_06dc(int *param_1)
   if (local_6 < local_4) {
     f_12ce_0020(0x1e);
   }
-  uVar4 = (uint)*(byte FAR*)((int)piVar6 + 0x11);
+  uVar4 = (uint)*((byte FAR*)MK_S0726((int)piVar6 + 0x11));
   if (uVar4 == 0) {
     iVar3 = 0;
     for (; bVar5 = (byte)((uint)iVar3 >> 8), local_4 <= local_6; local_4 = local_4 + 1) {

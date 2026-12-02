@@ -18,7 +18,7 @@ undefined2 FN x_403f_3c93(int param_1,int param_2,char param_3,uint param_4)
     iVar1 = f_1379_0043(param_1);
     uVar3 = 0;
     for (iVar2 = -2; iVar2 < 2; iVar2 = iVar2 + 1) {
-      uVar3 = uVar3 | *(uint FAR*)((int)g_8a09 + param_2 * 0x128 + (iVar1 + iVar2) * 2);
+      uVar3 = uVar3 | *((uint FAR*)MK_DG((int)g_8a09 + param_2 * 0x128 + (iVar1 + iVar2) * 2));
     }
     if ((param_4 & uVar3) == 0) {
       return 1;

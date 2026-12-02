@@ -2,9 +2,9 @@
 extern char FAR s_0726[];
 #define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
 extern char FAR g_23fc[];
-extern s8 FAR g_8ffe;
+extern u8 FAR g_8ffe;
 extern u32 FAR g_908e;
-extern s8 FAR g_9096;
+extern u8 FAR g_9096;
 extern int FN f_0000_2666();
 extern int FN f_0000_26d7();
 extern int FN f_1337_005c();
@@ -81,17 +81,17 @@ char * FN x_3247_2301(int param_1)
     uVar4 = (undefined2)((ulong)local_21 >> 0x10);
     if (*((byte FAR*)MK_S0726(local_6 + 0xf)) < 10) {
       if (*((byte FAR*)MK_S0726(local_6 + 0xf)) < 4) {
-        uStack_29 = *(undefined2 FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 5);
-        local_2b = *(int FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 3);
+        uStack_29 = *((undefined2 FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 5));
+        local_2b = *((int FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 3));
       }
       else {
-        uStack_29 = *(undefined2 FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 9);
-        local_2b = *(int FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 7);
+        uStack_29 = *((undefined2 FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 9));
+        local_2b = *((int FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 7));
       }
     }
     else {
-      uStack_29 = *(undefined2 FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 0xd);
-      local_2b = *(int FAR*)(puVar3 + (uint)(byte)local_9 * 0xc + 0xb);
+      uStack_29 = *((undefined2 FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 0xd));
+      local_2b = *((int FAR*)MK_S0726(puVar3 + (uint)(byte)local_9 * 0xc + 0xb));
     }
     local_30 = 0xff;
     local_f = *local_21;

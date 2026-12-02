@@ -24,9 +24,9 @@ void FN x_52b3_1837(byte param_1)
   undefined2 uStack_a;
   undefined1 local_8 [6];
   
-  iVar2 = *(int FAR*)((uint)param_1 * 0x34 + 0x1b);
-  uStack_a = *(undefined2 FAR*)((uint)param_1 * 0x34 + 0x1f);
-  local_c = *(int FAR*)((uint)param_1 * 0x34 + 0x1d);
+  iVar2 = *((int FAR*)MK_S0726((uint)param_1 * 0x34 + 0x1b));
+  uStack_a = *((undefined2 FAR*)MK_S0726((uint)param_1 * 0x34 + 0x1f));
+  local_c = *((int FAR*)MK_S0726((uint)param_1 * 0x34 + 0x1d));
   uVar3 = f_136f_0066(g_899f,g_899d);
   *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + iVar2 * 0x37))) = uVar3;
   *((undefined2 FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + iVar2 * 0x37 + 2))) = g_899d;

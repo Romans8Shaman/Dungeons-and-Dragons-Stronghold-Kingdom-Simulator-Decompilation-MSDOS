@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_117a[];
+#define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
 extern int FN f_403f_3a6b();
 extern int FN f_403f_3c93();
 extern int FN f_403f_3d25();
@@ -24,7 +26,7 @@ undefined2 FN x_403f_416e(uint *param_1,uint *param_2,byte param_3,byte param_4,
   
   uVar3 = *param_1;
   uVar4 = *param_2;
-  bVar2 = *(byte FAR*)((int)*(undefined4 FAR*)((uint)param_3 << 2) + 0x3f);
+  bVar2 = *(byte FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)param_3 << 2)) + 0x3f);
   iVar6 = 0x1000 << (bVar2 & 0x1f);
   cVar5 = f_403f_3c93(*param_1,*param_2,CONCAT11((char)((uint)iVar6 >> 8),param_3),iVar6);
   if (cVar5 == '\0') {
@@ -102,7 +104,7 @@ undefined2 FN x_403f_416e(uint *param_1,uint *param_2,byte param_3,byte param_4,
         }
       }
       if ((param_4 & 1) == 0) {
-        pbVar1 = (byte FAR*)((int)*(undefined4 FAR*)((uint)param_3 << 2) + 0x5d);
+        pbVar1 = (byte FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)param_3 << 2)) + 0x5d);
         *pbVar1 = *pbVar1 | 2;
       }
       *param_1 = uVar3;

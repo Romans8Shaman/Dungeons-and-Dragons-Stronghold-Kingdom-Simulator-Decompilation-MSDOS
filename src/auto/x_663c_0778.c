@@ -12,7 +12,7 @@ uint FN x_663c_0778(byte param_1,int param_2,int param_3)
   byte bVar2;
   uint uVar3;
   
-  if ((*(uint FAR*)((uint)param_1 * 0x27 + 0x121) & 0x10) != 0) {
+  if ((*((uint FAR*)MK_S095d((uint)param_1 * 0x27 + 0x121)) & 0x10) != 0) {
     cVar1 = f_663c_0683(param_2,param_3 + 1);
     if (((cVar1 == '\0') && (cVar1 = f_663c_0683(param_2,param_3), cVar1 == '\0')) &&
        (cVar1 = f_663c_0683(param_2,param_3 + -1), cVar1 == '\0')) {

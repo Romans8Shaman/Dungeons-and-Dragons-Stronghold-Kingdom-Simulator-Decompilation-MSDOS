@@ -1,14 +1,14 @@
 #include "ghidra.h"
 extern char FAR s_117a[];
 #define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
-extern s8 FAR g_0438;
+extern u8 FAR g_0438;
 extern u16 FAR g_0881;
 extern u16 FAR g_47fe;
 extern u16 FAR g_4800;
 extern u16 FAR g_899d;
 extern u32 FAR g_908e;
 extern u16 FAR g_9097;
-extern s8 FAR g_90de;
+extern u8 FAR g_90de;
 extern int FN f_0000_2747();
 extern int FN f_12a6_0057();
 extern int FN f_12c4_005c();
@@ -41,8 +41,8 @@ uint FN x_38b6_0382(undefined4 param_1,int param_2,undefined4 param_3)
   uint local_6;
   undefined2 uStack_4;
   
-  uVar7 = ((int FAR*)((uint)(byte)param_1 * 4))[1];
-  iVar4 = *(int FAR*)((uint)(byte)param_1 * 4);
+  uVar7 = (((int FAR*)MK_S117a((uint)(byte)param_1 * 4)))[1];
+  iVar4 = *((int FAR*)MK_S117a((uint)(byte)param_1 * 4));
   uVar8 = *((uint FAR*)MK_S117a(iVar4 + 0x39));
   _local_6 = CONCAT22(uStack_4,uVar8);
   iVar5 = *((int FAR*)MK_S117a(iVar4 + 0x3b));

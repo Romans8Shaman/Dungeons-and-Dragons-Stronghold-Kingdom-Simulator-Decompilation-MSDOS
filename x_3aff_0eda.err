@@ -1,0 +1,4 @@
+src/auto/x_3aff_0eda.c(29): Warning! W102: Type mismatch (warning)
+src/auto/x_3aff_0eda.c(29): Note! I2003: source conversion type is 'signed char __far *'
+src/auto/x_3aff_0eda.c(29): Note! I2004: target conversion type is 'unsigned long'
+src/auto/x_3aff_0eda.c(38): Error! E1029: Expression must be 'pointer to ...'

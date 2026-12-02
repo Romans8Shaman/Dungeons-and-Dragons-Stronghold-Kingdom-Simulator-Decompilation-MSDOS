@@ -13,4 +13,4 @@ if ! err=$(tools/cc.sh src/auto/$name.c build/auto/$name.obj 2>&1); then
 NEAR=""; [ "$near" = "True" ] && NEAR="--near"
 seg=${name:2:4}; off=${name:7:4}
 r=$(timeout 600 python3 tools/difftest.py $seg:$off build/auto/$name.obj --ret $ret $NEAR --trials ${TRIALS:-400} 2>&1 | tail -1)
-echo "{\"name\":\"$name\",\"stage\":\"test\",\"r\":$(echo "$r" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()[:600]))')}"
+echo "{\"name\":\"$name\",\"stage\":\"test\",\"r\":$(echo "$r" | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read()[:4000]))')}"

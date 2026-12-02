@@ -6,7 +6,7 @@ extern u16 FAR g_899d;
 extern u16 FAR g_899f;
 extern u32 FAR g_908e;
 extern u16 FAR g_9097;
-extern s8 FAR g_90de;
+extern u8 FAR g_90de;
 extern int FN f_1379_0043();
 extern int FN f_13d5_002f();
 
@@ -45,8 +45,8 @@ void FN x_2f6d_0941(undefined2 param_1,int param_2,char param_3,undefined4 param
             }
           }
         }
-        if (*(byte FAR*)(uVar3 * 0x13 + (uint)local_3 + 0xe) != local_8) {
-          *(undefined1 FAR*)(uVar3 * 0x13 + (uint)local_3 + 0xe) = (undefined1)local_8;
+        if (*((byte FAR*)MK_S07f8(uVar3 * 0x13 + (uint)local_3 + 0xe)) != local_8) {
+          *((undefined1 FAR*)MK_S07f8(uVar3 * 0x13 + (uint)local_3 + 0xe)) = (undefined1)local_8;
           iVar2 = f_1379_0043(g_899f);
           if ((iVar2 == iVar1) && (g_899d == param_2)) {
             if ((int)param_4 == 0 && (*(u16 FAR*)((u8 FAR*)&param_4 + 2)) == 0) {

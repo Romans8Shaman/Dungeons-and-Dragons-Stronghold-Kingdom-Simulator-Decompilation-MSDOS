@@ -38,7 +38,7 @@ void FN x_2b98_1035(byte param_1,undefined2 param_2,undefined2 param_3)
   local_e = local_e + (uint)*((byte FAR*)MK_S0726(iVar4 + 0x30)) * 4;
   iVar5 = f_1337_0025(*((undefined2 FAR*)MK_FP((u16)((u32)(g_9092)>>16),(u16)(local_e + 0x58))),*((undefined2 FAR*)MK_FP((u16)((u32)(g_9092)>>16),(u16)(local_e + 0x5a))),
                               CONCAT11((char)((uint)param_1 * 0x34 >> 8),
-                                       *(undefined1 FAR*)((uint)param_1 * 0x34 + 0x31)));
+                                       *((undefined1 FAR*)MK_S0726((uint)param_1 * 0x34 + 0x31))));
   if (*((char FAR*)MK_S0726(iVar4 + 0x30)) == '\r') {
     iVar6 = *((int FAR*)MK_S0726(iVar4 + 0x28));
   }

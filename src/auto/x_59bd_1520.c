@@ -1,8 +1,8 @@
 #include "ghidra.h"
 extern u16 FAR g_0430;
-extern s8 FAR g_8971;
-extern s8 FAR g_8980;
-extern s8 FAR g_90ae;
+extern u8 FAR g_8971;
+extern u8 FAR g_8980;
+extern u8 FAR g_90ae;
 extern int FN f_12bb_0048();
 extern int FN f_12bb_005c();
 extern int FN f_12bb_007f();

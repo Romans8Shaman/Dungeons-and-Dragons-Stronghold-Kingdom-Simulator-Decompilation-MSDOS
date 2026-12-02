@@ -29,7 +29,9 @@ CC={}
 for l in open(sorted(__import__('glob').glob(ROOT+'/ghidra_out/funcs_v*.tsv'))[-1]):
     a,lin,sz,nm,cc=l.rstrip('\n').split('\t'); CC[nm]=cc
 
-TYPEMAP={'undefined1':'s8','undefined2':'u16','undefined4':'u32','uint':'u16','int':'s16','char':'char','byte':'u8',
+# r8: undefined1 globals are zero-extended by the Borland code (mov al,[g]; mov ah,0),
+# so map them to u8 (was s8). Signed uses carry an explicit (char) cast from Ghidra.
+TYPEMAP={'undefined1':'u8','undefined2':'u16','undefined4':'u32','uint':'u16','int':'s16','char':'char','byte':'u8',
          'ushort':'u16','short':'s16','long':'s32','ulong':'u32','word':'u16','dword':'u32','bool':'u8','uchar':'u8'}
 def gtype(lin):
     d=DATA.get(lin)
@@ -153,6 +155,8 @@ def convert(path):
     def is_intexpr(e):
         e=e.strip()
         if re.match(r'^-?(0x[0-9a-f]+|\d+)$',e): return True
+        # r8: drop C cast tokens like (uint) / (unsigned char) before looking at identifiers
+        e=re.sub(r'\((?:unsigned |signed )?(?:int|uint|undefined[124]|short|ushort|word|char|uchar|byte|long|ulong|dword|u8|s8|u16|s16|u32|s32)\)','',e)
         ids=re.findall(r'\b[a-zA-Z_]\w*\b',e)
         if not ids: return True
         for i in ids:

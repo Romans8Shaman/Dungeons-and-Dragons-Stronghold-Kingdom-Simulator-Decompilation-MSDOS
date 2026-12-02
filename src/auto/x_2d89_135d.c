@@ -1,11 +1,13 @@
 #include "ghidra.h"
-extern s8 FAR g_0438;
-extern s8 FAR g_0862;
+extern char FAR s_117a[];
+#define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
+extern u8 FAR g_0438;
+extern u8 FAR g_0862;
 extern char FAR g_240d[];
 extern u16 FAR g_8a09;
 extern u16 FAR g_900e;
 extern u16 FAR g_9010;
-extern s8 FAR g_90e6;
+extern u8 FAR g_90e6;
 extern int FN f_12a6_009d();
 extern int FN f_1356_0034();
 
@@ -25,12 +27,12 @@ void FN x_2d89_135d(void)
   if (g_0862 == -1) {
     bVar4 = f_1356_0034();
     for (local_3 = 0; local_3 < g_90e6; local_3 = local_3 + 1) {
-      if (*(char FAR*)((int)*(undefined4 FAR*)((uint)local_3 << 2) + 0x3d) != '\0') {
-        uVar1 = *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_3 << 2) + 0x39);
-        uVar2 = *(uint FAR*)((int)*(undefined4 FAR*)((uint)local_3 << 2) + 0x3b);
-        if ((((*(char FAR*)((int)*(undefined4 FAR*)((uint)local_3 << 2) + 0x3f) == '\0') ||
+      if (*(char FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)local_3 << 2)) + 0x3d) != '\0') {
+        uVar1 = *(uint FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)local_3 << 2)) + 0x39);
+        uVar2 = *(uint FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)local_3 << 2)) + 0x3b);
+        if ((((*(char FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)local_3 << 2)) + 0x3f) == '\0') ||
              (g_0438 != '\0')) ||
-            ((*(uint FAR*)((int)g_8a09 + uVar2 * 0x128 + uVar1 * 2) & 8) != 0)) &&
+            ((*((uint FAR*)MK_S117a((int)g_8a09 + uVar2 * 0x128 + uVar1 * 2)) & 8) != 0)) &&
            (((g_9010 <= (int)uVar1 && (uVar1 <= g_9010 + 0x69U)) &&
             ((g_900e <= (int)uVar2 && (uVar2 <= g_900e + 0x2fU)))))) {
           iVar3 = (uVar2 - g_900e) * 3;

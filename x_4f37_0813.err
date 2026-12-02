@@ -1,0 +1,6 @@
+src/auto/x_4f37_0813.c(34): Warning! W102: Type mismatch (warning)
+src/auto/x_4f37_0813.c(34): Note! I2003: source conversion type is 'unsigned int'
+src/auto/x_4f37_0813.c(34): Note! I2004: target conversion type is 'char __based(.SKSDG) *'
+src/auto/x_4f37_0813.c(65): Warning! W102: Type mismatch (warning)
+src/auto/x_4f37_0813.c(65): Note! I2003: source conversion type is 'unsigned int'
+src/auto/x_4f37_0813.c(65): Note! I2004: target conversion type is 'char __based(.SKSDG) *'

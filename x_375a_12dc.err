@@ -1,0 +1,4 @@
+src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared
+src/auto/x_375a_12dc.c(91): Error! E1011: Symbol '_local_12' has not been declared
+src/auto/x_375a_12dc.c(27): Warning! W202: Symbol 'iStack_10' has been defined, but not referenced
+src/auto/x_375a_12dc.c(26): Warning! W202: Symbol 'local_12' has been defined, but not referenced

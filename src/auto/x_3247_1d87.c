@@ -15,7 +15,7 @@ undefined2 FN x_3247_1d87(byte param_1)
   int local_6;
   int local_4;
   
-  piVar1 = (int FAR*)((uint)param_1 * 0x34);
+  piVar1 = ((int FAR*)MK_S0726((uint)param_1 * 0x34));
   local_12 = (int FAR*)CONCAT22(0x1726,piVar1);
   if ((((piVar1[1] < 0x14) || (*(char FAR*)((int)piVar1 + 0x25) == '\x01')) && (*local_12 < 0xd3)) &&
      (-1 < *local_12)) {

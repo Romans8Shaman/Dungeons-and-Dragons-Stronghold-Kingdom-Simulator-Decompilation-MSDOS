@@ -1,9 +1,9 @@
 #include "ghidra.h"
 extern char FAR s_0726[];
 #define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
-extern s8 FAR g_8ffe;
+extern u8 FAR g_8ffe;
 extern u32 FAR g_908e;
-extern s8 FAR g_9096;
+extern u8 FAR g_9096;
 extern u16 FAR g_9097;
 extern int FN f_0000_261e();
 extern int FN f_12ce_0020();

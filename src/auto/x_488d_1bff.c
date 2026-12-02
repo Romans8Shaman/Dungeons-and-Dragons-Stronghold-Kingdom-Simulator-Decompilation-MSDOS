@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_095d[];
+#define MK_S095d(x) ((void FAR*)(s_095d + (u16)(x)))
 extern char FAR g_240d[];
 extern char FAR g_5841[];
 extern char FAR g_5879[];
@@ -42,7 +44,7 @@ void FN x_488d_1bff(int param_1)
       if (!bVar2) {
         for (iVar6 = 0; iVar6 < 4; iVar6 = iVar6 + 1) {
           bVar3 = f_13f1_0025((void FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)(iVar5 + iVar6 + -2)));
-          if ((*(uint FAR*)((uint)bVar3 * 0x27 + 0x121) & 0x100) != 0) {
+          if ((*((uint FAR*)MK_S095d((uint)bVar3 * 0x27 + 0x121)) & 0x100) != 0) {
             bVar2 = true;
             break;
           }

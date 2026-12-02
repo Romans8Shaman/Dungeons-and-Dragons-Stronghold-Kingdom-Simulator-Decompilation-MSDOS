@@ -1,0 +1,3 @@
+src/auto/x_52b3_16a2.c(40): Warning! W102: Type mismatch (warning)
+src/auto/x_52b3_16a2.c(40): Note! I2003: source conversion type is 'unsigned int'
+src/auto/x_52b3_16a2.c(40): Note! I2004: target conversion type is 'char __based(.SKSDG) *'

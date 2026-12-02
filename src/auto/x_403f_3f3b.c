@@ -14,7 +14,7 @@ undefined2 FN x_403f_3f3b(int param_1,int param_2,uint param_3)
   if (cVar1 == '\0') {
     uVar2 = 0;
   }
-  else if ((*(uint FAR*)((int)g_8a09 + param_2 * 0x128 + param_1 * 2) & param_3) == 0) {
+  else if ((*((uint FAR*)MK_DG((int)g_8a09 + param_2 * 0x128 + param_1 * 2)) & param_3) == 0) {
     uVar2 = 1;
   }
   else {

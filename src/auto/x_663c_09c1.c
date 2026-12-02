@@ -11,8 +11,8 @@ int FN x_663c_09c1(byte param_1)
   int iVar3;
   undefined2 uVar4;
   
-  uVar4 = (undefined2)((ulong)*(undefined4 FAR*)((uint)param_1 << 2) >> 0x10);
-  iVar3 = (int)*(undefined4 FAR*)((uint)param_1 << 2);
+  uVar4 = (undefined2)((ulong)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2)) >> 0x10);
+  iVar3 = (int)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2));
   uVar1 = *((undefined2 FAR*)MK_S117a(iVar3 + 0x58));
   iVar3 = *((int FAR*)MK_S117a(iVar3 + 0x56));
   iVar2 = f_663c_0904(CONCAT11((char)((uint)uVar1 >> 8),param_1),iVar3,uVar1);

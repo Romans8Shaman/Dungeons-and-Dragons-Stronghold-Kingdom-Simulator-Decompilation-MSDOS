@@ -36,7 +36,7 @@ void FN x_456d_2e4c(int param_1,int param_2)
       uVar4 = (undefined2)((ulong)g_908e >> 0x10);
       if (local_6 < 0) {
         local_3 = *((byte FAR*)MK_FP((u16)((u32)(g_908e)>>16),(u16)((int)g_908e + iVar3 * 0x37 + 0xd)));
-        if (*(char FAR*)((uint)local_3 * 0x95 + 0x26d6) == '\0') {
+        if (*((char FAR*)MK_S095d((uint)local_3 * 0x95 + 0x26d6)) == '\0') {
           uVar5 = 0xa000;
           uVar2 = 0x195d;
           f_1322_002a(local_a6);

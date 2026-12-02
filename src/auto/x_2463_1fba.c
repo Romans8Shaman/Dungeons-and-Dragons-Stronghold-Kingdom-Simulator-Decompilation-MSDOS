@@ -9,7 +9,7 @@ extern u16 FAR g_07e7;
 extern u16 FAR g_07e9;
 extern u16 FAR g_1d05;
 extern u16 FAR g_1d07;
-extern s8 FAR g_90e6;
+extern u8 FAR g_90e6;
 extern int FN f_12de_0039();
 extern int FN f_1337_006b();
 extern int FN f_1337_0070();

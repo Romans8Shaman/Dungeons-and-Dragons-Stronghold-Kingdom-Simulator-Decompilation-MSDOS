@@ -21,17 +21,17 @@ void FN x_663c_0a02(byte param_1,uint param_2,int param_3)
   undefined2 uVar10;
   bool bVar11;
   
-  uVar10 = (undefined2)((ulong)*(undefined4 FAR*)((uint)param_1 << 2) >> 0x10);
-  iVar8 = (int)*(undefined4 FAR*)((uint)param_1 << 2);
+  uVar10 = (undefined2)((ulong)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2)) >> 0x10);
+  iVar8 = (int)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2));
   iVar9 = *((int FAR*)MK_S117a(iVar8 + 0x58));
   if ((iVar9 < param_3) || ((iVar9 == param_3 && (*((uint FAR*)MK_S117a(iVar8 + 0x56)) < param_2)))) {
-    uVar10 = (undefined2)((ulong)*(undefined4 FAR*)((uint)param_1 << 2) >> 0x10);
-    iVar9 = (int)*(undefined4 FAR*)((uint)param_1 << 2);
+    uVar10 = (undefined2)((ulong)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2)) >> 0x10);
+    iVar9 = (int)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2));
     uVar6 = *((uint FAR*)MK_FP((u16)((u32)(uVar5)>>16),(u16)(iVar9 + 0x56)));
     uVar3 = param_2 - uVar6;
     pcVar4 = ((char FAR*)MK_FP((u16)((u32)(uVar5)>>16),(u16)((param_3 - *(int *)(iVar9 + 0x58)) - (uint)(param_2 < uVar6))));
     pcVar7 = (char FAR*)g_216e + 0xc;
-    uVar5 = *(undefined4 FAR*)((uint)param_1 << 2);
+    uVar5 = *((undefined4 FAR*)MK_S117a((uint)param_1 << 2));
     uVar10 = (undefined2)((ulong)uVar5 >> 0x10);
     iVar9 = (int)uVar5;
     *((undefined2 FAR*)MK_FP((u16)((u32)(uVar5)>>16),(u16)(iVar9 + 0x58))) = 0;
@@ -49,8 +49,8 @@ void FN x_663c_0a02(byte param_1,uint param_2,int param_3)
     }
   }
   else {
-    uVar10 = (undefined2)((ulong)*(undefined4 FAR*)((uint)param_1 << 2) >> 0x10);
-    iVar9 = (int)*(undefined4 FAR*)((uint)param_1 << 2);
+    uVar10 = (undefined2)((ulong)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2)) >> 0x10);
+    iVar9 = (int)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2));
     puVar1 = ((uint FAR*)MK_FP((u16)((u32)(uVar5)>>16),(u16)(iVar9 + 0x56)));
     uVar3 = *puVar1;
     *puVar1 = *puVar1 - param_2;

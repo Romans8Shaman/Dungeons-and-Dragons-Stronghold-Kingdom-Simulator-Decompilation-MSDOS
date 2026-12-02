@@ -1,4 +1,6 @@
 #include "ghidra.h"
+extern char FAR s_117a[];
+#define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
 
 
 undefined2 FN x_2b98_0c1e(byte param_1,byte param_2)
@@ -6,7 +8,7 @@ undefined2 FN x_2b98_0c1e(byte param_1,byte param_2)
   byte bVar1;
   undefined2 uVar2;
   
-  bVar1 = *(byte FAR*)((int)*(undefined4 FAR*)((uint)param_1 << 2) + (uint)param_2 + 0x29);
+  bVar1 = *(byte FAR*)((int)*((undefined4 FAR*)MK_S117a((uint)param_1 << 2)) + (uint)param_2 + 0x29);
   if (bVar1 < 4) {
     uVar2 = 0xfd;
   }

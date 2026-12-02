@@ -1,5 +1,5 @@
 #include "ghidra.h"
-extern s8 FAR g_02f2;
+extern u8 FAR g_02f2;
 extern u16 FAR g_042c;
 extern u16 FAR g_042e;
 extern u16 FAR g_0430;
@@ -36,7 +36,7 @@ void FN x_20bf_028c(char param_1,byte *param_2,byte param_3)
         pbVar4 = (byte FAR*)param_2;
         uVar3 = (uint)pbVar4[bVar1 + 0xc1];
         local_6 = (byte FAR*)CONCAT22(g_0430,((byte FAR*)MK_DG(g_042c + g_042e * 0x140)));
-        local_a = (byte FAR*)CONCAT22(uVar6,pbVar4 + *(int FAR*)(pbVar4 + (uint)bVar1 * 2 + 1) + 0x121);
+        local_a = (byte FAR*)CONCAT22(uVar6,pbVar4 + *((int FAR*)MK_DG(pbVar4 + (uint)bVar1 * 2 + 1)) + 0x121);
         if (g_02f2 == '\x02') {
           for (local_e = 0; local_e < uVar2; local_e = local_e + 1) {
             iVar5 = 0;

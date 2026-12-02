@@ -2,7 +2,7 @@
 extern char FAR s_095d[];
 #define MK_S095d(x) ((void FAR*)(s_095d + (u16)(x)))
 extern char FAR g_23fc[];
-extern s8 FAR g_74ac;
+extern u8 FAR g_74ac;
 extern u32 FAR g_908e;
 extern u16 FAR g_9097;
 extern int FN f_1379_0043();

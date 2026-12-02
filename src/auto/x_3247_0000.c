@@ -89,7 +89,7 @@ int FN x_3247_0000(undefined4 param_1,undefined4 param_2,uint param_3)
             if ((uint)(local_8 + iVar3) < local_1a) {
               f_12ce_0020(9);
             }
-            if (*(char FAR*)((int)param_1 + local_1a + iVar3) == -2) {
+            if (*((char FAR*)MK_DG((int)param_1 + local_1a + iVar3)) == -2) {
               if (uVar8 == 0) {
                 local_16 = local_1a;
               }
@@ -104,7 +104,7 @@ int FN x_3247_0000(undefined4 param_1,undefined4 param_2,uint param_3)
         }
         else {
           local_1a = local_4;
-          while (*(char FAR*)((int)param_1 + local_1a + iVar3) != -2) {
+          while (*((char FAR*)MK_DG((int)param_1 + local_1a + iVar3)) != -2) {
             if ((uint)(local_8 + iVar3) < local_1a) {
               f_12ce_0020(9);
             }

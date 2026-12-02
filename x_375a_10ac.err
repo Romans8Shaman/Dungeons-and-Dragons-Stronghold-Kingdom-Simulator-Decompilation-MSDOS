@@ -1,0 +1,3 @@
+src/auto/x_375a_10ac.c(14): Warning! W102: Type mismatch (warning)
+src/auto/x_375a_10ac.c(14): Note! I2003: source conversion type is 'char __far *'
+src/auto/x_375a_10ac.c(14): Note! I2004: target conversion type is 'unsigned int'

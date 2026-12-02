@@ -1,7 +1,7 @@
 #include "ghidra.h"
 extern char FAR s_117a[];
 #define MK_S117a(x) ((void FAR*)(s_117a + (u16)(x)))
-extern s8 FAR g_909d;
+extern u8 FAR g_909d;
 extern int FN f_1356_0034();
 
 
@@ -17,8 +17,8 @@ char FN x_5703_04e5(void)
     cVar4 = 'd';
   }
   else {
-    iVar1 = ((int FAR*)((uint)bVar3 * 4))[1];
-    iVar2 = *(int FAR*)((uint)bVar3 * 4);
+    iVar1 = (((int FAR*)MK_S117a((uint)bVar3 * 4)))[1];
+    iVar2 = *((int FAR*)MK_S117a((uint)bVar3 * 4));
     if (*((byte FAR*)MK_S117a(iVar2 + 0x86)) < 9) {
       if (g_909d == '\x01') {
         if (*((byte FAR*)MK_S117a(iVar2 + 0x86)) < 5) {
