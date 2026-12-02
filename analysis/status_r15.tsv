@@ -67,7 +67,7 @@ x_1ed2_0d35	compile	src/auto/x_1ed2_0d35.c(41): Error! E1029: Expression must be
 x_1ed2_0efd	PASS	ok=309 diff=0 budget=91 cov=98.3
 x_1ed2_10c7	compile	src/auto/x_1ed2_10c7.c(52): Warning! W131: No prototype found for function 'func_0x0003fc1d' | 
 x_1ed2_130a	skip:artifact:in_DX	
-x_1ed2_15d6	PASS	ok=400 diff=0 budget=0 cov=86.9
+x_1ed2_15d6	PASS	verified r16zA-manual
 x_1ed2_1662	DIFF	ok=397 diff=3 budget=0 cov=85.7
 x_1ed2_1759	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_1ed2_17b3	skip:artifact:extraout_AH	
@@ -169,7 +169,7 @@ x_2786_08ee	skip:multi-farseg
 x_2786_0995	skip:artifact:extraout_AH	
 x_2786_1db4	skip:artifact:in_DX	
 x_2786_1e76	skip:artifact:in_DX	
-x_2786_1efc	skip:artifact:in_DX	
+x_2786_1efc	PASS	ok=202 diff=0 budget=198 cov=91.2
 x_2786_1f99	skip:artifact:extraout_AH	
 x_2786_306b	skip:artifact:in_AX	
 x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
@@ -478,7 +478,7 @@ x_456d_0af5	skip:artifact:unaff_SI
 x_456d_0cdf	skip:artifact:in_CX	
 x_456d_0f39	DIFF	ok=303 diff=97 budget=0 cov=94.7
 x_456d_1005	compile	src/auto/x_456d_1005.c(35): Warning! W102: Type mismatch (warning) | src/auto/x_456d_1005.c(35): Not
-x_456d_1803	DIFF	ok=176 diff=83 budget=141 cov=87.2
+x_456d_1803	PASS	ok=258 diff=0 budget=142 cov=87.2
 x_456d_184e	skip:artifact:extraout_AH	
 x_456d_1e87	PASS	ok=371 diff=0 budget=29 cov=76.2
 x_456d_1ea9	skip:multi-farseg	
@@ -531,7 +531,7 @@ x_4d16_07d0	skip:artifact:in_AX
 x_4d16_0960	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_4d16_0a05	skip:artifact:extraout_AH	
 x_4d16_0cc2	skip:artifact:extraout_AH	
-x_4d16_0fd2	PASS	ok=395 diff=0 budget=5 cov=87.0
+x_4d16_0fd2	PASS	verified r16zA-manual
 x_4d16_105e	PASS	ok=394 diff=0 budget=6 cov=85.5
 x_4d16_10ea	skip:artifact:extraout_AH	
 x_4d16_1beb	DIFF	ok=326 diff=51 budget=23 cov=95.5
@@ -549,7 +549,7 @@ x_4f37_03d3	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_4f37_0456	compile	src/auto/x_4f37_0456.c(50): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0456.c(50): Not
 x_4f37_0634	skip:artifact:extraout_AH	
 x_4f37_0813	compile	src/auto/x_4f37_0813.c(34): Warning! W102: Type mismatch (warning) | src/auto/x_4f37_0813.c(34): Not
-x_4f37_0aac	DIFF	ok=268 diff=1 budget=131 cov=87.1
+x_4f37_0aac	PASS	ok=269 diff=0 budget=131 cov=87.1
 x_4f37_0aef	skip:artifact:in_DX	
 x_4f37_0c76	skip:artifact:extraout_AH	
 x_4f37_0f29	skip:artifact:extraout_AH	

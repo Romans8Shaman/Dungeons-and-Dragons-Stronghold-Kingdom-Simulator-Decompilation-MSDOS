@@ -703,3 +703,25 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   original's code: invalid instruction), x_2b98_0079 (callee reads uninitialised stack).
 - Game test r16zZ 160 s: BOOTS-DEMO, demo_cmp 16/16. STRONG.EXE hash OK.
 - **official 326 = careful 326 of 771.**
+
+### r16z part 9, 10:58-11:15 ET
+
+- x_2786_1efc **counted**: AX = DGROUP and DX = buffer segment before f_2786_0995 (as the
+  original). The callee-filter run (r16z6, 2M both sides) showed the one remaining unplanted
+  DIFF is a stack-alias trial (1 exclusion, 0 DIFF; 234 OK of 400, so the filter guard itself
+  fails). With randomized on-screen descriptor plants (x 0..0x100, y 0..0x80, w/h 1..0x40 at
+  DGROUP 0x440/0x45e): default 202 / 0, deep 208 / 0 (cov 100%), fixcheck r16zA passed.
+- +2 new (fixcheck r16zA): x_456d_1803 (remove a 0x12-byte entry; i in SI), x_4f37_0aac (draw
+  item i; coordinates in the 4-byte local, i in SI).
+- x_5176_029f: planting the RTL exit state (atexit count random 0..3, handler table and the
+  three exit vectors = the image's own dummy 1000:08a5) gives default 190 / 0, deep 175 / 0 -
+  but the handler pointers are fixed values (their only realistic value), so under the
+  randomized-plant rule it stays demoted pending a decision.
+- x_2f6d_26bd rewritten with i/k in SI/DI, the byte local at bp-1 and the record address formed
+  as the original: still deep 376 / 4 DIFF (same trials) -> callee filter run in the background
+  (analysis/runs/stk_r16z7_x_2f6d_26bd.log); stays demoted.
+- x_6c74_0000 (written, default 363 / 0): deep runs out of budget in every trial even with the
+  count planted 1..8 (f_1363_0039 is heavy) -> 2M deep run in the background; parked.
+- x_3ce8_17c7: not changed (its budget trials come from the whole-screen callees).
+- Game test r16zA 160 s: BOOTS-DEMO, demo_cmp 16/16. STRONG.EXE hash OK.
+- **official 329 = careful 329 of 771.**

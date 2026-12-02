@@ -1,4 +1,4 @@
-/* sks: ret=al near=0 args=--keys */
+/* sks: ret=al near=0 args=--keys --plant d8516=0-3,d9418=8a5,d941a=1000,d941c=8a5,d941e=1000,d9420=8a5,d9422=1000,d861a=8a5,d861c=1000,d861e=8a5,d8620=1000,d8622=8a5,d8624=1000 */
 /* r16z: read a line of up to 0x41 characters into p from the keyboard (f_12a6_0057 = key):
    Esc prints DS:5e4f and exits (f_0000_08fd(0)); Enter ends (AL = 0x0d); Backspace (0x0e08) with
    text prints DS:5e51 and removes the last character, then returns (AL = printf's AL); any key that
