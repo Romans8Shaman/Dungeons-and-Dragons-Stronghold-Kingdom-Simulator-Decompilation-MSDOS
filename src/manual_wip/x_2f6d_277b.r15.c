@@ -1,3 +1,4 @@
+/* sks: ret=void near=0 */
 #include "ghidra.h"
 extern u32 FAR g_908e;
 extern u16 FAR g_9097;

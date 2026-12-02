@@ -1,106 +1,64 @@
+/* sks: ret=al near=0 */
 #include "ghidra.h"
 extern char FAR s_0726[];
-#define MK_S0726(x) ((void FAR*)(s_0726 + (u16)(x)))
-extern s8 FAR g_8ffe;
-extern int FN f_2b98_00b7();
+#define S0726(x) (((u8 FAR*)s_0726)[(u16)(x)])
+extern u8 FAR g_8ffe;           /* highest valid unit id */
+extern char FN f_2b98_00b7(u8 FAR *id);
 
-
-undefined1 FN x_2b98_00ce(int *param_1,undefined1 *param_2)
+/* Looks for an enemy unit in the two 10x0x69 cell grids (s_0726+0x8fa and +0x4e0)
+   in the band in front of unit *p. The scan walks columns from a to c and, per column,
+   rows row, row-1, row+1, row-2, row+2 ... up to the range in the unit type (q+0x23).
+   A hit in the first grid must also pass f_2b98_00b7. Returns the id (also in *out), or 0. */
+u8 FN x_2b98_00ce(int FAR *p, u8 FAR *out)
 {
-  char cVar1;
-  int iVar2;
-  char cVar3;
-  int iVar4;
-  int *piVar5;
-  int NP *piVar6;
-  undefined2 uVar7;
-  char local_e;
-  char local_d;
-  int local_c;
-  int local_a;
-  int local_8;
-  int local_6;
-  
-  uVar7 = (undefined2)((ulong)param_1 >> 0x10);
-  piVar5 = (int FAR*)param_1;
-  if (piVar5[1] < 0x15) {
-    cVar1 = *(char FAR*)((int)piVar5 + 0x2f);
-    piVar6 = (int FAR*)(*(int FAR*)((int)piVar5 + 0x13) + (uint)*((byte FAR*)MK_S0726(piVar5 + 9)) * 4);
-    iVar4 = piVar6[1];
-    iVar2 = *piVar6;
-    local_6 = piVar5[1] >> 1;
-    if (local_6 < 0) {
-      local_6 = 0;
-    }
-    if (9 < local_6) {
-      local_6 = 9;
-    }
-    if (*(char FAR*)((int)piVar5 + 0xf) == '\0') {
-      local_d = '\x01';
-      local_a = ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x21) +
-                 *((int FAR*)MK_S0726(iVar2 + 0x17)) + *param_1 >> 1) + -1;
-      local_c = local_a + ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x22) -
-                           (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x21) >> 1);
-    }
-    else {
-      local_d = -1;
-      local_a = ((-*((int FAR*)MK_S0726(iVar2 + 0x17)) -
-                 (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x21)) + *param_1 >> 1) +
-                1;
-      local_c = local_a - ((int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x22) -
-                           (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x21) >> 1);
-    }
-    if (local_a < 0) {
-      local_a = 0;
-    }
-    if (local_c < 0) {
-      local_c = 0;
-    }
-    if (0x68 < local_a) {
-      local_a = 0x68;
-    }
-    if (0x68 < local_c) {
-      local_c = 0x68;
-    }
-    while( true ) {
-      for (local_8 = 0;
-          local_8 <= (int)*(char FAR*)((int)*(undefined4 FAR*)((int)piVar5 + 0x1d) + 0x23) >> 1;
-          local_8 = local_8 + 1) {
-        local_e = -1;
-        while (((local_e < '\x02' && (local_8 != 0)) || ((local_e == -1 && (local_8 == 0))))) {
-          iVar4 = local_6 + local_8 * local_e;
-          if ((-1 < iVar4) && (iVar4 < 10)) {
-            if ((*((char FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x8fa)) != '\0') &&
-               (((*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x8fa)) <= g_8ffe &&
-                 (*(char FAR*)((uint)*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x8fa)) * 0x34 + -5) != cVar1))
-                && (*(char FAR*)((uint)*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x8fa)) * 0x34 + -0x10) ==
-                    '\0')))) {
-              *param_2 = *((undefined1 FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x8fa));
-              cVar3 = f_2b98_00b7((undefined1 FAR*)param_2,(*(u16 FAR*)((u8 FAR*)&param_2 + 2)));
-              if (cVar3 != '\0') {
-                return *param_2;
-              }
-            }
-            if (((*((char FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x4e0)) != '\0') &&
-                (*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x4e0)) <= g_8ffe)) &&
-               ((*(char FAR*)((uint)*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x4e0)) * 0x34 + -5) != cVar1 &&
-                (*(char FAR*)((uint)*((byte FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x4e0)) * 0x34 + -0x10) == '\0'))
-               )) {
-              *param_2 = *((undefined1 FAR*)MK_S0726(iVar4 * 0x69 + local_a + 0x4e0));
-              return *param_2;
-            }
-          }
-          local_e = local_e + '\x02';
+  char side, dir, e;
+  int FAR *ent;
+  char FAR *q;
+  int row, a, c, k, s;
+  u8 v;
+
+  if (p[1] > 0x14) { *out = 0; return 0; }
+  side = *((char FAR*)p + 0x2f);
+  ent = ((int FAR* FAR*)*(void FAR* FAR*)((char FAR*)p + 0x13))[*((u8 FAR*)p + 0x12)];
+  row = p[1] >> 1;
+  if (row < 0) row = 0;
+  if (row > 9) row = 9;
+  q = *(char FAR* FAR*)((char FAR*)p + 0x1d);
+  if (*((char FAR*)p + 0xf) == 0) {
+    dir = 1;
+    a = (((int)q[0x21] + *(int FAR*)((char FAR*)ent + 0x17) + p[0]) >> 1) - 1;
+    c = a + (((int)q[0x22] - (int)q[0x21]) >> 1);
+  } else {
+    dir = -1;
+    a = ((-(int)q[0x21] - *(int FAR*)((char FAR*)ent + 0x17) + p[0]) >> 1) + 1;
+    c = a - (((int)q[0x22] - (int)q[0x21]) >> 1);
+  }
+  if (a < 0) a = 0;
+  if (c < 0) c = 0;
+  if (a >= 0x69) a = 0x68;
+  if (c >= 0x69) c = 0x68;
+  for (;;) {
+    for (k = 0; k <= (q[0x23] >> 1); k++) {
+      for (e = -1; (e <= 1 && k != 0) || (e == -1 && k == 0); e += 2) {
+        s = row + k * e;
+        if (s < 0 || s >= 10) continue;
+        v = S0726(s * 0x69 + a + 0x8fa);
+        if (v != 0 && v <= g_8ffe && (char)S0726(v * 0x34 - 0x34 + 0x2f) != side
+            && S0726(v * 0x34 - 0x34 + 0x24) == 0) {
+          *out = v;
+          if (f_2b98_00b7(out)) return *out;
+        }
+        v = S0726(s * 0x69 + a + 0x4e0);
+        if (v != 0 && v <= g_8ffe && (char)S0726(v * 0x34 - 0x34 + 0x2f) != side
+            && S0726(v * 0x34 - 0x34 + 0x24) == 0) {
+          *out = v;
+          return *out;
         }
       }
-      if (local_a == local_c) break;
-      local_a = local_a + local_d;
     }
-    *param_2 = 0;
+    if (a == c) break;
+    a += dir;
   }
-  else {
-    *param_2 = 0;
-  }
+  *out = 0;
   return 0;
 }
-

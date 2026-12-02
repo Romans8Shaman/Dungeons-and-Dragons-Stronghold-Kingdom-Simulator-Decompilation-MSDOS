@@ -191,7 +191,7 @@ x_2b98_0032	PASS	ok=400 diff=0 budget=0 cov=82.6
 x_2b98_005e	PASS	ok=400 diff=0 budget=0 cov=82.4
 x_2b98_0079	DIFF	ok=283 diff=76 budget=41 cov=88.0
 x_2b98_00b7	PASS	ok=400 diff=0 budget=0 cov=70.6
-x_2b98_00ce	PASS	ok=400 diff=0 budget=0 cov=56.6 DEEP-SUSPECT
+x_2b98_00ce	PASS	ok=400 diff=0 budget=0 cov=56.6
 x_2b98_0426	DIFF	ok=374 diff=26 budget=0 cov=40.7
 x_2b98_093e	DIFF	ok=375 diff=25 budget=0 cov=97.3
 x_2b98_0a53	PASS	ok=400 diff=0 budget=0 cov=85.0
@@ -227,7 +227,7 @@ x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_2d89_0255	compile	src/auto/x_2d89_0255.c(27): Warning! W200: 'local_c' has been referenced but never assigned a value 
 x_2d89_0472	compile	src/auto/x_2d89_0472.c(26): Warning! W124: Comparison result always 0 | 
-x_2d89_06a2	PASS	ok=400 diff=0 budget=0 cov=16.0 DEEP-SUSPECT
+x_2d89_06a2	PASS	ok=400 diff=0 budget=0 cov=16.0
 x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
 x_2d89_08ee	compile	src/auto/x_2d89_08ee.c(52): Warning! W124: Comparison result always 0 | src/auto/x_2d89_08ee.c(55): 
 x_2d89_0c22	skip:artifact:extraout_AH	
@@ -272,9 +272,9 @@ x_2f6d_23ab	DIFF	ok=0 diff=400 budget=0 cov=95.2
 x_2f6d_2430	DIFF	ok=5 diff=383 budget=12 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
 x_2f6d_26bd	compile	src/auto/x_2f6d_26bd.c(26): Warning! W131: No prototype found for function 'func_0x0004ff64' | 
-x_2f6d_277b	PASS	ok=330 diff=0 budget=70 cov=69.2 DEEP-SUSPECT
+x_2f6d_277b	PASS	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
-x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1 DEEP-SUSPECT
+x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
 x_2f6d_2a09	skip:artifact:unaff_SS	
 x_3247_0000	compile	src/auto/x_3247_0000.c(54): Warning! W102: Type mismatch (warning) | src/auto/x_3247_0000.c(54): Not
 x_3247_03ac	skip:artifact:in_DX	
@@ -304,7 +304,7 @@ x_3247_2961	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2a0e	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2ab9	PASS	ok=400 diff=0 budget=0 cov=90.3
 x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
-x_3247_2d75	PASS	ok=400 diff=0 budget=0 cov=32.3 DEEP-SUSPECT
+x_3247_2d75	PASS	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
 x_354f_01b2	skip:artifact:in_DX	
 x_354f_02fb	DIFF	ok=0 diff=200 budget=200 cov=95.8
@@ -459,7 +459,7 @@ x_403f_3dc7	skip:multi-farseg
 x_403f_3eb1	PASS	ok=382 diff=0 budget=18 cov=88.5
 x_403f_3f3b	DIFF	ok=247 diff=153 budget=0 cov=88.6
 x_403f_3f8d	DIFF	ok=385 diff=1 budget=14 cov=89.3
-x_403f_40ad	PASS	verified r7 DEEP-SUSPECT
+x_403f_40ad	PASS	ok=399 diff=0 budget=1 cov=93.7
 x_403f_416e	DIFF	ok=158 diff=104 budget=138 cov=84.3
 x_403f_4576	skip:multi-farseg	
 x_403f_4975	skip:multi-farseg	
@@ -718,7 +718,7 @@ x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1
 x_663c_01bb	PASS	ok=331 diff=0 budget=69 cov=45.2
-x_663c_02c1	PASS	ok=400 diff=0 budget=0 cov=17.9 DEEP-SUSPECT
+x_663c_02c1	PASS	ok=400 diff=0 budget=0 cov=17.9
 x_663c_04d8	skip:artifact:unaff_SS	
 x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_663c_0708	PASS	ok=400 diff=0 budget=0 cov=88.5

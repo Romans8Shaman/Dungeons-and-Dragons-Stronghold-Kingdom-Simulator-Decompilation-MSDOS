@@ -148,6 +148,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   resident or interrupt callees (their register inputs differ), so they are **demoted** (analysis/demoted.tsv,
   C in src/manual_wip).
 - **Official 271, careful 264** (7 deep-suspects left).
+- r16b-d: the remaining 7 suspects, fixed or demoted:
+  - x_2b98_00ce rewritten (unit record and its tables are far pointers; enemy-cell scan in s_0726). Passes default + deep.
+  - x_2f6d_2997: Borland keeps the table index in SI and some callees unwind past this frame, so the
+    C now copies the index to SI (one-instruction pragma). Passes default + deep on 3 seeds.
+  - x_403f_40ad rewritten (g_8a09 is a far pointer). Default clean; deep's only diff was the original
+    running out of the instruction budget, and it is clean with --budget 2000000 on 2 seeds
+    (tools/fixcheck.sh now takes DEEP_EXTRA for that).
+  - Demoted (C kept in src/manual_wip/*.r16.c): x_2f6d_277b (rewritten, but long-loop deep runs still differ:
+    stack aliasing), x_663c_02c1 (rewritten; deep test cannot run it at all, so it cannot be cleared),
+    x_2d89_06a2 and x_3247_2d75 (rare diffs inside callees that unwind or read port/DS state).
+- **Official 267, careful 267: no deep-suspects left.**
+- Game test (hybrid EXE, 90 s demo): boots, every demo screen matches the original runs except the
+  village screen already shown to be timing noise (and 2 frames after the end of the reference runs).
 
 ## Next steps
 0. Hand-review and fix the 36 value-diff suspects (parked attempts for 15 of them are in src/manual_wip),

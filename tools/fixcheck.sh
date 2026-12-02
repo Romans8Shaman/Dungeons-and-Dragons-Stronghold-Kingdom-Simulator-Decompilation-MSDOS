@@ -2,11 +2,13 @@
 # fixcheck.sh TAG name... : run src/manual/<name>.c through the default AND --deep difftest (400 trials).
 # Names passing both are merged (replacing their old verified C) and removed from
 # analysis/deep_suspects.txt; then the status table is rebuilt. r15.
+# DEEP_EXTRA (optional) adds options to the deep run only, e.g. --budget 2000000 when the
+# original's slower code runs out of the default instruction budget (r16).
 cd /workspace/stronghold_ks
 TAG=$1; shift
 D=analysis/runs/fix_$TAG.jsonl; DD=analysis/runs/fix_${TAG}_deep.jsonl
 printf '%s\n' "$@" | xargs -P 8 -I{} tools/manual_one.sh {} 400 > $D
-printf '%s\n' "$@" | DIFFTEST_EXTRA=--deep xargs -P 8 -I{} tools/manual_one.sh {} 400 > $DD
+printf '%s\n' "$@" | DIFFTEST_EXTRA="--deep $DEEP_EXTRA" xargs -P 8 -I{} tools/manual_one.sh {} 400 > $DD
 python3 - $D $DD <<'P'
 import json,sys
 def ld(f):
