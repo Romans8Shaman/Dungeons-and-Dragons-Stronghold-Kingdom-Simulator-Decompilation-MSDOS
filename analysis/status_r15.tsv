@@ -77,7 +77,7 @@ x_20bf_0035	skip:artifact:in_DX
 x_20bf_021a	PASS	ok=200 diff=0 budget=200 cov=88.1
 x_20bf_028c	compile	src/auto/x_20bf_028c.c(38): Warning! W102: Type mismatch (warning) | src/auto/x_20bf_028c.c(38): Not
 x_20bf_04eb	PASS	ok=400 diff=0 budget=0 cov=73.7
-x_20bf_050a	DIFF	ok=344 diff=46 budget=10 cov=95.3
+x_20bf_050a	PASS	ok=390 diff=0 budget=10 cov=95.3
 x_20bf_0634	PASS	ok=383 diff=0 budget=17 cov=93.8
 x_20bf_06ea	PASS	ok=400 diff=0 budget=0 cov=85.3
 x_20bf_072b	compile	src/auto/x_20bf_072b.c(39): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_20bf_072b
@@ -307,7 +307,7 @@ x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
 x_3247_2d75	DEMOTED	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
 x_354f_01b2	skip:artifact:in_DX	
-x_354f_02fb	DIFF	ok=0 diff=200 budget=200 cov=95.8
+x_354f_02fb	PASS	ok=200 diff=0 budget=200 cov=95.8
 x_354f_0404	PASS	ok=394 diff=0 budget=6 cov=97.3
 x_354f_0533	PASS	ok=339 diff=0 budget=61 cov=78.9
 x_354f_055b	skip:artifact:unaff_SS	
@@ -664,7 +664,7 @@ x_59bd_0422	PASS	ok=400 diff=0 budget=0 cov=94.2
 x_59bd_04a9	PASS	ok=400 diff=0 budget=0 cov=68.8
 x_59bd_04c0	skip:multi-farseg	
 x_59bd_05ad	PASS	ok=400 diff=0 budget=0 cov=95.8
-x_59bd_063f	skip:artifact:in_AX	
+x_59bd_063f	PASS	ok=400 diff=0 budget=0 cov=94.1
 x_59bd_076f	PASS	ok=400 diff=0 budget=0 cov=31.8
 x_59bd_0807	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_59bd_08c2	skip:artifact:unaff_SS	

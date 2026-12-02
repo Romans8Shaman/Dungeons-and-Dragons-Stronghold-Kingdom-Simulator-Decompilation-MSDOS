@@ -1002,3 +1002,24 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   x_354f_0000 skipped (reads an uninitialised local).
   Game test r16zC4 (all 9 new functions this part) BOOTS-DEMO, demo_cmp 16/16.
 - **official 371 = careful 371 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 21 (the export, 15:30- ET): register mirroring for the int 66h leaks
+- Coverage check (COVDUMP) of the two 50%-budget functions: x_2463_16ef default 95.1 / deep 100;
+  the only unreached offsets (17e9-17ef) are past its retf (the next function). x_2b98_19e0
+  default 95.1 / deep 96.3; unreached: 1aa2 in default only (one call, reached in deep) and
+  1ad8-1adb past its retf. All of their own code runs; no plant or demotion needed.
+- General fix, src/regmirror.h (+ per-function byte helpers): the deep test records registers
+  at every int inside callees, so the C must leave SI/DI/DX in them as the original does. Recipe:
+  1. volatile parameters (or helpers that load a far-pointer field straight into ES:BX) so
+     Watcom needs no SI/DI and saves none (also keeps the stack depth equal);
+  2. rm_save_si/rm_save_sidi where the original pushes them, rm_set_si/rm_set_di to the original's
+     register variables, rm_rest_* before returning; reads like s[SI] through helpers;
+  3. DX: zero tests and indexes through AX helpers (`mov ax,[bp+x]; or ax,[bp+x+2]`), far args
+     passed as two words, and DX set to what the original's arithmetic leaves (e.g. imul hi word).
+  Check every draft with wdis that Watcom no longer touches SI/DI/DX where it matters.
+- Counted with it (fixcheck r16zD1 / r16zD2, default + deep, OK/DIFF/budget):
+  x_354f_02fb 200/0/200, deep 220/0/180 (was 20 deep DIFFs);
+  x_20bf_050a 390/0/10, deep 390/0/10 (was 46 / 30 DIFFs);
+  x_59bd_063f 400/0/0, deep 383/0/17 (was 1 deep DIFF).
+  Game test r16zD2: BOOTS-DEMO, demo_cmp 16/16.
+- **official 374 = careful 374 of 771; difftest-only 1 (x_0403_0782).**
