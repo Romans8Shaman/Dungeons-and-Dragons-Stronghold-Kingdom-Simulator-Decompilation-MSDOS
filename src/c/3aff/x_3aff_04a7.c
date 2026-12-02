@@ -1,0 +1,27 @@
+/* sks: ret=void near=0 */
+/* r16z: reset the interpolation pairs of entry i in two tables of s_095d (stride 0x0c,
+   bases 0x4dd0 and 0x4230): dwords +0 and +8 take +4, +0x0c and +0x14 take +0x10, +0x18 and
+   +0x20 take +0x1c. No calls, so SI only needs saving (Watcom does). */
+#include "ghidra.h"
+#include "regmirror.h"
+extern volatile u8 FAR s_095d[];
+void rm_save_si_(void);
+#pragma aux rm_save_si_ = 0x56 modify exact [sp];
+void rm_rest_si_(void);
+#pragma aux rm_rest_si_ = 0x5e modify exact [sp];
+#define D(b, o) (*(volatile u32 FAR*)(s_095d + i * 0xc + (b) + (o)))
+void FN x_3aff_04a7(volatile int i)
+{
+  D(0x4dd0, 0) = D(0x4dd0, 4);
+  D(0x4dd0, 8) = D(0x4dd0, 4);
+  D(0x4dd0, 0xc) = D(0x4dd0, 0x10);
+  D(0x4dd0, 0x14) = D(0x4dd0, 0x10);
+  D(0x4dd0, 0x18) = D(0x4dd0, 0x1c);
+  D(0x4dd0, 0x20) = D(0x4dd0, 0x1c);
+  D(0x4230, 0) = D(0x4230, 4);
+  D(0x4230, 8) = D(0x4230, 4);
+  D(0x4230, 0xc) = D(0x4230, 0x10);
+  D(0x4230, 0x14) = D(0x4230, 0x10);
+  D(0x4230, 0x18) = D(0x4230, 0x1c);
+  D(0x4230, 0x20) = D(0x4230, 0x1c);
+}

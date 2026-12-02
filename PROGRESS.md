@@ -1090,3 +1090,29 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Steps 3/4 (x_566f_01b0, x_375a pair): not retried this round (time went to new functions).
 - Game test r16zF6 (all 13 new functions, resident patching on, 150 s): BOOTS-DEMO, demo_cmp 16/16.
 - **official 391 = careful 391 of 771; difftest-only 1 (x_0403_0782).**
+
+### r16z part 24 (the export, 16:46- ET): step 1 batch r16zG (smallest-first, mirror recipe)
+- Counted (fixcheck default / deep, OK/DIFF/budget):
+  r16zG1: x_2463_2101 201/0/199, 207/0/193 (new-game reset; covcheck c10: all own code reached).
+  r16zG2/G5: x_03aa_0372 400/0/0, 350/0/50 (resident mouse handler; covcheck c10 showed the
+  "nothing moved" exit unreached -> planted small coordinates/old position/shape
+  (r0=0-7,r1=0-3,r2=0|1,d8b8c=0-3,d8b8a=0-3,d78e0=0|1,d04de=0|1|2); c11: all own code reached.
+  G5 = the same function with its DGROUP globals DS-relative so it fits in place: 420 bytes, the
+  original's slot is 544; the first version was 551 and the resident patch refused it).
+  r16zG4: x_3aff_04a7 400/0/0, 400/0/0; x_2d89_0e03 387/0/13, 377/0/23 (minimap unit dots;
+  covcheck c12 showed the colour branches unreached -> planted a unit table at 7000:0000 filled
+  with 0/1/2, byte +0x14 = 0/1, 1-4 units, window at 0/c0/101 x 0/e0/102; c15: all own code
+  reached); x_3ce8_330c 200/0/200, 226/0/174 (minimap caption; planted lvl fe|0|1|2 and side
+  ff|0-7; c15: only a dead jmp left).
+- Found while drafting: f_22a6_* in a draft was a mis-read relocated segment (the disassembly
+  shows +0x1000 segments in places); the call landed mid-function. Always take callee names from
+  the auto C's extern list.
+- Parked (src/manual_wip/*.r16z.c with notes): x_20bf_028c (budget border, original slower on
+  huge random glyphs), x_1ed2_10c7 (1 default DIFF inside a callee given identical args),
+  x_5c75_1f25 (4 default DIFFs deep inside f_12ff_0020's call trace). Skipped: x_5236_02a4 (heap
+  realloc with RTL shift helper), x_38b6_0382 (callee segment unclear: 1337:005c vs auto's 12c4).
+- Step 3: x_3aff_08ee and x_52b3_13a1 re-run deep with --stk-filter: no trial excluded (stkalias 0),
+  still 1 DIFF each (291/1/108 and 198/1/201; the original crashes inside a callee). Stay parked.
+- Game test r16zG9 (all 5 new functions, resident patching on, 150 s): BOOTS-DEMO, demo_cmp 16/16.
+  (r16zG8 recorded nothing: display given as ":97" instead of "97"; not a game result.)
+- **official 396 = careful 396 of 771; difftest-only 1 (x_0403_0782).**
