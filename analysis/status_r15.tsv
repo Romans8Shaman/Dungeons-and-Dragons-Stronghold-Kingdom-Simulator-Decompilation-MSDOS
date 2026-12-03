@@ -544,7 +544,7 @@ x_4f37_0048	PASS	ok=369 diff=0 budget=31 cov=82.6
 x_4f37_007e	PASS	ok=378 diff=0 budget=22 cov=95.2
 x_4f37_0176	PASS	ok=229 diff=0 budget=171 cov=92.3
 x_4f37_01af	PASS	ok=400 diff=0 budget=0 cov=73.3
-x_4f37_0251	DIFF	ok=80 diff=259 budget=61 cov=95.6
+x_4f37_0251	PASS	ok=349 diff=0 budget=51 cov=95.6
 x_4f37_03d3	PASS	ok=400 diff=0 budget=0 cov=81.5
 x_4f37_0456	PASS	ok=304 diff=0 budget=96 cov=94.8
 x_4f37_0634	skip:artifact:extraout_AH	

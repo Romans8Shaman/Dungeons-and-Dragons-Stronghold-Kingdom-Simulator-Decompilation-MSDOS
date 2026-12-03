@@ -1262,3 +1262,15 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   true-C rewrite later, where exact timing/registers are not needed (e.g. a plain C version kept
   next to a cycle-matching variant used for the tests). Small register-control helpers stay
   allowed; no new hybrids unless it is the only way, and then said so.
+
+## Part 36 (r16z, 2026-12-02 ~19:35 ET) - batch: x_4f37_0251
+- x_4f37_0251 (side-panel redraw): hand C with SI mirror; frame struct like the original; near
+  string tables passed as far pointers with DS (the auto C pushed segment 0); small push/drop/rdb
+  helpers only (audit: 9.8% helper bytes, tag c). Plant d0430=a000 (screen segment). Screen b58
+  default 349/0/51, deep 313/0/87, cov 95.6%; fixcheck f69 pass; game test g38 16/16.
+  Count 410 official (17 hybrid, 393 true C) + 1 difftest-only.
+- x_5c75_1f25 (step 1): the 4 default DIFFs are single-step traps. Some trials leave TF set, so
+  the emulator raises int 1 after every instruction; the trace tails are all ('int',1), with
+  31425 vs 31427 events. The C runs 2 more instructions while TF is set, so this is an
+  instruction-count artifact, not behaviour. Still parked; a harness rule that drops int 1 events
+  needs approval first.
