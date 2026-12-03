@@ -34,6 +34,9 @@ def image():
         m=bytearray(MEMSZ); im=load_image(); m[LB*16:LB*16+len(im)]=im; _IMG=m
     return _IMG
 
+import os as _os
+TF_CLEAR=_os.environ.get('EMU_KEEP_TF','')==''   # r16z: set EMU_KEEP_TF=1 for the old behaviour
+
 class TraceBuf:
     """r16z: memory-bounded call/int/port trace. Keeps the first KEEP events as a list (for
     DIFF reports) and a running SHA-1 over the repr of every event plus the count, so two traces
@@ -158,7 +161,13 @@ class Run:
         if intno==0x16 and s.keys is not None and (r[0]>>8) in (0,0x10):
             ax=s.keys.pop(0) if s.keys else 0x1c0d
         mu.reg_write(UC_X86_REG_AX, ax)
-        fl=mu.reg_read(UC_X86_REG_EFLAGS); mu.reg_write(UC_X86_REG_EFLAGS, fl & ~1)
+        fl=mu.reg_read(UC_X86_REG_EFLAGS)
+        # r16z (PROOF part 20): the game never runs with the trace flag. TF can only come from an
+        # IRET/POPF of random stack data (trials start with FLAGS 0x0202). The first single-step trap
+        # is still recorded as an event, then TF is cleared, so there is no trap after every
+        # instruction (that made traces depend on instruction counts). Same on both sides.
+        if intno==1 and TF_CLEAR: fl&=~0x100
+        mu.reg_write(UC_X86_REG_EFLAGS, fl & ~1)
     def _in(s,mu,port,size,u):
         s.inval^=0xffff
         s.trace.append(('in',port,size))

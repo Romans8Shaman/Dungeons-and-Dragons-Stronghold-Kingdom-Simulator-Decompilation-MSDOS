@@ -277,3 +277,31 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   y*0x128 wrap); x/y choices include the fill words (0, 101, 202, 303, 505) so records match.
   b54 default 399/0/1, deep 398/0/2, cov 96.2%; fixcheck f67 pass.
 - Game test g36 with both: 16/16.
+
+## Part 20 (r16z, 2026-12-02 ~19:50 ET): trace flag cleared after the first single-step trap
+- Request: clear TF in every trial's initial FLAGS. Finding: emu.Run.call already starts every trial
+  with FLAGS 0x0202, so TF is clear at entry. In x_5c75_1f25 trial 181, TF is set later: a random far
+  pointer leads into an IRET at 0x85d09 (random pool memory), which pops random stack words into FLAGS.
+  After that, each instruction raised int 1, and the trace counted instructions (31425 vs 31427).
+- Change (tools/emu.py, both sides, every trial): on int 1 the event is still recorded, then TF is
+  cleared. So TF can't stay set; the real game never runs single-stepped. EMU_KEEP_TF=1 restores
+  the old behaviour.
+- Spot check with the change (default / deep, 400 trials each), all DIFF 0:
+  x_3aff_010c 390/0/10, 398/0/2; x_456d_2b9e 400/0/0, 381/0/19; x_488d_190b 400/0/0, 400/0/0;
+  x_5520_03bd 400/0/0, 309/0/91 (same numbers as before the change).
+
+## Part 21 (r16z, 2026-12-02 ~19:57 ET): caller return-address reads (x_2b98_0d82, x_5c75_1f25)
+- Can the C run at the original's segment? Not feasible. The C is larger than the original and the
+  original's 64K segment window is full of other image code that the function calls. Also, the
+  return IP inside the function would still differ, so the pushed return address would differ anyway.
+- x_2b98_0d82 deep trial 289 (tools/firstdiv.py-style trace from f_0000_0295; logs analysis/runs/tt_0d82d.txt):
+  f_0000_0295 subtracts 0x10 from DGROUP word 0x7c4 (random) and calls through cs:[0x268]. That
+  pointer leads into random code (4d81:3, then a near call into the middle of an instruction at
+  0x5d346). The first 22 instructions are identical on both sides. The first difference is
+  [bp+0xc] = the return IP the fatal call pushed (0de0 orig vs 1ebc C), then [bp+0xe] = its CS
+  (3b98 vs f800). Everything after follows from those two words. So the sole divergence is the caller's return address, CS
+  and IP, not CS alone (the condition approved at 19:44 ET named CS). NOT counted until confirmed.
+- x_5c75_1f25 (after part 20) default trial 245: 3 DIFFs (memory). The first divergence outside own code
+  (tools/firstdiv.py) is at 0x8ed8b in random pool code: a pop sequence loads BX = the function's own
+  return-address CS (6c75 orig vs f800 C). All other registers are equal. Same class (caller CS read
+  by random code); not a C error. NOT counted: needs the general rule approved.
