@@ -56,3 +56,7 @@ void FN x_5c75_1f25(void)
    callee's event count (31425 vs 31427 int events inside f_12ff_0020 = 2b98:1ad8, mock trial).
    Next: trace with OWN covering 2b98:1ad8 to find what it reads that differs (stack below SP or the
    return address). */
+/* Update r16z (19:12 ET): traced trial 181 again with OWNX="x_2b98_1ad8" (f_12ff_0020's own code
+   too): its 154 instructions are identical on both sides, registers included, through its retf.
+   So the 2 extra events come from deeper callees of 2b98:1ad8 (or the default-mode mock RNG
+   order), not from this function or its direct callee. Next: OWNX over the callees of 2b98:1ad8. */

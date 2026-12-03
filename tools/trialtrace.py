@@ -12,6 +12,9 @@ if os.environ.get('OWN'):
     _sg,_of=(int(x,16) for x in sys.argv[1].split(':')); _r=fnextent.reach('x_%04x_%04x'%(_sg,_of))
     _lin=(emu.LB+_sg)*16
     OWN=[(_lin+_r[0],_lin+_r[-1]+8),(emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0xffff)]
+    for _n in os.environ.get('OWNX','').split():   # OWNX="x_SSSS_OOOO ...": also trace these callees
+        _x=fnextent.reach(_n); _l=(emu.LB+int(_n[2:6],16))*16
+        OWN.append((_l+_x[0],_l+_x[-1]+8))
 ALLR=[]  # r16z: every traced Run, released after its trial (memory grew without bound)
 target=json.loads(os.environ.get('TARGET','null')); LOG={}; TIDX=int(os.environ.get('TRIAL','-1')); CNT=[0]
 orig_init=emu.Run.__init__
