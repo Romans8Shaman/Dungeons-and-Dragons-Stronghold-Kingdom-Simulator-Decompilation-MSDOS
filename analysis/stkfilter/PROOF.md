@@ -266,3 +266,14 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   part 16 budget raise is no longer used for this function.
 - Game test g35 with the full manifest: 16/16 (village frame f03194d6dd back), so the baseline is
   16/16 again and the part 13 15/16 allowance is not needed for the current build.
+
+### r16z part 19: required-plant users x_3aff_010c, x_456d_2e4c
+- x_3aff_010c (node-list debug dump): `!d47fa=0|10|40`, `!d47fc=9000|9100`, `!d47f6=0|10|40`,
+  `!d47f8=9000|9100` (list heads in free memory), pools zero-filled, planted chain words at 9000:0010
+  / 9000:0040 (next 0|40, 0|60; prev 10|0) and random node payload words. b53 default 390/0/10,
+  deep 398/0/2, cov 95.3%; fixcheck f66 pass.
+- x_456d_2e4c (cell mark + record move-off): `!d9097=1-6`, `!d908e=0-20`, `!d9090=9000|9100`,
+  `!d8a09=0-100`, `!d8a0b=8820|8900` (map table kept below the harness stack at 9000:E000 for any
+  y*0x128 wrap); x/y choices include the fill words (0, 101, 202, 303, 505) so records match.
+  b54 default 399/0/1, deep 398/0/2, cov 96.2%; fixcheck f67 pass.
+- Game test g36 with both: 16/16.

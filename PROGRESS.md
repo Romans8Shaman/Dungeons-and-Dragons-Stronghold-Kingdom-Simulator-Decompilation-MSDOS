@@ -1230,3 +1230,11 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Pixel loops replaced by the original's instruction bytes (inline helpers loop2/loop1/loop0);
   src pointer built word by word so Watcom needs no SI (frame unchanged). Default budget again:
   b52 def 389/0/11, deep 383/0/17; fixcheck f65 pass; game test g35 16/16 - baseline restored.
+
+## Part 33 (r16z, 2026-12-02 ~19:18 ET) - batch: x_3aff_010c, x_456d_2e4c
+- x_3aff_010c: printf entered with the original's leftover AX/DX (register-parm aliases of
+  f_0000_2747) and the original's link step as inline bytes (leaves BX = node offset, read via
+  int 16h in f_12bb_007a). x_456d_2e4c: extra 0xa000/y/x stack words mirrored with push/drop helpers.
+  Plants in PROOF.md part 19. Game test g36 16/16. Count 408 official + 1 difftest-only.
+- Step 1 (x_5c75_1f25): f_12ff_0020's own 154 instructions identical on both sides (OWNX trace);
+  the 2 extra events are deeper. Still parked.

@@ -26,6 +26,12 @@ void inc_si(void);
 #pragma aux inc_si = 0x46 modify exact [];
 #define D(p, o) (*(volatile u32 FAR*)((p) + (o)))
 #define LW(k) (((volatile u16*)&L.p)[k])
+/* the original's link step (les bx,[bp-4]; ax = +hi; dx = +lo; store): leaves BX = the node's
+   offset, which the count printf and f_12bb_007a (int 16h) see */
+void next9(void);
+#pragma aux next9 = 0xc4 0x5e 0xfc 0x26 0x8b 0x47 0x0b 0x26 0x8b 0x57 0x09 0x89 0x46 0xfe 0x89 0x56 0xfc modify exact [ax bx dx es];
+void nextd(void);
+#pragma aux nextd = 0xc4 0x5e 0xfc 0x26 0x8b 0x47 0x0f 0x26 0x8b 0x57 0x0d 0x89 0x46 0xfe 0x89 0x56 0xfc modify exact [ax bx dx es];
 #define NEXT(o) do { u16 a_ = *(volatile u16 FAR*)(L.p + (o) + 2); LW(0) = *(volatile u16 FAR*)(L.p + (o)); LW(1) = a_; } while (0)
 void FN x_3aff_010c(void)
 {
@@ -33,36 +39,21 @@ void FN x_3aff_010c(void)
   rm_save_si();
   rm_set_si(0);
   L.p = g_47fa;
-  if ((LW(0) | LW(1)) != 0) {
-    for (;;) {
-      f_2747r(LW(0) | LW(1), LW(0), (char FAR*)g_4802, L.p, rm_get_si(), D(L.p, 5), D(L.p, 1), D(L.p, 0x11));
-      inc_si();
-      if ((*(volatile u16 FAR*)(L.p + 9) | *(volatile u16 FAR*)(L.p + 9 + 2)) == 0) break;
-      NEXT(9);
-    }
-    f_2747b(0, 0, LW(0), (char FAR*)g_481d, rm_get_si());
-    NEXT(9);
-  } else f_2747c(0, 0, (char FAR*)g_481d, rm_get_si());
+  while ((LW(0) | LW(1)) != 0) {
+    f_2747r(LW(0) | LW(1), LW(0), (char FAR*)g_4802, L.p, rm_get_si(), D(L.p, 5), D(L.p, 1), D(L.p, 0x11));
+    inc_si();
+    next9();
+  }
+  f_2747c(0, 0, (char FAR*)g_481d, rm_get_si());
   f_12bb_007a();
   rm_set_si(0);
   L.p = g_47f6;
-  if ((LW(0) | LW(1)) != 0) {
-    for (;;) {
-      f_2747r(LW(0) | LW(1), LW(0), (char FAR*)g_4829, L.p, rm_get_si(), D(L.p, 5), D(L.p, 1), D(L.p, 0x11));
-      inc_si();
-      if ((*(volatile u16 FAR*)(L.p + 0xd) | *(volatile u16 FAR*)(L.p + 0xd + 2)) == 0) break;
-      NEXT(0xd);
-    }
-    f_2747b(0, 0, LW(0), (char FAR*)g_4847, rm_get_si());
-    NEXT(0xd);
-  } else f_2747c(0, 0, (char FAR*)g_4847, rm_get_si());
+  while ((LW(0) | LW(1)) != 0) {
+    f_2747r(LW(0) | LW(1), LW(0), (char FAR*)g_4829, L.p, rm_get_si(), D(L.p, 5), D(L.p, 1), D(L.p, 0x11));
+    inc_si();
+    nextd();
+  }
+  f_2747c(0, 0, (char FAR*)g_4847, rm_get_si());
   f_12bb_007a();
   rm_rest_si();
 }
-/* PARKED r16z (19:16 ET): debug list dump (printf). Needs the original's leftover registers at the
-   printf calls: AX = node.lo|node.hi, DX = node.lo (fixed with register-parm aliases f_2747r/c:
-   40 trials 36 ok / 4 DIFF), and BX = last node offset at the count printf (f_12bb_007a then reads
-   BX via int 16h). This version (BX via f_2747b and a restructured loop) makes Watcom use SI as a
-   temporary -> 40/40 DIFF. Next: keep the f_2747r version and pass BX with an inline helper that
-   loads it from [bp-4] right before the call (no C temporary). Plants: required list heads in
-   9000/9100 with planted chains (see header). */
