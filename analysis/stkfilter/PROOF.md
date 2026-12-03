@@ -245,3 +245,16 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   f03194d6dd missing and the proven original-EXE variant f2f583afd3 in its place (part 13 rule);
   accepted. (Earlier g27's 020ebdadb6 variant is NOT a proven variant; x_2d89_0472 was kept on g28
   and g29 16/16 instead.)
+
+### r16z part 17: more required-plant users (rule of part 15)
+- x_488d_190b (side removal hand-over): `!d9097=1-6` (record count), `!d908e=0-20` / `!d9090=9000|9100`
+  (record pool), `!d8999=f8-120` (table count), `!d8995=0-30` / `!d8997=9200|9300` (9-byte table).
+  Non-required: side p 0-7, side count 1-8, pool fills. Without them the random counts/segments sent
+  the 0xff writes over the emulated code (both sides then ran wild; 2 default DIFFs). Screen b50-era
+  b49: default 400/0/0, deep 400/0/0 (cov 98.2%); fixcheck f64 pass.
+- x_488d_1bff (unit status check): `!d9097=1-4`, `!d908e=0|1`, `!d9090=9000|9100`; plus word plants
+  on records 0-4 of both pools (+0x14 flag word 1|3|0, +0x18 byte 0|0|1) so the rec[0x18]==0 branch is
+  reached (covcheck c21 had shown it unreached). Screen b50: default 400/0/0 (cov 74.1%), deep
+  387/0/13 (cov 100%); fixcheck f64 pass.
+- Game test g34 (both in): 15/16 with f2f583afd3 in place of f03194d6dd (part 13 rule; the shift is
+  from x_20bf_028c, side check part 30 of PROGRESS.md). Accepted.

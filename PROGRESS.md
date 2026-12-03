@@ -1207,3 +1207,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   shows at cycles 9000 (PROOF.md part 13, runs/cyc_9000). Accepted under the part 13 rule (15/16
   with only f03194d6dd missing and f2f583afd3 in its place); no other screen differs. Counted.
   Count 404 official + 1 difftest-only.
+
+## Part 30 (r16z, 2026-12-02 ~18:50 ET) - which function shifts the village frame
+- Side check, one game run each (manifests in analysis/runs/side): only x_20bf_028c added (5520 out)
+  -> s20bf 15/16, f2f583afd3 at frames 130-132 (the proven original-EXE variant); only x_5520_03bd
+  (20bf out) -> s5520 16/16 with f03194d6dd at 130-132. So x_20bf_028c (font glyph draw, slower
+  per pixel than the original) shifts the timing. Both stay counted (owner, 18:41 ET).
+
+## Part 31 (r16z, 2026-12-02 ~19:00 ET) - batch: x_488d_1bff, x_488d_190b; trialtrace OWN
+- Counted x_488d_190b and x_488d_1bff (required plants, PROOF.md part 17). 1bff: the original
+  pushes 0xa000 and rec[2] before calling f_456d_3200 (they become extra arguments of the message
+  calls); mirrored with inline push/drop helpers so the callee's ints see the same BP (one deep DIFF
+  fixed). Game test g34 15/16 with the proven variant (accepted). Count 406 official + 1 difftest-only.
+- trialtrace.py: OWN=1 hooks only the function's own code (original extent via fnextent, and the
+  C at F800); LOGTAIL=n keeps the last n instructions. The x_2b98_0d82 trial 289 trace now runs:
+  both sides reach the fatal call with identical registers and never return, so the DIFF is inside
+  the fatal handler (notes in src/manual_wip/x_2b98_0d82.r16z.c).

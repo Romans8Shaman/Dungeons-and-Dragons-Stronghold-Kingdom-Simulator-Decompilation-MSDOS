@@ -499,8 +499,8 @@ x_488d_0d5a	skip:multi-farseg
 x_488d_1007	skip:multi-farseg	
 x_488d_112e	skip:artifact:extraout_AH	
 x_488d_181d	PASS	ok=400 diff=0 budget=0 cov=93.8
-x_488d_190b	DIFF	ok=307 diff=2 budget=91 cov=35.2
-x_488d_1bff	DIFF	ok=398 diff=2 budget=0 cov=38.5
+x_488d_190b	PASS	ok=400 diff=0 budget=0 cov=35.2
+x_488d_1bff	PASS	ok=400 diff=0 budget=0 cov=74.1
 x_488d_1eeb	PASS	ok=400 diff=0 budget=0 cov=50.0
 x_4a95_0000	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_4a95_00ff	skip:nodef	

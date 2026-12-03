@@ -93,3 +93,10 @@ out:
    budget (was 11 DIFF). The last DIFF (args 29,346,8700,8000,62b,8f00) is memory written after
    the fatal call returns (0x24100, 0x27c98, 0x33900); --stk-filter excludes nothing. Next: trialtrace
    that trial (TRIAL=-2 --deep) to see which store differs. */
+/* Update r16z (18:53 ET): traced trial 289 with the new OWN=1 trialtrace (own code only): on both
+   sides the function runs to the fatal call f_12ce_0020(0x12) and never comes back (orig 32
+   instructions, C 58), with identical AX/BX/DX/SI/DI/ES/BP/SP at the call. So the remaining DIFF
+   is inside the fatal handler (f_320a: message print then exit path), from state other than the
+   registers: candidates are the return address the call pushes (2b98:0de0 vs F800:xxxx) and the
+   stack below the frame. Next: trace the handler with OWN covering f_320a_0000 and diff the two
+   logs; if it reads its caller's return address, this is a harness artefact to document. */
