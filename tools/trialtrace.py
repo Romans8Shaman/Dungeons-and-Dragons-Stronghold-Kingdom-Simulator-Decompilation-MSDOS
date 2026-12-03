@@ -24,7 +24,7 @@ def init(s,mem,*a,**k):
         s.ninsn+=1
         full=len(s.log)>=LOGMAX
         if full and not LOGTAIL: return
-        r=tuple(mu.reg_read(x) for x in (UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_DX,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_ES,UC_X86_REG_BP,UC_X86_REG_SP))
+        r=tuple(mu.reg_read(x) for x in (UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_DX,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_ES,UC_X86_REG_BP,UC_X86_REG_SP,UC_X86_REG_CX))
         e=(addr,bytes(mu.mem_read(addr,size)),r)
         if not full: s.log.append(e)
         else: s.tail.append(e)
@@ -59,7 +59,7 @@ def rt(*a,**k):
                 if e is None: print('... (tail: last %d) ...'%len(r.tail)); continue
                 addr,b,regs=e
                 i=next(md.disasm(b,addr),None)
-                print('%06x %-28s ax=%04x bx=%04x dx=%04x si=%04x di=%04x es=%04x bp=%04x sp=%04x'%((addr,(i.mnemonic+' '+i.op_str) if i else '?')+tuple(regs)))
+                print('%06x %-28s ax=%04x bx=%04x dx=%04x si=%04x di=%04x es=%04x bp=%04x sp=%04x cx=%04x'%((addr,(i.mnemonic+' '+i.op_str) if i else '?')+tuple(regs)))
         sys.exit(0)
     for r in ALLR:
         for hh in r._tth:
