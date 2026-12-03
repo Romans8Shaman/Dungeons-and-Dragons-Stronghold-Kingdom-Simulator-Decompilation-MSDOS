@@ -1223,3 +1223,5 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   C at F800); LOGTAIL=n keeps the last n instructions. The x_2b98_0d82 trial 289 trace now runs:
   both sides reach the fatal call with identical registers and never return, so the DIFF is inside
   the fatal handler (notes in src/manual_wip/x_2b98_0d82.r16z.c).
+- x_5c75_1f25 (step 3): DX fix for the first f_12ff_0020 call -> deep 397/0/3 clean; default still
+  4/400 DIFF (callee event count only; all registers identical at every call). Parked with notes.
