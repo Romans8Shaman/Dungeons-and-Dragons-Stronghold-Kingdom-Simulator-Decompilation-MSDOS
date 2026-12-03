@@ -64,6 +64,7 @@ u16 rd_si0(void);
 #pragma aux rd_si0 = 0x8e 0xc6 0x26 0xa1 0x00 0x00 value [ax] modify exact [es ax];
 u16 rd_si2(void);
 #pragma aux rd_si2 = 0x8e 0xc6 0x26 0xa1 0x02 0x00 value [ax] modify exact [es ax];
+#define HW(sg, o) (*(volatile u16 FAR*)MK_FP((u16)(sg), (o)))
 #define DI rm_get_di()
 #define SI rm_get_si()
 void FAR * FN x_5236_02a4(void FAR * volatile p, volatile u32 n)
@@ -79,11 +80,11 @@ void FAR * FN x_5236_02a4(void FAR * volatile p, volatile u32 n)
   L.cur = rd0(L.s);
   if (DI == L.cur) { r = p; goto out; }
   if (di_lt(L.cur)) {
-    if (rd2(L.s + L.cur) == 0) wr0(L.s + DI, L.cur - DI + rd0(L.s + L.cur));
-    else wr0(L.s + DI, L.cur - DI);
-    wr2z(L.s + DI);
-    wr8(L.s + DI, L.s);
-    wr0(L.s, DI);
+    if (rd2(L.s + L.cur) == 0) HW(L.s + DI, 0) = L.cur - DI + rd0(L.s + L.cur);
+    else HW(L.s + DI, 0) = L.cur - DI;
+    HW(L.s + DI, 2) = 0;
+    HW(L.s + DI, 8) = L.s;
+    HW(L.s, 0) = DI;
     f_5236_01b9(L.s + DI);
     r = p; goto out;
   }
@@ -92,11 +93,11 @@ void FAR * FN x_5236_02a4(void FAR * volatile p, volatile u32 n)
     /* the original compares AX = cur + nx with DI and leaves DX/BX/CX alone (the walk's callee
        sees them): compare in a helper (cmp ax,di; sbb ax,ax), BX/CX/DX untouched */
     if (sum_lt_di(L.cur + L.nx)) goto walk;
-    wr0(L.s, DI);
+    HW(L.s, 0) = DI;
     if (L.cur + L.nx > DI) {
-      wr0(L.s + DI, L.cur + L.nx - DI);
-      wr2z(L.s + DI);
-      wr8(L.s + DI, L.s);
+      HW(L.s + DI, 0) = L.cur + L.nx - DI;
+      HW(L.s + DI, 2) = 0;
+      HW(L.s + DI, 8) = L.s;
       f_5236_01b9(L.s + DI);
     } else f_5236_01b9(L.s);
     r = p; goto out;
@@ -110,12 +111,12 @@ walk:
     L.fs = rd0(SI);
     if (L.ff == 0 && DI <= L.fs) break;
   }
-  wr0(SI, DI);
-  wr2(SI, rd8(SI));
+  HW(SI, 0) = DI;
+  HW(SI, 2) = rd8(SI);
   if (DI < L.fs) {
-    wr0(SI + DI, L.fs - DI);
-    wr2z(SI + DI);
-    wr8(SI + DI, SI);
+    HW(SI + DI, 0) = L.fs - DI;
+    HW(SI + DI, 2) = 0;
+    HW(SI + DI, 8) = SI;
     f_5236_01b9(SI + DI);
   } else f_5236_01b9(SI);
   L.m = L.cur < DI ? L.cur : DI;

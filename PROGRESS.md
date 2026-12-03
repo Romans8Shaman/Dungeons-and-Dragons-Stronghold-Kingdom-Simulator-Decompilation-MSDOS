@@ -1301,3 +1301,11 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_2463_2d36 (next smallest, 104 bytes, 148x60x4 callee calls): C draft with SI/DI mirror;
   12-trial probe with --budget 6000000 6/0/6. Fixcheck f73 running with that budget on both sides
   (logged in analysis/runs/budget_raises.log); about 50% budget-outs, so covcheck is needed too.
+
+## Part 38 (r16z, 2026-12-02 ~20:06 ET) - x_5236_02a4 back to true C
+- The block-header writes in the shrink and grow paths are plain C again (only the walk's reads,
+  the compares and the stack pushes keep helpers). Default 394/0/6, deep 387/0/13 unchanged;
+  fixcheck f74 pass; game test g40 16/16. Hybrid audit: 20.7% helper bytes, tag c (no longer hybrid).
+- Count 411 official (17 hybrid, 394 true C) + 1 difftest-only.
+- x_2463_2d36: fixcheck f73 stopped to re-check 02a4 first; restarted in the background as f75
+  (--budget 6000000 both sides, logged in analysis/runs/budget_raises.log). Not counted yet.
