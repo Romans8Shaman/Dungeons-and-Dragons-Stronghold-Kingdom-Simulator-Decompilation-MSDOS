@@ -1351,3 +1351,8 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_3ce8_1095 (two-step menu choice, local table copy via f_0000_094f, CX = 8): plain C.
   200/0/200 default, 207/0/193 deep; covcheck c42: no unreached own code; fixcheck f80 pass;
   game test g44 16/16.
+- x_50b7_025d (random item kind for a slot, retried until the record's limits fit): plain C with
+  one SS-read helper (the original reads lo/hi[a] through BX with SS, a >= 4 reads past the row)
+  and an extra local below the frame so Watcom leaves SI alone. 356/0/44 default, 319/0/81 deep,
+  cov 94.8%; fixcheck f81 pass; game test g45 16/16.
+- Audit after the batch: official 417 | with helpers 71 | hybrid 18 | true C 399

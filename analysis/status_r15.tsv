@@ -410,7 +410,7 @@ x_3ce8_0519	PASS	ok=396 diff=0 budget=4 cov=87.5
 x_3ce8_056e	skip:artifact:extraout_AH	
 x_3ce8_0d7b	PASS	ok=400 diff=0 budget=0 cov=90.9
 x_3ce8_0dbe	skip:artifact:unaff_SS	
-x_3ce8_1095	skip:artifact:unaff_SS	
+x_3ce8_1095	PASS	ok=200 diff=0 budget=200 cov=90.1
 x_3ce8_1146	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_3ce8_118b	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_3ce8_11cb	PASS	verified r16zH-manual
@@ -559,7 +559,7 @@ x_509c_0000	PASS	ok=200 diff=0 budget=200 cov=85.7
 x_509c_0039	skip:nodef	
 x_50b7_0000	PASS	ok=400 diff=0 budget=0 cov=92.1
 x_50b7_004e	skip:artifact:in_DX	
-x_50b7_025d	skip:artifact:unaff_SS	
+x_50b7_025d	PASS	ok=356 diff=0 budget=44 cov=94.8
 x_50b7_031d	PASS	ok=400 diff=0 budget=0 cov=82.4
 x_50b7_0339	skip:artifact:extraout_AH	
 x_50b7_05a5	skip:artifact:extraout_AH	

@@ -223,6 +223,7 @@ x_3ce8_044e	400	47.4		af711d75b641f72d	r14-manual
 x_3ce8_04c6	398	87.1		5baf34ab35b022e2	r7
 x_3ce8_0519	396	87.5		1bbcbfbd9d88c9cc	r7
 x_3ce8_0d7b	400	90.9	['ax', 'al']	c14e6eb493012422	r7
+x_3ce8_1095	200	90.1		e479f536d31e36fd	f80-manual
 x_3ce8_118b	400	85.7		b6a635754342cdb6	r7
 x_3ce8_11cb	400	93.8		6c276f581bf56c01	r16zH-manual
 x_3ce8_125c	400	60.0	['ax', 'al']	e3645d1ea42e6abd	r9-manual
@@ -300,6 +301,7 @@ x_4f37_0aac	269	87.1	['ax', 'al']	017364db0a9f6125	r16zA-manual
 x_4f37_1527	200	81.0		4d3ccc0ea5470c3c	r16s_new1-manual
 x_509c_0000	200	85.7		caa8df78cdcbc0f8	r9-manual
 x_50b7_0000	400	92.1		bb2b6f43bfbf044a	r8-auto
+x_50b7_025d	356	94.8		3594999289a5a7ff	f81-manual
 x_50b7_031d	400	82.4		aa3af516935b200e	r7
 x_50b7_0a5e	400	93.2		d0236dd270156ef3	r7
 x_5176_0000	400	85.7		d5478d76ad3efa59	r7
