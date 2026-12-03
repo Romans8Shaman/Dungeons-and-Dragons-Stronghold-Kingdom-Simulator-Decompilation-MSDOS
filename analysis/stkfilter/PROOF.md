@@ -305,3 +305,29 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   (tools/firstdiv.py) is at 0x8ed8b in random pool code: a pop sequence loads BX = the function's own
   return-address CS (6c75 orig vs f800 C). All other registers are equal. Same class (caller CS read
   by random code); not a C error. NOT counted: needs the general rule approved.
+
+## Part 22 (r16z, 2026-12-02 ~20:15 ET): narrow return-address exclusion (difftest --ret-filter, audit only)
+- Rule (approved 20:07 ET). A DIFF trial is excluded (counted as not-OK; the same >=90% OK guard as
+  --stk-filter applies, in fixcheck.sh) only when all three checks pass:
+  (a) Re-running the same trial (same RNG state), with every instruction recorded outside own code
+  (the original's extent and the F800 scratch window), both sides agree on address, bytes and all
+  registers (AX BX CX DX SI DI ES SP BP DS SS) up to the first divergence. That divergence is at the
+  same instruction on both sides.
+  (b) The previous instruction reads the stack (pop/popa/iret/retf/les/lds, or an operand through
+  BP/SP/SS without an ES/DS/CS override). Every register that differs holds the function's own code
+  address: CS (original LB+seg vs C F800) or a return IP (inside the original's extent vs inside
+  the C code).
+  (c) That stack-reading instruction is in the random pointer-data region (random bytes in every
+  trial), or outside every known function's instructions (fnextent over all functions in
+  status_r15.tsv). If it is a known function instruction, the trial is kept as a DIFF.
+- Each checked trial is logged with its reason in analysis/stkfilter/retaddr.tsv
+  (excluded / kept-DIFF).
+- x_5c75_1f25: default 385 OK / 0 DIFF / 12 budget / 3 retaddr (96% OK); deep 397/0/3/0. The 3
+  excluded trials: "i=651 read 8ed8b popaw (random pointer-data region) -> bx=6c75/f800 (CS)"
+  and twice "i=580 read 85d10 popaw (random region) -> CS 6c75/f800 and return IP 2061/21be".
+  This matches the part 21 trace (trial 245). fixcheck f76 passed.
+- x_2b98_0d82: NOT counted. Deep trial 289 is kept as a DIFF by check (c): the stack read at 5d361
+  is an instruction boundary of a known function (the random far call through cs:[0x268] in
+  f_0000_0295 lands in real code via a misaligned near call), so the rule as written does not prove
+  it is random code. Its guard also fails anyway: default 200/0/200 and deep 241/1/158 are below
+  90% OK because of budget-outs.

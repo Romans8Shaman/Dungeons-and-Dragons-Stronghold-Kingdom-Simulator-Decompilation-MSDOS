@@ -1309,3 +1309,18 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count 411 official (17 hybrid, 394 true C) + 1 difftest-only.
 - x_2463_2d36: fixcheck f73 stopped to re-check 02a4 first; restarted in the background as f75
   (--budget 6000000 both sides, logged in analysis/runs/budget_raises.log). Not counted yet.
+
+## Part 39 (r16z, 2026-12-02 ~20:19 ET) - batch: x_5c75_1f25 (with the return-address exclusion)
+- difftest --ret-filter (audit only, PROOF part 22) and fixcheck guard: a DIFF trial is excluded only
+  when the re-run proves (a) identical execution outside own code up to the first divergence,
+  (b) the divergent values are the function's own CS/return IP read off the stack, (c) the read is in
+  random bytes (pointer-data region) or outside all known functions. Reasons are logged in
+  analysis/stkfilter/retaddr.tsv. Note: the re-run hooks every instruction and needs about 8 GB, so
+  use DIFFTEST_RSS_CAP_MB=11000 and run one at a time.
+- x_5c75_1f25: fixcheck f76 (--ret-filter both runs) default 385/0/12 + 3 retaddr, deep 397/0/3;
+  game test g41 16/16. Audit 9.1% helper bytes (c).
+- x_2b98_0d82: still parked (check (c) keeps trial 289; the guard also fails because of budget-outs).
+- Count 412 official (17 hybrid, 395 true C) + 1 difftest-only.
+- Process note: fixcheck f75 (x_2463_2d36, budget 6M) was still running while f76/f77 ran. That
+  broke the one-fixcheck-at-a-time rule; the runs are independent processes, so the results are not
+  affected.

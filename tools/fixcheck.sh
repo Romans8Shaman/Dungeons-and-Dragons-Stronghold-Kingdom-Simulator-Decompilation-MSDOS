@@ -20,6 +20,10 @@ def ld(f):
         j=json.loads(l)
         try:
             r=json.loads(j['r']); res=r['res']; good=res['DIFF']==0 and res['ok']>0
+            if 'retaddr' in res:
+                # audit-only return-address exclusion (r16z, PROOF part 22): same >=90% OK guard;
+                # per-trial reasons are in analysis/stkfilter/retaddr.tsv
+                tot=sum(res.values()); good=good and res['ok']*10>=tot*9
             if 'stkalias' in res:
                 # audit-only stack-alias filter used (r16o): require >=90% OK after exclusions
                 tot=sum(res.values()); good=good and res['ok']*10>=tot*9

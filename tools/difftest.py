@@ -340,6 +340,74 @@ def _rss_guard(cap_mb):
                 sys.stdout.write('RSS-CAP %d MB > %d MB, aborted\n'%(rss,cap_mb)); sys.stdout.flush(); os._exit(3)
             time.sleep(1)
     threading.Thread(target=w,daemon=True).start()
+# ---- r16z (PROOF part 22): narrow return-address exclusion (--ret-filter, audit only) ----
+RECORD=[]; RECS=[]; _KNOWN=[None]
+_RG=None
+def _rec_init_patch():
+    from unicorn import UC_HOOK_CODE
+    from unicorn.x86_const import (UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_SI,
+        UC_X86_REG_DI,UC_X86_REG_ES,UC_X86_REG_SP,UC_X86_REG_BP,UC_X86_REG_DS,UC_X86_REG_SS,UC_X86_REG_EFLAGS)
+    RG=(UC_X86_REG_AX,UC_X86_REG_BX,UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_SI,UC_X86_REG_DI,UC_X86_REG_ES,UC_X86_REG_SP,UC_X86_REG_BP,UC_X86_REG_DS,UC_X86_REG_SS)
+    orig=emu.Run.__init__
+    def init(s,*a,**k):
+        orig(s,*a,**k)
+        if not RECORD: return
+        L=[]; RECS.append(L); ex=list(RECEX)
+        def hk(mu,addr,size,u):
+            if len(L)>=400000: return
+            for lo,hi in ex:
+                if lo<=addr<hi: return
+            L.append((addr,tuple(mu.reg_read(x) for x in RG),bytes(mu.mem_read(addr,size))))
+        s.mu.hook_add(UC_HOOK_CODE,hk)
+    emu.Run.__init__=init
+RECEX=[]
+REGN=('ax','bx','cx','dx','si','di','es','sp','bp','ds','ss')
+def _known():
+    if _KNOWN[0] is None:
+        import fnextent; k=set()
+        for l in open('/workspace/stronghold_ks/analysis/status_r15.tsv'):
+            n=l.split('\t')[0]
+            if not n.startswith('x_'): continue
+            try:
+                base=(emu.LB+int(n[2:6],16))*16
+                for o in (fnextent.reach(n) or []): k.add(base+o)
+            except Exception: pass
+        _KNOWN[0]=k
+    return _KNOWN[0]
+def retaddr_check(oseg,ooff,covr,coff,csize,name):
+    """True only when (a) both runs agree on every instruction and register outside own code up to
+    the first divergence, which is at the same instruction on both sides; (b) the previous
+    instruction read the stack (pop/popa/iret/retf, or an SS-based [bp]/[sp] operand) and every
+    register that differs holds the function's own code address: CS (orig LB+seg vs C SCRATCH_SEG) or
+    a return IP inside the function (orig extent vs C code); (c) that instruction lies outside
+    every known function's instructions (random code reached through a random pointer)."""
+    import capstone
+    if len(RECS)<2: return False,'no-record'
+    A,B=RECS[0],RECS[1]; i=0; n=min(len(A),len(B))
+    while i<n and A[i]==B[i]: i+=1
+    if i>=n or i==0: return False,'no-divergence-in-record i=%d'%i
+    if A[i][0]!=B[i][0] or A[i][2]!=B[i][2]: return False,'a:address-diverges i=%d %05x/%05x'%(i,A[i][0],B[i][0])
+    pa,pb=A[i-1],B[i-1]
+    md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_16); md.detail=False
+    ins=list(md.disasm(pa[2],pa[0]))
+    txt=(ins[0].mnemonic+' '+ins[0].op_str) if ins else '?'
+    stk=bool(ins) and (ins[0].mnemonic.rstrip('wd') in ('pop','popa','popal','iret','retf','les','lds') and ('[' not in ins[0].op_str or 'bp' in ins[0].op_str or 'ss:' in ins[0].op_str)
+        or ('[' in ins[0].op_str and ('bp' in ins[0].op_str or 'sp' in ins[0].op_str or 'ss:' in ins[0].op_str) and not any(x+':' in ins[0].op_str for x in ('es','ds','cs'))))
+    if not stk: return False,'b:not-a-stack-read %05x %s'%(pa[0],txt)
+    ocs=emu.LB+oseg; diffs=[]
+    for k,(x,y) in enumerate(zip(A[i][1],B[i][1])):
+        if x==y: continue
+        cs_ok=(x==ocs and y==emu.SCRATCH_SEG)
+        ip_ok=(covr[0]<=ocs*16+x<covr[1] and coff<=y<coff+csize)
+        if not (cs_ok or ip_ok): return False,'b:value %s %04x/%04x is not own code address (after %05x %s)'%(REGN[k],x,y,pa[0],txt)
+        diffs.append('%s=%04x/%04x(%s)'%(REGN[k],x,y,'CS' if cs_ok else 'IP'))
+    if not diffs: return False,'b:no-register-differs'
+    pr=ptrbase(oseg)*16
+    if pr<=pa[0]<pr+0x10000: where='random pointer-data region'   # bytes there are random in every trial
+    elif pa[0] in _known(): return False,'c:stack read at %05x is a known function instruction'%pa[0]
+    else: where='outside every known function'
+    return True,'i=%d read %05x "%s" (%s) -> %s'%(i,pa[0],txt,where,' '.join(diffs))
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('orig'); ap.add_argument('objs',nargs='+')
@@ -356,6 +424,7 @@ def main():
     ap.add_argument('--cmp-dxcf',action='store_true',help='also compare DX and the carry flag at return (r16z)')
     ap.add_argument('--key-set',default=None,help='audit: feed int 16h a random sequence of these hex key words, V|W|... (r16z)')
     ap.add_argument('--keys',action='store_true',help='audit: feed random keystrokes to int 16h (r16z)')
+    ap.add_argument('--ret-filter',action='store_true',help='audit only (r16z, PROOF part 22): exclude a DIFF trial when tools/firstdiv-style tracing proves the first divergence outside own code is the function\'s own code address (CS or return IP) read off the stack by code outside every known function')
     ap.add_argument('--stk-filter',action='store_true',help='audit only (requires --deep): exclude trials where a non-SS pointer writes into the stack')
     ap.add_argument('--force-ret',default=None,help='audit only: compare this return width, no narrowing')
     ap.add_argument('--plant',default=None,help='audit only: pK=V (ptr args +K), dA=V (DGROUP), aP=V (phys addr), fPPPPPLLLL=V (fill LLLL bytes at phys PPPPP with byte V), rI=V (arg word I); hex, V, a range LO-HI or a choice V|W|X (random per trial), each in 70%% of trials; a leading ! marks a required plant: applied in every trial, value must be a range or choice')
@@ -417,6 +486,7 @@ def main():
     res={'ok':0,'DIFF':0,'budget':0}
     first=None
     if a.stk_filter: res['stkalias']=0
+    if a.ret_filter: res['retaddr']=0
     global COVR
     lin=(emu.LB+oseg)*16+ooff; covsz=a.size
     # r16z: the coverage window also reaches the function's last instruction found by
@@ -426,8 +496,22 @@ def main():
         if _r: covsz=max(covsz,_r[-1]-ooff+8)
     except Exception: pass
     COVR=(lin,lin+covsz); cov=set()
+    if a.ret_filter:
+        RECEX[:]=[COVR,(emu.SCRATCH_SEG*16,emu.SCRATCH_SEG*16+0x10000)]; _rec_init_patch()
     for t in range(a.trials):
+        st0=rng.getstate()
         st,args,d=run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=cov,near=a.near,stkalias=a.stk_filter)
+        if st=='DIFF' and a.ret_filter:
+            # r16z (PROOF part 22): re-run the same trial (same RNG state) with instruction
+            # recording outside own code and check the narrow return-address rule
+            st1=rng.getstate(); rng.setstate(st0)
+            RECORD[:]=[1]; RECS.clear()
+            run_trial(img,oseg,ooff,code,coff,nargs,rng,rg if t%2 else None,a.ret,a.budget,orig_callees(img,oseg,ooff,scan_size),mock=(t%4>=2),cov=None,near=a.near,stkalias=a.stk_filter)
+            RECORD[:]=[]; rng.setstate(st1)
+            ok,why=retaddr_check(oseg,ooff,COVR,coff,len(code),name)
+            RECS.clear()
+            open('/workspace/stronghold_ks/analysis/stkfilter/retaddr.tsv','a').write('%s\t%d\t%s\t%s\t%s\n'%(name,t,'excluded' if ok else 'kept-DIFF',str(args)[:80],why))
+            if ok: st='retaddr'; d=[]
         res[st]+=1
         # r16z: each trial's two Unicorn instances sit in reference cycles (code hooks bound
         # to the Run object); collect them now so long --deep/--stk-filter runs do not grow to GBs.

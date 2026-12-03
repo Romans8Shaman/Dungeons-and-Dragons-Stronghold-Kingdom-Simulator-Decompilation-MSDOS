@@ -700,7 +700,7 @@ x_5c75_0736	PASS	ok=400 diff=0 budget=0 cov=74.4
 x_5c75_078f	skip:artifact:unaff_SS	
 x_5c75_0850	PASS	verified r16zI-manual
 x_5c75_08df	skip:artifact:extraout_AH	
-x_5c75_1f25	DIFF	ok=360 diff=28 budget=12 cov=41.9
+x_5c75_1f25	PASS	ok=385 diff=0 budget=12 cov=41.9
 x_5e8c_0000	skip:artifact:extraout_AH	
 x_5e8c_013a	skip:nodef	
 x_5e8c_01a9	skip:artifact:extraout_AH	

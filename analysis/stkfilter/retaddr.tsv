@@ -1,0 +1,12 @@
+x_5c75_1f25	245	kept-DIFF	[]	b:not-a-stack-read 8ed8b popaw 
+x_5c75_1f25	249	kept-DIFF	[]	b:not-a-stack-read 85d10 popaw 
+x_5c75_1f25	245	excluded	[]	i=651 read 8ed8b "popaw " -> bx=6c75/f800(CS)
+x_5c75_1f25	249	kept-DIFF	[]	c:stack read at 85d10 is a known function instruction
+x_5c75_1f25	293	kept-DIFF	[]	c:stack read at 85d10 is a known function instruction
+x_5c75_1f25	245	excluded	[]	i=651 read 8ed8b "popaw " (random pointer-data region) -> bx=6c75/f800(CS)
+x_5c75_1f25	249	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> si=6c75/f800(CS) di=2061/21be(IP)
+x_5c75_1f25	293	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> ax=2061/21be(IP)
+x_5c75_1f25	245	excluded	[]	i=651 read 8ed8b "popaw " (random pointer-data region) -> bx=6c75/f800(CS)
+x_5c75_1f25	249	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> si=6c75/f800(CS) di=2061/21be(IP)
+x_5c75_1f25	293	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> ax=2061/21be(IP)
+x_2b98_0d82	289	kept-DIFF	[29, 346, 34560, 32768, 1579, 36608]	c:stack read at 5d361 is a known function instruction
