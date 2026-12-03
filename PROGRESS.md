@@ -1324,3 +1324,6 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Process note: fixcheck f75 (x_2463_2d36, budget 6M) was still running while f76/f77 ran. That
   broke the one-fixcheck-at-a-time rule; the runs are independent processes, so the results are not
   affected.
+- x_2463_2d36 parked (src/manual_wip/x_2463_2d36.r16z.c): f75 default 200/0/200, deep 217/1/182
+  (the DIFF is a return-address pop into SI/DI); fails the 90% guard because of budget-outs.
+  x_3247_2301 (about 730 bytes) not started.
