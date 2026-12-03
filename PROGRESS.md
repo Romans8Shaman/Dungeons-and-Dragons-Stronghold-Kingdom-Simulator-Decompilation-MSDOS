@@ -1274,3 +1274,11 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   31425 vs 31427 events. The C runs 2 more instructions while TF is set, so this is an
   instruction-count artifact, not behaviour. Still parked; a harness rule that drops int 1 events
   needs approval first.
+- x_5236_02a4 (step 2, far-heap realloc): hand rewrite in C. ES-only header helpers, p pushed
+  straight from the frame, push si for f_5236_0121. Best draft: default 394/0/6 (cov 87.9%),
+  deep 382/5/13. The 5 deep DIFFs: DX left by the in-place-grow check reaches f_5236_0121 (Watcom
+  forms cur+nx in DX, the original in AX). A compare-helper variant was worse (sp imbalance).
+  Parked in src/manual_wip/x_5236_02a4.r16z.c with notes. x_3247_2301 not started.
+- x_2b98_0d82 (step 3): the deep DIFF is inside the fatal handler. f_0000_0295 returns the
+  caller's code segment (BX 3b98 vs f800, DX 0011 vs 0026): a return-address/BP-chain read, so
+  a harness artefact. Still parked; a harness rule needs approval first.

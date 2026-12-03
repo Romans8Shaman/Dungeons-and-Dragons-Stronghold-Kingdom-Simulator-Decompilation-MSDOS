@@ -87,7 +87,7 @@ out:
    original's BX/DX/ES, but SI at that call is Watcom's temporary (0x0203) instead of the
    caller's value, and the callee's output differs (DGROUP bytes 0x24319/a). Next: keep SI free
    until that call (compute the BX value with an inline helper). */
-   Update r16z (2026-12-02 18:01 ET): SI and CX now kept as the caller's up to the fatal call (the
+/* Update r16z (2026-12-02 18:01 ET): SI and CX now kept as the caller's up to the fatal call (the
    table words read by an inline helper rdw, all far-pointer halves read as words, so Watcom needs
    no SI and no CX there). Screen b41: default 200/0/200 cov 93.9%; deep 241 ok / 1 DIFF / 158
    budget (was 11 DIFF). The last DIFF (args 29,346,8700,8000,62b,8f00) is memory written after
@@ -100,3 +100,11 @@ out:
    registers: candidates are the return address the call pushes (2b98:0de0 vs F800:xxxx) and the
    stack below the frame. Next: trace the handler with OWN covering f_320a_0000 and diff the two
    logs; if it reads its caller's return address, this is a harness artefact to document. */
+/* Update r16z (19:43 ET): traced trial 289 again with OWNX="x_220a_0000" (the fatal handler
+   f_12ce_0020 -> 220a:0000 = 0x320a0). Both sides run the same handler instructions. The first
+   register difference comes right after the handler calls f_0000_0295(word DGROUP 0x7c4): it
+   returns BX = 3b98 (orig) vs f800 (C) and DX = 0011 vs 0026. Those are the caller's code
+   segment and a matching offset, so the RTL routine reads its caller chain (return CS:IP)
+   through BP/stack. That is a harness artefact (the C runs at F800, not 2b98), not behaviour.
+   Still parked; counting it needs a documented rule for return-address-dependent callees,
+   which needs approval first. */
