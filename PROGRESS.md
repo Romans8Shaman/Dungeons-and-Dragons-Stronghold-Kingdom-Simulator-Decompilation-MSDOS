@@ -1282,3 +1282,22 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_2b98_0d82 (step 3): the deep DIFF is inside the fatal handler. f_0000_0295 returns the
   caller's code segment (BX 3b98 vs f800, DX 0011 vs 0026): a return-address/BP-chain read, so
   a harness artefact. Still parked; a harness rule needs approval first.
+
+## Part 37 (r16z, 2026-12-02 ~20:00 ET) - batch: x_5236_02a4 (HYBRID by the audit rule)
+- x_5236_02a4 (far-heap realloc): fixed the deep DX leftover. The original compares DI directly
+  (cmp di,[bp-0xa]; cmp ax,di) and touches only AX and ES around the block headers. Watcom used DX
+  for the compare and hoisted seg+cur into DX, so: compare helpers di_lt / sum_lt_di (cmp; sbb
+  ax,ax), s_cur (add ax,[bp-0xa]), and ES-only header read/write helpers. The prologue no longer
+  saves SI (si_zero is declared like rm_set_si). b-screens: default 394/0/6 (cov 87.9%), deep
+  387/0/13; fixcheck f72 pass; game test g39 16/16.
+- Hybrid audit: 36.8% helper bytes, so it is tagged HYBRID (no loop in a helper; all helpers are
+  single loads, stores, compares and pushes). It is a new hybrid. A plain C version kept leaving
+  DX/BX different at the f_5236_0121 call in deep trials, so this was the only way found in the
+  time. It needs a true-C rewrite later.
+- Count 411 official (18 hybrid, 393 true C) + 1 difftest-only.
+- Harness: TF cleared after the first int 1 (PROOF part 20); return-address analysis for
+  x_2b98_0d82 / x_5c75_1f25 (PROOF part 21, not counted, waiting for a rule decision).
+- x_3247_2301: about 730 bytes; not started this run (too large for the time left).
+- x_2463_2d36 (next smallest, 104 bytes, 148x60x4 callee calls): C draft with SI/DI mirror;
+  12-trial probe with --budget 6000000 6/0/6. Fixcheck f73 running with that budget on both sides
+  (logged in analysis/runs/budget_raises.log); about 50% budget-outs, so covcheck is needed too.

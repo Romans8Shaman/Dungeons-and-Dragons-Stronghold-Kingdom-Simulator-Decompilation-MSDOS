@@ -38,11 +38,14 @@ void wr8(u16 seg, u16 v);
 void wr2z(u16 seg);
 #pragma aux wr2z = 0x8e 0xc0 0x26 0xc7 0x06 0x02 0x00 0x00 0x00 parm [ax] modify exact [es];
 u16 sum_lt_di(u16 sum);
-#pragma aux sum_lt_di = 0x56 0x31 0xf6 0x39 0xf8 0x83 0xd6 0x00 parm [ax] value [si] modify exact [si sp];
-void pop_si(void);
-#pragma aux pop_si = 0x5e modify exact [si sp];
+#pragma aux sum_lt_di = 0x39 0xf8 0x19 0xc0 parm [ax] value [ax] modify exact [ax];
 void si_zero(void);
-#pragma aux si_zero = 0x31 0xf6 modify exact [si];
+#pragma aux si_zero = 0x31 0xf6 modify exact [];   /* SI is the mirror (as rm_set_si) */
+u16 di_lt(u16 v);     /* cmp di,ax; sbb ax,ax: the original compares DI with the size directly */
+#pragma aux di_lt = 0x39 0xc7 0x19 0xc0 parm [ax] value [ax] modify exact [ax];
+u16 s_cur(u16 s);     /* add ax,[bp-0xa] (L.cur): keeps Watcom from hoisting seg+cur into DX
+                          ahead of the shrink test; same instruction as the original's */
+#pragma aux s_cur = 0x03 0x46 0xf6 parm [ax] value [ax] modify exact [ax];
 void push_si(void);
 #pragma aux push_si = 0x56 modify exact [sp];
 void drop1(void);
@@ -75,7 +78,7 @@ void FAR * FN x_5236_02a4(void FAR * volatile p, volatile u32 n)
   L.s = ((volatile u16*)&p)[1];
   L.cur = rd0(L.s);
   if (DI == L.cur) { r = p; goto out; }
-  if (DI < L.cur) {
+  if (di_lt(L.cur)) {
     if (rd2(L.s + L.cur) == 0) wr0(L.s + DI, L.cur - DI + rd0(L.s + L.cur));
     else wr0(L.s + DI, L.cur - DI);
     wr2z(L.s + DI);
@@ -84,12 +87,11 @@ void FAR * FN x_5236_02a4(void FAR * volatile p, volatile u32 n)
     f_5236_01b9(L.s + DI);
     r = p; goto out;
   }
-  L.nx = rd0(L.s + L.cur);
-  if (rd2(L.s + L.cur) == 0) {
+  L.nx = rd0(s_cur(L.s));
+  if (rd2(s_cur(L.s)) == 0) {
     /* the original compares AX = cur + nx with DI and leaves DX/BX/CX alone (the walk's callee
-       sees them): compare in a helper; SI is kept on the stack meanwhile */
-    if (sum_lt_di(L.cur + L.nx)) { drop1(); goto walk; }
-    pop_si();
+       sees them): compare in a helper (cmp ax,di; sbb ax,ax), BX/CX/DX untouched */
+    if (sum_lt_di(L.cur + L.nx)) goto walk;
     wr0(L.s, DI);
     if (L.cur + L.nx > DI) {
       wr0(L.s + DI, L.cur + L.nx - DI);
@@ -128,11 +130,3 @@ out:
   rm_rest_sidi();
   return r;
 }
-/* PARKED r16z (19:44 ET). Earlier draft of this file (header access via ES-only rd/wr helpers,
-   push p from the frame, push si for f_5236_0121): default 394/0/6 cov 87.9%, deep 382/5/13.
-   The 5 deep DIFFs: DX left by the in-place-grow check reaches f_5236_0121 (Watcom forms
-   cur+nx in DX, the original in AX, comparing with DI directly; DX must stay the high word of the
-   f_0000_0a93 result). This version tries a compare helper (sum_lt_di) and is worse: default
-   1 DIFF (sp_delta -64 vs -66) and deep 7 DIFF (DX = DI). Next: rework that branch so the sum
-   stays in AX without touching SI or the stack (e.g. compare DI against a volatile sum local
-   only on this path) and check the sp balance of the walk entry. */
