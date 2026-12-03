@@ -1348,3 +1348,6 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_3ce8_03a4 (object name pointer: local copy of the 0x49a5 table via f_0000_094f, CX = 0x38):
   plain C following x_59bd_29ea's copy recipe; 400/0/0 default and deep, cov 87.7%; fixcheck f79
   pass; game test g43 16/16. Count 415 official.
+- x_3ce8_1095 (two-step menu choice, local table copy via f_0000_094f, CX = 8): plain C.
+  200/0/200 default, 207/0/193 deep; covcheck c42: no unreached own code; fixcheck f80 pass;
+  game test g44 16/16.
