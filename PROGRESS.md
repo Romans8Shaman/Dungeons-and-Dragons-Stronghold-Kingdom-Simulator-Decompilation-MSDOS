@@ -1327,3 +1327,21 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - x_2463_2d36 parked (src/manual_wip/x_2463_2d36.r16z.c): f75 default 200/0/200, deep 217/1/182
   (the DIFF is a return-address pop into SI/DI); fails the 90% guard because of budget-outs.
   x_3247_2301 (about 730 bytes) not started.
+
+## Part 40 (r16z, 2026-12-02 ~20:47 ET) - throughput batch: x_354f_1104, x_58f5_011e
+- Worklist: every function that is not PASS, parked, demoted, multi-segment or without a definition,
+  sorted by fnextent size. Most small "skip:artifact" entries are mid-function fragments (bogus
+  starts: x_6c74_27f5, x_4c64_0687, x_3ce8_2e2f, x_3aff_0ad6) or 0403 overlay-manager asm, so I skipped them.
+- x_354f_1104 (read a text line from a handle, return a heap copy): SI/DI mirror. The read
+  call's argument pushes are mirrored byte for byte (the plain-C call leaked AX = &buf into the
+  int 21h: 136/400 DIFF), and buf[i] is read through [bp+si-0x50]. 400/0/0 default and deep, cov 89.7%;
+  fixcheck f78 pass. Audit: 33.1% helper bytes, so HYBRID. It is a new hybrid; argument-push
+  mirroring was the only way to match AX in the time-box.
+- x_58f5_011e (palette fade from full to black, 11 levels, timer wait): SI/DI mirror, inner loop via
+  register helpers. Plant d015b=fbf2-fef0 (timer pointer offset inside the local buffer, random)
+  and d015d=9000 (fixed: the harness stack segment, documented exception). Without these the timer
+  wait never ends. --budget 1000000 on both sides (logged). 71/0/329 default, 63/0/337 deep, cov
+  93.2%; covcheck c41: no unreached own code; fixcheck f78 pass. Audit 20.3% (c).
+- Game test g42 16/16. Count 414 official (18 hybrid, 396 true C) + 1 difftest-only.
+- x_58f5_01ac (the same fade from black up) parked: every trial runs out of budget (the timer plant
+  doesn't change at level 0).

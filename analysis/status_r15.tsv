@@ -316,7 +316,7 @@ x_354f_0706	skip:artifact:unaff_SS
 x_354f_0c98	skip:artifact:unaff_SS	
 x_354f_10a8	PASS	ok=244 diff=0 budget=156 cov=76.5
 x_354f_10c5	PASS	ok=400 diff=0 budget=0 cov=83.9
-x_354f_1104	skip:artifact:unaff_SS	
+x_354f_1104	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_354f_1175	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_354f_120d	skip:artifact:in_DX	
 x_354f_1288	DIFF	ok=15 diff=250 budget=135 cov=94.0
@@ -645,7 +645,7 @@ x_5833_00d1	PASS	ok=400 diff=0 budget=0 cov=76.7
 x_5833_0111	PASS	ok=400 diff=0 budget=0 cov=92.2
 x_5833_0180	skip:multi-farseg	
 x_58f5_0000	PASS	ok=339 diff=0 budget=61 cov=95.9
-x_58f5_011e	skip:artifact:unaff_SS	
+x_58f5_011e	PASS	ok=71 diff=0 budget=329 cov=93.2
 x_58f5_01ac	skip:artifact:unaff_SS	
 x_58f5_023a	skip:artifact:in_DX	
 x_58f5_0317	PASS	ok=200 diff=0 budget=200 cov=89.7

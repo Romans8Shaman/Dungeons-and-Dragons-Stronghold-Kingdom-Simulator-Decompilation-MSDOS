@@ -331,3 +331,10 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   f_0000_0295 lands in real code via a misaligned near call), so the rule as written does not prove
   it is random code. Its guard also fails anyway: default 200/0/200 and deep 241/1/158 are below
   90% OK because of budget-outs.
+
+## Part 23 (r16z, 2026-12-02 ~20:47 ET): plants and budget for x_58f5_011e
+- d015b=fbf2-fef0 (random): the far timer pointer at DGROUP 0x15b points inside the function's own
+  local buffer (harness stack 9000:fbf2-fef0), so the wait loop ends when the faded buffer
+  changes. d015d=9000 is fixed: the harness stack segment, documented exception (the pointer must
+  point at the frame). Without the plant the timer never changes and every trial runs out of
+  budget. --budget 1000000 on both sides (analysis/runs/budget_raises.log).
