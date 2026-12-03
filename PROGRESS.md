@@ -1381,3 +1381,21 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   does not apply. g45 was 16/16, so one of these changes the game. No time to bisect; the fixcheck
   merges were reverted (status/verified tables restored, src/c copies removed, manifest lines
   dropped). Next round: game-test each alone. Counts unchanged: 417 official, 18 hybrid, 399 true C.
+
+## Part 42 (r16z, 2026-12-02 ~21:36-21:50 ET) - one-at-a-time game tests (stopped early on owner request)
+- CORRECTION to part 41: my variant check for g46/g47 hashed the PNG files with md5sum, but
+  demo_cmp hashes the decoded RGB pixels. With the right hash (build-notes/varchk.py) g46, g47 and
+  g48 all show the proven variant f2f583afd3 at frame 129-130 in place of f03194d6dd (g46 held 2
+  grabs, g47 and g48 3). So under the part 13 rule they were not "no proven variant".
+- Each draft alone on the g45 manifest, with nothing else running:
+  - g48 x_2786_03a6: 15/16, f03194d6dd missing, f2f583afd3 at frame 130 x3 (the part 13 variant).
+    The owner asked to count only 16/16 this round, so it stays parked as
+    src/manual_wip/x_2786_03a6.gamefail.c (it would meet the part 13 rule; owner to decide).
+  - g49 x_1ed2_0098: 16/16 -> counted (merged from the f82 pass, analysis/runs/fix_f82_g.jsonl).
+  - g50 x_2463_2d9e: 16/16 -> counted (merged from the f83 pass, analysis/runs/fix_f83_g.jsonl; covcheck c43).
+- Count: 419 official (18 hybrid, 401 true C) + 1 difftest-only.
+- Resumable, NOT run (owner stop at 21:48 ET):
+  - src/manual_wip/x_5c75_009b.dxfix.c: DX fix (rm_set_dx(lo) on the no-cursor branch), compiled
+    only; needs a fresh full default + deep run.
+  - src/manual_wip/x_2786_306b.draft.c, x_354f_055b.draft.c, x_5703_0a5c.draft.c: compiled, no
+    SI/DI misuse, never screened. x_3aff_09ce not drafted (jump table in code).

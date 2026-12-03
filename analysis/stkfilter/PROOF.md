@@ -338,3 +338,8 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   changes. d015d=9000 is fixed: the harness stack segment, documented exception (the pointer must
   point at the frame). Without the plant the timer never changes and every trial runs out of
   budget. --budget 1000000 on both sides (analysis/runs/budget_raises.log).
+
+### r16z part 24: variant-frame check uses demo_cmp's pixel hash
+- The part 13 variant check must hash decoded RGB pixels (as tools/demo_cmp.py does), not PNG file
+  bytes. build-notes/varchk.py does that. With it, g46/g47/g48 (builds with x_2786_03a6) show
+  f2f583afd3 at frame 129-130 in place of f03194d6dd; g49 (x_1ed2_0098) and g50 (x_2463_2d9e) are 16/16.
