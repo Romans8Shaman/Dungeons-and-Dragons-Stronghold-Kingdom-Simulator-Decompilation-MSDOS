@@ -1356,3 +1356,19 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   and an extra local below the frame so Watcom leaves SI alone. 356/0/44 default, 319/0/81 deep,
   cov 94.8%; fixcheck f81 pass; game test g45 16/16.
 - Audit after the batch: official 417 | with helpers 71 | hybrid 18 | true C 399
+
+## Part 41 (r16z, 2026-12-02 ~21:02-21:37 ET) - throughput round 2
+- Parked on their first deep failure (strict rule), drafts in src/manual_wip/*.r16z.c:
+  - x_5c75_078f: deep 229 OK / 1 DIFF / 170 budget; DX leak into f_12d3_002f.
+  - x_5c75_0000: deep 200/87/113; DX/ES leak at the int 16h.
+  - x_5833_0000: deep 226/11/163; SI used by Watcom / DX leak.
+  - x_5236_0600: deep 387/10/3; DX at the key wait.
+  - x_3ce8_0081 and x_20bf_080b: first screen DIFFed only on the cursor mask segment (draft used
+    the literal 0x1410 = 5136 instead of the runtime DGROUP 9232). I fixed that one constant
+    (MK_FP(DGSEG, 0x44a)) and screened again (disclosed: a fix after a first failing run). Both
+    still failed deep (0081: 203/18/179, sp_delta -834 vs -836 plus one stack byte; 080b:
+    205/1/194, key-flush trace). Parked.
+  - x_5c75_009b (key/timer wait, the same shape as x_20bf_072b): 212/2/186 default, 207/2/191 deep,
+    DX = 9232 instead of 0 at the first int 33h on the no-cursor path (probably needs
+    rm_set_dx(lo) on the else branch). Parked.
+- x_58f5_01ac initial-buffer plant: not tried this round (no time left inside the round).
