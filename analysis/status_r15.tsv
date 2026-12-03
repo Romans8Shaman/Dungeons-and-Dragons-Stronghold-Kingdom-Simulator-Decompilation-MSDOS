@@ -403,7 +403,7 @@ x_3ce8_023a	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_3ce8_029d	PASS	ok=400 diff=0 budget=0 cov=75.8
 x_3ce8_02f1	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_3ce8_0340	PASS	ok=400 diff=0 budget=0 cov=73.7
-x_3ce8_03a4	skip:artifact:unaff_SS	
+x_3ce8_03a4	PASS	ok=400 diff=0 budget=0 cov=87.7
 x_3ce8_044e	PASS	ok=400 diff=0 budget=0 cov=47.4
 x_3ce8_04c6	PASS	ok=398 diff=0 budget=2 cov=87.1
 x_3ce8_0519	PASS	ok=396 diff=0 budget=4 cov=87.5

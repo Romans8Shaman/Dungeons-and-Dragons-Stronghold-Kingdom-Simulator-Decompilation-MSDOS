@@ -1345,3 +1345,6 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Game test g42 16/16. Count 414 official (18 hybrid, 396 true C) + 1 difftest-only.
 - x_58f5_01ac (the same fade from black up) parked: every trial runs out of budget (the timer plant
   doesn't change at level 0).
+- x_3ce8_03a4 (object name pointer: local copy of the 0x49a5 table via f_0000_094f, CX = 0x38):
+  plain C following x_59bd_29ea's copy recipe; 400/0/0 default and deep, cov 87.7%; fixcheck f79
+  pass; game test g43 16/16. Count 415 official.
