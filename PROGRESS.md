@@ -1372,3 +1372,12 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     DX = 9232 instead of 0 at the first int 33h on the no-cursor path (probably needs
     rm_set_dx(lo) on the else branch). Parked.
 - x_58f5_01ac initial-buffer plant: not tried this round (no time left inside the round).
+- Passed difftest but NOT game-clean, so not counted (src/manual_wip/*.gamefail.c):
+  x_2786_03a6 (two full-screen images; SI mirror) 391/0/9 default, 302/0/98 deep; x_1ed2_0098
+  (bar value set and redraw; SI/DI mirror) 376/0/24, 379/0/21; both fixcheck f82 pass.
+  x_2463_2d9e (256-entry shade table; SI/DI mirror plus an SS-read helper) 200/0/200, 227/0/173,
+  covcheck c43 no unreached own code, fixcheck f83 pass. Game test g46 (first two) and g47 (all
+  three): 15/16, f03194d6dd missing with NO proven variant frame in its place, so the part 13 rule
+  does not apply. g45 was 16/16, so one of these changes the game. No time to bisect; the fixcheck
+  merges were reverted (status/verified tables restored, src/c copies removed, manifest lines
+  dropped). Next round: game-test each alone. Counts unchanged: 417 official, 18 hybrid, 399 true C.
