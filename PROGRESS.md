@@ -1247,3 +1247,18 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   Count 409 official + 1 difftest-only.
 - Looked at x_5236_02a4 (far-heap resize, returns DX:AX): the auto C mangles the segment
   arithmetic (MK_FP of a shifted long); needs a hand rewrite, not started.
+
+## Part 35 (r16z, 2026-12-02 ~19:27 ET) - hybrid audit
+- New tools/hybrid_audit.py: for every counted function, the share of its compiled code bytes
+  that come from inline byte helpers (#pragma aux NAME = bytes; each inlined occurrence counted)
+  vs compiled C. HYBRID = helper bytes > 30% of the code, or a helper containing a loop.
+  Output analysis/hybrid.txt (hybrids) and analysis/hybrid_audit.tsv (all 63 with helpers).
+- Result: 409 official, 17 hybrid, 392 true C. Hybrids: x_0403_079e, x_0403_07aa, x_20bf_028c
+  (pixel loops are the original's bytes), x_20bf_050a, x_2786_0345, x_354f_1175, x_39f8_0000,
+  x_39f8_0863, x_39f8_08da, x_3ce8_11cb, x_4d16_0fd2, x_4d16_105e, x_4f37_0456 (loop helper
+  next_entry), x_5176_029f, x_5236_0121, x_5236_01b9, x_52b3_12b7. Most of the non-loop ones are
+  over the line through many small load/store/register helpers.
+- Rule from now on: reports give official and hybrid counts separately. Hybrids should get a
+  true-C rewrite later, where exact timing/registers are not needed (e.g. a plain C version kept
+  next to a cycle-matching variant used for the tests). Small register-control helpers stay
+  allowed; no new hybrids unless it is the only way, and then said so.

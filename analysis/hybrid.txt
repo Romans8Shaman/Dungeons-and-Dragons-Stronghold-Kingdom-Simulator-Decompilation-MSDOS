@@ -1,0 +1,19 @@
+# HYBRID counted functions: inline helpers carry the core logic (>30% of code bytes or a
+# loop inside a helper). They pass all tests but need a true-C rewrite later. (hybrid_audit.py)
+x_0403_079e	helper 8/12 bytes (66.7%)	loop helpers: -
+x_0403_07aa	helper 17/24 bytes (70.8%)	loop helpers: -
+x_20bf_028c	helper 359/592 bytes (60.6%)	loop helpers: loop2,loop1,loop0
+x_20bf_050a	helper 122/355 bytes (34.4%)	loop helpers: -
+x_2786_0345	helper 85/101 bytes (84.2%)	loop helpers: -
+x_354f_1175	helper 63/167 bytes (37.7%)	loop helpers: -
+x_39f8_0000	helper 20/58 bytes (34.5%)	loop helpers: -
+x_39f8_0863	helper 66/173 bytes (38.2%)	loop helpers: -
+x_39f8_08da	helper 20/58 bytes (34.5%)	loop helpers: -
+x_3ce8_11cb	helper 53/162 bytes (32.7%)	loop helpers: -
+x_4d16_0fd2	helper 51/153 bytes (33.3%)	loop helpers: -
+x_4d16_105e	helper 55/157 bytes (35.0%)	loop helpers: -
+x_4f37_0456	helper 126/489 bytes (25.8%)	loop helpers: next_entry
+x_5176_029f	helper 55/179 bytes (30.7%)	loop helpers: -
+x_5236_0121	helper 85/206 bytes (41.3%)	loop helpers: -
+x_5236_01b9	helper 29/62 bytes (46.8%)	loop helpers: -
+x_52b3_12b7	helper 54/141 bytes (38.3%)	loop helpers: -
