@@ -258,3 +258,11 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   387/0/13 (cov 100%); fixcheck f64 pass.
 - Game test g34 (both in): 15/16 with f2f583afd3 in place of f03194d6dd (part 13 rule; the shift is
   from x_20bf_028c, side check part 30 of PROGRESS.md). Accepted.
+
+### r16z part 18: x_20bf_028c timing restored, budget raise dropped
+- The three row/pixel loops are now the original's own instruction bytes inline (same bp frame,
+  SI/DI as the original), so the C takes the original's time per pixel. Re-verified at the
+  DEFAULT budget (no raise): screen b52 default 389/0/11, deep 383/0/17; fixcheck f65 pass. The
+  part 16 budget raise is no longer used for this function.
+- Game test g35 with the full manifest: 16/16 (village frame f03194d6dd back), so the baseline is
+  16/16 again and the part 13 15/16 allowance is not needed for the current build.

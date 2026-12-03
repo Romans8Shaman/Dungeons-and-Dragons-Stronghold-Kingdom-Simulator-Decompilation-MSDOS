@@ -1225,3 +1225,8 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   the fatal handler (notes in src/manual_wip/x_2b98_0d82.r16z.c).
 - x_5c75_1f25 (step 3): DX fix for the first f_12ff_0020 call -> deep 397/0/3 clean; default still
   4/400 DIFF (callee event count only; all registers identical at every call). Parked with notes.
+
+## Part 32 (r16z, 2026-12-02 ~19:09 ET) - x_20bf_028c matches the original's timing
+- Pixel loops replaced by the original's instruction bytes (inline helpers loop2/loop1/loop0);
+  src pointer built word by word so Watcom needs no SI (frame unchanged). Default budget again:
+  b52 def 389/0/11, deep 383/0/17; fixcheck f65 pass; game test g35 16/16 - baseline restored.
