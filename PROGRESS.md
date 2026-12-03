@@ -1238,3 +1238,12 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   Plants in PROOF.md part 19. Game test g36 16/16. Count 408 official + 1 difftest-only.
 - Step 1 (x_5c75_1f25): f_12ff_0020's own 154 instructions identical on both sides (OWNX trace);
   the 2 extra events are deeper. Still parked.
+
+## Part 34 (r16z, 2026-12-02 ~19:23 ET) - batch: x_456d_2b9e
+- x_456d_2b9e: the auto C was right except the return type (the original returns AL, AH left over;
+  the auto C's undefined2 compared AX). Plant r2 = tile bytes from each terrain class of the image
+  table s_095d:11e (0x97/0x98/0x9a/0x9b slopes, 0xa2-0xa5, 0, 0x10). b56 default 400/0/0 (cov
+  67.9%), deep 381/0/19 (cov 87.6%); fixcheck f68 pass; game test g37 16/16.
+  Count 409 official + 1 difftest-only.
+- Looked at x_5236_02a4 (far-heap resize, returns DX:AX): the auto C mangles the segment
+  arithmetic (MK_FP of a shifted long); needs a hand rewrite, not started.

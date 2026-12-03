@@ -486,7 +486,7 @@ x_456d_23d8	skip:multi-farseg
 x_456d_2937	PASS	ok=347 diff=0 budget=53 cov=90.6
 x_456d_29a2	skip:multi-farseg	
 x_456d_2b82	PASS	ok=384 diff=0 budget=16 cov=77.3
-x_456d_2b9e	DIFF	ok=397 diff=3 budget=0 cov=31.2
+x_456d_2b9e	PASS	ok=400 diff=0 budget=0 cov=67.9
 x_456d_2da3	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_456d_2e2b	PASS	ok=400 diff=0 budget=0 cov=82.6
 x_456d_2e4c	PASS	ok=399 diff=0 budget=1 cov=96.2
