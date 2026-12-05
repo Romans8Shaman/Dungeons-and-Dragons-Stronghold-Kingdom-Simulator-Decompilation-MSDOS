@@ -1399,3 +1399,10 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     only; needs a fresh full default + deep run.
   - src/manual_wip/x_2786_306b.draft.c, x_354f_055b.draft.c, x_5703_0a5c.draft.c: compiled, no
     SI/DI misuse, never screened. x_3aff_09ce not drafted (jump table in code).
+
+## Part 43 (r16z, 2026-12-05 ~16:00 ET)
+- x_2786_03a6 counted under the PROOF part 13 rule (owner decision Dec 5): fixcheck f82 pass
+  (391/0/9 default, 302/0/98 deep), the merged object is identical to a fresh compile; game tests
+  g47 (current manifest + 03a6, i.e. the exact build now committed) and g48 (03a6 alone) 15/16 with
+  f2f583afd3 at frame 129/130 held 3 grabs in place of f03194d6dd (tools/varchk.py, pixel hash).
+  Count 420 official (18 hybrid, 402 true C).

@@ -161,7 +161,7 @@ x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2786_02f0	PASS	ok=349 diff=0 budget=51 cov=80.0
 x_2786_0313	PASS	ok=348 diff=0 budget=52 cov=81.0
 x_2786_0345	PASS	ok=342 diff=0 budget=58 cov=88.9
-x_2786_03a6	skip:artifact:in_DX	
+x_2786_03a6	PASS	ok=391 diff=0 budget=9 cov=69.5
 x_2786_049f	PASS	ok=400 diff=0 budget=0 cov=85.0
 x_2786_04c4	PASS	ok=400 diff=0 budget=0 cov=77.3
 x_2786_04e9	skip:artifact:extraout_AH	
