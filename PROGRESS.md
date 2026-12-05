@@ -1406,3 +1406,27 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   g47 (current manifest + 03a6, i.e. the exact build now committed) and g48 (03a6 alone) 15/16 with
   f2f583afd3 at frame 129/130 held 3 grabs in place of f03194d6dd (tools/varchk.py, pixel hash).
   Count 420 official (18 hybrid, 402 true C).
+- Batch g51 (Dec 5 ~16:00-16:09 ET), all plain C with the SI/DI mirror unless noted:
+  - x_2786_306b (can a 2x2 building go at (x, y): bounds, wall bits, height spread < 9): 400/0/0
+    default and deep, cov 95.3%.
+  - x_5703_0a5c (give out free units per side, sprintf message): 400/0/0 default, 295/0/105 deep.
+    One SS-read helper (t[k] may read past the 4 bytes, as the original) and a far-read helper so
+    Watcom leaves SI alone. Audit 3.4%.
+  - x_663c_234a (can a unit cross from (x, y) in direction d): plants r0=0-3 (d), r1=0-93 (x),
+    r2=0-3b (y), realistic, both sides; 400/0/0 default and deep.
+  - x_4d16_1fe1 (stat cap from a type record over the s_0726 units): far byte read/write helpers
+    and an imul helper (Watcom took SI otherwise); 386/0/14, 383/0/17; audit 13.2% (c).
+  - x_5ed7_009b (fill 9 dwords of a 12-byte row with f_5ed7_0000): unrolled; 372/0/28, 346/0/54.
+  - x_2d89_005b (blink three palette entries; two local copies via f_0000_094f): 400/0/0 both.
+  - fixcheck f84 (306b, 0a5c) and f85 (the other four) pass. Game test g51 (nothing else running):
+    15/16, f03194d6dd missing, f2f583afd3 at frame 131 held 3 grabs (tools/varchk.py) -> part 13
+    rule, accepted. Count 426 official (18 hybrid, 408 true C) + 1 difftest-only.
+- Parked on first deep failure (src/manual_wip/*.r16z.c):
+  - x_5c75_009b DX fix: fresh runs 212/2/186 default, 208/1/191 deep; DX = 9232 vs 0 at the first
+    int 33h: DX must also hold the pointer offset at the f_12de_0025 call (the cursor path).
+  - x_354f_055b: default 200/0/200, deep 212/1/187 (DX 65529 vs 0 inside f_12d3_002f's ints).
+  - x_3aff_09ce: default 349/0/51, deep 347/7/46 (BX = record kind in the original at the
+    f_12ce_0020 error call; mine differs).
+  - x_3aff_0fd0: default 108/1/291, deep 101/48/251 (fd DX mismatch at the int 21h calls).
+- Skipped: x_038e_014b (mouse driver asm writing its own code segment), x_2d89_1558 (actually
+  large), x_3aff_0000 (64000-iteration loop, would be all budget-outs).

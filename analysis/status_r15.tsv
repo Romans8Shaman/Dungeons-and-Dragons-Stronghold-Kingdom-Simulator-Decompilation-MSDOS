@@ -171,7 +171,7 @@ x_2786_1db4	skip:artifact:in_DX
 x_2786_1e76	skip:artifact:in_DX	
 x_2786_1efc	PASS	ok=202 diff=0 budget=198 cov=91.2
 x_2786_1f99	skip:artifact:extraout_AH	
-x_2786_306b	skip:artifact:in_AX	
+x_2786_306b	PASS	ok=400 diff=0 budget=0 cov=95.3
 x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
 x_2ad5_026f	DEMOTED	ok=400 diff=0 budget=0 cov=27.4
@@ -221,7 +221,7 @@ x_2b98_1c26	PASS	ok=400 diff=0 budget=0 cov=95.4
 x_2b98_1d0c	PASS	ok=400 diff=0 budget=0 cov=27.3
 x_2b98_1da5	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2d89_0000	PASS	ok=350 diff=0 budget=50 cov=90.6
-x_2d89_005b	skip:artifact:in_DX	
+x_2d89_005b	PASS	ok=400 diff=0 budget=0 cov=78.5
 x_2d89_0186	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
@@ -538,7 +538,7 @@ x_4d16_1beb	DIFF	ok=326 diff=51 budget=23 cov=95.5
 x_4d16_1c94	PASS	ok=400 diff=0 budget=0 cov=96.7
 x_4d16_1d8e	skip:multi-farseg	
 x_4d16_1eb7	skip:multi-farseg	
-x_4d16_1fe1	skip:artifact:extraout_AH	
+x_4d16_1fe1	PASS	ok=386 diff=0 budget=14 cov=40.5
 x_4f37_0000	PASS	ok=10 diff=0 budget=390 cov=87.9
 x_4f37_0048	PASS	ok=369 diff=0 budget=31 cov=82.6
 x_4f37_007e	PASS	ok=378 diff=0 budget=22 cov=95.2
@@ -633,7 +633,7 @@ x_5703_04e5	PASS	ok=400 diff=0 budget=0 cov=65.1
 x_5703_058d	skip:artifact:unaff_SS	
 x_5703_073e	skip:artifact:in_DX	
 x_5703_09b9	PASS	ok=400 diff=0 budget=0 cov=89.9
-x_5703_0a5c	skip:artifact:unaff_SS	
+x_5703_0a5c	PASS	ok=400 diff=0 budget=0 cov=42.2
 x_57ca_0000	skip:artifact:in_DX	
 x_57ca_008a	skip:artifact:in_DX	
 x_57ca_00fd	PASS	ok=400 diff=0 budget=0 cov=88.2
@@ -707,7 +707,7 @@ x_5e8c_01a9	skip:artifact:extraout_AH
 x_5e8c_0322	PASS	ok=200 diff=0 budget=200 cov=84.6
 x_5e8c_035f	PASS	ok=200 diff=0 budget=200 cov=88.6
 x_5ed7_0000	PASS	verified r16zI-manual
-x_5ed7_009b	skip:artifact:in_DX	
+x_5ed7_009b	PASS	ok=372 diff=0 budget=28 cov=96.4
 x_5ed7_01c5	skip:artifact:in_DX	
 x_5ed7_02f7	skip:nodef	
 x_5ed7_10ac	skip:nodef	
@@ -743,7 +743,7 @@ x_663c_21f1	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_663c_2226	skip:artifact:in_AX	
 x_663c_2257	PASS	ok=400 diff=0 budget=0 cov=68.8
 x_663c_226e	PASS	ok=400 diff=0 budget=0 cov=94.4
-x_663c_234a	skip:artifact:in_AX	
+x_663c_234a	PASS	ok=400 diff=0 budget=0 cov=65.2
 x_6893_0000	skip:artifact:in_DX	
 x_6c74_0000	DIFF	ok=366 diff=25 budget=9 cov=85.7
 x_6c74_004b	skip:artifact:unaff_SS	
