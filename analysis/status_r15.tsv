@@ -667,7 +667,7 @@ x_59bd_05ad	PASS	ok=400 diff=0 budget=0 cov=95.8
 x_59bd_063f	PASS	ok=400 diff=0 budget=0 cov=94.1
 x_59bd_076f	PASS	ok=400 diff=0 budget=0 cov=31.8
 x_59bd_0807	PASS	ok=400 diff=0 budget=0 cov=94.0
-x_59bd_08c2	skip:artifact:unaff_SS	
+x_59bd_08c2	PASS	ok=400 diff=0 budget=0 cov=98.0
 x_59bd_0a45	PASS	ok=400 diff=0 budget=0 cov=93.5
 x_59bd_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_59bd_0b0a	PASS	ok=400 diff=0 budget=0 cov=84.0

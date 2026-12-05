@@ -1430,3 +1430,17 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   - x_3aff_0fd0: default 108/1/291, deep 101/48/251 (fd DX mismatch at the int 21h calls).
 - Skipped: x_038e_014b (mouse driver asm writing its own code segment), x_2d89_1558 (actually
   large), x_3aff_0000 (64000-iteration loop, would be all budget-outs).
+- After g51 (Dec 5 ~16:10-16:20 ET):
+  - x_59bd_08c2 (step a unit's target position by a local 4-word table, clamp 0..0xd2): plain C
+    with SI/DI mirror and small far/SS read-write helpers (Watcom took SI otherwise); 400/0/0
+    default and deep, cov 98%; fixcheck f86 pass; audit 26.8% (c, under 30%, true C). Game test g52
+    (nothing else running): 15/16 with f2f583afd3 at frame 131 held 3 (part 13 rule) -> counted.
+  - Parked on first failure: x_5ed7_01c5 (default 371/1/28: CX differs inside f_5ed7_0000, Watcom
+    keeps the stored low word in CX; deep 347/0/53), x_2ad5_081e (deep 306/7/87, port 0x768b out
+    value), x_354f_01b2 (deep 205/3/192, DX at the int 16h), x_375a_0ba8 (deep 203/66/131, DX at
+    the read int 21h; the 0fd0 lesson: non-volatile params let Watcom push args without loading DX,
+    but DX still differs later).
+  - Skipped: x_4d16_07d0 (byte args pushed with the caller's AH), x_5c75_04f2 (long).
+  - Count: 427 official (18 hybrid, 409 true C) + 1 difftest-only. Stopped on owner request.
+  - Helper scripts used this round (not harness rules): build-notes/screen.sh (default+deep,
+    max 6 jobs), build-notes/scrstat.sh, build-notes/manifest_t_*.txt.
