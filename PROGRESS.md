@@ -1444,3 +1444,40 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   - Count: 427 official (18 hybrid, 409 true C) + 1 difftest-only. Stopped on owner request.
   - Helper scripts used this round (not harness rules): build-notes/screen.sh (default+deep,
     max 6 jobs), build-notes/scrstat.sh, build-notes/manifest_t_*.txt.
+
+## Part 44 (r16z continuation, 2026-12-06 ~20:00 ET)
+- Setup on the new box: repo extracted from Stronghold-export-2026-12-05.zip
+  (stronghold_ks_repo_full.zip sha256 matches MANIFEST.txt: 8160a4e4...). HEAD 0b83189,
+  original/STRONG/STRONG.EXE sha256 aebde62f... (unchanged). Fresh asm rebuild is
+  byte-identical to the original ONLY with NASM 2.16.03 (the version, built from
+  the official tarball; a copy is in toolchain/nasm21603/). The distro NASM 2.16.01
+  reassembles 56 segments with 20 differing bytes (equivalent encodings) and the
+  rebuild does NOT match — do not use it for build_from_asm.py. Toolchain installed:
+  dosbox, JDK 21, python3-numpy, unicorn 2.1.4, capstone 5.0.7, pefile. /workspace is
+  a symlink to ~/workspace (tools hardcode /workspace/stronghold_ks).
+- Batch g53/g54 (all four functions below in one manifest build):
+  - x_5e8c_01a9 (play/show an animation record's frames, poll input between frames):
+    plain C with SI/DI regmirror and a byte-exact 0x86-byte frame; fixcheck f87 pass
+    (200/0/200 default, 226/0/174 deep; cov 94.5/95.3%). Audit 6.3% (c, true C).
+  - x_4f37_0aef (recreate the panel for slot byte g_8980): plain C, one rm_set_dx at
+    the f_12d3_002a call (DX = blit destination offset, as the original); fixcheck f87
+    pass (200/0/200, 207/0/193; cov 85.8/97.6%). No byte helpers counted (true C).
+  - x_4f37_1398 (paged menu over a far-pointer array): exact 0x34-byte frame (the
+    original's copy loop can smash its own frame; replicated); fixcheck f87 pass
+    (185/0/215, 193/0/207; cov 96.0%). Audit 44.4% -> HYBRID (19th hybrid).
+  - x_2463_24c3 (choose a unit's direction: random start, try 4 directions, cost via
+    f_2463_23f9, preference via f_2463_2452): plain C with SI/DI regmirror, original
+    0xc-byte frame layout; fixcheck f88 pass (276/0/124, 264/0/136; cov 94.3/91.1%).
+    No byte helpers counted (true C). First draft had the f_2463_23f9 arguments
+    swapped (276 DIFF); fixing the order passed both runs with no further changes.
+  - Game test g53 (first three functions): BOOTS-DEMO, demo_cmp 15/16, sole missing
+    f03194d6dd, variant f2f583afd3 at frame 123 held 3 grabs (tools/varchk.py) ->
+    part 13 rule, accepted. Game test g54 (all four): first run failed to record
+    (Xvfb authorization flake on display 99, 0 frames — not a game difference);
+    rerun on display 97: BOOTS-DEMO, 15/16, sole missing f03194d6dd, variant
+    f2f583afd3 at frame 123 held 2 grabs -> part 13 rule, accepted.
+  - Count: 431 official (19 hybrid, 412 true C) + 1 difftest-only.
+- Still to do (HANDOFF section 8): parked single-register-leak drafts
+  (x_5c75_009b, x_354f_055b, x_3aff_09ce, x_3aff_0fd0, x_5ed7_01c5, x_2ad5_081e,
+  x_354f_01b2, x_375a_0ba8), then analysis/runs/smallest_r16z.txt; x_3247_2301
+  (~730 bytes, not started); hybrid true-C rewrites.
