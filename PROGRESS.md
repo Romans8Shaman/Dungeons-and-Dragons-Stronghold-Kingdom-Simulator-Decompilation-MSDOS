@@ -1608,3 +1608,25 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   the sound-port out value then differs (orig 2350, candidate 3143).
   Root cause not found yet; parked again. Do not count.
 - Count unchanged: 437 official (20 hybrid, 417 true C) + 1 difftest-only.
+
+## Part 49 (r16z continuation, 2026-12-07 ~02:35 ET)
+- x_5ed7_01c5 (fill 9 dwords of the s_095d table from f_5ed7_0000) unparked
+  (fixcheck f93). the export parked it at default 371/1/28, deep 347/0/53: CX
+  differed at an int 33h inside a callee on one trial. Root causes, found
+  with tools/firstdiv.py on that trial: (1) at the f_5ed7_009b entry AX was
+  i instead of the entry AX (0) - the call now pushes SI via an aux helper
+  and zeroes AX; (2) the fill loop's register carry into each f_5ed7_0000
+  call must be AX = previous result lo, BX = i*12, DX = ES = the table
+  segment, CX = f_5ed7_0000's own exit CX - Watcom's C store used CX for
+  the result low word and left AX = the segment and DX = the result high
+  word. The iteration is now register-exact aux work: push_v stacks the
+  result like the original, push_cx/pop_cx preserve CX around the segment
+  argument, and nine store_XXXX helpers replicate the original's address
+  computation and pops. Default 372/0/28, deep 347/0/53 (cov 96.5%).
+  Audit 75.4% -> HYBRID (the store choreography dominates the small body).
+- Game test g58: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 124 held 2 grabs (tools/varchk.py) -> part
+  13 rule, accepted.
+- Count: 438 official (21 hybrid, 417 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 440 lines (header + 439 rows). Original EXE
+  sha256 re-verified aebde62f... at commit.

@@ -708,7 +708,7 @@ x_5e8c_0322	PASS	ok=200 diff=0 budget=200 cov=84.6
 x_5e8c_035f	PASS	ok=200 diff=0 budget=200 cov=88.6
 x_5ed7_0000	PASS	verified r16zI-manual
 x_5ed7_009b	PASS	ok=372 diff=0 budget=28 cov=96.4
-x_5ed7_01c5	skip:artifact:in_DX	
+x_5ed7_01c5	PASS	ok=372 diff=0 budget=28 cov=96.5
 x_5ed7_02f7	skip:nodef	
 x_5ed7_10ac	skip:nodef	
 x_5ed7_1276	skip:nodef	
