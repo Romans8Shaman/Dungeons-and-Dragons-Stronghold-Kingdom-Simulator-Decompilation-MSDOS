@@ -1702,3 +1702,34 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   completed trials, but the full deep gate cannot be run, so it is NOT
   counted under the strict rule. Draft: src/manual_wip/x_6c74_0000.r16z.c.
 - Count unchanged: 440 official (22 hybrid, 418 true C) + 1 difftest-only.
+
+## Part 52 (r16z continuation, 2026-12-07 ~05:35 ET)
+- Batch from analysis/runs/smallest_r16z.txt (fixcheck f95). Two promoted:
+  - x_5236_04ec (far-heap allocator): on garbage heaps the walk's callee
+    takes a fatal printf path whose int 16h/21h register state depends on
+    BX/CX/DX leftovers and the exact frame depth; both now replicated
+    (BX/CX/DX captured after the shift helper and re-pinned at each call,
+    frame matched byte-for-byte). Default 399/0/1, deep 387/0/13
+    (cov 92.5/93.8%). Audit 27.7% (true C).
+  - x_4d16_1beb: register state at the f_4d16_052d call (AX = a*0x21,
+    DX = 0, BX/ES = idx pointer) replicated with a push-sequence helper,
+    epilogue states replicated, and the record checks hand-assembled so
+    Watcom allocates no SI/DI (SP exact). Default 397/0/3, deep 388/0/12
+    (cov 95.5%). Audit 66.0% -> HYBRID.
+  - Game test g60: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+    variant f2f583afd3 at frame 115 held 2 grabs (tools/varchk.py) ->
+    part 13 rule, accepted.
+- Parked: x_2b98_0079 (draft src/manual_wip/x_2b98_0079.r16z.c; default
+  296/59/45, deep 257/99/44). Its only callee is a thunk into overlay
+  segment 0x73f0, which sits inside the difftest's randomized
+  pointer-data region, so non-mock trials execute random bytes as the
+  callee; that garbage reads this function's return address off the
+  stack (original CS:IP vs candidate scratch CS:IP) and diverges.
+  Proof the candidate itself is faithful: with the audit-only --ptr-hi
+  flag (random region moved off the overlay) the same object passes
+  400/0/0. Not countable under the standard configuration. (Its
+  epilogue was also fixed to the original's add sp,4 / pop bp / retf -
+  that fix is in the draft.)
+- Count: 442 official (23 hybrid, 419 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 444 lines (header + 443 rows). Original EXE
+  sha256 re-verified aebde62f... at commit.
