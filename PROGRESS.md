@@ -1798,3 +1798,39 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   x_354f_1288 (part 53). Remaining worklist: the rest of
   analysis/runs/smallest_r16z.txt, then x_3247_2301, then hybrid
   true-C rewrites.
+
+## Part 55 (r16z continuation, 2026-12-07 ~08:10 ET) - final batch of the window
+- Batch from analysis/runs/smallest_r16z.txt (fixcheck f98). Two promoted:
+  - x_375a_0000 (load a name's file handle): the callee observes caller
+    registers through int 21h; the original reaches it with SI=i,
+    BX=i*4, and pushes the far pointer name[i] from memory. An aux
+    helper replicates that exact sequence, with the table segment taken
+    from a relocatable seg expression (a hardcoded 0x0ef4 read the
+    wrong memory - the harness relocates it). Default 400/0/0, deep
+    400/0/0 (cov 87.9%). True C.
+  - x_240e_0388 (poll input into two far pointers): the draft used
+    non-volatile far-pointer params, so Watcom copied them into SI/DI
+    in the prologue and the first callee saw clobbered SI/DI and an SP
+    2 bytes deeper. Volatile params/locals reproduce the original
+    frame exactly. Default 357/0/43, deep 301/0/99 (cov 56.5/93.5%).
+    HYBRID per analysis/hybrid.txt (audit class).
+  - Game test g63: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+    variant f2f583afd3 at frame 122 held 3 grabs (tools/varchk.py) ->
+    part 13 rule, accepted.
+- PARKED: x_2463_2d36 (draft src/manual_wip/x_2463_2d36.r16z.c). The
+  port is proven semantically correct - at --budget 16000000, 20/20
+  trials complete with DIFF=0 (cov 90.6) - but the function makes
+  35,520 far calls per run (~13M instructions/side), so a 400-trial
+  confirmation exceeds manual_one.sh's internal 900 s timeout on this
+  VM (~3.3 s/trial). A required-plant speedup attempt did not help
+  (per-trial emulation/setup overhead dominates). The earlier 6M
+  run also showed one deep DIFF of the known PROOF part 22
+  return-address class inside the overlay callee chain. Un-park by
+  running the standard 400-trial confirmation on a faster host or
+  under fixcheck's own runner.
+- Count: 449 official (27 hybrid, 422 true C) + 1 difftest-only, of
+  771. analysis/verified.tsv has 451 lines (header + 450 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.
+- Continuation window closed here per owner instruction. Remaining
+  worklist unchanged: the rest of analysis/runs/smallest_r16z.txt,
+  then x_3247_2301, then hybrid true-C rewrites.

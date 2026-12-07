@@ -118,7 +118,7 @@ x_240e_00fe	PASS	ok=400 diff=0 budget=0 cov=96.4
 x_240e_0225	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_240e_0256	PASS	ok=400 diff=0 budget=0 cov=79.6
 x_240e_034a	DEMOTED	ok=200 diff=0 budget=200 cov=87.0
-x_240e_0388	compile	src/auto/x_240e_0388.c(15): Warning! W202: Symbol 'local_3' has been defined, but not referenced | 
+x_240e_0388	PASS	ok=357 diff=0 budget=43 cov=56.5
 x_240e_0401	PASS	ok=400 diff=0 budget=0 cov=70.0
 x_240e_0415	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_240e_043e	PASS	ok=400 diff=0 budget=0 cov=63.6
@@ -327,7 +327,7 @@ x_354f_14b1	skip:artifact:in_DX
 x_354f_1ae8	skip:artifact:unaff_SS	
 x_354f_1d0f	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_354f_1d55	skip:artifact:unaff_SS	
-x_375a_0000	DIFF	ok=0 diff=400 budget=0 cov=87.9
+x_375a_0000	PASS	ok=400 diff=0 budget=0 cov=87.9
 x_375a_004e	PASS	ok=400 diff=0 budget=0 cov=83.3
 x_375a_008f	DIFF	ok=370 diff=30 budget=0 cov=36.6
 x_375a_0470	skip:artifact:in_DX	
