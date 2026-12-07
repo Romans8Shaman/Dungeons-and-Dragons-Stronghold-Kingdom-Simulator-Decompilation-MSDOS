@@ -1481,3 +1481,38 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   (x_5c75_009b, x_354f_055b, x_3aff_09ce, x_3aff_0fd0, x_5ed7_01c5, x_2ad5_081e,
   x_354f_01b2, x_375a_0ba8), then analysis/runs/smallest_r16z.txt; x_3247_2301
   (~730 bytes, not started); hybrid true-C rewrites.
+
+## Part 45 (r16z continuation, 2026-12-06 ~21:30 ET)
+- Batch g55: three parked single-register-leak drafts fixed and promoted.
+  - x_5c75_009b (wait for a key or until the timer reaches its argument; cursor
+    hide/restore around the wait): from the .dxfix.c draft. The DX note was
+    half the story — firstdiv showed an AX/DX pair wrong at entry to f_12de_0025
+    (original AX = DGROUP segment, DX = timer low word). A zero-code aux helper
+    set_ax_dx pins both right before the f_12de_0025 call and on the no-cursor
+    branch. fixcheck f89 pass (214/0/186 default, 209/0/191 deep; cov 96.2%).
+    No byte helpers counted (true C).
+  - x_354f_055b (draw a clamped number field in a menu row): the original computes
+    y with mov dx,0xf / imul dx before each f_12d3_002f call, so DX at callee entry
+    is the high word of r*15 (0); Watcom's imul ax,r,0fH never touched DX and leaked
+    65529 into the drawer's interrupts. Aux helper dx_imul15 (mov dx,0x0f; imul dx)
+    embedded in the calls. fixcheck f89 pass (200/0/200, 213/0/187; cov 95.1%).
+    Audit 7.0% (true C).
+  - x_3aff_0fd0 (load a whole file into the memory pool): entry AX/DX pinned at the
+    open call; the pool-alloc call pinned to the raw f_0000_238b result (the +0xf
+    flag adjustment is memory-only in the original); the read loop uses the
+    original's own push sequences via aux helpers so AX/DX flow through the chunk
+    loop as in the original; the byte-exact loop body also wins back the
+    instruction-budget race the heavier C loop lost (deep went 101/48/251 parked to
+    148/0/252). fixcheck f89 pass (109/0/291, 148/0/252; cov 96.2%). Audit 30.1%
+    -> HYBRID (20th hybrid).
+  - Game test g55 (all three, cumulative manifest): BOOTS-DEMO, demo_cmp 15/16,
+    sole missing f03194d6dd, variant f2f583afd3 at frame 123 held 3 grabs
+    (tools/varchk.py) -> part 13 rule, accepted.
+  - Count: 434 official (20 hybrid, 414 true C) + 1 difftest-only.
+- Note: the VM was replaced mid-session; the /workspace symlink, the apt packages
+  (nasm, dosbox, JDK 21, xdotool, imagemagick) and the pip modules (unicorn,
+  capstone, pefile) had to be reinstalled before testing could resume. Repo state
+  under ~/workspace was unaffected; original EXE sha256 re-verified aebde62f...
+- Still parked: x_5ed7_01c5 (one default-trial CX divergence at an int 33h inside a
+  callee; deep clean), x_3aff_09ce (BX at the f_12ce_0020 error call), x_2ad5_081e,
+  x_354f_01b2, x_375a_0ba8; then analysis/runs/smallest_r16z.txt; x_3247_2301.

@@ -10,6 +10,7 @@ x_354f_1175	helper 63/167 bytes (37.7%)	loop helpers: -
 x_39f8_0000	helper 20/58 bytes (34.5%)	loop helpers: -
 x_39f8_0863	helper 66/173 bytes (38.2%)	loop helpers: -
 x_39f8_08da	helper 20/58 bytes (34.5%)	loop helpers: -
+x_3aff_0fd0	helper 107/355 bytes (30.1%)	loop helpers: -
 x_3ce8_11cb	helper 53/162 bytes (32.7%)	loop helpers: -
 x_4d16_0fd2	helper 51/153 bytes (33.3%)	loop helpers: -
 x_4d16_105e	helper 55/157 bytes (35.0%)	loop helpers: -

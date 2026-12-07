@@ -310,7 +310,7 @@ x_354f_01b2	skip:artifact:in_DX
 x_354f_02fb	PASS	ok=200 diff=0 budget=200 cov=95.8
 x_354f_0404	PASS	ok=394 diff=0 budget=6 cov=97.3
 x_354f_0533	PASS	ok=339 diff=0 budget=61 cov=78.9
-x_354f_055b	skip:artifact:unaff_SS	
+x_354f_055b	PASS	ok=200 diff=0 budget=200 cov=95.1
 x_354f_0664	PASS	ok=373 diff=0 budget=27 cov=92.3
 x_354f_0706	skip:artifact:unaff_SS	
 x_354f_0c98	skip:artifact:unaff_SS	
@@ -388,7 +388,7 @@ x_3aff_0b75	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_3aff_0b9c	skip:artifact:extraout_AH	
 x_3aff_0eda	PASS	ok=375 diff=0 budget=25 cov=95.0
 x_3aff_0f95	PASS	ok=317 diff=0 budget=83 cov=82.1
-x_3aff_0fd0	skip:artifact:in_DX	
+x_3aff_0fd0	PASS	ok=109 diff=0 budget=291 cov=96.2
 x_3aff_10ea	PASS	ok=400 diff=0 budget=0 cov=87.5
 x_3aff_112d	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_3aff_1150	skip:artifact:in_DX	
@@ -690,7 +690,7 @@ x_59bd_297d	PASS	ok=398 diff=0 budget=2 cov=73.7
 x_59bd_29a0	PASS	ok=400 diff=0 budget=0 cov=91.9
 x_59bd_29ea	PASS	ok=400 diff=0 budget=0 cov=93.1
 x_5c75_0000	compile	src/auto/x_5c75_0000.c(26): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_5c75_0000
-x_5c75_009b	skip:artifact:extraout_AH	
+x_5c75_009b	PASS	ok=214 diff=0 budget=186 cov=96.2
 x_5c75_0190	PASS	ok=200 diff=0 budget=200 cov=94.6
 x_5c75_02ab	PASS	ok=343 diff=0 budget=57 cov=67.2
 x_5c75_033e	skip:nodef	
