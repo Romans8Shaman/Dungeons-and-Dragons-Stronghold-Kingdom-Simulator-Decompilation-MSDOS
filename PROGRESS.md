@@ -1813,7 +1813,7 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
     in the prologue and the first callee saw clobbered SI/DI and an SP
     2 bytes deeper. Volatile params/locals reproduce the original
     frame exactly. Default 357/0/43, deep 301/0/99 (cov 56.5/93.5%).
-    HYBRID per analysis/hybrid.txt (audit class).
+    True C.
   - Game test g63: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
     variant f2f583afd3 at frame 122 held 3 grabs (tools/varchk.py) ->
     part 13 rule, accepted.
@@ -1828,7 +1828,7 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   return-address class inside the overlay callee chain. Un-park by
   running the standard 400-trial confirmation on a faster host or
   under fixcheck's own runner.
-- Count: 449 official (27 hybrid, 422 true C) + 1 difftest-only, of
+- Count: 449 official (26 hybrid, 423 true C) + 1 difftest-only, of
   771. analysis/verified.tsv has 451 lines (header + 450 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
 - Continuation window closed here per owner instruction. Remaining
