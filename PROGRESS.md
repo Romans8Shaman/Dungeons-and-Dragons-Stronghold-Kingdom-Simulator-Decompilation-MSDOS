@@ -1679,3 +1679,26 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 440 official (22 hybrid, 418 true C) + 1 difftest-only, of 771.
   analysis/verified.tsv has 442 lines (header + 441 rows). Original EXE
   sha256 re-verified aebde62f... at commit.
+
+## Part 51 (r16z continuation, 2026-12-07 ~05:12 ET) - three parks, no promotions
+- x_038e_01a6 (byte copy with zero-skip): default 399/1/0, deep 383/0/17
+  (deep PASSES). The one default DIFF (trial 74, n=0 -> 65536 bytes) is a
+  copy whose destination wraps over the function's own loop code; the
+  original overwrites its own loop instructions, stops advancing, and
+  burns the 2M budget in corrupted bytes without returning. Placement-
+  dependent; unmatchable from C. Draft: src/manual_wip/x_038e_01a6.r16z.c.
+- x_20bf_0000: real fix landed (the f_0000_261e call now replicates the
+  original's push sequence, AX = row count preserved; body verified
+  instruction-identical to the original loop) but the remaining DIFFs are
+  all wild-copy trials: default 220/13/167, deep 204/4/192. In 12 of 13
+  (and all deep) the memcpy callee overwrites its OWN code mid-rep movsw
+  and the original executes copied data; trial 350 overwrites the call
+  stack itself. Draft: src/manual_wip/x_20bf_0000.r16z.c.
+- x_6c74_0000: default PASSES 278/0/122 (cov 85.7). Deep cannot complete:
+  313 of 400 trials ran, all clean (ok=233, DIFF=0, budget=80), then
+  individual trials exceed 10 minutes of wall-clock under the deep trace
+  hooks because the heavy callee f_1363_0039 wanders randomized data for
+  the full 20M budget on both sides. Zero divergence observed in 591
+  completed trials, but the full deep gate cannot be run, so it is NOT
+  counted under the strict rule. Draft: src/manual_wip/x_6c74_0000.r16z.c.
+- Count unchanged: 440 official (22 hybrid, 418 true C) + 1 difftest-only.
