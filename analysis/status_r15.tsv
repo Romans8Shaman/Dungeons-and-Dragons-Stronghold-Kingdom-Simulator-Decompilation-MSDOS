@@ -306,7 +306,7 @@ x_3247_2ab9	PASS	ok=400 diff=0 budget=0 cov=90.3
 x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
 x_3247_2d75	DEMOTED	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	compile	src/auto/x_354f_0000.c(44): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_354f_0000
-x_354f_01b2	skip:artifact:in_DX	
+x_354f_01b2	PASS	ok=200 diff=0 budget=200 cov=95.4
 x_354f_02fb	PASS	ok=200 diff=0 budget=200 cov=95.8
 x_354f_0404	PASS	ok=394 diff=0 budget=6 cov=97.3
 x_354f_0533	PASS	ok=339 diff=0 budget=61 cov=78.9
@@ -345,7 +345,7 @@ x_375a_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.9
 x_375a_0b26	PASS	ok=400 diff=0 budget=0 cov=66.7
 x_375a_0b38	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_375a_0b70	PASS	ok=400 diff=0 budget=0 cov=82.8
-x_375a_0ba8	skip:artifact:in_DX	
+x_375a_0ba8	PASS	ok=200 diff=0 budget=200 cov=97.7
 x_375a_0cf8	skip:artifact:in_DX	
 x_375a_0e9b	skip:artifact:in_DX	
 x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0

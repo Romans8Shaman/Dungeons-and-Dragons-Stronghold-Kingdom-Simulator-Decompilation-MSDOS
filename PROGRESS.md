@@ -1543,3 +1543,48 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Still parked: x_5ed7_01c5 (one default-trial CX divergence at an int 33h
   inside a callee; deep clean), x_2ad5_081e, x_354f_01b2, x_375a_0ba8; then
   analysis/runs/smallest_r16z.txt; x_3247_2301 (~730 bytes, not started).
+
+## Part 47 (r16z continuation, 2026-12-07 ~00:30 ET)
+- Count reconciliation: fixcheck f91 merged x_354f_01b2 into analysis/verified.tsv
+  at 23:54 ET, after the Part 46 write-up was drafted, so the files were one
+  function ahead of the documented count (436, not 435). This part documents
+  that promotion and the next one together; the count below matches the files.
+- x_354f_01b2 (open the menu cursor box) unparked (fixcheck f91). the export parked
+  it at deep 205/3/192: DX wrong at the int 16h inside f_12d3_002a. The original
+  pushes that call's arguments from memory with DX = the blit offset (from its
+  mov dx,0x140 / imul dx sequence) and AX = BX = the DGROUP segment; Watcom's
+  call setup loaded the g_8b75 far pointer into DX:AX after any pin (an
+  rm_set_dx statement and the comma-expression form both failed). The whole
+  push sequence is now replicated by an aux helper (push002a) and AX/BX are
+  pinned to the DGROUP segment after it. Default 200/0/200, deep 208/0/192
+  (cov 95.4%). Audit 10.7% (true C).
+- x_375a_0ba8 (load part of a file into memory in <= 0xc000 chunks) unparked
+  (fixcheck f92). the export parked it at deep 203/66/131. Four register leaks,
+  each found with firstdiv on the first DIFF trial: (1) AX at the
+  f_0000_0c57 seek call is skip lo|hi (the original's test value) — aux
+  do_seek replicates the test and the memory pushes. (2) DX at the
+  f_375a_075a calls is the clamped n low word and AX the n high word, while
+  BX/CX must stay at their entry values (the allocator chain reaches an int
+  with them) — push075a pushes the u32 argument, then reloads DX/AX from the
+  frame (n at [bp-8]/[bp-6]). (3) AX at the f_0000_0d07 read call is
+  n lo|hi from the original's loop test, and Watcom's call setup zeroed it
+  loading the buf pointer — push0d07 replicates the original's push
+  sequence. Default 200/0/200, deep 269/0/131 (cov 97.7/96.1%). Audit
+  15.2% (true C).
+- Game test g57 (both functions, cumulative manifest): first run BOOTS-DEMO,
+  demo_cmp 15/16 with sole missing f03194d6dd, but tools/varchk.py found NO
+  f2f583afd3 — the village screen landed on a third phase (040bc5c3d5) that
+  has never been accepted, so that run does NOT satisfy the part 13 rule and
+  was not accepted. Rerun g57b: BOOTS-DEMO, demo_cmp 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 122 held 3 grabs (tools/varchk.py)
+  -> part 13 rule, accepted. (Frame 430f382047, also in the g57 sequence,
+  appears in the accepted g53-g56 runs as well; it is a normal transitional
+  frame.)
+- Count: 437 official (20 hybrid, 417 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 439 lines (header + 438 rows: 437 official +
+  1 difftest-only). Original EXE sha256 re-verified aebde62f... at commit.
+- Remaining parked (not started in this session's final batch): x_5ed7_01c5
+  (one default-trial CX divergence at an int 33h inside a callee; deep
+  clean), x_2ad5_081e (deep 306/7/87, port 0x768b out value); then
+  analysis/runs/smallest_r16z.txt; x_3247_2301 (~730 bytes, not started);
+  hybrid true-C rewrites.
