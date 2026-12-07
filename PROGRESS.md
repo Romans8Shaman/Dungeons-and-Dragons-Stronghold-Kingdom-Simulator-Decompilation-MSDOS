@@ -1733,3 +1733,29 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 442 official (23 hybrid, 419 true C) + 1 difftest-only, of 771.
   analysis/verified.tsv has 444 lines (header + 443 rows). Original EXE
   sha256 re-verified aebde62f... at commit.
+
+## Part 53 (r16z continuation, 2026-12-07 ~06:42 ET)
+- Batch from analysis/runs/smallest_r16z.txt (fixcheck f96). Two promoted:
+  - x_375a_0953 (vsprintf wrapper): the draft kept the result length
+    in BX; the original stores it at [bp-6], inside the top of its own
+    0xce-byte format buffer, so an over-long formatted string is
+    overwritten by the length word before strcpy copies the buffer out.
+    The frame is now a single array with the live slots at their exact
+    offsets. Default 200/0/200, deep 270/0/130 (cov 94.7%). True C.
+  - x_52b3_065c (format a long, with "K" suffix over 1,000,000): Watcom
+    cached dst in SI:DI, pushing both and making the stack 2 bytes
+    deeper than the original at every call - and a callee derives a
+    pointer from the caller's stack depth. Arguments are now re-read
+    from the frame by aux loaders; prologue depth matches exactly.
+    Default 400/0/0, deep 385/0/15 (cov 93.0%). Audit 43.9% -> HYBRID.
+  - Game test g61: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+    variant f2f583afd3 at frame 114 held 3 grabs (tools/varchk.py) ->
+    part 13 rule, accepted.
+- Parked: x_354f_1288 (draft src/manual_wip/x_354f_1288.r16z.c; default
+  368/6/26, deep 312/2/86). The candidate is instruction-identical to
+  the original; every remaining DIFF is a trial where free() of a random
+  harness pointer corrupts memory and at least one side crashes or
+  wanders the wreckage - no trial shows a clean semantic mismatch.
+- Count: 444 official (24 hybrid, 420 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 446 lines (header + 445 rows). Original EXE
+  sha256 re-verified aebde62f... at commit.
