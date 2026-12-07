@@ -39,8 +39,11 @@ void drop8(void);
 #pragma aux drop8 = 0x83 0xc4 0x08 modify exact [sp];
 void drop10(void);
 #pragma aux drop10 = 0x83 0xc4 0x0a modify exact [sp];
-void dec_si(void);
-#pragma aux dec_si = 0x4e modify exact [];
+/* dec si; returns the new SI so the do-while bottom test is or/test+jne only,
+   matching the original's dec/or/jne loop bottom (a top-tested while costs one
+   extra jmp per row and overflows the deep instruction cap at ~9920 rows). */
+u16 dec_si(void);
+#pragma aux dec_si = 0x4e value [si] modify exact [];
 u16 si_val(void);
 #pragma aux si_val = value [si] modify exact [];
 u16 rd_ax(void);
@@ -56,10 +59,11 @@ u16 FN x_223c_0239(u8 FAR *p, u8 FAR *q, u8 flag)
   f.s = 0;                            /* (frame use; overwritten next, as the original's stores) */
   init_src();
   ld_si();
-  while (si_val()) {
-    push_row(); f_12a6_0110(); drop10();
-    advance();
-    dec_si();
+  if (si_val()) {
+    do {
+      push_row(); f_12a6_0110(); drop10();
+      advance();
+    } while (dec_si());
   }
 out:
   rest_si();

@@ -154,7 +154,7 @@ x_2463_2d9e	PASS	ok=200 diff=0 budget=200 cov=95.1
 x_2463_2e9a	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_2463_2ee2	skip:artifact:in_DX	
 x_2786_0000	PASS	ok=400 diff=0 budget=0 cov=91.4
-x_2786_0080	DIFF	ok=384 diff=16 budget=0 cov=91.4
+x_2786_0080	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_2786_0101	PASS	ok=400 diff=0 budget=0 cov=89.6
 x_2786_0159	PASS	ok=400 diff=0 budget=0 cov=94.8
 x_2786_023c	PASS	ok=400 diff=0 budget=0 cov=95.6
@@ -181,7 +181,7 @@ x_2ad5_037e	skip:artifact:in_AX
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
 x_2ad5_0648	DEMOTED	ok=400 diff=0 budget=0 cov=18.9
-x_2ad5_0761	DIFF	ok=389 diff=10 budget=1 cov=92.3
+x_2ad5_0761	PASS	ok=398 diff=0 budget=2 cov=92.3
 x_2ad5_07c2	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2ad5_081e	skip:artifact:in_DX	
 x_2ad5_0956	skip:artifact:in_DX	
@@ -339,7 +339,7 @@ x_375a_0822	skip:artifact:in_DX
 x_375a_08d1	PASS	ok=200 diff=0 budget=200 cov=74.5
 x_375a_0953	DIFF	ok=0 diff=200 budget=200 cov=94.7
 x_375a_09df	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_375a_0a10	DIFF	ok=399 diff=1 budget=0 cov=94.4
+x_375a_0a10	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_375a_0a6a	PASS	ok=400 diff=0 budget=0 cov=82.1
 x_375a_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.9
 x_375a_0b26	PASS	ok=400 diff=0 budget=0 cov=66.7
@@ -682,7 +682,7 @@ x_59bd_18c6	PASS	ok=200 diff=0 budget=200 cov=90.4
 x_59bd_199c	PASS	verified r16zR-manual
 x_59bd_1a4c	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_59bd_1aa1	PASS	ok=400 diff=0 budget=0 cov=96.8
-x_59bd_1be0	DIFF	ok=378 diff=6 budget=16 cov=94.6
+x_59bd_1be0	PASS	ok=384 diff=0 budget=16 cov=94.6
 x_59bd_1c74	skip:artifact:extraout_AH	
 x_59bd_2084	skip:artifact:extraout_AH	
 x_59bd_22cb	compile	src/auto/x_59bd_22cb.c(47): Error! E1011: Symbol '_local_8' has not been declared | src/auto/x_59bd_

@@ -1630,3 +1630,52 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 438 official (21 hybrid, 417 true C) + 1 difftest-only, of 771.
   analysis/verified.tsv has 440 lines (header + 439 rows). Original EXE
   sha256 re-verified aebde62f... at commit.
+
+## Part 50 (r16z continuation, 2026-12-07 ~04:25 ET)
+- Batch from analysis/runs/smallest_r16z.txt (fixcheck f94). Two promoted:
+  - x_2786_0080 (cell lookup with flag-driven bounds checks): the draft
+    used plain signed compares; the original's checks branch on the ADD/SUB
+    flags of the wrapped 16-bit values. Default 400/0/0, deep 400/0/0
+    (cov 91.4%). True C.
+  - x_59bd_1be0: frame and AX-at-callee leaks fixed with byte helpers
+    (zero-extended DGROUP byte loads, push ds segment arguments, no-C-arg
+    calls preserving the DX:AX return leak). Default 384/0/16, deep
+    381/0/19 (cov 94.6%). Audit 53.0% -> HYBRID.
+  - Game test for the pair: g59g BOOTS-DEMO, demo_cmp 15/16, sole missing
+    f03194d6dd, variant f2f583afd3 at frame 122 held 3 grabs
+    (tools/varchk.py) -> part 13 rule, accepted. (x_2786_0080 alone also
+    passed as g59e.)
+- Two functions passed BOTH difftests at f94 but FAILED the game test and
+  are NOT counted (their verified.tsv/manifest/src/c entries were removed;
+  drafts kept in src/manual_wip/):
+  - x_375a_0a10 (default 400/0/0, deep 386/0/14): with it in the manifest
+    the demo dies after the first screen (g59d, 1/16). Its difftest fix
+    reproduces a self-corrupting wild path by far-jumping into the
+    original's own code bytes at 375a:0a62 - valid against the harness's
+    pristine segment copy, meaningless in the hybrid EXE, whose segment
+    holds the compiled C instead.
+  - x_2ad5_0761 (default 398/0/2, deep 391/0/9): with it in the manifest
+    the demo never lights up (g59f, 0/16, maxbright=0). Same class of
+    flaw: its exits retf through crafted frames into the original's own
+    epilogue/thunk bytes at 2ad5:077c/07ae, which the hybrid build
+    replaces. Lesson recorded: a difftest pass that relies on executing
+    the original's bytes inside the function's own segment is not a port;
+    gate 3 exists for exactly this.
+- Also parked this batch (drafts in src/manual_wip/):
+  - x_223c_0879: default 260/4/136, deep 252/1/147. Every remaining DIFF
+    is a giant-n wild sweep in which the original itself crashes into
+    corrupted overlay code (UC_ERR_INSN_INVALID); the post-escape garbage
+    trajectory depends on code layout and cannot be matched from C.
+    Deterministic trials all pass; AX-at-call and write-0 fixes kept.
+  - x_223c_0239: default PASSES 348/0/52; deep 349/1/50. The one deep
+    DIFF (trial 136) diverges ~140k instructions downstream inside the
+    harness-emulated overlay manager, on a stack word derived from the
+    caller's segment identity; the function's own execution is
+    register-identical throughout. Not counted (deep must be clean).
+- Environment: the VM was replaced again mid-batch; pip modules had to be
+  reinstalled (unicorn/capstone/pefile, --break-system-packages) before
+  fixcheck would run - the first f94 attempt failed all four on
+  ModuleNotFoundError, not on test results.
+- Count: 440 official (22 hybrid, 418 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 442 lines (header + 441 rows). Original EXE
+  sha256 re-verified aebde62f... at commit.
