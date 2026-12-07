@@ -1516,3 +1516,30 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Still parked: x_5ed7_01c5 (one default-trial CX divergence at an int 33h inside a
   callee; deep clean), x_3aff_09ce (BX at the f_12ce_0020 error call), x_2ad5_081e,
   x_354f_01b2, x_375a_0ba8; then analysis/runs/smallest_r16z.txt; x_3247_2301.
+
+## Part 46 (r16z continuation, 2026-12-06 ~22:15 ET)
+- x_3aff_09ce (move a loaded record into a new 0x15-byte pool node) unparked.
+  Three register leaks, all found with trialtrace/firstdiv on the DIFF trials:
+  (1) at the f_12ce_0020(0x18) fatal call the original's BX is the record kind
+  byte zero-extended (its switch keeps the kind in BX; Watcom's switch left the
+  record pointer's offset in BX) — pinned with a zero-code aux pin_bx, and the
+  pool-exhausted f_12ce_0020(0x24) call pinned likewise (BX = kind*2, AX/DX =
+  size). (2) The D(0x47fe) += size add must leave DX:AX = the new counter, as
+  the original's add does — an aux helper add47 replicates it (one encoding
+  slip along the way: adc [bp-6],ax for adc ax,[bp-6]). (3) Watcom's call setup
+  for f_0000_2747 loaded the u32 size into DX:AX, killing the counter low word
+  the original carries into the printf; the f_0000_2747, f_3aff_0721 and
+  f_1337_0070 arguments are now pushed by aux helpers using the original's
+  exact memory-push sequences. fixcheck f90 pass (349/0/51 default, 354/0/46
+  deep; cov 87.2/89.5%). Audit 18.6% (true C).
+  Game test g56: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 120 held 3 grabs (tools/varchk.py) -> part 13 rule,
+  accepted.
+  Count: 435 official (20 hybrid, 415 true C) + 1 difftest-only.
+- One transient seen while testing: a single default run reported 348/1/51
+  with a one-byte memory diff (trial [100, 65534]); the identical file then
+  re-ran 349/0/51 twice. Treated as a harness budget-race flake, not a code
+  difference; noted here in case it recurs.
+- Still parked: x_5ed7_01c5 (one default-trial CX divergence at an int 33h
+  inside a callee; deep clean), x_2ad5_081e, x_354f_01b2, x_375a_0ba8; then
+  analysis/runs/smallest_r16z.txt; x_3247_2301 (~730 bytes, not started).
