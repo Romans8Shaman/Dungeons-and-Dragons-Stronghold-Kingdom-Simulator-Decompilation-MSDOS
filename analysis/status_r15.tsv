@@ -568,7 +568,7 @@ x_5176_0000	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_5176_003b	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_5176_0077	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_5176_009f	skip:nodef	
-x_5176_01cc	DIFF	ok=0 diff=400 budget=0 cov=83.3
+x_5176_01cc	PASS	ok=400 diff=0 budget=0 cov=83.3
 x_5176_021e	PASS	ok=400 diff=0 budget=0 cov=93.2
 x_5176_029f	PASS	ok=190 diff=0 budget=210 cov=93.2
 x_5176_0345	skip:artifact:extraout_AH	
@@ -582,7 +582,7 @@ x_5236_01b9	PASS	verified r16zZ-manual
 x_5236_01ed	DEMOTED	ok=400 diff=0 budget=0 cov=42.1
 x_5236_02a4	PASS	ok=394 diff=0 budget=6 cov=87.9
 x_5236_04ec	PASS	ok=399 diff=0 budget=1 cov=92.5
-x_5236_05aa	DIFF	ok=142 diff=258 budget=0 cov=90.2
+x_5236_05aa	PASS	ok=400 diff=0 budget=0 cov=88.1
 x_5236_0600	skip:artifact:in_DX	
 x_52b3_0000	PASS	ok=400 diff=0 budget=0 cov=55.3
 x_52b3_0088	PASS	ok=400 diff=0 budget=0 cov=61.0
@@ -768,5 +768,5 @@ x_73f0_1753	PASS	ok=400 diff=0 budget=0 cov=96.9
 x_73f0_18c4	skip:nodef	
 x_73f0_1e09	skip:artifact:unaff_SS	
 x_77fd_0000	PASS	ok=378 diff=0 budget=22 cov=91.5
-x_77fd_0083	compile	src/auto/x_77fd_0083.c(14): Warning! W102: Type mismatch (warning) | src/auto/x_77fd_0083.c(14): Not
+x_77fd_0083	PASS	ok=202 diff=0 budget=198 cov=93.0
 x_77fd_00f1	skip:artifact:unaff_SS	

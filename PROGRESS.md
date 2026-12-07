@@ -1759,3 +1759,42 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 444 official (24 hybrid, 420 true C) + 1 difftest-only, of 771.
   analysis/verified.tsv has 446 lines (header + 445 rows). Original EXE
   sha256 re-verified aebde62f... at commit.
+
+## Part 54 (r16z continuation, 2026-12-07 ~07:31 ET) - window closes
+- Batch from analysis/runs/smallest_r16z.txt (fixcheck f97). Three promoted:
+  - x_5176_01cc (read a file's first byte / skip byte by fd): Watcom used
+    DX for the buffer lea and zeroed AH on exit; the original leaves DX
+    and AH as the last read's leftovers and keeps both buffers in one
+    word at [bp-2]. Push sequences replicated with byte helpers, AL-only
+    exits. Default 400/0/0, deep 400/0/0 (cov 83.3/76.2%). Audit 44.3%
+    -> HYBRID.
+  - x_5236_05aa (heap walk with fatal printf path): the original is
+    register-transparent - every callee sees the previous callee's
+    leftovers plus its pins - so all calls go through byte helpers that
+    load the complete register state last, and leftovers are captured
+    back after each call. Default 400/0/0, deep 367/0/33 (cov 88.1%).
+    Audit 64.4% -> HYBRID.
+  - x_77fd_0083 (load a table entry's data and NUL its last byte): CX/DI
+    at the second call are the first callee's leftovers, so the body
+    never names CX/DI at all; the frame is exactly the original's 10
+    bytes below BP, so SP matches at both calls. Default 202/0/198,
+    deep 221/0/179 (cov 93.0%). True C.
+  - Game test g62: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+    variant f2f583afd3 at frame 123 held 3 grabs (tools/varchk.py) ->
+    part 13 rule, accepted.
+- Count: 447 official (26 hybrid, 421 true C) + 1 difftest-only, of 771.
+  analysis/verified.tsv has 449 lines (header + 448 rows). Original EXE
+  sha256 re-verified aebde62f... at commit.
+- Session tally for the 2026-12-07 continuation (parts 47-54): +10
+  official over the reconciled 437 (x_354f_01b2, x_375a_0ba8,
+  x_5ed7_01c5, x_2786_0080, x_59bd_1be0, x_5236_04ec, x_4d16_1beb,
+  x_375a_0953, x_52b3_065c, x_5176_01cc, x_5236_05aa, x_77fd_0083 is 12
+  promotions; the count moved 437 -> 447 because x_375a_0a10 and
+  x_2ad5_0761 were merged at f94 and then removed again after failing
+  the game test - see part 50). Still parked with reasons recorded:
+  x_2ad5_081e (part 48), x_375a_0a10 and x_2ad5_0761 (game-test rejects,
+  part 50), x_223c_0879, x_223c_0239 (part 50), x_038e_01a6,
+  x_20bf_0000, x_6c74_0000 (part 51), x_2b98_0079 (part 52),
+  x_354f_1288 (part 53). Remaining worklist: the rest of
+  analysis/runs/smallest_r16z.txt, then x_3247_2301, then hybrid
+  true-C rewrites.

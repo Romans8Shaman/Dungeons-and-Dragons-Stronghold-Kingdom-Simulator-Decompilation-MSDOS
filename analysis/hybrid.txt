@@ -17,9 +17,11 @@ x_4d16_105e	helper 55/157 bytes (35.0%)	loop helpers: -
 x_4d16_1beb	helper 130/197 bytes (66.0%)	loop helpers: -
 x_4f37_0456	helper 126/489 bytes (25.8%)	loop helpers: next_entry
 x_4f37_1398	helper 204/459 bytes (44.4%)	loop helpers: -
+x_5176_01cc	helper 39/88 bytes (44.3%)	loop helpers: -
 x_5176_029f	helper 55/179 bytes (30.7%)	loop helpers: -
 x_5236_0121	helper 85/206 bytes (41.3%)	loop helpers: -
 x_5236_01b9	helper 29/62 bytes (46.8%)	loop helpers: -
+x_5236_05aa	helper 154/239 bytes (64.4%)	loop helpers: -
 x_52b3_065c	helper 58/132 bytes (43.9%)	loop helpers: -
 x_52b3_12b7	helper 54/141 bytes (38.3%)	loop helpers: -
 x_59bd_1be0	helper 88/166 bytes (53.0%)	loop helpers: -
