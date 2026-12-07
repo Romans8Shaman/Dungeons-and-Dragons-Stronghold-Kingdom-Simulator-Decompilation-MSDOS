@@ -1588,3 +1588,23 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
   clean), x_2ad5_081e (deep 306/7/87, port 0x768b out value); then
   analysis/runs/smallest_r16z.txt; x_3247_2301 (~730 bytes, not started);
   hybrid true-C rewrites.
+
+## Part 48 (r16z continuation, 2026-12-07 ~02:15 ET) - x_2ad5_081e attacked, still parked
+- x_2ad5_081e (play the sound picked by key g_8c27): the export parked it at deep
+  306/7/87, port 0x768b out value differs. The improved draft is saved as
+  src/manual_wip/x_2ad5_081e.r16z.c (replaces the draft). All head
+  divergences are fixed: the f_1337_0020, f_2ad5_0761 and f_134c_002a calls
+  now replicate the original's memory-push sequences via aux helpers (with
+  AX = the DGROUP segment, taken from DS inside the helpers - passing it as
+  a C expression made Watcom use SI as a scratch temp and destroy the
+  index), the T[i] null check is an aux helper (Watcom's own indexing for
+  g_8fc8[rm_get_si()] shifted SI itself), and f_0000_026c's argument is
+  pushed from memory. Trial 1 now matches instruction-for-instruction for
+  24,987 of 25,074 trace steps. Remaining divergence (default 312/17/71,
+  deep 305/7/88): at the very end, inside the VROOMM overlay-manager chain
+  behind f_0000_026c, the descriptor-clear routine (3aff:112d) is called
+  with a far pointer whose segment word is 0x2403 in the original and 0 in
+  the candidate, in trials where T[i] is a marker pointer (0x768b:0xfe8b);
+  the sound-port out value then differs (orig 2350, candidate 3143).
+  Root cause not found yet; parked again. Do not count.
+- Count unchanged: 437 official (20 hybrid, 417 true C) + 1 difftest-only.
