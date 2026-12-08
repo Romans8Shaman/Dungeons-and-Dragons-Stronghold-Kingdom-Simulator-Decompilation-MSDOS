@@ -1968,3 +1968,51 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 453 official (26 hybrid, 427 true C) + 1 difftest-only, of
   771. analysis/verified.tsv has 455 lines (header + 454 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 59 (r16z continuation, 2026-12-07 ~21:40 ET) - x_354f_0000; window closes
+
+- x_354f_0000 (the mouse/keyboard wait loop at the head of segment
+  354f): no the export draft existed - the g2c auto draft does not
+  compile (E1029) and the export skipped the function in part 30 because
+  it reads an uninitialised local. Ported by hand from the
+  disassembly (src/manual_wip/x_354f_0000.r16z.c): the original's
+  frame (sub sp,6 / push si / push di) is reproduced with three
+  volatile words - the [bp-1] flag is the high byte of the first,
+  [bp-4]/[bp-6] are the last mouse Y/X, read uninitialised on the
+  first iteration exactly as the original reads them; SI/DI hold the
+  g_00e4/g_00e6 snapshots via the register mirror; set_ax_dx pins
+  AX/DX at the f_12bb_0020 call (mouse Y/X) and at the f_12bb_0025
+  exits (AX = the video-byte read with the sum's high byte, DX =
+  DGROUP). Fixcheck f103: default 200/0/200, deep 210/0/190. No
+  helper bytes in file (true C). Game tests g68 and g68b (two runs):
+  both BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 present in its place at frames 123 and 122 (held 2
+  grabs each run; the part 13 rule requires presence in place, and
+  the identity/position are exact in both runs) -> part 13 rule,
+  accepted.
+- Re-screened this window, the parks confirmed with the same
+  numbers he recorded; drafts left as they were: x_2f6d_0685
+  (default 395/5, deep 283/9/108 - memory-only DIFFs, byte pairs
+  0x100 apart swapped; the deep OK rate also fails the 90% filter
+  guard, so no filter path), x_2f6d_251d (default 386/1/13, deep
+  301/1/98 - single DIFFs inside the huge callee f_2f6d_1082 on
+  random data; deep OK rate fails the filter guard too),
+  x_1ed2_0d35 (default 200/0/200, deep 203/10/187 - callee writes
+  through random pointers swap bytes between stack and DGROUP,
+  SI/DI come back different), x_52b3_13a1 (default 200/0/200, deep
+  198/1/201 - one trial where the original crashes on an unmapped
+  read inside a callee and the candidate returns normally),
+  x_566f_01b0 (the export: default 267/1, deep 229/0 - a write through a
+  random name pointer into the stack lands differently; the frames
+  match but it is unexplained; the re-screen here did not complete
+  inside screen.sh's limits and the 2-trial spot check was clean).
+  Already parked and not re-screened: x_375a_12dc, x_220a_0000,
+  x_2b98_0d82 (PROOF part 22 kept-DIFF).
+- Not attempted: the no-draft remainder of the smallest list
+  (x_2d89_1558 - the export noted it is actually large - x_2d89_0255,
+  x_2d89_113d, x_2463_0693, x_38b6_0382, x_2d89_08ee and everything
+  larger), x_3247_2301 (~730 bytes, auto draft only), and the true-C
+  rewrites of the 26 hybrids. They remain for the next window.
+- Count: 454 official (26 hybrid, 428 true C) + 1 difftest-only, of
+  771. analysis/verified.tsv has 456 lines (header + 455 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.
