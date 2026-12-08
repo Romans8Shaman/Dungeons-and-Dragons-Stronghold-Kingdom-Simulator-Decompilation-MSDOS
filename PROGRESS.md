@@ -1864,3 +1864,38 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 450 official (26 hybrid, 424 true C) + 1 difftest-only, of
   771. analysis/verified.tsv has 452 lines (header + 451 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 57 (r16z continuation, 2026-12-07 ~20:20 ET) - x_3aff_08ee; two parks
+- x_3247_1cae (walk n 30-byte entries, pass every node of each entry's
+  list to f_134c_0025, cutting links; first node's result becomes the
+  head): the plain-C draft (auto 280/63/57) rebuilt with SI/DI
+  mirror (i in DI with the original's SIGNED compare - an unsigned
+  compare loops forever on negative n), a volatile 10-byte frame in the
+  original's layout, push0025 (the original's exact push sequence; a
+  C-level pin before the call is overwritten by Watcom's own far-arg
+  load into DX:AX) and store_head (the original's push/pop store of the
+  first result, so CX keeps the entry leftover). Default 342/1/57, deep
+  311/1/88. The remaining default DIFF (trial 31) matches the original
+  for 278 outside instructions, then diverges downstream inside the
+  callee chain (candidate SP odd, trajectory through different lists);
+  the PROOF part 22 ret-filter keeps it as a DIFF ("b:not-a-stack-read
+  4b9be push bp", logged in analysis/stkfilter/retaddr.tsv), and the
+  85.5% OK rate would fail the filter guard anyway. PARKED, draft
+  src/manual_wip/x_3247_1cae.r16z.c (much improved over the).
+- x_3aff_08ee (allocate a 0x15-byte pool node and register a record, as
+  x_3aff_0eda plus f_3aff_0721 / f_1337_0070): the draft, never
+  screened in the earlier continuation, passes as-is (fixcheck f100):
+  default 316/0/84, deep 291/0/109 (cov 95.8%). Audit 5.6% (true C).
+  Game test g65: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 123 held 3 grabs (tools/varchk.py) ->
+  part 13 rule, accepted.
+- x_1ed2_1662 (free the four cached far blocks, then f_12de_0039):
+  the draft is instruction-faithful (the asm matches it line for
+  line) and deep passes 378/0/22, but default is 398/2/0: both DIFFs
+  are wild-pointer f_1337_0070 (free) trials where the original burns
+  the budget wandering the corrupted heap while the candidate crashes
+  into zeroed memory - the x_354f_1288 layout-dependent class.
+  PARKED, draft src/manual_wip/x_1ed2_1662.r16z.c unchanged.
+- Count: 451 official (26 hybrid, 425 true C) + 1 difftest-only, of
+  771. analysis/verified.tsv has 453 lines (header + 452 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.

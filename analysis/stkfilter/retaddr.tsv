@@ -10,3 +10,4 @@ x_5c75_1f25	245	excluded	[]	i=651 read 8ed8b "popaw " (random pointer-data regio
 x_5c75_1f25	249	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> si=6c75/f800(CS) di=2061/21be(IP)
 x_5c75_1f25	293	excluded	[]	i=580 read 85d10 "popaw " (random pointer-data region) -> ax=2061/21be(IP)
 x_2b98_0d82	289	kept-DIFF	[29, 346, 34560, 32768, 1579, 36608]	c:stack read at 5d361 is a known function instruction
+x_3247_1cae	31	kept-DIFF	[3341, 34304, 340, 33536, 199]	b:not-a-stack-read 4b9be push bp
