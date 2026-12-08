@@ -1899,3 +1899,72 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 451 official (26 hybrid, 425 true C) + 1 difftest-only, of
   771. analysis/verified.tsv has 453 lines (header + 452 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 58 (r16z continuation, 2026-12-07 ~21:15 ET) - x_1ed2_1d7c, x_73f0_06dc; three parks
+
+- x_3aff_07d3 (283 bytes; register every pool record's name in a sorted
+  table): the draft plus push0025k (the original's exact
+  f_12a6_0025 call sequence; Watcom's MK_FP evaluation left AX = the
+  pool offset and DX garbage) makes the pool path exact: default
+  348/0/52. Deep 334/3/63: all three DIFFs are one leak - at the
+  f_13ed_0020 calls the original has AX = the entry's count byte and
+  DX = the high word of i*0x1e (from its compare sequence at 0x8c5),
+  Watcom's loop condition leaves AX = SI and DX = the count. pin0020
+  (the original's own load sequence as an aux, ending with or si,si to
+  reproduce its flag state) fixes the sane trials, but every variant
+  of the pin perturbed the wild trials (n = 0xffff, list planted in
+  random memory, the callee overwrites the list as it goes): default
+  fell to 344/4 and the deep DIFFs became wild-trial divergences
+  instead. PARKED, draft src/manual_wip/x_3aff_07d3.r16z.c (the export +
+  push0025k, pin0020 kept unused with the analysis in the header).
+- x_59bd_108a (cycle the type of every record in a cell): default
+  clean 192/0/208. Deep at the standard budget 187/5/208 as drafted;
+  two fixes landed - CX pushed around the bound checks (the original
+  never touches CX; Watcom had parked g_899f-2 there) and DX pinned
+  to DGROUP before the final f_59bd_11d2 call when the loop ran -
+  bringing deep to 190/2/208, both remaining DIFFs budget races in
+  chaotic trials (in deep the record-segment plant does not hold, so
+  sprintf wanders random strings; the original's slower loop exhausts
+  the budget where the candidate finishes). With --budget 1000000 on
+  both sides deep improves to 296/1/103, but the one DIFF (trial 169)
+  is structural: deep inside f_59bd_11d2's chain, code at
+  0x1ea5:0x000b reads the return offset of the 11d2 call off the
+  stack (orig 0x11cc, ours the scratch link offset) and uses it as
+  data - the part-50 / x_2ad5_081e class, and the reading instruction
+  sits inside a known function so the part-22 ret-filter cannot
+  exclude it. PARKED, draft src/manual_wip/x_59bd_108a.r16z.c with
+  both fixes in.
+- x_488d_000e (mark paired records over the whole g_9097 table):
+  the draft passes the first 50 default trials 48/0/2, but at
+  its header budget of 20,000,000 the full 400-trial gate cannot
+  finish inside the runner's 900 s cap on this VM (~3.7 s/trial
+  measured; the 400-trial run died at the cap with no result). The
+  x_2463_2d36 / x_6c74_0000 class: unverifiable here. PARKED, draft
+  src/manual_wip/x_488d_000e.r16z.c unchanged apart from this note.
+- x_1ed2_1d7c (yes/no/escape input poll): the draft was
+  default-clean (400/0/0) but deep 326/11/63 - the original pushes SI
+  (frame sub sp,2 / push si, SI holds the key word) while the draft
+  saved nothing, so BP/SP inside the callees were off by 2.
+  rm_save_si/rm_rest_si reproduce the save exactly (fixcheck f101):
+  default 400/0/0, deep 337/0/63. No in-file helper bytes (true C).
+  Game test g66: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 122 held 3 grabs -> part 13 rule,
+  accepted.
+- x_73f0_06dc (scan the s_0726 grids for a non-zero cell): the
+  draft was deep-clean (397/0/3) but default 399/1 - at the
+  f_12ce_0020 error call (trial 41) Watcom had parked si0 in CX (the
+  original's CX there is the entry leftover) and the frame was 4
+  bytes short (12 below BP vs the original's sub sp,0xc + push si +
+  push di = 16). si0, m and dx are now volatile frame locals: the
+  frame is exactly 16 below BP and CX is never touched (fixcheck
+  f102): default 399/0/1, deep 397/0/3. Audit 2.8% (true C). Game
+  test g67: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 123 held 3 grabs -> part 13 rule,
+  accepted.
+- The VM was replaced twice during this window (and once more at the
+  start); each time the /workspace symlink and the pip modules were
+  restored, Xvfb restarted, and the EXE hash re-verified. No work
+  lost; all state is in git and the working tree.
+- Count: 453 official (26 hybrid, 427 true C) + 1 difftest-only, of
+  771. analysis/verified.tsv has 455 lines (header + 454 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.

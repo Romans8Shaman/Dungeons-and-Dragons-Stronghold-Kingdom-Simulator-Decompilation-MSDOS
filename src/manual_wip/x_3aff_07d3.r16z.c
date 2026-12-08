@@ -20,6 +20,31 @@ void inc_si(void);
 #pragma aux inc_si = 0x46 modify exact [];
 void inc_di(void);
 #pragma aux inc_di = 0x47 modify exact [];
+/* The original's f_12a6_0025 call sequence: mov dx,0xb0 / imul dx (AX = k, so DX:AX = k*0xb0),
+   mov dx, [0x908a] / add dx, ax, push [0x908c] / push dx - so at the call AX = the product's
+   low word and DX = g_908a + that word. Watcom's MK_FP argument evaluation left AX = the
+   offset and DX = garbage (firstdiv deep trial 21). push0025k replicates the sequence
+   (DS-relative pool reads, as DS is DGROUP on both sides); the C call follows with no args. */
+void push0025k(u16 k);
+#pragma aux push0025k = 0xba 0xb0 0x00 0xf7 0xea 0x8b 0x16 0x8a 0x90 0x03 0xd0 \
+  0xff 0x36 0x8c 0x90 0x52 parm [ax] modify exact [ax dx sp];
+void drop4(void);
+#pragma aux drop4 = 0x83 0xc4 0x04 modify exact [sp];
+/* The original reaches every f_13ed_0020 call through its compare sequence at 0x8c5:
+   mov ax,di / mov dx,0x1e / imul dx / les bx,[bp+6] / add bx,ax / mov al,es:[bx+0x1b] /
+   mov ah,0 - so at the call AX = the entry's count byte and DX = the high word of
+   i*0x1e. Watcom's C condition loaded the count into DX instead (firstdiv deep trial 21:
+   orig AX=0x24 DX=0, ours AX=0 DX=0x24 at the first f_13ed_0020 call). pin0020 runs the
+   register part of that sequence (ES:BX still points at the entry from the condition's
+   own load) immediately before the call. An earlier version that re-ran the whole load
+   for the condition (cnt_and_pin) fixed the same leak but perturbed the wild trials
+   (341/7 default), so the pin is kept minimal. The pin ends with or si,si: in the
+   original that is the last flag-setting instruction before both call sites, and the
+   callee's wild trajectories are flag-sensitive (with the imul's flags last, 4 wild
+   default trials diverged at 344/4). */
+void pin0020(void);
+#pragma aux pin0020 = 0x8b 0xc7 0xba 0x1e 0x00 0xf7 0xea 0x26 0x8a 0x47 0x1b 0xb4 0x00 \
+  0x0b 0xf6 modify exact [ax dx];
 #define E(o) (*(volatile u8 FAR*)(list + rm_get_di() * 0x1e + (o)))
 u8 FAR * FN x_3aff_07d3(u8 FAR * volatile list, volatile u16 n)
 {
@@ -28,7 +53,7 @@ u8 FAR * FN x_3aff_07d3(u8 FAR * volatile list, volatile u16 n)
   rm_save_sidi();
   if (g_9088 < 0x4f) {
     u16 k = g_9088++;
-    L.p = f_12a6_0025(MK_FP(g_908c, g_908a + k * 0xb0));
+    push0025k(k); L.p = f_12a6_0025(); drop4();
   } else f_12ce_0020(0x36);
   f_0000_2642(((volatile u16 *)&L.p)[0], ((volatile u16 *)&L.p)[1], 0xb0, 0);   /* pushed from the frame, DX untouched */
   for (rm_set_di(0); rm_get_di() < n; inc_di()) {
@@ -46,6 +71,11 @@ u8 FAR * FN x_3aff_07d3(u8 FAR * volatile list, volatile u16 n)
   return L.p;
 }
 
-/* PARKED r16z (new draft, box): default 348/0/52, deep 333/3/64: on the fatal path (pool
-   full) DX differs at the ints inside the callees after f_12ce_0020 returns (orig 0, ours 0x24),
-   and the return DX (uninitialised local, as the original) differs; not traced further. */
+/* PARKED (2026-12-07 continuation): with push0025k the pool path is exact and default is
+   348/0/52; deep is 334/3/63, all three DIFFs the AX/DX leak at the f_13ed_0020 calls
+   (orig AX = count byte, DX = (i*0x1e) high word; Watcom's condition leaves AX = SI,
+   DX = count). pin0020 (kept above, unused) fixes that leak, but every variant of the
+   pin perturbed the wild trials (n = 0xffff, list in random memory, the callee
+   overwrites the list as it goes): default fell to 344/4 and the deep DIFFs became
+   wild-trial divergences instead. The original park reason (fatal-path DX) was
+   traced and is part of the same wild class. Not counted. */

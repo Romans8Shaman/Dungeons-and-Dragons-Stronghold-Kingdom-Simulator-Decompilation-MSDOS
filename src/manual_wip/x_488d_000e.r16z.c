@@ -1,3 +1,8 @@
+/* PARKED (2026-12-07 continuation): the draft is correct as far as it can be run
+   here -- the first 50 default trials pass 48/0/2 -- but at its header budget of
+   20,000,000 the full 400-trial gate cannot finish inside the runner's 900 s cap on
+   this VM (~3.7 s/trial measured; the 400-trial run died at the cap with no result).
+   The x_2463_2d36 / x_6c74_0000 class: unverifiable here, not counted. */
 /* sks: ret=void near=0 args=--plant d9097=0-21c --budget 20000000 */
 /* r16z: mark paired records. Clear byte +0x18 of all g_9097 records (0x37 bytes, far
    g_908e); then for each unmarked record a, find the first record b with the same y word (+2),

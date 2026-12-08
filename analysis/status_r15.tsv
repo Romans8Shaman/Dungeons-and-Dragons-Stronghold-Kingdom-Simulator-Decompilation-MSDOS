@@ -71,7 +71,7 @@ x_1ed2_15d6	PASS	verified r16zA-manual
 x_1ed2_1662	DIFF	ok=397 diff=3 budget=0 cov=85.7
 x_1ed2_1759	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_1ed2_17b3	skip:artifact:extraout_AH	
-x_1ed2_1d7c	compile	src/auto/x_1ed2_1d7c.c(21): Warning! W131: No prototype found for function 'func_0x0003f7ff' | 
+x_1ed2_1d7c	PASS	ok=400 diff=0 budget=0 cov=78.4
 x_20bf_0000	DIFF	ok=217 diff=15 budget=168 cov=100.0
 x_20bf_0035	skip:artifact:in_DX	
 x_20bf_021a	PASS	ok=200 diff=0 budget=200 cov=88.1
@@ -760,7 +760,7 @@ x_6f7b_3e84	skip:artifact:in_DX
 x_6f7b_43f1	skip:artifact:in_DX	
 x_73f0_0000	DIFF	ok=2 diff=398 budget=0 cov=24.8
 x_73f0_036e	DIFF	ok=4 diff=396 budget=0 cov=27.2
-x_73f0_06dc	DIFF	ok=0 diff=400 budget=0 cov=61.4
+x_73f0_06dc	PASS	ok=399 diff=0 budget=1 cov=90.3
 x_73f0_0849	PASS	ok=400 diff=0 budget=0 cov=87.5
 x_73f0_0874	skip:artifact:in_DX	
 x_73f0_1711	PASS	ok=400 diff=0 budget=0 cov=67.9

@@ -1,4 +1,9 @@
 /* sks: ret=dxax near=0 args=--budget 2000000 */
+/* 2026-12-07 continuation: the draft was deep-clean (397/0/3) but default 399/1 --
+   at the f_12ce_0020 call (default trial 41) Watcom had parked si0 in CX (orig CX = the
+   entry value) and the frame was 4 bytes short (12 below BP vs the original's sub sp,0xc
+   + push si + push di = 16). si0, m and dx are now volatile frame locals: the frame is
+   exactly 16 below BP and CX is never touched. */
 /* r16t: hand-written from the disassembly (the g2c C read the record through s_0726).
    P = far record. R = far pointer at (far table P+0x13)[P[0x12]]. Row = (P->w2 >> 1) clamped 0..7.
    Columns lo = (P->w0 - R->w17) >> 1, hi = (P->w0 + R->w17) >> 1, each clamped 0..0x68
@@ -27,10 +32,10 @@ int get_si(void);
 #pragma aux get_si = 0x89 0xf0 value [ax] modify exact [ax];
 u32 FN x_73f0_06dc(u8 FAR *p)
 {
-  int si0 = get_si();
+  volatile int si0 = get_si();
   u8 FAR *t = *(u8 FAR* FAR*)MK_FP(FP_SEG_(p),(u16)(FP_OFF_(p)+0x13));
   u8 FAR *r = *(u8 FAR* FAR*)MK_FP(FP_SEG_(t),(u16)(FP_OFF_(t)+(u16)B(p,0x12)*4));
-  int row, lo, hi, c; u16 m, dx;
+  int row, lo, hi, c; volatile u16 m; volatile u16 dx;
   row = W(p,2) >> 1;
   if (row < 0) row = 0;
   if (row >= 8) row = 7;
