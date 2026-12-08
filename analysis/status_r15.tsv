@@ -689,7 +689,7 @@ x_59bd_22cb	compile	src/auto/x_59bd_22cb.c(47): Error! E1011: Symbol '_local_8' 
 x_59bd_297d	PASS	ok=398 diff=0 budget=2 cov=73.7
 x_59bd_29a0	PASS	ok=400 diff=0 budget=0 cov=91.9
 x_59bd_29ea	PASS	ok=400 diff=0 budget=0 cov=93.1
-x_5c75_0000	compile	src/auto/x_5c75_0000.c(26): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_5c75_0000
+x_5c75_0000	PASS	ok=200 diff=0 budget=200 cov=83.3
 x_5c75_009b	PASS	ok=214 diff=0 budget=186 cov=96.2
 x_5c75_0190	PASS	ok=200 diff=0 budget=200 cov=94.6
 x_5c75_02ab	PASS	ok=343 diff=0 budget=57 cov=67.2

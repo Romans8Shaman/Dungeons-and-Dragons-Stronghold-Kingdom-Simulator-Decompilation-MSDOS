@@ -1834,3 +1834,33 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Continuation window closed here per owner instruction. Remaining
   worklist unchanged: the rest of analysis/runs/smallest_r16z.txt,
   then x_3247_2301, then hybrid true-C rewrites.
+
+## Part 56 (r16z continuation, 2026-12-07 ~19:05 ET) - x_5c75_0000 unparked
+- New 8-hour continuation window (owner instruction, from ~18:40 ET).
+  Setup re-verified: HEAD 820db79, verified.tsv 451 lines (449 official:
+  423 true C + 26 hybrid, + 1 difftest-only), original EXE sha256
+  aebde62f... unchanged. The VM was replaced twice at the window start;
+  the /workspace symlink, pip modules (unicorn 2.1.4, capstone 5.0.7,
+  pefile) and apt packages (dosbox, xdotool, imagemagick, JDK) had to be
+  restored before testing could resume. Repo state unaffected.
+- x_6c74_2b38 (20-byte extent) inspected first: it is only the shared
+  epilogue tail (pop di / pop si / leave / retf) jumped into from several
+  functions in segment 6c74 - a mid-function fragment, not a standalone
+  function. Skipped per the worklist rule (bogus starts / fragments).
+- x_5c75_0000 (wait up to `limit` timer ticks for a key or click) unparked
+  (fixcheck f99). the export parked it in part 41 at deep 200/87/113 (DX/ES
+  leak at the int 16h). firstdiv on deep trial 5: the first divergence is
+  at entry to the first callee f_12a6_0061 - the original arrives with
+  AX = DGROUP (its prologue reloads AX with the segment after loading the
+  timer), DX = timer lo, ES = DGROUP, BX = the timer pointer's offset,
+  while Watcom's C load left AX = timer lo, DX = 0, ES = its scratch
+  segment. pin_first (aux, parm [ax] [bx] [dx], mov es,ax) pins all four
+  immediately before the first call; later loop iterations reach the call
+  with callee leftovers on both sides, as in the original. Default
+  200/0/200, deep 287/0/113 (cov 83.3/86.7%). Audit 1.3% (true C).
+  Game test g64: BOOTS-DEMO, demo_cmp 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 122 held 2 grabs (tools/varchk.py) ->
+  part 13 rule, accepted.
+- Count: 450 official (26 hybrid, 424 true C) + 1 difftest-only, of
+  771. analysis/verified.tsv has 452 lines (header + 451 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.
