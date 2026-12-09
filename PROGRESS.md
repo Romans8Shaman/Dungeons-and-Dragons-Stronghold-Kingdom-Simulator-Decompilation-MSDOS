@@ -2850,3 +2850,32 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_354f_1175 (167 B), then x_39f8_0863 (173 B),
   x_5176_029f (179 B).
+
+## Part 88 (continuation, 2026-12-09) - x_354f_1175 rewritten (audit rework pending)
+
+- x_354f_1175 (167 B, file list loader): the hybrid
+  replaced by a C version with h mirrored only in DI
+  (no C local for it - a C local let Watcom cache h in
+  SI, which f_354f_1104's chain reads as scratch, and
+  add register saves that broke the original's frame).
+  fixcheck f141 pass (default + deep; an earlier f140
+  "default False" did not reproduce - the standalone
+  default run is 400/0/0 and the f140 attempt straddled
+  a VM replacement); game test g96: 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 122 held 2
+  grabs -> part 13 rule satisfied.
+- hybrid_audit still tags it HYBRID (63/167): the audit
+  counts byte-string occurrences in the object, so the
+  1-byte pins (push/pop ax, push di, inc si) match all
+  over Watcom's own codegen and the store_si (16 B)
+  dominates. A v4 rework (C store indexed by an SI->BX
+  pin, merged set_di/test) is attempted next; if it does
+  not clear 30% this version stands and the function
+  stays counted hybrid.
+- The VM was replaced mid-session: pip packages
+  (unicorn/capstone/pefile), the /workspace symlink and
+  the apt packages (dosbox, xdotool, imagemagick, JDK)
+  were restored; no work lost, EXE hash re-verified.
+- Count: 468 official (15 hybrid, 453 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
