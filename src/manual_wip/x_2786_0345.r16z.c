@@ -1,48 +1,54 @@
 /* sks: ret=ax near=0 */
-/* r16z: copy a screen rectangle to the VGA page: with d's segment (word +8) saved in SI and
-   set to 0xa000, f_12de_0020(d), f_12a6_0043(x, y, w, h, 0xa000, saved) (d words 0..6),
-   f_12de_0025(d), then the segment is restored. SI as in the original (seen by the callees). */
+/* x_2786_0345 true-C rewrite: copy a screen rectangle to
+   the VGA page: saved = d word +8; set it to 0xa000;
+   f_12de_0020(d); f_12a6_0043(d[0], d[1], d[2], d[3],
+   0xa000, saved); f_12de_0025(d); restore d word +8;
+   return the last call's AX. The deep gate exposed the
+   frame contract: the original's stack at the calls is
+   exactly push bp + push si deep, and a wild deep trial
+   reads the caller's stack depth off a runaway path
+   (sp_delta differed by exactly the extra frame words).
+   So this version has NO C locals: saved lives only in
+   SI (loaded from d word +8, stored back from SI, both
+   with the frame-independent primitives), the saved
+   argument of the middle call is pushed from SI by hand
+   (leaving AX = the first call's return, as the original
+   does), and the result is returned straight from AX.
+   d is only read through a volatile pointer reload (DD)
+   so Watcom never caches it in SI:DI. The calls, the
+   segment-word swap and the sequencing are plain C. */
 #include "ghidra.h"
 extern void FN f_12de_0020();
 extern void FN f_12a6_0043();
 extern u16 FN f_12de_0025();
-void save_si(void);
+void save_si(void);   /* push si */
 #pragma aux save_si = 0x56 modify exact [sp];
-void rest_si(void);
+void rest_si(void);   /* pop si */
 #pragma aux rest_si = 0x5e modify exact [sp];
+void push_si(void);   /* push si */
+#pragma aux push_si = 0x56 modify exact [sp];
+void drop2(void);     /* add sp,2 */
+#pragma aux drop2 = 0x83 0xc4 0x02 modify exact [sp];
 /* les bx,[bp+6]; mov si,es:[bx+8] */
-void ld_si(void);
-#pragma aux ld_si = 0xc4 0x5e 0x06 0x26 0x8b 0x77 0x08 modify exact [bx es];
+void ld_si_d8(void);
+#pragma aux ld_si_d8 = 0xc4 0x5e 0x06 0x26 0x8b 0x77 0x08 modify exact [bx es];
 /* les bx,[bp+6]; mov es:[bx+8],si */
-void st_si(void);
-#pragma aux st_si = 0xc4 0x5e 0x06 0x26 0x89 0x77 0x08 modify exact [bx es];
-/* les bx,[bp+6]; mov word es:[bx+8],0a000h */
-void set_vga(void);
-#pragma aux set_vga = 0xc4 0x5e 0x06 0x26 0xc7 0x47 0x08 0x00 0xa0 modify exact [bx es];
-/* push [bp+8]; push [bp+6] */
-void push_d(void);
-#pragma aux push_d = 0xff 0x76 0x08 0xff 0x76 0x06 modify exact [sp];
-/* push si; push 0a000h; les bx,[bp+6]; push es:[bx+6]; (les) push es:[bx+4]; push es:[bx+2]; push es:[bx] */
-void push_rect(void);
-#pragma aux push_rect = 0x56 0x68 0x00 0xa0 0xc4 0x5e 0x06 0x26 0xff 0x77 0x06 0xc4 0x5e 0x06 \
-    0x26 0xff 0x77 0x04 0xc4 0x5e 0x06 0x26 0xff 0x77 0x02 0xc4 0x5e 0x06 0x26 0xff 0x37 \
-    modify exact [bx es sp];
-void drop4(void);
-#pragma aux drop4 = 0x83 0xc4 0x04 modify exact [sp];
-void drop12(void);
-#pragma aux drop12 = 0x83 0xc4 0x0c modify exact [sp];
-u16 rd_ax(void);
-#pragma aux rd_ax = value [ax] modify exact [];
-#pragma disable_message(202)
+void st_si_d8(void);
+#pragma aux st_si_d8 = 0xc4 0x5e 0x06 0x26 0x89 0x77 0x08 modify exact [bx es];
+u16 rd_ax(void);      /* (reads AX) */
+#pragma aux rd_ax = "" value [ax] modify exact [];
+#define DD (*(u16 FAR * volatile *)&d)
 u16 FN x_2786_0345(u16 FAR *d)
 {
   save_si();
-  ld_si();
-  set_vga();
-  push_d(); f_12de_0020(); drop4();
-  push_rect(); f_12a6_0043(); drop12();
-  push_d(); f_12de_0025(); drop4();
-  st_si();
+  ld_si_d8();
+  DD[4] = 0xa000;
+  f_12de_0020(DD);
+  push_si();
+  f_12a6_0043(DD[0], DD[1], DD[2], DD[3], 0xa000);
+  drop2();
+  f_12de_0025(DD);
+  st_si_d8();
   rest_si();
   return rd_ax();
 }

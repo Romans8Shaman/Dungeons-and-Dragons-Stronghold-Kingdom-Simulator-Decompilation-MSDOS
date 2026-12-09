@@ -2625,3 +2625,34 @@ In process, not counted yet:
   re-verified aebde62f... at commit.
 - Next: x_2786_0345 (101 B), then x_354f_1104 (130 B),
   x_52b3_065c (132 B).
+
+## Part 80 (continuation, 2026-12-09) - x_2786_0345 rewritten true C
+
+- x_2786_0345 (101 B, screen-rectangle copy to the VGA
+  page): HYBRID -> true C. fixcheck f129 pass (default +
+  deep); game test g88: 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 115 held 2 grabs -> part 13
+  rule satisfied. hybrid_audit tags it "c" (31/108 helper
+  bytes, 28.7%).
+- Three failures taught the shape. (1) Plain C: Watcom
+  cached saved in DI and the pointer in SI, both visible
+  in the callee's int-33h trace. (2) An SI pin declared
+  modify [bx es] with the pointer cached in SI:DI: the
+  pin landed on Watcom's cached offset (the classic
+  SI-local clobber) - fixed by reading d only through a
+  volatile pointer reload. (3) That version passed
+  default but failed deep on ONE wild trial: sp_delta off
+  by exactly 6, the size of its extra frame (2 volatile
+  locals + an extra register save) - on a runaway path
+  the callee chain reads the caller's stack depth, so the
+  frame at the calls must be exactly the original's
+  push bp + push si. The passing version has no C locals
+  at all: saved lives only in SI, its argument is pushed
+  from SI by hand (which also leaves AX = the first
+  call's return for the second call, as the original
+  does), and the result returns straight from AX.
+- Count: 468 official (22 hybrid, 446 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_354f_1104 (130 B), then x_52b3_065c (132 B),
+  x_52b3_12b7 (141 B).
