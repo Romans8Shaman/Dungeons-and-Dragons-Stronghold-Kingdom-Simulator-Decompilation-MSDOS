@@ -2529,3 +2529,32 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_39f8_0000 (58 B), then x_39f8_08da (58 B),
   x_5236_01b9 (62 B), and the rest in size order.
+
+## Part 76 (continuation, 2026-12-09) - x_39f8_0000 rewritten true C
+
+- x_39f8_0000 (58 B, write-all wrapper over f_0000_0d07):
+  HYBRID -> true C. fixcheck f124 pass (default + deep);
+  game test g85: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 116 held 2 grabs -> part 13 rule
+  satisfied. hybrid_audit now tags it "c" (14/88 helper
+  bytes, 15.9% - small register primitives only).
+- Why the rewrite was not just the obvious C: the callee
+  chain reaches int 21h, and the deep trace exposes the
+  register state at the call. The original arrives with
+  SI = n, DI untouched, AX = its entry AX (the harness
+  enters with AX = 0, SI = 0x5a5a, DI = 0xa5a5 planted),
+  and every argument pushed from memory or SI. Plain C
+  failed three ways in turn: Watcom cached n in DI for the
+  post-call compare (DI showed in the trace), loaded n
+  into AX for the zero test and reused it for the push
+  (AL showed), and a set_si(n) pin left n in AX as well.
+  The passing shape: volatile frame slots only, SI loaded
+  from the parameter slot, entry AX restored just before
+  the call, and n pushed from SI by hand with the stack
+  cleaned by drop2 (the hybrid push pattern, but the
+  branch, call and compare are plain C now - the
+  asm compare helper is gone).
+- Count: 468 official (25 hybrid, 443 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_39f8_08da (58 B), then x_5236_01b9 (62 B).

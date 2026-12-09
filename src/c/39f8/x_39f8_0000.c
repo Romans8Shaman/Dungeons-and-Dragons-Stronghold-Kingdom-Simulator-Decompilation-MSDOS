@@ -1,43 +1,53 @@
 /* sks: ret=al near=0 */
-/* r16z: write all: 1 when n (third arg) is 0, else 1 when f_0000_0d07(h, buf, n) returns n,
-   else 0. As in the original, n is in SI (saved below the 2-byte local, seen by the callee), the
-   result is kept in the local, and only AL is set. */
+/* x_39f8_0000 true-C rewrite: write-all wrapper. Returns 1
+   when n == 0, else 1 when f_0000_0d07(h, buf, n) returns
+   n, else 0 (only AL is set). The callee chain reaches
+   int 21h, whose trace exposes the register state at the
+   call: the original arrives with SI = n, AX = its entry
+   AX and every argument pushed from memory or SI. So the
+   port: saves SI on the stack, loads SI from the parameter
+   slot, restores entry AX just before the call, and pushes
+   n from SI by hand (the hybrid did the same push;
+   here the branch, the call and the compare are plain C
+   and the result is computed in C, not by an asm compare
+   helper). All C locals are volatile frame slots so Watcom
+   keeps nothing in SI/DI across the call. Asm left: small
+   register/stack primitives, 9 bytes. */
 #include "ghidra.h"
 extern u16 FN f_0000_0d07();
-void save_si(void);
+u16 get_ax(void);     /* (reads AX) */
+#pragma aux get_ax = "" value [ax] modify exact [];
+void set_ax(u16 v);   /* (loads AX) */
+#pragma aux set_ax = "" parm [ax] modify exact [ax];
+void save_si(void);   /* push si */
 #pragma aux save_si = 0x56 modify exact [sp];
-void rest_si(void);
+void rest_si(void);   /* pop si */
 #pragma aux rest_si = 0x5e modify exact [sp];
-void set_si(u16 v);
-#pragma aux set_si = 0x8b 0xf0 parm [ax] modify exact [];
-u16 get_si(void);
-#pragma aux get_si = 0x8b 0xc6 value [ax] modify exact [ax];
-/* push si */
-void push_si(void);
+void push_si(void);   /* push si */
 #pragma aux push_si = 0x56 modify exact [sp];
-void drop2(void);
+void drop2(void);     /* add sp,2 */
 #pragma aux drop2 = 0x83 0xc4 0x02 modify exact [sp];
-/* mov si,[bp+0c] */
-void ld_si_n(void);
-#pragma aux ld_si_n = 0x8b 0x76 0x0c modify exact [];
-/* cmp [bp-2],si; mov al,0; jne +2; mov al,1 */
-void al_eq(void);
-#pragma aux al_eq = 0x39 0x76 0xfe 0xb0 0x00 0x75 0x02 0xb0 0x01 modify exact [al];
-void set_al(u8 v);
-#pragma aux set_al = parm [al] modify exact [];
-u8 rd_al(void);
-#pragma aux rd_al = value [al] modify exact [];
+void ld_si_n(void);   /* mov si,[bp+0c] */
+#pragma aux ld_si_n = 0x8b 0x76 0x0c modify exact [si];
 u8 FN x_39f8_0000(u16 h, void FAR *buf, u16 n)
 {
   volatile u16 r;
+  volatile u16 savedax;
+  volatile u16 nn;
+  volatile u8 out;
+  savedax = get_ax();
+  nn = n;
   save_si();
-  ld_si_n();
-  if (n == 0) { set_al(1); goto out; }
-  push_si();
-  r = f_0000_0d07(h, buf);       /* + n pushed first (push si) */
-  drop2();
-  al_eq();
-out:
+  if (nn == 0) {
+    out = 1;
+  } else {
+    ld_si_n();
+    set_ax(savedax);
+    push_si();
+    r = f_0000_0d07(h, buf);
+    drop2();
+    out = (u8)(r == nn);
+  }
   rest_si();
-  return rd_al();
+  return out;
 }
