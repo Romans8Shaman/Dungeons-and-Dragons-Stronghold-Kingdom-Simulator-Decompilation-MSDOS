@@ -2822,3 +2822,31 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_59bd_1be0 (166 B), then x_354f_1175 (167 B),
   x_39f8_0863 (173 B).
+
+## Part 87 (continuation, 2026-12-09) - x_59bd_1be0 rewritten true C
+
+- x_59bd_1be0 (166 B, register-contract dispatcher):
+  HYBRID -> true C. fixcheck f139 pass (default + deep);
+  game test g95: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 2 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (13/153, 8.5%).
+- the hybrid replicated every callee-entry register
+  state with byte helpers; the C version needed only
+  three targeted fixes, each found from a trace: (1) the
+  0x8980-byte compare must leave AX = the zero-extended
+  byte (f_12bb_0048 sees it on the not-equal path, and
+  its callee passes AX through) - an empty zex aux in the
+  condition leaves the value in AX, where a frame-temp
+  compare had left the DGSEG high byte. (2) The compare
+  must be against the parameter slot, not get_si():
+  Watcom moved the byte into DI to compare register-to-
+  register, and DI is visible inside f_12de_0025 (int
+  33h). (3) The saved-byte load for f_12bb_0043 keeps
+  the load_saved primitive: at that call BX = the
+  index and DX = DGSEG, and f_12bb_0048's returned DX
+  derives from the DX it is entered with.
+- Count: 468 official (15 hybrid, 453 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_354f_1175 (167 B), then x_39f8_0863 (173 B),
+  x_5176_029f (179 B).
