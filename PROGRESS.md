@@ -3005,3 +3005,39 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_5236_05aa (239 B), then x_20bf_050a (355 B),
   x_3aff_0fd0 (355 B).
+
+## Part 94 (continuation, 2026-12-09) - x_5236_05aa rewritten (mirroring eliminated; audit still HYBRID)
+
+- x_5236_05aa (239 B, heap block dump): the
+  hybrid mirrored every register through frame slots
+  around each call (~90 helper bytes). The rewrite
+  eliminates the mirroring entirely: the original
+  never touches BX/CX/DX in its own code, so a C loop
+  whose code touches only AX/ES (plus SI/DI through
+  the pins) leaves the physical registers holding the
+  previous callee's leftovers at every call, exactly
+  as the original does. fixcheck f149 pass (default +
+  deep); game test g100: 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 122 held 3
+  grabs -> part 13 rule satisfied.
+- hybrid_audit still tags it HYBRID (43/116, 37.1% -
+  down from the count and from 58% for an
+  intermediate form with a byte-coded block read):
+  what remains is the printf argument pushes and the
+  1-2 byte SI/DI pins, whose patterns the audit counts
+  all over Watcom's codegen. The block reads are plain
+  C with BX saved/restored around them (the reads
+  address through BX; the original's read sequence
+  never touches it).
+- Count: 468 official (13 hybrid, 455 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Remaining hybrids (13): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (this part),
+  x_4d16_1beb (parked part 92), x_20bf_050a,
+  x_3aff_0fd0, x_5ed7_01c5, x_4f37_1398, x_4f37_0456,
+  x_20bf_028c.
+- Next: x_20bf_050a (355 B), then x_3aff_0fd0 (355 B),
+  x_5ed7_01c5 (378 B).
