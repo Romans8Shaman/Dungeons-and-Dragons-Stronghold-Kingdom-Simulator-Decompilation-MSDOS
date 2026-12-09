@@ -2718,3 +2718,36 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_52b3_12b7 (141 B), then x_4d16_0fd2 (153 B),
   x_4d16_105e (157 B).
+
+## Part 83 (continuation, 2026-12-09) - x_52b3_12b7 rewritten true C
+
+- x_52b3_12b7 (141 B, record-value sprintf): HYBRID ->
+  true C. fixcheck f133/f134 pass (default + deep); game
+  test g91: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 3 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (25/131, 19.1%).
+- Two contracts, both from the callees' interrupt traces.
+  At the f_1322_0025 call (int 66h): AX = k*0x34, DX =
+  the s_0726 segment, ES:BX = the +0x1d pointer, and
+  SI/DI/CX = their entry values - plain C pointer math
+  left the product in SI and the segment in DI. And the
+  sprintf chain reads the caller's stack depth: a first
+  deep-clean version with 18 bytes of locals failed one
+  deep trial by exactly 18 (sp readback), and a version
+  with register restores but no locals still failed by
+  Watcom's own prologue SI save. The passing shape has
+  no locals and no Watcom saves (function declared
+  modify [.. si di es]): entry SI/DI/CX are stack-saved,
+  the +0x1d pointer is loaded by the rec_p1d
+  primitive (value [es bx]), the saved registers are
+  popped back immediately after it, and f_1322_0025 is
+  nested in the sprintf call so only Watcom's ES:BX
+  argument pushes intervene. The k34 helper turned out
+  to be removable - C computes the product into AX for
+  rec_p1d's parm - which also brought the helper share
+  from 30.2% (still HYBRID) to 19.1%.
+- Count: 468 official (19 hybrid, 449 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_4d16_0fd2 (153 B), then x_4d16_105e (157 B),
+  x_3ce8_11cb (162 B).
