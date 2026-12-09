@@ -2981,3 +2981,27 @@ In process, not counted yet:
   + 1 difftest-only, of 771.
 - Next: x_5236_0121 (206 B), then x_5236_05aa (239 B),
   x_20bf_050a (355 B).
+
+## Part 93 (continuation, 2026-12-09) - x_5236_0121 rewritten true C
+
+- x_5236_0121 (206 B, heap walk): HYBRID -> true C.
+  fixcheck f147 pass (default + deep); game test g99:
+  15/16, sole missing f03194d6dd, variant f2f583afd3 at
+  frame 123 held 2 grabs -> part 13 rule satisfied.
+  hybrid_audit tags it "c" (62/218, 28.4%).
+- the di_is_end / di_out helpers are plain C
+  compares now, against the two DGROUP limit words
+  stashed in frame slots at entry (a direct DGROUP
+  compare made Watcom load the segment through DX,
+  which this function must preserve; the slot compare
+  touches only AX). DI = next is built through DI
+  itself (set_di of the size word, then add di,si).
+  One trap: a C local for DI's value was allocated to
+  DX by Watcom (DX = s inside the fatal getkey) - it
+  lives in the w8 frame slot instead, which the error
+  path only overwrites afterwards.
+- Count: 468 official (13 hybrid, 455 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_5236_05aa (239 B), then x_20bf_050a (355 B),
+  x_3aff_0fd0 (355 B).

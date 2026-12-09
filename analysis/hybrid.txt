@@ -11,6 +11,5 @@ x_4f37_0456	helper 126/489 bytes (25.8%)	loop helpers: next_entry
 x_4f37_1398	helper 204/459 bytes (44.4%)	loop helpers: -
 x_5176_01cc	helper 39/88 bytes (44.3%)	loop helpers: -
 x_5176_029f	helper 63/203 bytes (31.0%)	loop helpers: -
-x_5236_0121	helper 85/206 bytes (41.3%)	loop helpers: -
 x_5236_05aa	helper 154/239 bytes (64.4%)	loop helpers: -
 x_5ed7_01c5	helper 285/378 bytes (75.4%)	loop helpers: -
