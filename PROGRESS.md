@@ -2201,3 +2201,30 @@ In process, not counted yet:
   strict rule; full reason in the draft header. Not counted.
 - Count unchanged: 463 official (26 hybrid, 437 true C) + 1
   difftest-only, of 771.
+
+## Part 66 (continuation, 2026-12-09 ~00:20 ET) - session close
+
+- Session total: 454 -> 463 official (+9: x_2d89_08ee, x_38b6_0382,
+  x_2d89_0255, x_2d89_113d in part 60; x_2463_0693 part 61;
+  x_2d89_1558, x_73f0_0000, x_73f0_036e parts 62-63; x_2786_3172
+  part 64), every batch game-tested clean under the part 13
+  variant rule (g72, g75, g76, g77). Parked this session:
+  x_3247_2301 (part 62, ret-filter OOM on this VM + 90% guard at
+  the default budget) and x_3247_0000 (part 65, mocked-pointer
+  alias DIFFs). Commits: 5a9893d, ce994e9, d8655ec, c93b0e0,
+  ca3cccf. analysis/verified.tsv: 465 lines (header + 464 rows =
+  463 official + 1 difftest-only x_0403_0782). Hybrid audit: 26.
+  Original EXE sha256 aebde62f... unchanged, re-verified at every
+  commit.
+- Remaining worklist (smallest_r16z order, all substantial ports,
+  none started): x_375a_008f (993 B; fully decoded during this
+  session - 32-bit clamp/transfer over the s_0ef4 tables with
+  f_12a6_0025 + f_0000_032f/05c5 deferred-cleanup call pairs, the
+  register-convention shift f_0000_0ab3 (DX:AX, CL=4), f_0000_0c57,
+  and a chunked phase-B loop via f_0000_0d07/f_1000_2747/
+  f_12a6_0057; expect the x_375a_0ba8 byte-helper treatment for
+  register state at the callee ints), x_403f_416e, x_2f6d_1db1
+  (1086 B, unrolled di=0..4 loop with same-segment helpers
+  x_2f6d_1a2f/x_2f6d_1bfc), x_2f6d_0c2a, x_2b98_0426, x_59bd_22cb,
+  x_456d_1005, then the rest of the list, then true-C rewrites of
+  the 26 hybrids.
