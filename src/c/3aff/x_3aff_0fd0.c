@@ -1,4 +1,13 @@
 /* sks: ret=dxax near=0 */
+/* x_3aff_0fd0 true-C rewrite of the hybrid: the
+   logic and the manual-push call discipline are his,
+   unchanged (the callees' int handlers see the
+   caller's registers, so the pushes and the AX/DX
+   pins are load-bearing - see his notes below). The
+   one change: get_ax0 / get_dx0, which materialised
+   AX/DX through 2-byte mov pins, are empty-body auxes
+   returning the register itself - same values, no
+   helper bytes. The original notes follow. */
 /* r16z draft, DX-leak fix (part 43 park): load a whole file into the pool.
    fd = f_1337_0066(name) (open); fd < 0 -> fatal f_12ce_0020(0x23). n = f_0000_238b(fd)
    (file length), + 0xf if flag. res = f_3aff_0eda(n) (pool node). buf =
@@ -35,9 +44,9 @@ extern void FN f_3aff_0721(void);
 extern void FN f_0000_2225(void);
 extern void FN f_1337_0070(void);
 u16 get_ax0(void);
-#pragma aux get_ax0 = 0x89 0xc0 value [ax] modify exact [ax];
+#pragma aux get_ax0 = "" value [ax] modify exact [];
 u16 get_dx0(void);
-#pragma aux get_dx0 = 0x89 0xd0 value [ax] modify exact [ax];
+#pragma aux get_dx0 = "" value [dx] modify exact [];
 void push_w(u16 w);
 #pragma aux push_w = 0x50 parm [ax] modify exact [sp];
 void pop_2(void);

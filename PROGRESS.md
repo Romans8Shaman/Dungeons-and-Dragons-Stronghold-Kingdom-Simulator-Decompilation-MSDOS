@@ -3083,3 +3083,33 @@ In process, not counted yet:
   x_4d16_1beb (parked part 92), x_3aff_0fd0,
   x_5ed7_01c5, x_4f37_1398, x_4f37_0456, x_20bf_028c.
 - Next: x_3aff_0fd0 (355 B), then x_5ed7_01c5 (378 B).
+
+## Part 96 (continuation, 2026-12-09) - x_3aff_0fd0 rewritten to true C
+
+- x_3aff_0fd0 (355 B, whole-file pool loader):
+  the logic and manual-push call discipline are
+  unchanged - they are load-bearing, because the
+  callees' int 21h handlers record every register and
+  several callees leak caller registers to their ints
+  (open's int 24h sees the entry AX/DX; read's int
+  sees AL; close's and free's see the last
+  f_3aff_0721's AX/DX; malloc sees DX:AX = res). The
+  one change: his get_ax0 / get_dx0 pins (mov ax,ax /
+  mov ax,dx, 2 bytes at seven sites) are empty-body
+  auxes returning the register itself - same values,
+  no helper bytes. fixcheck f152 pass (default +
+  deep); game test g102: 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 122 held 3
+  grabs -> part 13 rule satisfied. hybrid_audit: "c"
+  (93/341, 27.3%, down from 107/355, 30.1%).
+- Count: 468 official (11 hybrid, 457 true C) + 1
+  difftest-only, of 771. Original EXE sha256
+  re-verified aebde62f... at commit.
+- Remaining hybrids (11): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (part 94),
+  x_4d16_1beb (parked part 92), x_5ed7_01c5,
+  x_4f37_1398, x_4f37_0456, x_20bf_028c.
+- Next: x_5ed7_01c5 (378 B), then x_4f37_1398
+  (459 B), x_4f37_0456 (489 B), x_20bf_028c (592 B).
