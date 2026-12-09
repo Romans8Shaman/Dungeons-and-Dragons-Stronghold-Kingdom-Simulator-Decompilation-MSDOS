@@ -2267,3 +2267,25 @@ In process, not counted yet:
   Hybrid audit: no new hybrids.
 - Next: x_403f_416e, then the rest of smallest_r16z.txt in size
   order, then true-C rewrites of the 26 hybrids.
+
+## Part 68 (continuation, 2026-12-09) - x_403f_416e
+
+- x_403f_416e (1032 B, search around a cell for a usable one):
+  default 262 / 0 / 138, deep 299 / 0 / 101, cov 84.3 / 76.2
+  (the budget trials are the long j/i/dy/dx search loops).
+  fixcheck f117. Game test g79: 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 122 held 2 grabs -> part 13 rule
+  satisfied.
+- Notes: the check chain is a macro, not a helper function --
+  the harness linker cannot resolve static helpers (unresolved
+  extern _body). SI/DI pins again use the truthful-modify
+  re-declaration from part 67; Watcom's prologue saves SI+DI.
+  The two candidate cells per step differ in which of i/j
+  scales the x offset, and in the flags==3 test (exact byte
+  equality in the first body, (flags & 3) == 3 in the second).
+- Count: 465 official (26 hybrid, 439 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 467 lines (header + 466
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids.
+- Next: x_2f6d_1db1 (1086 B), then the rest of
+  smallest_r16z.txt in size order.
