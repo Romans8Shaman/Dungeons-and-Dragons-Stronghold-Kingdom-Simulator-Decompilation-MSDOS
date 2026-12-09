@@ -2506,3 +2506,26 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_0403_07aa (24 B, also resident), then the overlay
   hybrids in size order starting with x_39f8_0000 (58 B).
+
+## Part 75 (continuation, 2026-12-09) - x_0403_07aa rewrite PARKED
+
+- x_0403_07aa (24 B, resident overlay-manager helper):
+  rewrite attempted and PARKED on size. The natural C draft
+  (two ES-read primitives; adds and shifts in plain C with
+  a volatile u8 shift count, as in part 74) compiles to
+  44 bytes against the 24-byte resident slot, and its
+  codegen also parks the first term in BX rather than AX.
+  No C form can fit: the two ES reads alone are 9 primitive
+  bytes, the CL-form shifts need a frame slot for the count,
+  and the immediate shift form fails the CX comparison
+  (part 74). The hybrid stays official; the draft is
+  parked in src/manual_wip/x_0403_07aa.r16z.c. Both resident
+  hybrids (079e, 07aa) are now dispositioned: their rewrites
+  are blocked by the resident fit rule, not by difftest.
+  The remaining 24 hybrids are all overlay functions, where
+  replacement size is not capped.
+- Count unchanged: 468 official (26 hybrid, 442 true C)
+  + 1 difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_39f8_0000 (58 B), then x_39f8_08da (58 B),
+  x_5236_01b9 (62 B), and the rest in size order.
