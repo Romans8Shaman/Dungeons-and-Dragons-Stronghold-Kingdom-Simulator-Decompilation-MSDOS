@@ -172,7 +172,7 @@ x_2786_1e76	skip:artifact:in_DX
 x_2786_1efc	PASS	ok=202 diff=0 budget=198 cov=91.2
 x_2786_1f99	skip:artifact:extraout_AH	
 x_2786_306b	PASS	ok=400 diff=0 budget=0 cov=95.3
-x_2786_3172	DIFF	ok=20 diff=380 budget=0 cov=90.5
+x_2786_3172	PASS	ok=400 diff=0 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
 x_2ad5_026f	DEMOTED	ok=400 diff=0 budget=0 cov=27.4
 x_2ad5_032e	PASS	ok=400 diff=0 budget=0 cov=81.2

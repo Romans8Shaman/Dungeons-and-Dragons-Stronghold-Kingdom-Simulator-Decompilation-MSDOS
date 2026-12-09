@@ -2167,3 +2167,13 @@ In process, not counted yet:
 - Count: 462 official (26 hybrid, 436 true C) + 1 difftest-only,
   of 771. analysis/verified.tsv has 464 lines (header + 463
   rows). Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 64 (continuation, 2026-12-08 ~23:50 ET) - x_2786_3172
+
+- x_2786_3172 (map-cell classification over the two map planes):
+  default 400 / 0 / 0, deep 400 / 0 / 0, cov 90.5. fixcheck
+  f114. Game test g77: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 121 held 3 grabs -> part 13 rule satisfied.
+- Count: 463 official (26 hybrid, 437 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 465 lines (header + 464
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
