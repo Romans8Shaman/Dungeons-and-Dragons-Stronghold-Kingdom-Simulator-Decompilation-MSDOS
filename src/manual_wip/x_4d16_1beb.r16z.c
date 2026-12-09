@@ -1,3 +1,14 @@
+/* PARKED rewrite attempt (part 92): the C scan loop and
+   checks compile cleanly except for one fatal codegen
+   fact - Watcom loads the two record-pointer chases
+   with les SI, destroying the entry SI, which the exit
+   comparison requires intact (first DIFF ('si', 23130,
+   75)); and saving SI by hand shifts SP at the
+   f_4d16_052d call by 2, which the deep test rejects
+   (the note). The two constraints together block
+   every C form tried (direct double deref, named
+   pointer local, u32 value form). The hybrid
+   stands as the official source. */
 /* sks: ret=dxax near=0 args=--budget 2000000 */
 /* x_4d16_1beb true-C rewrite: scan unit records (0x34
    bytes in s_0726) from *idx up to g_8ffe for an enemy
@@ -44,20 +55,24 @@ u32 ret_zero(u16 seg8ffe);
 #pragma aux ret_zero = \
   0x8e 0xc0 0x8b 0x5e 0x0e 0x33 0xc0 0x33 0xd2 \
   parm [ax] value [dx ax] modify exact [ax bx dx es];
+#pragma aux x_4d16_1beb "_*" modify [ax bx cx dx si di es];
 #define SEG0726 ((u16)((u32)(void FAR*)s_0726 >> 16))
 #define SEG122B ((u16)((u32)(void FAR*)s_122b >> 16))
 #define SEG8FFE ((u16)((u32)(void FAR*)&g_8ffe >> 16))
-#define REC(off) (*(u8 FAR * FAR *)(s_0726 + (u16)(*idx) * 0x34 + (off)))
 void FAR * FN x_4d16_1beb(u8 FAR * volatile p, volatile u8 a, volatile u8 lvl, int FAR * volatile idx)
 {
   while ((int)g_8ffe > *idx) {
-    if (REC(0x17)[0xf] <= lvl && REC(0x1d)[0] != p[0x2f]) {
-      push_call(SEG122B);
-      if (f_4d16_052d()) {
+    u32 q = *(u32 FAR *)(s_0726 + (u16)(*idx) * 0x34 + 0x17);
+    if (((u8 FAR *)q)[0xf] <= lvl) {
+      q = *(u32 FAR *)(s_0726 + (u16)(*idx) * 0x34 + 0x1d);
+      if (((u8 FAR *)q)[0] != p[0x2f]) {
+        push_call(SEG122B);
+        if (f_4d16_052d()) {
+          drop10();
+          return (void FAR *)ret_success(SEG0726);
+        }
         drop10();
-        return (void FAR *)ret_success(SEG0726);
       }
-      drop10();
     }
     (*idx)++;
   }

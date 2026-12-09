@@ -2961,3 +2961,23 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_4d16_1beb (197 B), then x_5236_0121 (206 B),
   x_5236_05aa (239 B).
+
+## Part 92 (continuation, 2026-12-09) - x_4d16_1beb rewrite PARKED
+
+- x_4d16_1beb (197 B, enemy scan): true-C rewrite
+  attempted and parked; the hybrid restored and
+  still official. The C scan loop and record checks
+  compile to a clean prologue (push bp / mov bp,sp),
+  but Watcom loads both record-pointer chases with
+  les SI, destroying the entry SI that the exit
+  register comparison requires (first DIFF
+  ('si', 23130, 75)); saving SI by hand instead
+  shifts SP at the f_4d16_052d call by 2, which the
+  deep test rejects (the documented failure).
+  Three C forms tried (direct double deref, named
+  pointer local, u32 value form) - all hit the same
+  les SI. Draft in src/manual_wip/x_4d16_1beb.r16z.c.
+- Count unchanged: 468 official (14 hybrid, 454 true C)
+  + 1 difftest-only, of 771.
+- Next: x_5236_0121 (206 B), then x_5236_05aa (239 B),
+  x_20bf_050a (355 B).
