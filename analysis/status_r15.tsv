@@ -531,7 +531,7 @@ x_4d16_07d0	skip:artifact:in_AX
 x_4d16_0960	PASS	verified r16zM-manual
 x_4d16_0a05	skip:artifact:extraout_AH	
 x_4d16_0cc2	skip:artifact:extraout_AH	
-x_4d16_0fd2	PASS	verified r16zA-manual
+x_4d16_0fd2	PASS	ok=395 diff=0 budget=5 cov=87.0
 x_4d16_105e	PASS	verified r16zB-manual
 x_4d16_10ea	skip:artifact:extraout_AH	
 x_4d16_1beb	PASS	ok=397 diff=0 budget=3 cov=95.5

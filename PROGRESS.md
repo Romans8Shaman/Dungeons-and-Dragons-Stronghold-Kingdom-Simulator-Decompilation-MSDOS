@@ -2751,3 +2751,24 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_4d16_0fd2 (153 B), then x_4d16_105e (157 B),
   x_3ce8_11cb (162 B).
+
+## Part 84 (continuation, 2026-12-09) - x_4d16_0fd2 rewritten true C
+
+- x_4d16_0fd2 (153 B, unit info line): HYBRID -> true C.
+  fixcheck f135 pass (default + deep, with its --plant
+  header); game test g92: 15/16, sole missing f03194d6dd,
+  variant f2f583afd3 at frame 123 held 3 grabs -> part 13
+  rule satisfied. hybrid_audit tags it "c" (7/150, 4.7%).
+- The rewrite is the body with the kind46 / lvl0f
+  pointer-chase helpers replaced by plain C far-pointer
+  reads (re-evaluated in the original's short-circuit
+  order; the reads are pure, so re-reading is
+  unobservable). The push_w / pop_2 pair stays: it
+  reproduces the original's stack leftover - f_12ff_002f
+  is popped 8-of-10, so the DGROUP word 0x8ff7 remains
+  on the stack as the third word f_12c4_0039 sees.
+- Count: 468 official (18 hybrid, 450 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_4d16_105e (157 B), then x_3ce8_11cb (162 B),
+  x_59bd_1be0 (166 B).
