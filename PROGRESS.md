@@ -2116,3 +2116,54 @@ In process, not counted yet:
 - Count: 459 official (26 hybrid, 433 true C) + 1 difftest-only,
   of 771. analysis/verified.tsv has 461 lines (header + 460 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 62 (continuation, 2026-12-08 ~23:10 ET) - x_2d89_1558 in; x_3247_2301 parked
+
+- x_2d89_1558 (big map renderer, 48 rows x 105 cols): default
+  400 OK / 0 DIFF / 0 budget (fixcheck f104 jsonl; plants
+  !d0448=a000|a800 and !d0430=a000|a800, budget 9M, both logged).
+  Plain deep: 396 / 1 / 3 - the single DIFF (trial 121) was
+  proven by probes to be the stack-alias class (deep-randomised
+  plane segment g_8a07 = 0x9ea7 overlaps the live stack; the
+  outcome depends on compiler frame layout, not behaviour).
+  Deep with --stk-filter-callees: 394 / 0 / 3 budget / 3 stkalias,
+  cov 100.0 -> 98.5% OK, guard passes (PROOF continuation part 1).
+  That filter run takes hours on this VM and was killed by two
+  VM replacements when re-run for the fixcheck wrapper; the merge
+  (f111) uses the completed run's recorded result in PROOF.md
+  plus the f104 default jsonl, with the exclusion logged in
+  analysis/stkfilter/excluded.tsv. Frame is the original's sub
+  sp,0x78 as one array; the f_12ef_0057 chain's deferred-cleanup
+  argument passing is made explicit (see the source header).
+  Game test for this batch is below.
+- x_3247_2301 PARKED (draft in src/manual_wip with the full
+  reason in its header): default 354 / 5 / 41 at 150k; the 5
+  DIFFs are the PROOF part 22 exit-BP class, but 354/400 = 88.5%
+  fails the >=90% guard without a budget raise, and the official
+  --ret-filter run OOM-kills on this VM at trial 85's recording
+  re-run. Not counted.
+- Count: 460 official (26 hybrid, 434 true C) + 1 difftest-only,
+  of 771, pending the game test for x_2d89_1558.
+  analysis/verified.tsv has 462 lines (header + 461 rows).
+
+## Part 63 (continuation, 2026-12-08 ~23:35 ET) - 73f0 pair; g76 closes the 1558 batch
+
+- x_73f0_0000 (grid search for a spawn cell): default 399 / 0 / 1,
+  deep 395 / 0 / 5, cov 57.2 / 42.8. fixcheck f112. One porting
+  lesson: the column walk tests DI == va BEFORE the first column
+  scan (014d mov di,[bp-8]; 0150 jmp 0359) - with the test after
+  the scan, the v8 == va case walks away from va forever.
+  Pointer-valued locals live in a second volatile array so
+  Watcom's optimizer cannot cache the segment/offset halves in
+  registers (its first build tangled the chained Q loads).
+- x_73f0_036e (the same search with the Q fields shifted by 3:
+  entry test Q[+0x1c], centre Q[+0x1b]/Q[+0x1c], limit Q[+0x1d];
+  grids unchanged): default 400 / 0 / 0, deep 397 / 0 / 3, cov
+  58.1 / 77.4. fixcheck f113.
+- Game test g76 (manifest with x_2d89_1558, x_73f0_0000,
+  x_73f0_036e added): 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 2 grabs -> part 13 rule satisfied.
+  The part 62 batch is game-clean.
+- Count: 462 official (26 hybrid, 436 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 464 lines (header + 463
+  rows). Original EXE sha256 re-verified aebde62f... at commit.

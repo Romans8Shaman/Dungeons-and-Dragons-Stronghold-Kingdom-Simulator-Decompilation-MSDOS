@@ -1,4 +1,19 @@
-/* sks: ret=al near=0 */
+/* sks: ret=al near=0 args=--budget 3000000 */
+/* PARKED (2026-12-08 continuation, part 62): gates not met.
+   Default screen 354 OK / 5 DIFF / 41 budget at the original 150k
+   budget; all 5 DIFFs are exit-BP only, caused by the real
+   f_3247_1ffe writing over this function's saved-BP slot through
+   the record pointer, in ways that depend on the caller's own
+   code address on the stack (the PROOF part 22 class; B contents
+   at the 1ffe call verified byte-identical on both sides).
+   Two blockers: (1) even with all 5 excluded, 354/400 = 88.5%
+   fails the >=90% OK guard at 150k, so a budget raise is needed
+   first (the 3M screen in this header was interrupted twice by
+   VM replacements and never completed); (2) the official
+   --ret-filter run OOM-kills on this VM at trial 85's recording
+   re-run (three attempts), so the part 22 exclusion cannot be
+   produced through the official path here. Retry when the
+   environment can run --ret-filter, starting from the 3M screen. */
 /* Manual port (2026-12-08 continuation) of x_3247_2301 (3247:2301),
    the unit-record spawn/refresh routine. Args: a1 (kept in SI),
    a2 (kept in DI), a3 byte. If g_9096 == 0 the scan is skipped.
