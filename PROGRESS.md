@@ -2177,3 +2177,27 @@ In process, not counted yet:
 - Count: 463 official (26 hybrid, 437 true C) + 1 difftest-only,
   of 771. analysis/verified.tsv has 465 lines (header + 464
   rows). Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 65 (continuation, 2026-12-08 ~23:55 ET) - x_3247_0000 parked
+
+- x_3247_0000 (node-list builder, 940 B): hand port written and
+  smoke-clean (16 trials: 12 OK / 0 DIFF / 4 budget, cov 93.3)
+  after two fixes worth keeping: (1) a record with byte[+0x1b]
+  == 0 ENDS the function (006e jmp 0x3a2 is the epilogue, not a
+  skip); (2) the regmirror recipe is load-bearing - the far
+  parameter words must be re-read through volatile casts on
+  every access, or Watcom caches the TBL segment in SI and
+  rm_set_si(0) silently destroys it (proven by a register trace:
+  ld8 went out with ES=0). Full screens: default 260 / 3 / 137,
+  cov 98.6; deep 246 / 1 / 153, cov 98.3. The 3 default DIFFs
+  (trials 50, 106, 210, all mocked) and the 1 deep DIFF are the
+  pointer-alias family: the mocked f_12d3_0039 returns random
+  node pointers and the writes through them corrupt one side's
+  execution (original invalid-instruction at 4247:02c0 on trial
+  50 after 23 identical trace events; candidate invalid at
+  83f0:1930 on trial 106; trial 210 differs in 2 memory bytes
+  with identical traces/registers; the deep DIFF diverges inside
+  the real f_12ce_0020 under deep randomisation). Parked per the
+  strict rule; full reason in the draft header. Not counted.
+- Count unchanged: 463 official (26 hybrid, 437 true C) + 1
+  difftest-only, of 771.
