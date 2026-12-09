@@ -2289,3 +2289,46 @@ In process, not counted yet:
   Hybrid audit: no new hybrids.
 - Next: x_2f6d_1db1 (1086 B), then the rest of
   smallest_r16z.txt in size order.
+
+## Part 69 (continuation, 2026-12-09) - x_2f6d_1db1 PARKED
+
+- x_2f6d_1db1 (1086 B, reconcile the record table against the 5
+  count bytes at p+0xe..p+0x12): port complete and default-clean
+  (400 OK / 0 DIFF / 0 budget, cov 72.5, repeatedly), but PARKED on
+  the deep gate. Deep at the raised 50M budget (header args, logged
+  in analysis/runs/budget_raises.log and PROOF continuation part 2):
+  fixcheck f118 default True, deep 379 OK / 4 DIFF / 17 budget,
+  cov 99.3.
+- The 4 deep DIFFs are the caller-stack-garbage class, proven for
+  trial 19 (args [10, 128]): a full final-memory comparison of the
+  two runs (build-notes/memdiff.py) shows the record table and
+  every global byte-identical; the only differences are stack
+  leftovers in phys 0x9fed6-0x9fef6. The first divergent trace
+  event (2224 of 34034) is an f_1379_0043 call deep inside a callee
+  chain whose argument was read from a caller-stack slot holding
+  the planted 0x5a5a sentinel on the original side vs 0 on the
+  candidate side. The candidate frame is deeper than the
+  original's (sub sp,8), so the garbage under the callee chains
+  differs; the function's own observable effects converge exactly.
+- The official remedy, the --stk-filter-callees deep gate, cannot
+  run on this VM at the 50M budget: the 400-trial manual_one run
+  hit its 900 s cap with no result, and a direct 60-trial difftest
+  run produced no output within 1400 s. Same disposition as
+  x_3247_2301 (part 62, --ret-filter OOM) and x_2463_2d36 /
+  x_488d_000e (too slow to verify here). Retry only if the
+  environment can actually run --stk-filter-callees at 50M.
+  Draft (with the full reason in its header) stays in
+  src/manual_wip/x_2f6d_1db1.r16z.c and src/manual/x_2f6d_1db1.c;
+  not counted.
+- Techniques confirmed en route: the truthful-modify pin
+  re-declaration (part 67) again; frame slots as one volatile
+  int L[4] array with tb as the high byte of L[3]; no statics and
+  no static C helpers (harness linker); SS-based-pointer form for
+  the &i argument (IP macro).
+- Count unchanged: 465 official (26 hybrid, 439 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit. Hybrid audit: no new hybrids.
+- Next: x_2f6d_0c2a (1112 B, draft screened: default 400/0/0
+  cov 12.1; deep at 3M 294 OK / 10 DIFF / 96 budget -- needs a
+  budget raise and DIFF diagnosis), then the rest of
+  smallest_r16z.txt in size order.

@@ -360,3 +360,21 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
   es: loads read the live stack (phys 9fe5e is both plane data and stack), whose bytes are
   compiler-layout dependent. First such trial: deep 121 (mem diff at adb86 traced to the
   1e00:06a7 draw of cell row 22 col 29 reading plane bytes out of the stack range).
+
+### Continuation part 2 (2026-12-09): x_2f6d_1db1 budget raise; deep stack-garbage class, filter gate unrunnable here
+- Header: `--budget 50000000` on both sides, default and deep (analysis/runs/budget_raises.log).
+  The function legitimately executes long record-count loops plus f_2f6d_1a2f scans with real
+  callees in deep mode: at the default 150k budget the original caps mid-loop while the
+  candidate finishes (147,385 instructions on one such trial); at 3M one trial still caps on
+  the candidate side, so 50M like x_2d89_0255 / x_2d89_113d.
+- Deep at 50M: 379 OK / 4 DIFF / 17 budget. The 4 DIFFs are the caller-stack-garbage class:
+  for trial 19 (args [10, 128]) a full final-memory comparison shows the record table and
+  every global byte-identical between the runs; the only differences are stack leftovers in
+  phys 0x9fed6-0x9fef6. The first divergent trace event (2224) is an f_1379_0043 call deep
+  inside a callee chain whose argument came from a caller-stack slot holding the planted
+  0x5a5a sentinel on the original side vs 0 on the candidate side (candidate frame is deeper
+  than the original's sub sp,8 frame, so the garbage under the chains differs).
+- Disposition: parked (PROGRESS part 69). The --stk-filter-callees gate that covers
+  this class cannot complete on this VM at the 50M budget: the 400-trial manual_one run hit
+  its 900 s cap with no result, and a direct 60-trial difftest run produced no output within
+  1400 s. Same environment limitation as the x_3247_2301 --ret-filter OOM (part 62).
