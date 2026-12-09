@@ -3113,3 +3113,40 @@ In process, not counted yet:
   x_4f37_1398, x_4f37_0456, x_20bf_028c.
 - Next: x_5ed7_01c5 (378 B), then x_4f37_1398
   (459 B), x_4f37_0456 (489 B), x_20bf_028c (592 B).
+
+## Part 97 (continuation, 2026-12-09) - x_5ed7_01c5 rewrite PARKED (the hybrid stands)
+
+- x_5ed7_01c5 (378 B, 9-dword table fill): the C
+  version stores each f_5ed7_0000 result with a plain
+  far-pointer write (address from the s_095d symbol)
+  and re-pins AX/DX after each store (AX = result lo
+  from Watcom's CX park, DX = segment from ES). It
+  passes the deep test (347/0/53) and the smoke, but
+  the default 400-trial difftest fails
+  deterministically on one trial (i = 50911): inside
+  the FIRST f_5ed7_0000 call, its int 33h trace field
+  (CX) is 4 on the original side, 1 on the candidate
+  side - although the compiled prologue is
+  byte-identical to the through that call and
+  the entry state is the same. Two earlier forms
+  failed their own ways (a DI stash: f_5ed7_0000's
+  int 33h sees DI; a stack stash: SP depth at the
+  calls is compared). The surviving divergence sits
+  inside the callee's mouse dispatcher path and was
+  not root-caused within a reasonable budget;
+  the byte-exact store dance is evidently
+  load-bearing through a channel the traces do not
+  expose. Parked per the strict rule; the hybrid
+  restored and re-verified (fixcheck f154 pass).
+  Draft in src/manual_wip/x_5ed7_01c5.r16z.c.
+- Count unchanged: 468 official (11 hybrid, 457
+  true C) + 1 difftest-only, of 771. Original EXE
+  sha256 re-verified aebde62f... at commit.
+- Remaining hybrids (11): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (part 94),
+  x_4d16_1beb (parked part 92), x_5ed7_01c5 (parked
+  this part), x_4f37_1398, x_4f37_0456, x_20bf_028c.
+- Next: x_4f37_1398 (459 B), then x_4f37_0456
+  (489 B), x_20bf_028c (592 B).
