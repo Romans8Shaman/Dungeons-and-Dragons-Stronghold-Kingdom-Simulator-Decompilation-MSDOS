@@ -2794,3 +2794,31 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_3ce8_11cb (162 B), then x_59bd_1be0 (166 B),
   x_354f_1175 (167 B).
+
+## Part 86 (continuation, 2026-12-09) - x_3ce8_11cb rewritten true C
+
+- x_3ce8_11cb (162 B, building-parts total): HYBRID ->
+  true C. fixcheck f137 pass (default + deep); game test
+  g94: 15/16, sole missing f03194d6dd, variant f2f583afd3
+  at frame 123 held 3 grabs -> part 13 rule satisfied.
+  hybrid_audit tags it "c" (12/158, 7.6%).
+- Lessons: (1) the two callee calls must be separate
+  statements - in one expression Watcom evaluated
+  f_3ce8_118b before f_1337_005c and the call order
+  diverged. (2) The 7-byte table must sit at bp-0xa
+  exactly: p[0x2f] can exceed 6, so out-of-table reads
+  walk into the sum slot and the saved frame, and any
+  frame shift is directly observable. Watcom first saved
+  SI/DI above the frame (it cached p in SI and used SI
+  for the table index); the fix is the part 81 pattern -
+  the function declared modify [.. si di es] so Watcom
+  saves nothing, SI/DI stack-saved in the body instead,
+  and p read only through a volatile reload (ES:BX per
+  use). The copy call keeps the manual pushes
+  (f_0000_094f cleans its own 8 bytes and takes the
+  count in CX; a cdecl call would double-clean).
+- Count: 468 official (16 hybrid, 452 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_59bd_1be0 (166 B), then x_354f_1175 (167 B),
+  x_39f8_0863 (173 B).

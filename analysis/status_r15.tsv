@@ -413,7 +413,7 @@ x_3ce8_0dbe	skip:artifact:unaff_SS
 x_3ce8_1095	PASS	ok=200 diff=0 budget=200 cov=90.1
 x_3ce8_1146	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
 x_3ce8_118b	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_3ce8_11cb	PASS	verified r16zH-manual
+x_3ce8_11cb	PASS	ok=400 diff=0 budget=0 cov=93.8
 x_3ce8_125c	PASS	ok=400 diff=0 budget=0 cov=60.0
 x_3ce8_1296	skip:artifact:in_DX	
 x_3ce8_17c7	DEMOTED	ok=215 diff=0 budget=185 cov=92.5
