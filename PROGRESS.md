@@ -3041,3 +3041,45 @@ In process, not counted yet:
   x_20bf_028c.
 - Next: x_20bf_050a (355 B), then x_3aff_0fd0 (355 B),
   x_5ed7_01c5 (378 B).
+
+## Part 95 (continuation, 2026-12-09) - x_20bf_050a rewritten to true C
+
+- x_20bf_050a (355 B, word-wrapped line printer):
+  the logic kept verbatim; his s_at_si / s_at_di
+  / s_at_si_inc byte readers (6-7 bytes at sixteen
+  call sites, 97 of his 122 counted helper bytes) are
+  plain C reads s[get_si_s()] / s[get_di_s()] - the
+  index "returned" in SI/DI itself, so Watcom
+  addresses ES:[BX+SI] / ES:[BX+DI] as the original
+  does. fixcheck f151 pass (default + deep); game
+  test g101: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 122 held 3 grabs -> part 13
+  rule satisfied. hybrid_audit: "c" (82/403, 20.3%).
+- Two deep-only traps on the way: (1) the C reads
+  address through BX (add bx,ax form), so at the
+  condition's and the draw loop's f_20bf_04eb /
+  f_20bf_028c calls BX sat at s.off+index where the
+  original leaves s.off - a 3-byte les bx,[bp+6] pin
+  after those reads restores it (the body's width
+  call is exempt: the original's own body fetch uses
+  the add bx,ax form too). (2) Watcom pre-loaded
+  sum_dx's DX argument before the nested width call,
+  changing DX at that call - evaluating the call into
+  a scratch frame slot first (tmp at bp-6; w stays at
+  bp-4, last at bp-2) restored the order.
+- The VM was replaced during this part; environment
+  restored (pip unicorn/capstone/pefile, apt dosbox /
+  xvfb / xdotool / imagemagick / JDK, /workspace
+  symlink; a stale apt process from the first restore
+  attempt held the lists lock and had to be killed).
+  No work lost; EXE hash re-verified at commit.
+- Count: 468 official (12 hybrid, 456 true C) + 1
+  difftest-only, of 771. Original EXE sha256
+  re-verified aebde62f... at commit.
+- Remaining hybrids (12): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (part 94),
+  x_4d16_1beb (parked part 92), x_3aff_0fd0,
+  x_5ed7_01c5, x_4f37_1398, x_4f37_0456, x_20bf_028c.
+- Next: x_3aff_0fd0 (355 B), then x_5ed7_01c5 (378 B).
