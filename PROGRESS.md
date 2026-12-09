@@ -2597,3 +2597,31 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_5176_01cc (88 B), then x_2786_0345 (101 B),
   x_354f_1104 (130 B).
+
+## Part 79 (continuation, 2026-12-09) - x_5176_01cc rewrite PARKED
+
+- x_5176_01cc (88 B, one-line file reader over
+  f_0000_0d07, ret=dxax): rewrite attempted and PARKED.
+  The plain-C-call draft fails the smoke 20/20, first DIFF
+  ('dx', 0, 65271): Watcom forms the stack-buffer pointer
+  with lea dx,[bp-1] / lea dx,[bp-2] and pushes DX, so DX
+  at the call is the buffer offset where the original
+  (which leas into AX) leaves entry DX untouched - and on
+  the callee's error path DX passes straight through into
+  the returned DX:AX. Passing the pointer via a
+  far-pointer local only moves the problem: the fd push
+  then leaves AX = fd where the original has AX = 1, and
+  this callee family leaks entry AL into its int-21h state
+  (part 76). The two 10-byte push-sequence helpers
+  are load-bearing; with them plus the AL-only exit
+  primitives the helper share cannot fall under the 30%
+  audit line. The hybrid stays official; the draft
+  is parked in src/manual_wip/x_5176_01cc.r16z.c.
+- Rewrite dispositions so far: 079e and 07aa parked
+  (resident fit), 01cc parked (call-sequence register
+  contract), 39f8_0000 / 39f8_08da / 5236_01b9 rewritten.
+- Count unchanged: 468 official (23 hybrid, 445 true C)
+  + 1 difftest-only, of 771. Original EXE sha256
+  re-verified aebde62f... at commit.
+- Next: x_2786_0345 (101 B), then x_354f_1104 (130 B),
+  x_52b3_065c (132 B).
