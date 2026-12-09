@@ -2442,3 +2442,27 @@ In process, not counted yet:
 - Next: x_456d_1005 (2046 B), the last non-skip entry in
   smallest_r16z.txt; then the true-C rewrites of the 26
   hybrids.
+
+## Part 73 (continuation, 2026-12-09) - x_456d_1005; smallest list done
+
+- x_456d_1005 (2046 B, map-cell update with neighbour
+  propagation): hand port following the Ghidra auto structure,
+  verified against the disassembly at the prologue, the
+  f_1342_0034 call, every descriptor-flag gate, the g_8a09
+  plane accesses and the tail. Default 400 / 0 / 0, deep
+  318 / 0 / 82, cov 53.4 / 49.5; fixcheck f121 pass. Game test
+  g82: 15/16, sole missing f03194d6dd, variant f2f583afd3 at
+  frame 116 held 2 grabs -> part 13 rule satisfied.
+- Two traps: (1) the auto code conflated the g_8a09 far
+  pointer with an s_095d-relative offset; the plane is
+  *(g_8a09 + y*0x128 + x*2 + neighbour offset), words.
+  (2) nk/p4 are byte params read from [bp+0xa]/[bp+0xc]; the
+  harness passes full words, so mask them to u8 at entry
+  before computing descriptor addresses (nk*0x27).
+- This completes analysis/runs/smallest_r16z.txt: every
+  non-skip entry is now official or parked with a recorded
+  reason. Remaining work: true-C rewrites of the 26 hybrids.
+- Count: 468 official (26 hybrid, 442 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 470 lines (header + 469
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids.

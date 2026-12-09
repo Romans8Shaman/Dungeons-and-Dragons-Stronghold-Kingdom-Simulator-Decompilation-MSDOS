@@ -477,7 +477,7 @@ x_456d_0aba	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_456d_0af5	skip:artifact:unaff_SI	
 x_456d_0cdf	skip:artifact:in_CX	
 x_456d_0f39	PASS	ok=400 diff=0 budget=0 cov=94.7
-x_456d_1005	compile	src/auto/x_456d_1005.c(35): Warning! W102: Type mismatch (warning) | src/auto/x_456d_1005.c(35): Not
+x_456d_1005	PASS	ok=400 diff=0 budget=0 cov=53.4
 x_456d_1803	PASS	ok=258 diff=0 budget=142 cov=87.2
 x_456d_184e	skip:artifact:extraout_AH	
 x_456d_1e87	PASS	ok=371 diff=0 budget=29 cov=76.2
