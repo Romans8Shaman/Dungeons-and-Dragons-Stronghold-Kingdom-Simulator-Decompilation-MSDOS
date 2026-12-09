@@ -2903,3 +2903,26 @@ In process, not counted yet:
 - Count unchanged: 468 official (15 hybrid, 453 true C)
   + 1 difftest-only, of 771.
 - Next: x_39f8_0863 (173 B).
+
+## Part 90 (continuation, 2026-12-09) - x_39f8_0863 rewritten true C
+
+- x_39f8_0863 (173 B, cached-handle data-file runner):
+  HYBRID -> true C. fixcheck f143 pass (default + deep);
+  game test g97: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 122 held 2 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (39/134, 29.1%).
+- Improvements over the hybrid: the close decision
+  re-reads the handle slot (he cached it in a flag the
+  original does not have), and the branches converge
+  before the seek pushes so push_seekpos appears once.
+  Two traps recorded: (1) an aux declared
+  `modify exact []` whose effect Watcom cannot see used
+  is dead-code eliminated - set_si needed
+  `modify exact [si]`; (2) the byte for mov si,ax is
+  8b f0, not 8b f6 (mov si,si) - the wrong byte silently
+  left SI = the entry plant at every call.
+- Count: 468 official (14 hybrid, 454 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_5176_029f (179 B), then x_4d16_1beb (197 B),
+  x_5236_0121 (206 B).
