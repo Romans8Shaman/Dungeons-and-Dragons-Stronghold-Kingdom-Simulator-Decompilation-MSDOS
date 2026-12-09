@@ -343,3 +343,20 @@ Files: callees/x_5703_042b.{n,f}.{json,tl} (n = no filter, f = --stk-filter-call
 - The part 13 variant check must hash decoded RGB pixels (as tools/demo_cmp.py does), not PNG file
   bytes. build-notes/varchk.py does that. With it, g46/g47/g48 (builds with x_2786_03a6) show
   f2f583afd3 at frame 129-130 in place of f03194d6dd; g49 (x_1ed2_0098) and g50 (x_2463_2d9e) are 16/16.
+
+### Continuation part 1 (2026-12-08): x_2d89_1558 (big map renderer) plants, budget, deep stack-alias audit
+- Header: `--budget 9000000 --plant !d0448=a000|a800,!d0430=a000|a800` (both sides, default
+  and deep). The function legitimately executes ~1.1M instructions per trial (48x105 cells),
+  so the default 150k budget is far too low; 9M on both sides (analysis/runs/budget_raises.log).
+- Required plants per the part 15 rule: g_0448/g_0430 are the screen segments (pristine
+  a000, as planted for x_1ed2_10c7 / x_20bf_028c). Without them, default trial 5 (randglob)
+  sets g_0448 = 9500 and the draw's stosw at 1e00:06a7 overwrites the draw callee's own
+  saved-DI slot at phys 9fe6a with f2f2; the original then runs wild past 9M instructions
+  while the C (different stack layout) completes -- the part 15 harness artefact, not a
+  behaviour difference.
+- Deep gate run with --stk-filter-callees (audit): 394 OK / 0 DIFF / 3 budget / 3 stkalias
+  (98.5% OK, guard passes). The 3 excluded deep trials are the plane-pointer form of the
+  same artefact: deep-randomised plane segment g_8a07 = 9ea7 makes the function's own
+  es: loads read the live stack (phys 9fe5e is both plane data and stack), whose bytes are
+  compiler-layout dependent. First such trial: deep 121 (mem diff at adb86 traced to the
+  1e00:06a7 draw of cell row 22 col 29 reading plane bytes out of the stack range).

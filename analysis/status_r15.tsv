@@ -225,15 +225,15 @@ x_2d89_005b	PASS	ok=400 diff=0 budget=0 cov=78.5
 x_2d89_0186	PASS	ok=400 diff=0 budget=0 cov=73.7
 x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
-x_2d89_0255	compile	src/auto/x_2d89_0255.c(27): Warning! W200: 'local_c' has been referenced but never assigned a value 
+x_2d89_0255	PASS	ok=400 diff=0 budget=0 cov=85.4
 x_2d89_0472	PASS	ok=386 diff=0 budget=14 cov=95.7
 x_2d89_06a2	DEMOTED	ok=400 diff=0 budget=0 cov=16.0
 x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
-x_2d89_08ee	compile	src/auto/x_2d89_08ee.c(52): Warning! W124: Comparison result always 0 | src/auto/x_2d89_08ee.c(55): 
+x_2d89_08ee	PASS	ok=400 diff=0 budget=0 cov=98.3
 x_2d89_0c22	skip:artifact:extraout_AH	
 x_2d89_0e03	PASS	ok=348 diff=0 budget=52 cov=85.8
 x_2d89_1045	PASS	ok=400 diff=0 budget=0 cov=80.8
-x_2d89_113d	compile	src/auto/x_2d89_113d.c(29): Warning! W200: 'local_c' has been referenced but never assigned a value 
+x_2d89_113d	PASS	ok=400 diff=0 budget=0 cov=85.6
 x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	compile	src/auto/x_2d89_1558.c(68): Warning! W124: Comparison result always 0 | src/auto/x_2d89_1558.c(71): 
 x_2d89_16ea	skip:artifact:unaff_BP	
@@ -357,7 +357,7 @@ x_38b6_0000	PASS	ok=310 diff=0 budget=90 cov=76.5
 x_38b6_0027	PASS	ok=339 diff=0 budget=61 cov=80.0
 x_38b6_0051	skip:artifact:unaff_SS	
 x_38b6_0251	skip:artifact:unaff_SI	
-x_38b6_0382	compile	src/auto/x_38b6_0382.c(47): Error! E1011: Symbol '_local_6' has not been declared | src/auto/x_38b6_
+x_38b6_0382	PASS	ok=400 diff=0 budget=0 cov=49.6
 x_38b6_05f2	skip:artifact:unaff_SS	
 x_38b6_0bf4	skip:artifact:unaff_SI	
 x_38b6_1022	PASS	ok=400 diff=0 budget=0 cov=42.0

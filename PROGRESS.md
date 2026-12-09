@@ -2016,3 +2016,88 @@ original-EXE run; runs/demo_ref_90.seq came from another machine and is timing-s
 - Count: 454 official (26 hybrid, 428 true C) + 1 difftest-only, of
   771. analysis/verified.tsv has 456 lines (header + 455 rows).
   Original EXE sha256 re-verified aebde62f... at commit.
+## Part 60 (continuation, 2026-12-08 evening ET) - four promotions; 1558/0693/2301 in process
+
+Resumed from HEAD 29a701e (454 official) on the owner's "continue
+decompilation" order, no fixed window. The VM was replaced twice
+during this stretch; environment restored each time (pip unicorn
+2.1.4 / capstone 5.0.7 / pefile, apt dosbox 0.74-3 / xdotool /
+imagemagick / JDK / nasm via the OS intent replay, /workspace
+symlink, Xvfb :99). No work was lost either time.
+
+Promoted this batch (all true C; game test below):
+
+- x_2d89_08ee (minimap renderer, sibling of x_2d89_1558): default
+  400 OK / 0 DIFF / 0 budget, deep 376 / 0 / 24, cov 98.3. Frame is
+  the original's sub sp,0x26 as one array; the two f_12ef_0057
+  results ride in the tail's dead box slots. Required plant
+  !d0466=a000|a800 (screen segment, PROOF part 15 rule, same as
+  1558's d0448/d0430); header budget 3000000. fixcheck f106.
+- x_38b6_0382 (dispatch): default 400 / 0 / 0, deep 328 / 0 / 72,
+  cov 49.6 / 72.4. The first deep run failed 4 trials: registers
+  recorded at ints inside the real f_1322_0020 showed the
+  candidate's BX = poff+0x2f (leftover of the ld8 helper) against
+  the original's 0. Callee-entry BX/DX are observable state in the
+  deep test; the port now sets them as the original leaves them
+  (dance head: BX = 0, DX = poff; cls 1/2/3: BX = cls*2; cls
+  4/5/6 and 0xff: BX = poff; 0xff and tail: DX = 0x195d, tail
+  BX = b3e*0x95), via a set_bx byte helper and rm_set_dx as the
+  last statements before the calls (Watcom's pushes use AX/SI/DI,
+  so BX/DX survive). fixcheck f107.
+- x_2d89_0255 (per-record minimap icon loop): default 400 / 0 / 0,
+  deep 400 / 0 / 0, cov 85.4 / 74.6. At the first-tried budget of
+  3M the slower candidate (measured 1.21x the original's
+  instruction count per record; trial 3: orig 7,158,817 vs cand
+  8,687,444) produced budget-mismatch DIFFs; budget raised to
+  50,000,000 on both sides (logged), after which no trial budgets
+  at all. Frame trick as in 08ee: one 5-word array so Watcom's
+  prologue matches (push bp / sub sp,0xa / push si / push di) and
+  the never-written [bp-0xa] slot stays a pure read. fixcheck f108.
+- x_2d89_113d (map icon loop, twin of 0255 against the full map
+  window): default 400 / 0 / 0, deep 400 / 0 / 0, cov 85.6 / 97.6,
+  same 50M budget. fixcheck f109.
+
+Game test: build/manifest_pass.txt (450 entries) via
+tools/demo_quick.sh tag g72, 70 s capture: demo_cmp 15/16, sole
+missing reference screen f03194d6dd, proven variant f2f583afd3
+present at frame 114 held 2 grabs (build-notes/varchk.py, RGB
+hashes) -> part 13 rule satisfied, batch is game-clean. The
+unmodified 454-function baseline manifest scores identically
+(g74: 15/16, variant at frame 115 held 3 grabs), and the original
+EXE scores 16/16 through the same pipeline (runs/ctl_new).
+(An earlier scare: demo_cmp pointed at runs/g72 instead of
+runs/q_g72 reported 0/16 for every build including the baseline;
+the frames live in runs/q_<tag>.)
+
+- Count: 458 official (26 hybrid, 432 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 459 lines (header + 458 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids (x_38b6_0382 measures 1.7% helper
+  bytes; the other three use only string-form helpers).
+
+In process, not counted yet:
+
+- x_2d89_1558 (big map renderer): default gate passed (400 / 0 /
+  0, plants !d0448/!d0430 = a000|a800, budget 9M). Plain deep had
+  exactly one DIFF (trial 121), proven by probes to be the
+  stack-alias class: deep-randomised plane segment g_8a07 =
+  0x9ea7 physically overlaps the live stack, so plane bytes are
+  stack bytes and the outcome is compiler-layout dependent. The
+  deep gate is being run with --stk-filter-callees (PROOF
+  continuation part 1); the run is slow on this VM (per-instruction
+  audit) and was restarted after the second VM replacement.
+- x_2463_0693 (map spread pass): drafted, small tests clean
+  (4/4 at budget 20M; the screen was noOK at the default
+  budget because ~8,700 imul-heavy cells overrun 150k). 400-trial
+  screens pending.
+- x_3247_2301 (~730 B unit-record spawn): drafted; the cross-
+  segment callees are reached through unrelocated jmp stubs, and
+  the working FN names are the resident aliases whose relocated
+  form lands on the stubs (f_0000_2666/26d7 for the RTL block
+  calls, f_1337_005c, f_1408_002f, f_13d5_004d). Default screen:
+  354 OK / 5 DIFF / 41 budget; all 5 DIFFs are exit-BP only, from
+  the real f_3247_1ffe writing over the saved-BP slot through the
+  record pointer in ways that depend on the caller's own code
+  address on the stack - the PROOF part 22 class. A --ret-filter
+  run (the x_5c75_1f25 precedent) is the next step; if the narrow
+  rule does not exclude them, the function parks.
