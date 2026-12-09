@@ -3278,3 +3278,80 @@ In process, not counted yet:
 - Original EXE sha256 re-verified
   aebde62f1546aa19f0a188f5aa7224145f4575749c1cb08c2f25801ac98ec8cd
   at this commit. Repo remains local git only.
+
+## Part 101 (2026-12-09, mandate run): new regime opened; x_2463_2d36 functionally complete (deviation D1); PAUSED on owner instruction
+
+The owner's new mandate (2026-12-09): the objective is now 1:1
+FUNCTIONALITY without bugs; the rules are a default, not a hard
+limit; deviations are permitted but must be recorded in a new repo file
+CHANGES.md; the park-on-first-failure rule is lifted; the game test
+remains ground truth and is never waived; two counts are kept strictly
+separate (strict vs functional). CHANGES.md was created with the
+mandate text, the two-count rule, and standing method change M1
+(chunked difftest runs: a 400-trial run may be executed as 8 chunks of
+50 with distinct seeds, tools/difftest.py invoked directly, identical
+flags/budgets/plants on both sides per chunk, the >=90% OK guard applied
+to the aggregate) -- needed because manual_one.sh's internal `timeout
+900` kills any run longer than 15 minutes on this VM (2d36 needs
+~28 min for 400 trials at its proven 16M budget). A companion file
+analysis/deviation_promotions.tsv marks every deviation promotion so
+the strict count can always be reconstructed.
+
+First batch: x_2463_2d36 (environment-blocked park; the export had proven
+20/20 at 16M budget but the 400-trial confirmation could never finish
+under the 900 s cap). Chunked verification of the the export draft: default
+400/0/0, but deep showed 2 real DIFFs (seeds 6234 t49, 7234 t15) that
+The short runs had not reached. Both were genuine port bugs,
+root-caused with tools/firstdiv.py and fixed by iteration (allowed now
+that the park rule is lifted):
+(1) the original's write path leaves DX = DGROUP segment after every
+write (its `mov dx,0x280` is load-relocated; after the OR, DX stays);
+Watcom's far-pointer codegen did not. A first fix (restore DX from DS)
+cured seed 6234's DIFF but exposed (2): the original also preserves AH
+across calls (after a write AH = 0, AX ending as 0x10<<k), while the
+regmirror helpers take/return values in AX and Watcom parked the call
+result in DL -- firstdiv showed AH wrong at callee entry (orig 0x5e00
+vs port 0x0000) and, in the next iteration, BX wrong after writes
+(orig 0x6f4b vs port 0x6f00) and DL clobbered (orig DX 0x28c2 vs port
+0x2800). Final form: the write executes the original's own instruction
+sequence (write_bit aux, segment taken from DS at runtime), and AH is
+carried in the frame's unused pad byte [bp-2] via store_ah/set_ah (a
+separate local deepened the frame and shifted SP at every call -- seen
+and reverted). The compiled candidate is now instruction-for-instruction
+the original's loop.
+Final verification (logs analysis/deviation/2d36/run3/): default
+400/0/0; deep 378 OK / 1 DIFF / 21 budget (94.5%). The one DIFF (seed
+7234 trial 15) is trace-proven pure own-address: 9636 trace entries per
+side, the first 9633 identical, memory identical; only the chain's
+final unwinding loads SI:DI = each side's own caller CS:return-IP
+(orig 0x3463:0x2d57, port 0xf800:0x3178) -- PROOF part 22's class,
+recorded by the export for this function; --ret-filter cannot certify it
+(the reader is inside a known chain function; its re-runs returned 0
+exclusions). Promoted under CHANGES.md deviation D1 into the
+FUNCTIONAL count only. Hybrid audit: HYBRID (59/128 helper bytes =
+46.1%, the write_bit sequence; no loop helpers). Merged (dev1-manual),
+game test g104 BOOTS-DEMO 15/16 with the part 13 variant verified
+(varchk: f2f583afd3 at frame 123, held 2 grabs).
+
+Counts after part 101: STRICT the export official 468 of 771 (458 true C +
+10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL count 469 of 771
+(458 true C + 11 hybrid): the strict 468 plus x_2463_2d36 (D1).
+analysis/verified.tsv has 470 rows (469 + difftest-only); the dev1
+source tag and analysis/deviation_promotions.tsv keep the two counts
+reconstructible.
+
+The owner then instructed: complete running tasks, then pause and
+report. This batch is complete and committed; the run is PAUSED here.
+Remaining worklist (unchanged apart from 2d36): genuine register
+puzzles x_2ad5_081e, x_3aff_07d3; wild-trial corruption parks
+x_223c_0879, x_20bf_0000, x_038e_01a6, x_354f_1288, x_1ed2_1662;
+address-dependent x_3247_2301, x_59bd_108a, x_223c_0239; mocked-pointer
+alias x_3247_0000; environment-blocked x_488d_000e (chunking candidate
+under M1), x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a, x_2b98_0079; the other
+compile parks; the 20 demoted (analysis/demoted.tsv; 4 already
+re-admitted by the export, 3 re-counted); the 2 game-test rejects
+(x_375a_0a10, x_2ad5_0761 -- different approach only, game test must
+pass); hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c stays hybrid only
+if its timing is functionally observable (to be documented in
+CHANGES.md when decided).

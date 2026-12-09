@@ -149,7 +149,7 @@ x_2463_2452	PASS	ok=400 diff=0 budget=0 cov=91.1
 x_2463_24c3	PASS	ok=276 diff=0 budget=124 cov=94.3
 x_2463_2651	PASS	ok=400 diff=0 budget=0 cov=98.2
 x_2463_2883	skip:artifact:unaff_SS	
-x_2463_2d36	noOK	ok=0 diff=0 budget=400 cov=83.0
+x_2463_2d36	PASS	ok=400 diff=0 budget=0 cov=90.6
 x_2463_2d9e	PASS	ok=200 diff=0 budget=200 cov=95.1
 x_2463_2e9a	PASS	ok=400 diff=0 budget=0 cov=91.4
 x_2463_2ee2	skip:artifact:in_DX	

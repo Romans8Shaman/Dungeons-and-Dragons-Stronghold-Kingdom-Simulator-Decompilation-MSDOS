@@ -1,0 +1,1 @@
+{"func": "2463:2d36", "name": "x_2463_2d36", "nargs": 0, "res": {"ok": 49, "DIFF": 0, "budget": 1}, "cov": 90.6, "narrowed": null, "first": null, "nglob": 3}
