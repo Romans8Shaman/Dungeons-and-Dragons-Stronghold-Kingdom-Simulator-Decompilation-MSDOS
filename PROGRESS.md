@@ -2408,3 +2408,37 @@ In process, not counted yet:
   beyond is skip:multi-farseg / nodef / artifact (mid-function
   fragments and bogus starts, part 40 rule). Then the true-C
   rewrites of the 26 hybrids.
+
+## Part 72 (continuation, 2026-12-09) - x_59bd_22cb
+
+- x_59bd_22cb (1714 B, report/action dispatcher for a record
+  and a kind index): hand port from the disassembly (the Ghidra
+  auto attempt did not compile). Default 398 / 0 / 2, deep
+  390 / 0 / 10, cov 4.4 / 25.8; fixcheck f120 pass. Game test
+  g81: 15/16, sole missing f03194d6dd, variant f2f583afd3 at
+  frame 116 held 2 grabs -> part 13 rule satisfied.
+- Frame: the three stack buffers (80/80/120 B) must sit at the
+  original's BP-0x11e / BP-0xce / BP-0x7e because their far
+  pointers are call arguments. They are back-to-back in one
+  volatile struct; with Watcom's SI/DI saves the addresses land
+  exactly when (struct size - bytes below B3) == 0x11a, so the
+  small values (kind offset, v, t48, flag) live in the 6 bytes
+  below B3 and the 2 above B2, and the struct is the function's
+  only stack local (Q re-read per block via macro, as the
+  original re-loads it). One codegen trap: writing the
+  f_1356_0057 result and Q byte +0x3a in a single expression
+  made Watcom materialise the byte in a stack temp before the
+  call, growing the frame by 2; splitting the statements (the
+  original also loads +0x3a after the call) removed it.
+- Segment constants: a far pointer built with MK_FP(0x0726,
+  ...) keeps the raw 0x0726 segment and fails deep (the harness
+  relocates the original's segment constants, here to 0x1726);
+  far pointers into fixed segments must be formed from the
+  segment symbol (s_0726 + offset), as in x_2b98_0426.
+- Count: 467 official (26 hybrid, 441 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 469 lines (header + 468
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids.
+- Next: x_456d_1005 (2046 B), the last non-skip entry in
+  smallest_r16z.txt; then the true-C rewrites of the 26
+  hybrids.

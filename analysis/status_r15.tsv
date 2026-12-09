@@ -685,7 +685,7 @@ x_59bd_1aa1	PASS	ok=400 diff=0 budget=0 cov=96.8
 x_59bd_1be0	PASS	ok=384 diff=0 budget=16 cov=94.6
 x_59bd_1c74	skip:artifact:extraout_AH	
 x_59bd_2084	skip:artifact:extraout_AH	
-x_59bd_22cb	compile	src/auto/x_59bd_22cb.c(47): Error! E1011: Symbol '_local_8' has not been declared | src/auto/x_59bd_
+x_59bd_22cb	PASS	ok=398 diff=0 budget=2 cov=4.4
 x_59bd_297d	PASS	ok=398 diff=0 budget=2 cov=73.7
 x_59bd_29a0	PASS	ok=400 diff=0 budget=0 cov=91.9
 x_59bd_29ea	PASS	ok=400 diff=0 budget=0 cov=93.1
