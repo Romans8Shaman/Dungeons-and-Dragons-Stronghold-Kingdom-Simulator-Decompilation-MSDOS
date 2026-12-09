@@ -367,7 +367,7 @@ x_39f8_0035	skip:artifact:in_DX
 x_39f8_01da	skip:artifact:extraout_AH	
 x_39f8_081e	PASS	ok=200 diff=0 budget=200 cov=88.2
 x_39f8_0863	PASS	ok=400 diff=0 budget=0 cov=69.6
-x_39f8_08da	PASS	verified r16zZ-manual
+x_39f8_08da	PASS	ok=400 diff=0 budget=0 cov=82.8
 x_39f8_090f	skip:artifact:extraout_AH	
 x_39f8_0f26	PASS	ok=200 diff=0 budget=200 cov=87.1
 x_3aff_0000	skip:artifact:unaff_SS	

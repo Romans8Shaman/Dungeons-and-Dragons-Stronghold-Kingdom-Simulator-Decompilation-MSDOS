@@ -2558,3 +2558,18 @@ In process, not counted yet:
   difftest-only, of 771. Original EXE sha256 re-verified
   aebde62f... at commit.
 - Next: x_39f8_08da (58 B), then x_5236_01b9 (62 B).
+
+## Part 77 (continuation, 2026-12-09) - x_39f8_08da rewritten true C
+
+- x_39f8_08da (58 B): HYBRID -> true C. Byte-for-byte the
+  same shape as x_39f8_0000 (part 76) over f_0000_2fa8
+  instead of f_0000_0d07, so the part 76 rewrite form
+  applied unchanged: fixcheck f125 pass (default + deep);
+  game test g86: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 116 held 2 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (14/88, 15.9%).
+- Count: 468 official (24 hybrid, 444 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_5236_01b9 (62 B), then x_5176_01cc (88 B),
+  x_2786_0345 (101 B).
