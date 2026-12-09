@@ -2573,3 +2573,27 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_5236_01b9 (62 B), then x_5176_01cc (88 B),
   x_2786_0345 (101 B).
+
+## Part 78 (continuation, 2026-12-09) - x_5236_01b9 rewritten true C
+
+- x_5236_01b9 (62 B, segment-slot store over f_5236_0121):
+  HYBRID -> true C. fixcheck f127 pass (default + deep);
+  game test g87: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 115 held 2 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (7/59, 11.9%).
+- The plain-C form passed the 40-trial smoke but failed at
+  400: the callee chain observes DI (= v) and the caller's
+  stack depth at the call - the original has pushed bp, si,
+  di before pushing the arg. Two traps in matching that:
+  (1) declaring the DI load with modify [di] makes Watcom
+  add its OWN push di, one push too deep (the traces moved
+  by exactly 2 bytes); the load must be declared
+  modify exact [] (the idiom) so the only saves are
+  the explicit push si / push di pair, in the original's
+  order. (2) The comparison values s and v stay ordinary C
+  locals - the stores compile to the same ES:[BX] forms.
+- Count: 468 official (23 hybrid, 445 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_5176_01cc (88 B), then x_2786_0345 (101 B),
+  x_354f_1104 (130 B).
