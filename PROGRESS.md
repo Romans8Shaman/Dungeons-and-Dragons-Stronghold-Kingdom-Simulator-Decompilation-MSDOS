@@ -2332,3 +2332,45 @@ In process, not counted yet:
   cov 12.1; deep at 3M 294 OK / 10 DIFF / 96 budget -- needs a
   budget raise and DIFF diagnosis), then the rest of
   smallest_r16z.txt in size order.
+
+## Part 70 (continuation, 2026-12-09) - x_2f6d_0c2a PARKED
+
+- x_2f6d_0c2a (1112 B, rebuild the g_8a09 map plane from the
+  record table, then post end-of-turn messages): port complete
+  and default-clean (400 OK / 0 DIFF / 0 budget, cov 12.1), but
+  PARKED on the deep gate. Deep at 3M: 294 OK / 16 DIFF / 90
+  budget, cov 98.7 (at the default 150k: 269 / 3 / 128).
+- The DIFFs are the caller-stack-layout class, proven for trial
+  53 (build-notes/memdiff.py / wdiff.py): final memory shows the
+  record table, the map plane and every global byte-identical
+  except one harness-planted plane byte the function never
+  writes; only stack leftovers differ. The first divergent event
+  (trace 2060) is inside the f_12f8_0020 message chain, whose
+  int 33h / int 21h register state depends on stack garbage
+  under the chain.
+- Fixes applied and kept in the draft: the frame is one volatile
+  0x6a-byte block with the phase-2 locals in its low bytes, so
+  buf sits at SS:BP-0x5c exactly as in the original and the far
+  pointer handed to f_1337_007a matches byte for byte (this
+  removed part of the divergence, e.g. the plane byte at
+  0x33ed8); si/di confirmed in SI/DI in the compiled code, pins
+  removed. The candidate frame is still 0x72 deep vs the
+  original's 0x60, so SP at the cross-segment calls is 0x12
+  lower and the chains still read different garbage.
+- The sp_norm remedy (lea sp,[bp-0x60] around every call,
+  sp_rest after) was tried and REJECTED: it breaks the default
+  gate (20/40 DIFF, candidate runs away with sp_delta -36732) --
+  the harness's mocked callees depend on the caller's SP depth,
+  so SP normalisation is not a general technique; it remains
+  valid only where the callees are same-segment helpers whose
+  mocks tolerate it (x_375a_008f). The --stk-filter-callees gate
+  cannot run here (part 69). Retry only if the environment can
+  run the stk-filter gate at a >= 3M budget, or if a frame-exact
+  codegen for the phase-2 locals is found. Draft (full reason in
+  its header) stays in src/manual_wip/x_2f6d_0c2a.r16z.c and
+  src/manual/x_2f6d_0c2a.c; not counted.
+- Count unchanged: 465 official (26 hybrid, 439 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit. Hybrid audit: no new hybrids.
+- Next: x_2b98_0426, then the rest of smallest_r16z.txt in size
+  order.
