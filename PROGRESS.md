@@ -2693,3 +2693,28 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_52b3_065c (132 B), then x_52b3_12b7 (141 B),
   x_4d16_0fd2 (153 B).
+
+## Part 82 (continuation, 2026-12-09) - x_52b3_065c rewritten true C
+
+- x_52b3_065c (132 B, number-to-text with K suffix):
+  HYBRID -> true C. fixcheck f131 pass (default + deep);
+  game test g90: 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 3 grabs -> part 13 rule
+  satisfied. hybrid_audit tags it "c" (10/123, 8.1%).
+- the aux argument loaders are gone. The stack
+  contract (prologue = push bp + push si only, no locals,
+  callees read the stack depth) is kept by declaring the
+  function modify [.. si di] so Watcom saves nothing,
+  stack-saving SI by hand, and reading dst/n only through
+  volatile reloads of their frame slots (the part 80 DD
+  trick) so dst is never cached in SI:DI. One semantic
+  catch from the disassembly: on the n < 1000000 path the
+  original jumps PAST its return-dst load, so it returns
+  f_1356_0043's own DX:AX, not dst - the port returns the
+  pop-si primitive's DX:AX there, and dst only on the
+  K path, as the original does.
+- Count: 468 official (20 hybrid, 448 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_52b3_12b7 (141 B), then x_4d16_0fd2 (153 B),
+  x_4d16_105e (157 B).
