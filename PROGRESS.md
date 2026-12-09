@@ -2772,3 +2772,25 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_4d16_105e (157 B), then x_3ce8_11cb (162 B),
   x_59bd_1be0 (166 B).
+
+## Part 85 (continuation, 2026-12-09) - x_4d16_105e rewritten true C
+
+- x_4d16_105e (157 B, unit info line, sibling of 0fd2):
+  HYBRID -> true C. fixcheck f136 pass (default + deep,
+  with its --plant header); game test g93: 15/16, sole
+  missing f03194d6dd, variant f2f583afd3 at frame 122
+  held 3 grabs -> part 13 rule satisfied. hybrid_audit
+  tags it "c" (11/160, 6.9%).
+- Same shape as part 84 (C chases replace kind46/lvl0f;
+  push_w/pop_2 keep the 0x8ff7 stack leftover), plus the
+  full-AX return contract: AL = 1/0 with AH =
+  f_12c4_0039's AH on the 1 path and the caller's AH on
+  the 0 path. the export kept AX pristine by returning the
+  chases in BL; the port instead captures entry AX into
+  the frame struct (below the buffers, so they stay at
+  bp-0xc8 / bp-0x78) and the exits set only AL.
+- Count: 468 official (17 hybrid, 451 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_3ce8_11cb (162 B), then x_59bd_1be0 (166 B),
+  x_354f_1175 (167 B).
