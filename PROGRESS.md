@@ -3229,3 +3229,52 @@ In process, not counted yet:
   part 97), x_4f37_0456 (parked this part),
   x_20bf_028c.
 - Next: x_20bf_028c (592 B), the last hybrid.
+
+## Part 100 (continuation, 2026-12-09) - x_20bf_028c disposition; hybrid phase complete
+
+- x_20bf_028c (592 B, character renderer): left as
+  the hybrid, by design. Its three row/pixel
+  loops are the original's own instruction bytes
+  because the function's per-pixel timing is itself
+  observable: PROOF.md part 18 records that a
+  C-timed version ran slower and shifted the demo's
+  village animation phase (the f03194d6dd /
+  f2f583afd3 variant saga starts here). No new idea
+  from this run's rewrite work changes that - the
+  x_4f37_0456 park (part 99) reconfirmed that even
+  instruction-parity C loops lose timing races the
+  byte-exact forms win. No code change; the function
+  remains official as the hybrid.
+- That completes the hybrid phase: all 26 hybrids
+  from analysis/hybrid.txt have been attempted.
+  16 are now true C (audit "c"); 10 remain hybrid,
+  each with a recorded reason: x_0403_079e and
+  x_0403_07aa (resident byte-slot fit, parts 74-75),
+  x_5176_01cc (part 79), x_354f_1175 (C form stands,
+  audit byte-counting, parts 88-89), x_5176_029f
+  (C form stands, audit byte-counting, part 91),
+  x_5236_05aa (mirroring eliminated, audit 37.1%,
+  part 94), x_4d16_1beb (part 92), x_5ed7_01c5
+  (part 97), x_4f37_0456 (part 99), x_20bf_028c
+  (this part).
+- Final state of the project: 468 official of 771
+  (458 true C + 10 hybrid), plus 1 difftest-only
+  (x_0403_0782, not counted). analysis/status_r15.tsv
+  accounts for all 771: 468 PASS, 2 PASS-unmerged
+  (game-test rejects - never re-promote), 246 skip
+  (nodef / artifact / multi-segment / fragments /
+  bogus starts), 20 DEMOTED, 18 DIFF and 15 compile
+  (the parked attempts, drafts in src/manual_wip/
+  with reasons), 1 noOK, 1 DIFFTEST-ONLY. The
+  phase-1 worklist (analysis/runs/smallest_r16z.txt)
+  was completed at part 73; parked items were
+  retryable only with a genuinely new idea, and
+  none of this phase's techniques (empty-body aux
+  register returns, parm-only register setters,
+  volatile-pointer reload discipline) speaks to
+  their recorded blockers (stk-filter / ret-filter
+  environment limits, caller-stack and mock-alias
+  classes, too-slow-to-verify).
+- Original EXE sha256 re-verified
+  aebde62f1546aa19f0a188f5aa7224145f4575749c1cb08c2f25801ac98ec8cd
+  at this commit. Repo remains local git only.
