@@ -2926,3 +2926,38 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_5176_029f (179 B), then x_4d16_1beb (197 B),
   x_5236_0121 (206 B).
+
+## Part 91 (continuation, 2026-12-09) - x_5176_029f rewritten (stays HYBRID by audit count)
+
+- x_5176_029f (179 B, keyboard line reader): the
+  hybrid replaced - the two buffer stores are plain C
+  (his put_si/put0_si byte helpers are gone). fixcheck
+  f144 pass (default + deep); game test g98: 15/16,
+  sole missing f03194d6dd, variant f2f583afd3 at frame
+  122 held 2 grabs -> part 13 rule satisfied.
+  hybrid_audit still tags it HYBRID (63/203, 31.0%):
+  the remaining pins are mostly 1-byte (push/pop
+  ax/cx/si, inc/dec si) whose byte patterns the audit
+  counts all over Watcom's own codegen. A variant using
+  an SI-valued empty aux for the two length tests
+  (f145) cleared the bar on paper but failed one
+  default trial in 400 on the RTL-exit path (budget
+  err, diverged stack) and was reverted; the f144 form
+  stands.
+- Rewrite lessons, all from traces: the stores must be
+  indexed through a volatile reload of p (else Watcom
+  caches p in SI:DI and the entry store lands on the
+  segment base); the f_5176_021e arguments must be
+  pushed word-by-word with AX restored to the key
+  before the call (a C far-pointer argument loads
+  AX = p.seg, where the original leaves the key); the
+  021e stack cleanup must precede the echo printf (the
+  printf chain reads the caller's stack); and after
+  the C stores BX must be reloaded to p.off (the
+  original's [bx+si] addressing leaves it there, the
+  next key read's int 16h sees BX).
+- Count: 468 official (14 hybrid, 454 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_4d16_1beb (197 B), then x_5236_0121 (206 B),
+  x_5236_05aa (239 B).
