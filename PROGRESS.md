@@ -2374,3 +2374,37 @@ In process, not counted yet:
   aebde62f... at commit. Hybrid audit: no new hybrids.
 - Next: x_2b98_0426, then the rest of smallest_r16z.txt in size
   order.
+
+## Part 71 (continuation, 2026-12-09) - x_2b98_0426
+
+- x_2b98_0426 (1304 B, search for a usable item for a record):
+  hand port written from the disassembly with real far pointers
+  (the Ghidra auto attempt, 374/26 default, conflated the record
+  pointer with the s_0726 segment base and mangled the fast
+  path's nested far-pointer test). Default 397 / 0 / 3, deep
+  385 / 0 / 15, cov 40.7 / 67.9; fixcheck f119 pass. Game test
+  g80: 15/16, sole missing f03194d6dd, variant f2f583afd3 at
+  frame 116 held 2 grabs -> part 13 rule satisfied.
+- Two loop-shape lessons: the original's sweep loops are
+  test-first (while) loops -- the di sweep only runs while
+  di != c, and the j loop tests j <= (Q byte +0x1d sext >> 1)
+  before its first pass. A do-while transcription ran away to
+  the instruction budget whenever a == c.
+- ENVIRONMENT: after this session's VM replacement, do NOT
+  start a private Xvfb on :99. tools/run_dosbox.sh starts its
+  own Xvfb (800x600x24) on the display it is given; a
+  pre-existing 1024x768x16 Xvfb on :99 made DOSBox render into
+  the wrong-depth display and every game test scored 0/16
+  (seq prefix=0) for ANY manifest, including the previous
+  passing set. Killing the private Xvfb restored g80 to 15/16.
+  (Difftest work is unaffected; only the DOSBox game test
+  needs display 99 free.)
+- Count: 466 official (26 hybrid, 440 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 468 lines (header + 467
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids.
+- Next: x_59bd_22cb (1714 B), then x_456d_1005 (2046 B) -- the
+  last two non-skip entries in smallest_r16z.txt; everything
+  beyond is skip:multi-farseg / nodef / artifact (mid-function
+  fragments and bogus starts, part 40 rule). Then the true-C
+  rewrites of the 26 hybrids.
