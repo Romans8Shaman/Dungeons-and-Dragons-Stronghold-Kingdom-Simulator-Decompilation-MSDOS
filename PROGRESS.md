@@ -2879,3 +2879,27 @@ In process, not counted yet:
 - Count: 468 official (15 hybrid, 453 true C) + 1
   difftest-only, of 771. Original EXE sha256 re-verified
   aebde62f... at commit.
+
+## Part 89 (continuation, 2026-12-09) - x_354f_1175 v4 audit rework abandoned
+
+- The v4 rework (C split store indexed by an SI->BX pin,
+  set_di merged into the handle test) did clear the
+  audit bar on paper (50/190 = 26.3% by the audit's own
+  counting) but failed the smoke on one trial
+  ([58, 39622]): exit SI differs (orig 121, cand
+  0xE888) with traces and memory otherwise identical.
+  One real v4 bug was found and fixed on the way
+  (Watcom loaded the u32 slot argument's words swapped,
+  DX = q.lo / AX = q.hi, at the f_0000_219f and
+  f_1337_0070 calls; passing the words as two u16
+  arguments restored the register state), but the
+  exit-SI divergence survived that fix and was not
+  root-caused within a reasonable budget: both sides'
+  saved-SI slots are overwritten during the run with
+  stream-dependent values. Per the strict rule the
+  rework is abandoned; the part 88 version (fixcheck
+  f141, game test g96) stands as promoted, and
+  x_354f_1175 stays counted HYBRID (63/167).
+- Count unchanged: 468 official (15 hybrid, 453 true C)
+  + 1 difftest-only, of 771.
+- Next: x_39f8_0863 (173 B).
