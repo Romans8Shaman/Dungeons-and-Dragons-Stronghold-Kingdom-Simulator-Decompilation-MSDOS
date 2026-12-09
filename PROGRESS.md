@@ -2466,3 +2466,43 @@ In process, not counted yet:
   of 771. analysis/verified.tsv has 470 lines (header + 469
   rows). Original EXE sha256 re-verified aebde62f... at commit.
   Hybrid audit: no new hybrids.
+
+## Part 74 (continuation, 2026-12-09) - hybrid rewrites begin; x_0403_079e rewrite PARKED
+
+- Phase 2 opened: true-C rewrites of the 26 hybrids in
+  analysis/hybrid.txt, smallest first. A rewrite replaces the
+  src/manual source, must pass fixcheck (default + deep, with
+  the function's own header args) AND the game test, and is
+  re-audited with tools/hybrid_audit.py; the count does not
+  change (the function was already official as a hybrid).
+- x_0403_079e (12 B, resident overlay-manager helper):
+  rewrite attempted and PARKED. The C draft (only the ES:[8]
+  read left as an asm primitive; add and shift in plain C,
+  shift count a volatile u8 local so Watcom emits the
+  mov cl,[slot] / shr ax,cl form) passes both difftests -
+  fixcheck f122 - but compiles to 24 bytes, and resident
+  functions must fit their original slot: game test g83
+  failed at RESIDENT-PATCH-FAIL ("C 24 > original 12 or entry
+  not first"; the same rule that keeps x_0403_0782
+  difftest-only). The only C form small enough uses the
+  shr ax,4 immediate form, which leaves CX = 0 where the
+  original leaves CL = 4, and CX is part of this function's
+  verified contract (--cmp-dxcf --cmp-regs compares planted
+  CX). Lowering that bar is not an option. The hybrid
+  was restored (fixcheck f123), hybrid_audit again tags it
+  HYBRID (8/12), and game test g84 confirms 15/16 under the
+  part 13 rule (variant f2f583afd3 at frame 116 held 3
+  grabs). The rewrite draft is parked in
+  src/manual_wip/x_0403_079e.r16z.c with the full reason in
+  its header. Retry only if a C form appears that fits
+  12 bytes while preserving the CL = 4 side effect.
+- Also proven along the way: Watcom C cannot address through
+  ES - a __based(__segname("ES")) pointer makes Watcom emit
+  a link-time segment fixup the harness linker rejects
+  ("fixup to data seg ES"), so ES-relative reads in this
+  codebase can only ever be small asm primitives.
+- Count unchanged: 468 official (26 hybrid, 442 true C)
+  + 1 difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_0403_07aa (24 B, also resident), then the overlay
+  hybrids in size order starting with x_39f8_0000 (58 B).
