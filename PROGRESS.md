@@ -2656,3 +2656,40 @@ In process, not counted yet:
   aebde62f... at commit.
 - Next: x_354f_1104 (130 B), then x_52b3_065c (132 B),
   x_52b3_12b7 (141 B).
+
+## Part 81 (continuation, 2026-12-09) - x_354f_1104 rewritten true C; VM replaced and recovered
+
+- The VM was replaced mid-part; recovery per the standing
+  procedure: /workspace symlink restored, pip packages
+  reinstalled (unicorn 2.1.4, capstone 5.0.7, pefile),
+  apt packages reinstalled (dosbox, xdotool, imagemagick,
+  default-jre-headless), NASM 2.16.03 verified, repo HEAD
+  and the original EXE sha256 re-verified; no work lost.
+- x_354f_1104 (130 B, one-line file reader over
+  f_0000_0d07): HYBRID -> true C. fixcheck f130 pass
+  (default + deep); game test g89: 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 123 held 2
+  grabs -> part 13 rule satisfied. hybrid_audit: no
+  helper bytes remain in the source (the only asm left is
+  the regmirror SI/DI pins plus two empty register-
+  convention auxes), so it leaves the audit list entirely.
+- Failures that shaped it: (1) a C-local counter made
+  Watcom allocate SI for it and save SI above the buffer,
+  shifting buf off [bp-0x50] - and the callee reads the
+  offset back out of the pointer (int-21h trace). (2) A
+  counter read through rm_get_si() inside the address
+  expression let Watcom use SI as the address vehicle and
+  the loop ran away. (3) With the frame fixed (the
+  function declared modify [.. si di] so Watcom saves
+  neither register; the counter then lives in SI as
+  Watcom's own index register), the last diff was AX at
+  the read calls: the original's lea ax,[bp-0x50] leaves
+  AX = the buffer base, and the callee leaks entry AL -
+  fixed by loading AX with the buffer base (an empty
+  set_ax aux fed by the near-pointer cast) just before
+  each read.
+- Count: 468 official (21 hybrid, 447 true C) + 1
+  difftest-only, of 771. Original EXE sha256 re-verified
+  aebde62f... at commit.
+- Next: x_52b3_065c (132 B), then x_52b3_12b7 (141 B),
+  x_4d16_0fd2 (153 B).
