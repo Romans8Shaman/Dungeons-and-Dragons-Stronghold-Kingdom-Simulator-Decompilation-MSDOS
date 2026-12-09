@@ -131,7 +131,7 @@ x_2463_01c8	PASS	ok=400 diff=0 budget=0 cov=91.8
 x_2463_023c	PASS	ok=400 diff=0 budget=0 cov=58.3
 x_2463_024d	skip:artifact:in_DX	
 x_2463_0579	PASS	ok=200 diff=0 budget=200 cov=94.7
-x_2463_0693	noOK	ok=0 diff=0 budget=400 cov=96.9
+x_2463_0693	PASS	ok=400 diff=0 budget=0 cov=98.3
 x_2463_08dc	skip:artifact:extraout_AH	
 x_2463_1697	PASS	ok=400 diff=0 budget=0 cov=89.5
 x_2463_16ef	PASS	ok=200 diff=0 budget=200 cov=95.1

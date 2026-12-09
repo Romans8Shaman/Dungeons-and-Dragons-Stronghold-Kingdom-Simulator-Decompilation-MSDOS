@@ -2101,3 +2101,18 @@ In process, not counted yet:
   address on the stack - the PROOF part 22 class. A --ret-filter
   run (the x_5c75_1f25 precedent) is the next step; if the narrow
   rule does not exclude them, the function parks.
+
+## Part 61 (continuation, 2026-12-08 ~22:40 ET) - x_2463_0693
+
+- x_2463_0693 (map spread pass): default 400 OK / 0 DIFF / 0
+  budget, deep 370 / 0 / 30, cov 98.3, at --budget 20000000 on
+  both sides (logged; ~8,700 imul-heavy plane cells overran the
+  default budget on every trial, which is why the screen was
+  noOK). No calls, no frame: DI/SI are the row/column counters via
+  the register mirror; per-cell word-plane bit sets go through an
+  orm16 aux helper. fixcheck f110. Game test g75: 15/16, sole
+  missing f03194d6dd, variant f2f583afd3 at frame 108 held 2 grabs
+  -> part 13 rule satisfied.
+- Count: 459 official (26 hybrid, 433 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 461 lines (header + 460 rows).
+  Original EXE sha256 re-verified aebde62f... at commit.
