@@ -1,5 +1,14 @@
 /* sks: ret=dxax near=0 */
-/* Hand-written (the export style): paged menu over a far-pointer array. The frame
+/* x_4f37_1398 partial true-C rewrite of the
+   hand-written hybrid: the page byte reads and
+   increments (rdb_pg / dec_pg / inc_pg), the two
+   arr header stores (ss_dg_at, as plain word stores
+   with the SS word from a mov ax,ss pin) and the
+   r-to-AX/DX loads (set_ax_r / set_dx_r / zero_ax,
+   as parm-only auxes) are C now. The frame, the
+   copy helper and the manual-push call discipline
+   are the, unchanged - see his notes below.
+   Hand-written (the export style): paged menu over a far-pointer array. The frame
    is EXACTLY the original's 0x34 bytes (arr[10] at bp-0x34, p3/p4 copies at
    bp-0xc/-0xa, total/mode/i/start/cnt/has/r at bp-7..bp-1, no other locals):
    for an out-of-range page the copy loop runs past arr and overwrites those
@@ -24,16 +33,14 @@
 #include "ghidra.h"
 #include "regmirror.h"
 extern void FN f_4f37_0f29(void);
-u8 rdb_pg(void);
-#pragma aux rdb_pg = 0xc4 0x5e 0x10 0x26 0x8a 0x07 value [al] modify exact [al bx es];
-void dec_pg(void);
-#pragma aux dec_pg = 0xc4 0x5e 0x10 0x26 0xfe 0x0f modify exact [bx es];
-void inc_pg(void);
-#pragma aux inc_pg = 0xc4 0x5e 0x10 0x26 0xfe 0x07 modify exact [bx es];
+u16 get_ss(void);
+#pragma aux get_ss = 0x8c 0xd0 value [ax] modify exact [ax];
+void set_ax_v(u16 v);
+#pragma aux set_ax_v = "" parm [ax] modify exact [];
+void set_dx_v(u16 v);
+#pragma aux set_dx_v = "" parm [dx] modify exact [];
 u32 rdl_list(u16 byteoff);
 #pragma aux rdl_list = 0xc4 0x5e 0x06 0x03 0xd8 0x26 0x8b 0x07 0x26 0x8b 0x57 0x02 parm [ax] value [dx ax] modify exact [ax bx dx es];
-void ss_dg_at(u16 byteoff, u16 dgoff);
-#pragma aux ss_dg_at = 0x50 0x8d 0x46 0xcc 0x03 0xd8 0x58 0x36 0x8c 0x5f 0x02 0x36 0x89 0x07 parm [bx] [ax] modify exact [ax bx sp];
 void ss_copy_one(u16 srcbyteoff);
 #pragma aux ss_copy_one = 0xc4 0x5e 0x06 0x03 0xd8 0x26 0x8b 0x47 0x02 0x26 0x8b 0x17 0x8a 0x5e 0xfe 0xb7 0x00 0x8a 0x4e 0xfb 0xb5 0x00 0x03 0xd9 0xc1 0xe3 0x02 0x8d 0x4e 0xcc 0x03 0xd9 0x36 0x89 0x47 0x02 0x36 0x89 0x17 parm [ax] modify exact [ax bx cx dx es];
 void push_imm0(void);
@@ -72,12 +79,6 @@ void set_bx_last(void);
 #pragma aux set_bx_last = 0x8a 0x46 0xfe 0xb4 0x00 0x8a 0x4e 0xfd 0xb5 0x00 0x03 0xc1 0x48 0xc1 0xe0 0x02 0x8d 0x5e 0xcc 0x03 0xd8 modify exact [ax bx cx];
 void set_cx_base(void);
 #pragma aux set_cx_base = 0x8d 0x4e 0xcc modify exact [cx];
-void zero_ax(void);
-#pragma aux zero_ax = 0x33 0xc0 modify exact [ax];
-void set_ax_r(void);
-#pragma aux set_ax_r = 0x8a 0x46 0xff 0xb4 0x00 modify exact [ax];
-void set_dx_r(void);
-#pragma aux set_dx_r = 0x8a 0x56 0xff 0xb6 0x00 modify exact [dx];
 void set_ax_result(void);
 #pragma aux set_ax_result = 0x8a 0x46 0xfc 0x02 0x46 0xff 0x2a 0x46 0xfe 0x8a 0x5e 0xfe 0xb7 0x00 0x02 0x5e 0xfd 0x80 0xd7 0x00 0x43 0x8a 0xe7 modify exact [ax bx];
 struct frame {
@@ -93,10 +94,10 @@ struct frame {
   u8 has;        /* bp-2 */
   u8 r;          /* bp-1 */
 };
-u32 FN x_4f37_1398(volatile void FAR * FAR *list, volatile int n, volatile int p3, volatile int p4, volatile u8 FAR *pagep)
+u32 FN x_4f37_1398(volatile void FAR * FAR *list, volatile int n, volatile int p3, volatile int p4, volatile u8 FAR * volatile pagep)
 {
   volatile struct frame L;
-  (void)list; (void)pagep;
+  (void)list;
   L.p4c = (u16)p4; L.p3c = (u16)p3;
   rm_set_dx(L.p3c);
   if (n < 10) {
@@ -107,14 +108,16 @@ u32 FN x_4f37_1398(volatile void FAR * FAR *list, volatile int n, volatile int p
     return get_dxax();
   }
   for (;;) {
-    ss_dg_at(0, 0x5db9);
-    ss_dg_at(36, 0x5dc2);
-    if (rdb_pg() == 0) {
+    ((volatile u16 *)&L.arr[0])[0] = 0x5db9;
+    ((volatile u16 *)&L.arr[0])[1] = get_ss();
+    ((volatile u16 *)&L.arr[9])[0] = 0x5dc2;
+    ((volatile u16 *)&L.arr[9])[1] = get_ss();
+    if (*pagep == 0) {
       L.has = 0; L.start = 0; L.cnt = 9; L.mode = 2; L.total = 10;
-    } else if ((int)(rdb_pg() * 8 + 8) < n) {
-      L.has = 1; L.start = (u8)((u8)(rdb_pg() * 8) + 1); L.cnt = 8; L.mode = 3; L.total = 10;
+    } else if ((int)(*pagep * 8 + 8) < n) {
+      L.has = 1; L.start = (u8)((u8)(*pagep * 8) + 1); L.cnt = 8; L.mode = 3; L.total = 10;
     } else {
-      L.has = 1; L.start = (u8)((u8)(rdb_pg() * 8) + 1);
+      L.has = 1; L.start = (u8)((u8)(*pagep * 8) + 1);
       L.cnt = (u8)((u8)n - L.start); L.mode = 1; L.total = (u8)(L.cnt + 1);
     }
     for (L.i = 0; L.i < L.cnt; L.i++)
@@ -125,14 +128,14 @@ u32 FN x_4f37_1398(volatile void FAR * FAR *list, volatile int n, volatile int p
     f_4f37_0f29();
     cleanup12();
     L.r = get_al();
-    if (L.r == 0) { zero_ax(); return get_dxax(); }
-    if (L.r == 0xfe) { set_ax_r(); return get_dxax(); }
+    if (L.r == 0) { set_ax_v(0); return get_dxax(); }
+    if (L.r == 0xfe) { set_ax_v(L.r); return get_dxax(); }
     if ((L.has + 1 <= L.r) && (L.r < L.has + L.cnt + 1)) {
-      set_dx_r(); set_ax_result();
+      set_dx_v(L.r); set_ax_result();
       return get_dxax();
     }
-    set_dx_r();
-    if (L.r == 1) dec_pg();
-    else inc_pg();
+    set_dx_v(L.r);
+    if (L.r == 1) (*pagep)--;
+    else (*pagep)++;
   }
 }

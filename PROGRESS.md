@@ -3150,3 +3150,41 @@ In process, not counted yet:
   this part), x_4f37_1398, x_4f37_0456, x_20bf_028c.
 - Next: x_4f37_1398 (459 B), then x_4f37_0456
   (489 B), x_20bf_028c (592 B).
+
+## Part 98 (continuation, 2026-12-09) - x_4f37_1398 partially rewritten; audit now "c"
+
+- x_4f37_1398 (459 B, paged menu): the frame,
+  copy helper and manual-push call discipline are
+  unchanged (the frame is exactly the original's
+  0x34 bytes and the copy loop's overrun corruption
+  of the locals/args is part of the behaviour). What
+  is C now: the page byte reads and increments
+  (*pagep through a doubly-volatile parameter), the
+  two arr header stores (plain word stores, the SS
+  word from a mov ax,ss pin) and the r-to-AX/DX
+  loads (parm-only auxes). fixcheck f155 pass
+  (default + deep); game test g103: 15/16, sole
+  missing f03194d6dd, variant f2f583afd3 present at
+  frame 122 -> part 13 rule satisfied. hybrid_audit:
+  "c" (127/455, 27.9%, down from 204/459, 44.4%).
+- Trap: with a singly-volatile pagep, Watcom cached
+  the pointer in SI:DI and saved both in the
+  prologue, shifting the whole frame from bp-0x34
+  to bp-0x38 and breaking every [bp-0x34]-based
+  helper. Making the parameter itself volatile
+  (volatile u8 FAR * volatile) forces a fresh
+  les bx,[bp+0x10] per access and keeps the frame
+  exact.
+- Count: 468 official (10 hybrid, 458 true C) + 1
+  difftest-only, of 771. Original EXE sha256
+  re-verified aebde62f... at commit.
+- Remaining hybrids (10): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (part 94),
+  x_4d16_1beb (parked part 92), x_5ed7_01c5 (parked
+  part 97), x_4f37_0456, x_20bf_028c.
+- Next: x_4f37_0456 (489 B; tagged HYBRID only
+  because its next_entry helper contains a loop -
+  the byte share is already 25.8%), then
+  x_20bf_028c (592 B, the last one).
