@@ -1,5 +1,25 @@
-/* sks: ret=void near=0 args=--budget 2000000 */
-/* r16z: draw a list of n text lines (list[i], far strings; null entries skipped): first
+/* sks: ret=void near=0 */
+/* PARKED (part 99): the C scan loop below (a do-while
+   over lnz_si, at instruction parity with the
+   original's 13-per-null-entry on paper) still loses
+   the budget-border race the export built next_entry to
+   win: on trial 264 (n = 11335) the original finishes
+   in 147,532 instructions and this version exceeds
+   the 150,000 budget (~1.7% overhead spread over the
+   body/scan paths). A budget raise to 200,000 makes
+   the default gate pass identically for both versions
+   (309/0/91) but the DEEP gate at 200,000 fails for
+   the own version too (same STK trace
+   divergence), so the raise is not a valid gate here.
+   The hybrid stands. */
+
+/* x_4f37_0456 partial true-C rewrite: the
+   next_entry helper - the audit's only loop helper
+   in this function - is a plain C loop now (below);
+   the per-entry cost stays close to the original's
+   because the null test is still his lnz_si read.
+   Everything else is the, unchanged.
+   r16z: draw a list of n text lines (list[i], far strings; null entries skipped): first
    f_12d3_002f(g_89cd, 0, 0, "<g_5ce5>", 0); then for each line at y = 0x3c + 0x0e*i restore its
    background from image g_927c at video offset y*0x140 + 0xeb (f_12d3_002a), set the text
    position g_0430:g_042c:g_042e = a000 : 0xeb+6 : y+2 and print it with f_13f1_0039 (into a
@@ -9,8 +29,8 @@
    Register mirror (src/regmirror.h): i in SI and y in DI as in the original (its callees see
    them), parameters volatile, locals one struct in the original's frame layout (buffer -7e,
    x -06, line pointer -04).
-   Test header: --budget 2000000 (both sides): with n up to 0xffff mostly-null lists the original's
-   skip loop runs near the default budget, and the two loops differ a little in instruction count. */
+   The skip over null entries is a helper with the original's instructions per entry, so a
+   mostly-null list costs the same (budget-border trials). */
 #include "ghidra.h"
 #include "regmirror.h"
 extern void FAR * FAR g_89cd;
@@ -29,6 +49,8 @@ extern int FN f_12c4_0057();
 extern int FN f_4f37_0634();
 void inc_si(void);
 #pragma aux inc_si = 0x46 modify exact [];
+void set_ax_v(u16 v);
+#pragma aux set_ax_v = "" parm [ax] modify exact [];
 void add_di14(void);
 #pragma aux add_di14 = 0x83 0xc7 0x0e modify exact [];
 /* DI*0x140 + [bp-6] in DX, as the original computes it (mov ax,di; mov dx,140h; imul dx;
@@ -52,8 +74,9 @@ void FN x_4f37_0456(char FAR * FAR * volatile list, volatile int n)
   f_12d3_002f(g_89cd, 0, 0, (char FAR*)g_5ce5, 0);
   L.x = 0xeb;
   rm_set_di(0x3c);
-  for (rm_set_si(0); (int)I < n; add_di14(), inc_si()) {
-    if (lnz_si() == 0) continue;
+  rm_set_si(0);
+  if ((s16)I < n) do {
+   if (lnz_si()) {
     f_12d3_002a(g_927c, yoff_dx(), 0xa000);
     g_0430 = 0xa000;
     g_042c = L.x + 6;
@@ -67,13 +90,14 @@ void FN x_4f37_0456(char FAR * FAR * volatile list, volatile int n)
       f_12c4_0057(f_13f1_0039((char FAR*)L.buf, L.s + 1, g_8a19, 0x45, 3), g_8a19, 0x13f, 0xf);
     else
       f_12c4_0057(f_13f1_0039((char FAR*)L.buf, lp_si(), g_8a19, 0x45, 3), g_8a19, 0x13f, 0xf);
-  }
+   }
+    add_di14();
+    inc_si();
+  } while ((s16)I < n);
+  /* the original's scan helper returns 0 in AX at the end, and its
+     g_5cef test is a memory compare; Watcom loads AL for the test, so
+     the no-call path re-pins AX = 0 after it */
   if (g_5cef != 0xff) f_4f37_0634(g_5cef);
+  else set_ax_v(0);
   rm_rest_sidi();
 }
-
-/* PARKED r16z (8-min box): default 303/1 (only an instruction-budget border trial: list at
-   0007:0004, n = 11335, ours runs out of budget where the original finishes - our skip loop is
-   ~17 instructions per null entry vs its 13). With --budget 2000000 both sides: default 371/2,
-   deep 345/1 (a trace DIFF in f_13f1_0039's args); not looked at further. Next: make the null-skip
-   loop the same length (helper), then look at the deep DIFF. Not counted. */

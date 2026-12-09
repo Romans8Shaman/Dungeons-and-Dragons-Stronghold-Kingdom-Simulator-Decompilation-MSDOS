@@ -3188,3 +3188,44 @@ In process, not counted yet:
   because its next_entry helper contains a loop -
   the byte share is already 25.8%), then
   x_20bf_028c (592 B, the last one).
+
+## Part 99 (continuation, 2026-12-09) - x_4f37_0456 rewrite PARKED (the hybrid stands)
+
+- x_4f37_0456 (489 B, text-line list draw): tagged
+  HYBRID only because the next_entry helper
+  contains the null-entry scan loop (byte share
+  25.8%). A C scan loop was tried in three shapes
+  (while+break, folded while, do-while at
+  instruction parity with the original's 13 per
+  null entry on paper). The do-while form passes
+  the deep gate and the smoke, but loses the
+  budget-border race next_entry was built to win:
+  on trial 264 (n = 11335) the original finishes in
+  147,532 instructions, the C form exceeds the
+  150,000 budget (~1.7% overhead spread over the
+  body/scan paths). A budget raise to 200,000 makes
+  the default gate pass identically for both
+  versions (309/0/91), but the deep gate at 200,000
+  fails for the own version too (the same STK
+  trace divergence), so the raise is not a valid
+  gate here. Parked per the strict rule; the
+  hybrid restored and re-verified (fixcheck f157
+  pass). Draft in src/manual_wip/x_4f37_0456.r16z.c.
+- Side findings worth keeping: the difftest's
+  standalone default invocation needs the header's
+  --ret flag (without --ret void, the own
+  verified source "fails" with 270 phantom AX
+  diffs); Watcom compiles an unsigned jae for
+  rm_get_si() < n unless the SI value is cast to
+  s16 first (the original's test is signed).
+- Count unchanged: 468 official (10 hybrid, 458
+  true C) + 1 difftest-only, of 771. Original EXE
+  sha256 re-verified aebde62f... at commit.
+- Remaining hybrids (10): x_0403_079e and x_0403_07aa
+  (resident, blocked by the byte-slot fit rule),
+  x_5176_01cc (parked part 79), x_354f_1175 (part 89),
+  x_5176_029f (part 91), x_5236_05aa (part 94),
+  x_4d16_1beb (parked part 92), x_5ed7_01c5 (parked
+  part 97), x_4f37_0456 (parked this part),
+  x_20bf_028c.
+- Next: x_20bf_028c (592 B), the last hybrid.
