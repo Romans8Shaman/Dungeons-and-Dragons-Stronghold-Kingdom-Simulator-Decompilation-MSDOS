@@ -329,7 +329,7 @@ x_354f_1d0f	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_354f_1d55	skip:artifact:unaff_SS	
 x_375a_0000	PASS	ok=400 diff=0 budget=0 cov=87.9
 x_375a_004e	PASS	ok=400 diff=0 budget=0 cov=83.3
-x_375a_008f	DIFF	ok=370 diff=30 budget=0 cov=36.6
+x_375a_008f	PASS	ok=400 diff=0 budget=0 cov=36.6
 x_375a_0470	skip:artifact:in_DX	
 x_375a_067b	PASS	ok=400 diff=0 budget=0 cov=88.2
 x_375a_06fe	PASS	ok=400 diff=0 budget=0 cov=76.9

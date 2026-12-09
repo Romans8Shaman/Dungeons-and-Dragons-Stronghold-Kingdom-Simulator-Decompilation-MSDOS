@@ -2228,3 +2228,42 @@ In process, not counted yet:
   x_2f6d_1a2f/x_2f6d_1bfc), x_2f6d_0c2a, x_2b98_0426, x_59bd_22cb,
   x_456d_1005, then the rest of the list, then true-C rewrites of
   the 26 hybrids.
+
+## Part 67 (continuation, 2026-12-09) - x_375a_008f
+
+- x_375a_008f (993 B, clamped 32-bit transfer over the s_0ef4
+  tables): default 400 / 0 / 0, deep 399 / 0 / 1, cov 36.6 / 76.8.
+  fixcheck f115 (re-merged as f116 after a comment-only polish;
+  OBJ byte-identical). Game test g78: 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 123 held 2 grabs ->
+  part 13 rule satisfied.
+- Porting lessons, all proven by screen DIFFs on this one
+  function (full detail in the source header):
+  (1) regmirror.h's rm_set_si/rm_set_di hide SI/DI from Watcom
+  (modify exact []); when the function's own u32 work makes
+  Watcom allocate SI/DI as scratch anyway, re-declare the two
+  pins locally with truthful modify lists ([si] / [di]). Watcom
+  then saves SI+DI in the prologue and restores the caller's
+  values in the epilogue, exactly like the original's frame
+  (push bp / mov bp,sp / push si / push di / sub sp,0x14 here).
+  (2) A C local Watcom keeps in SI is silently destroyed by an
+  rm_set_si pin: after any pin, re-read step amounts from the
+  frame slots, never from the local.
+  (3) Watcom uses CX as its ES-segment scratch for far reads;
+  CX flow (entry clamp-check sum low word, the s_0ef4 segment
+  on the clamp path where the original reloads ES via CX, then
+  each callee chain's leavings) is captured into a frame slot
+  after every call step and re-pinned before the next call.
+  (4) Callee chains that derive a frame from SP (f_0000_032f's
+  chain) observe SP at the call: SP is normalised to BP-0x18
+  (the original's frame depth) around every call site.
+  (5) f_0000_0d07's arguments are pushed from the frame array
+  through an SS-based pointer helper (push0d07a/b), immune to
+  Watcom frame-layout shifts; the earlier BP-relative version
+  broke twice when codegen moved the array.
+- Count: 464 official (26 hybrid, 438 true C) + 1 difftest-only,
+  of 771. analysis/verified.tsv has 466 lines (header + 465
+  rows). Original EXE sha256 re-verified aebde62f... at commit.
+  Hybrid audit: no new hybrids.
+- Next: x_403f_416e, then the rest of smallest_r16z.txt in size
+  order, then true-C rewrites of the 26 hybrids.
