@@ -6076,3 +6076,81 @@ x_2f6d_251d (per-trial proofs or a layout attack),
 x_375a_12dc (BX/DX leftover mirror at the error
 reporter); the 3 game-test rejects (x_375a_0a10,
 x_2ad5_0761, x_3247_2301).
+
+## Part 155 (2026-12-10, mandate run): x_375a_12dc STRICT promotion -- two leftover mirrors and a genuine draft bug (mixed-pointer loop advance)
+
+x_375a_12dc (memory-cache room-maker; r16z hand
+draft, part 133 re-screen) finished. Part 133's deep
+DIFFs were all on the error-reporter path; tracing all
+7 deep DIFF trials of the current draft (61, 93, 161,
+173, 177, 273, 393; tools/firstdiv.py +
+entry-register dumps) showed the first divergence is
+NOT at the reporter: 6 of 7 diverge at the pool-test
+f_12f8_0039(1) call, and the mechanism is a leftover
+swap -- the original enters with BX = DGROUP, DX = 0
+(375a:130a mov bx,0x1410, untouched since; xor dx,dx
+at 134c/1373 before the compare), Watcom's codegen
+enters with BX = 0, DX = DGROUP. Both callees are
+leftover-sensitive, so the swap propagated through
+f_12f8_0039 into the walk's f_375a_0718 entries.
+
+Fixes (all in src/manual/x_375a_12dc.c; the own
+regmirror idiom, no deviation):
+(1) mir_pool (mov bx,ds; xor dx,dx) immediately before
+    both pool f_12f8_0039(1) calls. Verified in the
+    compiled obj: the two instructions sit directly
+    before the push 1 / lcall.
+(2) push_free_walk at the walk's f_375a_0718 call:
+    the original enters it with AX = [P+0x11]|[P+0x13]
+    (the loaded test at 375a:13bd leaves the OR in AX)
+    and DX = the current P offset (the loop advance
+    at 375a:1440 leaves it in DX); Watcom entered with
+    AX = [P+0x11], DX = [P+0x13]. The aux emits the
+    original's own sequence (les bx,[bp-4]; mov ax,
+    es:[bx+0x11]; or ax,es:[bx+0x13]; mov dx,[bp-4];
+    push es:[bx+0x13]; push es:[bx+0x11]) and the call
+    is made as a no-arg lcall + drop4 (the x_20bf_0000
+    idiom), so no Watcom reload can clobber the mirror.
+(3) advance() for the loop step -- a GENUINE BUG in
+    the draft, found when trial 61's divergence
+    moved to the second walk free (step 2956): the
+    for-increment `L.ps = PW(P,0xb), L.po = PW(P,9)`
+    re-evaluates P after L.ps is stored, so the next
+    offset is read through (new seg : old off). The
+    original (375a:1439) reads both words through the
+    same ES:BX before storing either; the aux is that
+    exact sequence. The bug is invisible whenever
+    consecutive list nodes share a segment (the whole
+    default-gate population), which is why the draft
+    screened clean there.
+
+Gates after the fixes (fixcheck f155, standard
+configuration, 400 trials; logs in
+analysis/deviation/12dc/run1/): default 200 OK /
+0 DIFF / 200 budget (cov 56.6) and deep 288 OK /
+0 DIFF / 112 budget (cov 97.6) -- BOTH FULLY CLEAN,
+so this is a STRICT promotion, no CHANGES.md entry.
+Game test g148 (pass EXE 629,520 bytes): BOOTS-DEMO,
+demo_cmp 15/16, sole missing f03194d6dd, variant
+f2f583afd3 at frame 122 held 3 grabs (varchk) ->
+part 13 rule satisfied. Audit: true C (547 code
+bytes, 53 helper bytes = 9.7%, no loop helpers).
+
+Counts after part 155 (525 denominator): STRICT
+the export official 479 of 525 (469 true C + 10 hybrid).
+FUNCTIONAL count 519 of 525 (495 true C + 24
+hybrid). Unresolved remainder: 6 of 525 (1 demoted,
+2 compile parks, 3 game-test rejects; x_3247_2301 is
+both a compile-park row and a reject). 771-row
+status accounting: 519 PASS, 2 PASS-unmerged, 245
+skip, 1 DEMOTED, 1 DIFF (the x_6c74_2b38 fragment),
+3 compile parks, 0 DIFFTEST-ONLY = 771. Original
+EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: x_2f6d_26bd (demoted -- trace
+the 4 deep DIFF trials to pin or refute the
+randomized-plant mechanism); compile parks
+x_1ed2_0d35 (exact frame offsets for its locals),
+x_2f6d_251d (per-trial proofs or a layout attack);
+the 3 game-test rejects (x_375a_0a10, x_2ad5_0761,
+x_3247_2301).

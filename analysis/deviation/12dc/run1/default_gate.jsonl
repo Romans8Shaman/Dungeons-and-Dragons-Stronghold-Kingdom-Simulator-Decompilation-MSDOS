@@ -1,0 +1,1 @@
+{"name":"x_375a_12dc","stage":"test","source":"manual","r":"{\"func\": \"375a:12dc\", \"name\": \"x_375a_12dc\", \"nargs\": 2, \"res\": {\"ok\": 200, \"DIFF\": 0, \"budget\": 200}, \"cov\": 56.6, \"narrowed\": null, \"first\": null, \"nglob\": 20}\n"}

@@ -11,9 +11,9 @@ x_03aa_0372	PASS	ok=400 diff=0 budget=0 cov=96.9
 x_0403_000d	skip:artifact:swi	
 x_0403_013d	skip:artifact:in_BX	
 x_0403_0190	PASS	verified dev31-manual
-x_0403_01b2	PASS	verified mandate118-manual
+x_0403_01b2	PASS	ok=400 diff=0 budget=0 cov=63.6
 x_0403_01be	skip:artifact:swi	
-x_0403_0203	PASS	verified dev25-manual
+x_0403_0203	PASS	ok=398 diff=0 budget=2 cov=39.6
 x_0403_0260	skip:artifact:unaff_BP	
 x_0403_0288	skip:artifact:swi	
 x_0403_0298	skip:artifact:extraout_DX	
@@ -25,7 +25,7 @@ x_0403_04f1	skip:artifact:in_AX
 x_0403_0557	skip:artifact:unaff_ES	
 x_0403_05a1	skip:artifact:unaff_ES	
 x_0403_061c	skip:artifact:unaff_ES	
-x_0403_0634	PASS	verified dev17-manual
+x_0403_0634	PASS	ok=199 diff=0 budget=201 cov=96.2
 x_0403_066f	skip:artifact:unaff_ES	
 x_0403_0690	skip:artifact:unaff_ES	
 x_0403_06ae	skip:artifact:unaff_ES	
@@ -33,7 +33,7 @@ x_0403_06e1	skip:artifact:unaff_ES
 x_0403_0732	skip:artifact:unaff_ES	
 x_0403_0750	skip:artifact:in_CX	
 x_0403_075c	skip:artifact:in_AX	
-x_0403_0782	PASS	verified r16zQ-manual
+x_0403_0782	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_0403_079e	PASS	ok=400 diff=0 budget=0 cov=55.6
 x_0403_07aa	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_0403_07f8	skip:artifact:in_CX	
@@ -180,7 +180,7 @@ x_2ad5_034e	PASS	verified r16zZ-manual
 x_2ad5_037e	skip:artifact:in_AX	
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
-x_2ad5_0648	PASS	verified dev36-manual
+x_2ad5_0648	PASS	ok=400 diff=0 budget=0 cov=18.9
 x_2ad5_0761	PASS-unmerged	ok=398 diff=0 budget=2 cov=92.3
 x_2ad5_07c2	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2ad5_081e	PASS	verified dev4-manual
@@ -237,7 +237,7 @@ x_2d89_113d	PASS	ok=400 diff=0 budget=0 cov=85.6
 x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	PASS	ok=400 diff=0 budget=0 cov=100.0
 x_2d89_16ea	skip:artifact:unaff_BP	
-x_2d89_1945	PASS	verified dev35-manual
+x_2d89_1945	PASS	ok=200 diff=0 budget=200 cov=87.8
 x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
@@ -304,7 +304,7 @@ x_3247_2961	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2a0e	PASS	ok=400 diff=0 budget=0 cov=93.3
 x_3247_2ab9	PASS	ok=400 diff=0 budget=0 cov=90.3
 x_3247_2c18	PASS	ok=400 diff=0 budget=0 cov=64.6
-x_3247_2d75	PASS	verified dev34-manual
+x_3247_2d75	PASS	ok=400 diff=0 budget=0 cov=32.3
 x_354f_0000	PASS	ok=200 diff=0 budget=200 cov=71.6
 x_354f_01b2	PASS	ok=200 diff=0 budget=200 cov=95.4
 x_354f_02fb	PASS	ok=200 diff=0 budget=200 cov=95.8
@@ -352,7 +352,7 @@ x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
 x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_375a_1196	PASS	ok=333 diff=0 budget=67 cov=78.9
 x_375a_1254	PASS	ok=400 diff=0 budget=0 cov=39.2
-x_375a_12dc	compile	src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared | src/auto/x_375a
+x_375a_12dc	PASS	ok=200 diff=0 budget=200 cov=56.6
 x_38b6_0000	PASS	ok=310 diff=0 budget=90 cov=76.5
 x_38b6_0027	PASS	ok=339 diff=0 budget=61 cov=80.0
 x_38b6_0051	skip:artifact:unaff_SS	
