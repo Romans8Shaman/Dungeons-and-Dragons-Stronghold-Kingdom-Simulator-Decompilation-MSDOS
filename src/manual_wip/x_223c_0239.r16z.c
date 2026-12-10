@@ -69,3 +69,10 @@ out:
   rest_si();
   return rd_ax();
 }
+
+/* MANDATE RUN (2026-12-09, part 110): default gate fully clean
+   (348/0/52); deep 349/1/50, the sole DIFF (trial 136) traced: traces
+   identical for 140835 steps, first divergence a single BX value read
+   from the stack-aliased region (analysis/deviation/0239/run1/).
+   Promoted under CHANGES.md deviation D10 into the FUNCTIONAL count
+   only. */

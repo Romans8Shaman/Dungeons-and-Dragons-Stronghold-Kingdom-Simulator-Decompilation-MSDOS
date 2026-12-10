@@ -421,3 +421,35 @@ budget, because every DIFF is a wild-write trial:
 - Audit class: HYBRID (39/78 helper bytes = 50.0%, no loop
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D10 -- 2026-12-09 -- x_223c_0239 promoted with 1 stack-alias
+deep DIFF (deviation from the strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate (348 OK / 0 DIFF / 52 budget at the draft header's 2M
+budget) and deep 349 OK / 1 DIFF / 50 budget, because the
+sole deep DIFF is the stack-alias class:
+
+- The function draws a sprite row by row via f_12a6_0110.
+  In deep trial 136 the wild destination makes the first
+  row copy write into the stack, so later call arguments
+  become frame values -- bytes copied from sprite data at
+  layout-dependent addresses (the recorded class for
+  this function).
+- Trace proof (tools/firstdiv.py, deep trial 136;
+  analysis/deviation/0239/run1/firstdiv_summary.txt): the
+  traces are register-identical for 140,835 steps. The first
+  divergence is a single register, BX = 0xb8e1 (original)
+  vs 0xcb12 (candidate), on return to 0x233b3 (the f_1337
+  heap family), every other register identical -- a value
+  read from the aliased stack/heap region, not a difference
+  in the function's own logic, which the 348 clean default
+  trials and the other 399 deep trials cover.
+- Game test (ground truth, not waived): g113 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: HYBRID (85/125 helper bytes = 68.0%, no loop
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

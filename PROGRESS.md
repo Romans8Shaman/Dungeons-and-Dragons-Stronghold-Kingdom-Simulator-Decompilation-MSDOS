@@ -3761,3 +3761,44 @@ x_2b98_0079; remaining compile parks; the 20 demoted; the 2
 game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
 x_20bf_028c disposition still to be documented in CHANGES.md.
+
+## Part 110 (2026-12-09, mandate run): x_223c_0239 functionally complete (deviation D10)
+
+Batch: x_223c_0239 (draw a sprite row by row), first of the
+address-dependent parks. Gates reproduced the recorded
+numbers exactly (2M budget): default 348 OK / 0 DIFF / 52
+budget (fully clean), deep 349 OK / 1 DIFF / 50 budget, cov
+91.5. The sole deep DIFF (trial 136) traced with
+tools/firstdiv.py: traces register-identical for 140,835
+steps; first divergence a single BX value (0xb8e1 vs 0xcb12)
+read from the stack-aliased region on return to the heap
+family -- the stack-alias class. Evidence:
+analysis/deviation/0239/run1/firstdiv_summary.txt.
+
+Game test g113: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: HYBRID (85/125
+helper bytes = 68.0%, no loop helpers). Promoted under
+CHANGES.md deviation D10 into the FUNCTIONAL count only (tag
+dev10-manual; companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 110: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 478 of 771 (462 true C + 16 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7), x_20bf_0000 (D8), x_223c_0879 (D9),
+x_223c_0239 (D10). analysis/verified.tsv has 480 lines
+(header + 479 rows: 478 counted + the difftest-only row).
+Status table rebuilt: 478 PASS, 2 PASS-unmerged, 246 skip, 20
+DEMOTED, 10 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: address-dependent x_3247_2301,
+x_59bd_108a; mocked-pointer alias x_3247_0000;
+environment-blocked x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a,
+x_2b98_0079; remaining compile parks; the 20 demoted; the 2
+game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
+x_20bf_028c disposition still to be documented in CHANGES.md.

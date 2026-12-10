@@ -95,7 +95,7 @@ x_223c_0000	skip:nodef
 x_223c_0148	PASS	ok=200 diff=0 budget=200 cov=77.8
 x_223c_0168	PASS	ok=200 diff=0 budget=200 cov=87.1
 x_223c_01b2	skip:artifact:in_DX	
-x_223c_0239	DIFF	ok=283 diff=3 budget=114 cov=91.5
+x_223c_0239	PASS	ok=348 diff=0 budget=52 cov=91.5
 x_223c_02a9	skip:artifact:in_DX	
 x_223c_04c2	skip:artifact:in_DX	
 x_223c_06bc	skip:artifact:extraout_AH	

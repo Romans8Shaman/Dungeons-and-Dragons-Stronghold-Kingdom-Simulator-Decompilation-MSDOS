@@ -1,0 +1,16 @@
+x_223c_0239 (seed 1234, --ret ax --budget 2000000 both sides).
+Gates reproduced exactly: default 348 OK / 0 DIFF / 52 budget (cov 91.5)
+-- default gate fully clean; deep 349 OK / 1 DIFF / 50 budget.
+Sole DIFF: deep trial 136, args [61, 30979, 4, 11309, 34].
+The class: stack-alias -- the sprite row copy (f_12a6_0110) writes
+through the wild destination q into the stack, so later call arguments
+become frame values copied from sprite data.
+tools/firstdiv.py (deep, trial 136): the traces are register-identical
+for 140835 steps (both sides execute the same long callee/heap path,
+including a stretch at 0xf7ff4+). First divergence at step 140835,
+returning to 0x233b3 (the f_1337 heap family): BX = 0xb8e1 (original)
+vs 0xcb12 (candidate), every other register identical. BX is a value
+read from the aliased stack/heap region whose contents are the copied
+sprite bytes at layout-dependent addresses -- not a difference in the
+function's own logic, which the 348 clean default trials and the other
+399 deep trials cover.
