@@ -5199,3 +5199,40 @@ C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 503 of 771
 2 PASS-unmerged, 246 skip, 5 DEMOTED, 2 DIFF, 10 compile
 parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
 re-verified aebde62f... at commit.
+
+## Part 140 (2026-12-10, mandate run): x_1ed2_046b STRICT re-admission (two auto-C defects fixed: wrong segment for struct words, non-contiguous locals; register mirror; both gates fully clean; game test g136)
+
+x_1ed2_046b (build the update rectangle struct, bracket
+the blits with f_12de_0020 / f_12de_0025) was demoted
+with deep 393 OK / 1 DIFF / 6 budget: in trial 177 the
+original writes a byte at DGROUP+0x78e1 inside a callee
+that the candidate never writes. The auto C had two
+genuine defects: (1) it read the struct's words 2/3
+through MK_DG (DGROUP), but the original reads them
+through the far pointer stored in g_0434/g_0436
+(les bx, es:[0x434]; es:[bx+5] / es:[bx+7]); (2) its
+five separate locals were not the original's contiguous
+5-word stack struct at [bp-0xa]. The hand port builds
+the struct in one volatile array, reads words 2/3 via
+MK_FP(g_0436, g_0434+5/+7), and mirrors the registers at
+all four calls (f_12de_0020 with AX = struct offset,
+BX = g_0434, ES = g_0436; the f_12d3_002a calls with
+DX = the computed third argument / DGROUP and AX = the
+imul low word / g_015f*4; f_12de_0025 with the leftover
+chains).
+
+Gates (fixcheck f160, 400 trials): default FULLY CLEAN,
+deep FULLY CLEAN (screen at 300 trials: 294 OK / 0 DIFF /
+6 budget, cov 95.6). Merged by fixcheck (tag f160-manual;
+audit: true C). Game test g136 (pass EXE 625,920 bytes):
+demo_cmp 15/16, sole missing f03194d6dd, proven variant
+f2f583afd3 at frame 118 held 2 grabs (varchk) -- part 13
+rule satisfied. STRICT re-admission of a demoted
+function; no deviation.
+
+Counts after part 140: STRICT the export 478 of 771 (468 true
+C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 504 of 771
+(487 true C + 17 hybrid). Status table: 504 PASS,
+2 PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 10 compile
+parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.

@@ -57,7 +57,7 @@ x_1ed2_01eb	PASS	ok=400 diff=0 budget=0 cov=84.6
 x_1ed2_0217	PASS	ok=400 diff=0 budget=0 cov=85.7
 x_1ed2_0245	PASS	ok=400 diff=0 budget=0 cov=71.4
 x_1ed2_025a	skip:nodef	
-x_1ed2_046b	DEMOTED	ok=400 diff=0 budget=0 cov=19.8
+x_1ed2_046b	PASS	ok=400 diff=0 budget=0 cov=19.8
 x_1ed2_0573	PASS	ok=400 diff=0 budget=0 cov=31.7
 x_1ed2_05e9	skip:artifact:in_DX	
 x_1ed2_0938	skip:artifact:in_DX	
