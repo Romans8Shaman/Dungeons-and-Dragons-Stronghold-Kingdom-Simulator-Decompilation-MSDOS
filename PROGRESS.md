@@ -4186,3 +4186,46 @@ compile parks; the 20 demoted; the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
 x_0403_079e, x_0403_07aa (both counted; slot fit only),
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 119 (2026-12-09, mandate run): x_0403_0634 hand-ported; deep gate fully clean; recorded in the difftest-only bucket under D17
+
+Batch: x_0403_0634 (overlay descriptor list reversal), a
+fresh hand port on the part 118 pattern. The port needed
+four fixes beyond the auto C (full history in the source
+header): ES set explicitly before each callee; the count
+word pushed before the calls exactly as the original pushes
+CX (the harness records it at the 06e1 call); entry BX/SI/DI
+saved and restored (the original never writes them; post-
+callee captures returned the port's own working registers);
+and the segment stack on the real stack (a 64-entry local
+array overflowed on cyclic chains). Final gates
+(--cmp-dxcf --cmp-regs): deep 199 OK / 0 DIFF / 201 budget
+FULLY CLEAN (cov 96.2); default 199 OK / 10 DIFF / 191
+budget (cov 100.0), all 10 DIFFs being budget outcomes on
+the same inputs in deep mode -- the stack-alias chain class
+(analysis/deviation/0634/run1/firstdiv_summary.txt).
+
+Placement: C is 141 bytes vs the original's 59-byte extent,
+so it cannot be resident-patched in place; it joins
+x_0403_0782 and x_0403_01b2 in analysis/difftest_only.txt
+(game build clean: g122 BOOTS-DEMO, 15/16 part 13, patcher
+SKIPs it). Recorded under CHANGES.md deviation D17
+(bucket-only; counts in NEITHER total). Audit: HYBRID
+(51/141 = 36.2%), moot in the bucket.
+
+Counts after part 119: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 3 difftest-only -- the strict
+count itself UNCHANGED. FUNCTIONAL count 484 of 771 (468
+true C + 16 hybrid) -- UNCHANGED. analysis/verified.tsv has
+488 lines (header + 487 rows: 484 counted + 3 difftest-only).
+Status table rebuilt: 484 PASS, 2 PASS-unmerged, 246 skip,
+20 DEMOTED, 4 DIFF + 15 compile parked attempts, 3
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: x_6c74_0000 (deep trials >10 min each);
+DIFF parks x_3247_1cae, x_52b3_13a1; the 15 compile parks;
+the 20 demoted; the game-test rejects x_375a_0a10,
+x_2ad5_0761, x_3247_2301; hybrid-fit parks x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456 (x_0403_079e/07aa are
+counted; slot fit only).

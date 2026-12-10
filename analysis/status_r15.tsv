@@ -25,7 +25,7 @@ x_0403_04f1	skip:artifact:in_AX
 x_0403_0557	skip:artifact:unaff_ES	
 x_0403_05a1	skip:artifact:unaff_ES	
 x_0403_061c	skip:artifact:unaff_ES	
-x_0403_0634	DIFF	ok=0 diff=205 budget=195 cov=100.0
+x_0403_0634	DIFFTEST-ONLY	ok=199 diff=0 budget=201 cov=96.2
 x_0403_066f	skip:artifact:unaff_ES	
 x_0403_0690	skip:artifact:unaff_ES	
 x_0403_06ae	skip:artifact:unaff_ES	

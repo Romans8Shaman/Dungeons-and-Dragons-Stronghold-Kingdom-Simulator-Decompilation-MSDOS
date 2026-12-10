@@ -1,0 +1,29 @@
+x_0403_0634 (seed 1234, --ret ax --near --cmp-dxcf --cmp-regs).
+Gates (final build): default 199 OK / 10 DIFF / 191 budget (cov 100.0);
+deep 199 OK / 0 DIFF / 201 budget (cov 96.2) -- deep gate fully clean.
+The 10 default DIFF trials are 57, 81, 109, 149, 153, 193, 229, 269,
+317, 361. On the SAME inputs (same seed) every one of those trials is
+a BUDGET outcome in deep mode: both sides exhaust the budget. The
+inputs are descriptor chains that pass through the live stack: the
+function pushes every descriptor segment onto the stack while
+walking, so its own pushes overwrite chain links at frame-layout-
+dependent addresses, and the walk/unwind trajectories through the
+corrupted stack differ by construction. A deep --stk-filter run
+(199 OK / 0 DIFF / 196 budget / 5 stkalias) independently records
+non-SS-pointer writes into the stack region on this population
+(e.g. 06e1's stosw to phys 0x9fef2). OWN=1 trialtrace of default
+trial 57: the original's own code finishes in 26 instructions (its
+DIFF outcome arises later, executing corrupted code at 1403:06ac),
+while the candidate's walk cycles to the full 150000 budget -- the
+two walks read different links because their pushes land at
+different stack addresses. In the real game the descriptor chain
+is short, lives in the overlay area, and never overlaps the stack.
+Port history (all in the source header): the auto C diverged on
+nearly every trial (callees called __cdecl with ES unset); the hand
+port needed (a) ES set explicitly before each callee, (b) the
+count word pushed before the calls exactly as the original pushes
+CX (the harness records it at the 06e1 call), (c) entry BX/SI/DI
+saved and restored (the original never writes them; an earlier
+version restored post-callee captures and returned its own working
+registers instead), (d) the segment stack on the real stack (a
+64-entry local array overflowed on cyclic chains).

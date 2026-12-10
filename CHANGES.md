@@ -725,3 +725,39 @@ inside the original's own fatal handler:
 - Audit class: true C (14/781 helper bytes = 1.8%).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D17 -- 2026-12-09 -- x_0403_0634 recorded as functionally
+proven in the difftest-only bucket (deviation from the strict
+default 0-DIFF gate)
+
+x_0403_0634 (overlay descriptor list reversal) is a fresh
+hand port: the auto C diverged on nearly every trial because
+it called the callees as __cdecl with ES unset. The hand port
+(default 199 OK / 10 DIFF / 191 budget, cov 100.0; deep
+199 OK / 0 DIFF / 201 budget, cov 96.2, both with the
+segment's --cmp-dxcf --cmp-regs convention) was promoted on
+this evidence:
+
+- The deep gate is FULLY CLEAN. Every one of the 10 default
+  DIFF trials (57, 81, 109, 149, 153, 193, 229, 269, 317,
+  361) is a BUDGET outcome on the same input (same seed) in
+  deep mode: the descriptor chain passes through the live
+  stack, the function's own pushes overwrite chain links at
+  frame-layout-dependent addresses, and both sides exhaust
+  the budget walking the wreckage in deep mode, while in
+  default mode the trajectories end differently (original
+  invalid-instruction executing corrupted code vs candidate
+  budget). A deep --stk-filter run (199/0/196, 5 stkalias)
+  independently records non-SS-pointer writes into the
+  stack region on this population. OWN-trace of default
+  trial 57 in analysis/deviation/0634/run1/.
+- Placement: the compiled C is 141 bytes vs the original's
+  59-byte extent, so tools/patch_resident.py cannot patch
+  it in place; like x_0403_0782 and x_0403_01b2 it is
+  recorded in analysis/verified.tsv and
+  analysis/difftest_only.txt and counts in NEITHER total.
+  The game build with it listed there is clean (g122:
+  BOOTS-DEMO, 15/16 part 13).
+- Audit class: HYBRID (51/141 helper bytes = 36.2%), moot
+  in the bucket. Companion row:
+  analysis/deviation_promotions.tsv (marked BUCKET-ONLY).
