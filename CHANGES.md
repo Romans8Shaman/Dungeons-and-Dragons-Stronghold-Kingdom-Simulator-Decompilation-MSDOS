@@ -339,3 +339,47 @@ code-placement artifact:
 - Audit class: true C (no #pragma aux helpers). Functional
   count only; the strict count is unchanged.
   Companion row: analysis/deviation_promotions.tsv.
+
+## D8 -- 2026-12-09 -- x_20bf_0000 promoted with 17 wild-copy
+DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This
+function was promoted to the FUNCTIONAL count with default
+220 OK / 13 DIFF / 167 budget and deep 204 OK / 4 DIFF / 192
+budget (exactly the recorded numbers), because every
+DIFF is a wild-copy trial whose outcome depends on the
+implementation's own code/stack addresses:
+
+- The function copies a w x h block row by row via
+  f_0000_261e (memcpy). With the hand fix the compiled
+  body is instruction-for-instruction identical to the
+  original loop. In the DIFF trials the random far
+  destination makes the memcpy write tens of KB per row
+  over the callee's own code at physical 0x1261e..0x12642
+  (12 of 13 default DIFFs and all 4 deep DIFFs, verified
+  per-trial from the arguments in the draft header);
+  the remaining default DIFF (trial 350, destination
+  segment 0x8c00) overwrites the call stack instead. After
+  the overwrite, the original executes copied data as code;
+  what happens next depends on where each implementation's
+  code and stack sit, which no C port can reproduce.
+- Trace proof (tools/firstdiv.py; analysis/deviation/
+  20bf0000/run1/firstdiv_summary.txt): default trial 29 --
+  traces identical for 28,500 steps inside f_0000_261e,
+  both sides executing copied data (DS = the wild
+  destination segment) before splitting; default trial
+  350 -- the candidate's trace is a register-identical
+  prefix of the original's; deep trial 69 -- traces
+  identical for 9,707 steps inside the overwritten memcpy
+  range, diverging only as the overwritten code executes.
+  Deep's self-corruption exclusion does not catch these
+  trials because it watches only this function's own
+  segment window and the scratch window, not the callee's
+  segment-0 code or the stack.
+- Game test (ground truth, not waived): g111 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: HYBRID (37/57 helper bytes = 64.9%, no loop
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

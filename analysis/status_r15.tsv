@@ -72,7 +72,7 @@ x_1ed2_1662	PASS	ok=378 diff=0 budget=22 cov=94.3
 x_1ed2_1759	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_1ed2_17b3	skip:artifact:extraout_AH	
 x_1ed2_1d7c	PASS	ok=400 diff=0 budget=0 cov=78.4
-x_20bf_0000	DIFF	ok=217 diff=15 budget=168 cov=100.0
+x_20bf_0000	PASS	verified dev8-manual
 x_20bf_0035	skip:artifact:in_DX	
 x_20bf_021a	PASS	ok=200 diff=0 budget=200 cov=88.1
 x_20bf_028c	PASS	ok=400 diff=0 budget=0 cov=61.2

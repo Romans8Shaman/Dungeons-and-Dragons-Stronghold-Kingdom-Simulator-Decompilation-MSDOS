@@ -54,3 +54,11 @@ u16 FN x_20bf_0000(u16 so, u16 ss, u16 doff, u16 ds_, u16 w, u16 h)
   rest_sidi();
   return rd_ax();
 }
+
+/* MANDATE RUN (2026-12-09, part 108): gates reproduced exactly (default
+   220/13/167, deep 204/4/192). The per-trial analysis in the header
+   above stands; firstdiv spot traces (default 29, 350; deep 69) confirm
+   every sampled DIFF is the wild-copy class -- divergence only after the
+   copy overwrites the callee's own code or the call stack
+   (analysis/deviation/20bf0000/run1/). Promoted under CHANGES.md
+   deviation D8 into the FUNCTIONAL count only. */

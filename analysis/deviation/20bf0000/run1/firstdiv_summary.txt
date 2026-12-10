@@ -1,0 +1,22 @@
+x_20bf_0000 (seed 1234, --ret ax, default budget).
+Gates reproduced exactly: default 220 OK / 13 DIFF / 167 budget (cov 100.0);
+deep 204 OK / 4 DIFF / 192 budget (cov 89.3).
+the export (draft header): with the hand fix the compiled body is
+instruction-for-instruction identical to the original loop; every remaining
+DIFF is a wild-copy trial: the random far destination makes f_0000_261e
+memcpy tens of KB per row over its own code at phys 0x1261e..0x12642
+(12 of 13 default DIFFs, all 4 deep DIFFs, verified per-trial from the
+args); trial 350 (dst seg 0x8c00) overwrites the call stack instead.
+firstdiv spot traces confirm:
+- default 29: traces identical for 28500 steps, executing inside
+  f_0000_261e; by step 28497 both sides are executing copied data
+  (DS = 0x0d6d = the wild destination segment) and split at 28500.
+- default 350: candidate trace is a register-identical prefix of the
+  original's (divergence at 9999 = candidate ended); the original
+  continues executing copied stack bytes to 10621 steps.
+- deep 69: traces identical for 9707 steps inside f_0000_261e
+  (0x1261e..0x12641, the overwritten range), then diverge as the
+  overwritten code executes.
+Deep's self-corruption exclusion does not catch these trials: it watches
+only this function's own segment window and the scratch window, not the
+callee's segment-0 code or the stack.
