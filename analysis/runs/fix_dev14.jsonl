@@ -1,0 +1,2 @@
+{"name": "x_2f6d_1db1", "stage": "test", "source": "manual", "r": "{\"func\": \"2f6d:1db1\", \"name\": \"x_2f6d_1db1\", \"nargs\": 2, \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 72.5, \"narrowed\": null, \"first\": null, \"nglob\": 7}"}
+{"name": "x_2f6d_1db1", "stage": "deep", "source": "manual", "r": "{\"func\": \"2f6d:1db1\", \"name\": \"x_2f6d_1db1\", \"nargs\": 2, \"res\": {\"ok\": 373, \"DIFF\": 11, \"budget\": 16}, \"cov\": 99.3, \"narrowed\": null, \"first\": null, \"nglob\": 7}"}

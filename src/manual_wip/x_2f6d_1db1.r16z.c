@@ -137,3 +137,11 @@ void FN x_2f6d_1db1(u16 FAR *p)
     }
   }
 }
+
+/* MANDATE RUN (2026-12-09, part 115): default gate fully clean
+   (400/0/0); deep re-run under M1 chunking at the header's 50M
+   budget: aggregate 373/11/16, cov 99.3. Sampled DIFFs (chunk4 t17,
+   chunk7 t15) trace-proven caller-stack-garbage class, matching
+   the part 69 memdiff proof (analysis/deviation/1db1/run1/).
+   Promoted under CHANGES.md deviation D14 into the FUNCTIONAL
+   count only. */

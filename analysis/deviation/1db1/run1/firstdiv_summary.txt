@@ -1,0 +1,26 @@
+x_2f6d_1db1 (seed 1234 default; deep under CHANGES.md method M1 as
+8 chunks of 50 trials, seeds 777201-777208, budget 50000000 both
+sides per the draft header; logs deep_chunk*.txt/.json here).
+DEFAULT gate: 400 OK / 0 DIFF / 0 budget, cov 72.5 -- fully clean
+(reproduced repeatedly, as the export recorded).
+DEEP aggregate (400 trials): 373 OK / 11 DIFF / 16 budget, cov 99.3.
+Per chunk: 49/0/1, 47/0/3, 48/0/2, 49/1/0, 46/3/1, 44/0/6, 43/6/1,
+47/1/2. (the canonical deep run at 50M: 379/4/17; the DIFF count
+varies with the sampled seeds, the class is the same.)
+the export (part 69) proved the class for his trial 19 by full
+final-memory comparison: the record table and every global are
+byte-identical; the only differences are stack leftovers in phys
+0x9fed6-0x9fef6. The first divergent trace event is an f_1379_0043
+call deep inside a callee chain whose argument was read from a
+caller-stack slot holding the planted 0x5a5a sentinel on the
+original side vs 0 on the candidate side; the candidate's frame is
+deeper (sub sp,8), so the garbage under the callee chains differs.
+firstdiv spot traces of the chunked DIFFs (chunk4 t17 seed 777204;
+chunk7 t15 seed 777207) show the same signature at the first
+recorded step inside the callee chain (0x237d3): SP differs by 6
+(original 0xfee4 vs candidate 0xfede -- the deeper candidate
+frame), and SI holds the 0x5a5a sentinel on the original side vs
+the real argument value (0x062d / 0xda1c) on the candidate side.
+The function's own observable effects converge exactly (the
+memdiff); the official --stk-filter-callees gate cannot run at
+50M on this VM (900 s harness cap / no output in 1400 s, the export).

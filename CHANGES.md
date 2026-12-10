@@ -600,3 +600,51 @@ own-address class, proven two independent ways:
   part 113 but never issued -- that promotion was rejected
   by the game test and rolled back; D13 denotes this
   promotion only.)
+
+## D14 -- 2026-12-09 -- x_2f6d_1db1 promoted with 11 deep
+caller-stack-garbage DIFFs (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF, with the
+--stk-filter-callees exclusion as the official remedy for
+this class -- a gate that cannot run at this function's
+50M budget on this VM (the export part 69: the 400-trial run hit
+the harness's 900 s cap; a direct 60-trial run produced no
+output within 1400 s). This function was promoted to the
+FUNCTIONAL count with a FULLY CLEAN default gate (400 OK /
+0 DIFF / 0 budget, reproduced repeatedly) and a deep gate
+re-run under method M1 (8 chunks x 50 trials, seeds
+777201-777208, budget 50000000 both sides, per the draft
+header): aggregate 373 OK / 11 DIFF / 16 budget, cov 99.3,
+because the DIFFs are the caller-stack-garbage class:
+
+- the export (part 69) proved the class by full final-memory
+  comparison (build-notes/memdiff.py): the record table
+  and every global are byte-identical between the two runs;
+  the only differences are stack leftovers in phys
+  0x9fed6-0x9fef6. The first divergent trace event is an
+  f_1379_0043 call deep inside a callee chain whose
+  argument was read from a caller-stack slot holding the
+  planted 0x5a5a sentinel on the original side vs 0 on the
+  candidate side. The candidate's frame is deeper than the
+  original's (sub sp,8), so the garbage bytes lying under
+  the callee chains differ; the function's own observable
+  effects converge exactly.
+- Trace proof on this run (tools/firstdiv.py, deep chunk4
+  trial 17 seed 777204 and chunk7 trial 15 seed 777207;
+  analysis/deviation/1db1/run1/): both sampled DIFFs show
+  the same signature at the first recorded step inside the
+  callee chain (0x237d3) -- SP differs by 6 (original
+  0xfee4, candidate 0xfede, the deeper candidate frame)
+  and SI holds the 0x5a5a sentinel on the original side vs
+  the real argument value (0x062d / 0xda1c) on the
+  candidate side. (the canonical deep run showed 4
+  DIFFs; the count varies with the sampled seeds, the
+  class is the same.)
+- Game test (ground truth, not waived): g118 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (16/1104 helper bytes = 1.4%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

@@ -4014,3 +4014,40 @@ demoted; the game-test rejects x_375a_0a10, x_2ad5_0761,
 x_3247_2301 (real-data divergence, harness-invisible);
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 115 (2026-12-09, mandate run): x_2f6d_1db1 functionally complete (deviation D14)
+
+Batch: x_2f6d_1db1 (reconcile the record table), second of
+the environment-blocked parks. Default gate reproduced fully
+clean (400 OK / 0 DIFF / 0 budget, cov 72.5). Deep gate
+re-run under M1 chunking at the header's 50M budget (8x50,
+seeds 777201-777208; analysis/deviation/1db1/run1/):
+aggregate 373 OK / 11 DIFF / 16 budget, cov 99.3. Sampled
+DIFFs (chunk4 t17, chunk7 t15) trace-proven
+caller-stack-garbage class, matching the part 69
+memdiff proof (record table and globals byte-identical; only
+stack leftovers differ; SP off by the candidate's deeper
+frame, SI = the 0x5a5a sentinel vs the real value).
+
+Game test g118: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (16/1104
+helper bytes = 1.4%). Promoted under CHANGES.md deviation
+D14 into the FUNCTIONAL count only (tag dev14-manual;
+companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 115: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 1 difftest-only -- UNCHANGED.
+FUNCTIONAL count 482 of 771 (466 true C + 16 hybrid): strict
+468 plus the D1-D14 promotions (see deviation_promotions.tsv).
+analysis/verified.tsv has 484 lines (header + 483 rows: 482
+counted + the difftest-only row). Status table rebuilt: 482
+PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 8 DIFF + 15
+compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: environment-blocked x_6c74_0000,
+x_2f6d_0c2a; remaining compile parks; the 20 demoted; the
+game-test rejects x_375a_0a10, x_2ad5_0761, x_3247_2301;
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

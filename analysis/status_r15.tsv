@@ -264,7 +264,7 @@ x_2f6d_18fe	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_1a2f	PASS	ok=400 diff=0 budget=0 cov=13.6
 x_2f6d_1bfc	PASS	ok=400 diff=0 budget=0 cov=23.1
 x_2f6d_1cfb	PASS	ok=400 diff=0 budget=0 cov=29.5
-x_2f6d_1db1	compile	src/auto/x_2f6d_1db1.c(32): Warning! W131: No prototype found for function 'func_0x0004f8bc' | 
+x_2f6d_1db1	PASS	ok=400 diff=0 budget=0 cov=72.5
 x_2f6d_21ef	PASS	ok=380 diff=0 budget=20 cov=90.5
 x_2f6d_2252	PASS	ok=400 diff=0 budget=0 cov=95.1
 x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
