@@ -1,0 +1,2 @@
+{"name":"x_0403_01b2","stage":"test","source":"manual","r":"{\"func\": \"0403:01b2\", \"name\": \"x_0403_01b2\", \"nargs\": 0, \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 63.6, \"narrowed\": null, \"first\": null, \"nglob\": 0}\n"}
+{"name":"x_0403_01b2","stage":"test","source":"manual","r":"{\"func\": \"0403:01b2\", \"name\": \"x_0403_01b2\", \"nargs\": 0, \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 63.6, \"narrowed\": null, \"first\": null, \"nglob\": 0}\n"}

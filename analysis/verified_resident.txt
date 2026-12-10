@@ -5,6 +5,7 @@ x_03aa_0165 /workspace/stronghold_ks/build/c/x_03aa_0165.obj
 x_03aa_0266 /workspace/stronghold_ks/build/c/x_03aa_0266.obj
 x_03aa_02ec /workspace/stronghold_ks/build/c/x_03aa_02ec.obj
 x_03aa_0372 /workspace/stronghold_ks/build/c/x_03aa_0372.obj
+x_0403_01b2 /workspace/stronghold_ks/build/c/x_0403_01b2.obj
 x_0403_0782 /workspace/stronghold_ks/build/c/x_0403_0782.obj
 x_0403_079e /workspace/stronghold_ks/build/c/x_0403_079e.obj
 x_0403_07aa /workspace/stronghold_ks/build/c/x_0403_07aa.obj

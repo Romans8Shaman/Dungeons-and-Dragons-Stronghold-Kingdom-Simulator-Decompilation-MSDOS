@@ -4130,3 +4130,59 @@ parks; the 20 demoted; the game-test rejects x_375a_0a10,
 x_2ad5_0761, x_3247_2301; hybrid-fit parks x_0403_079e,
 x_0403_07aa, x_5176_01cc, x_4d16_1beb, x_5ed7_01c5,
 x_4f37_0456.
+
+## Part 118 (2026-12-09, mandate run): x_0403_01b2 ported and strict-clean, lands in the difftest-only bucket; x_6c74_2b38 documented as a fragment
+
+Batch 1: x_0403_01b2 (overlay manager thunk), a fresh hand
+port. The original is 6 instructions: push ds; lea di,[0x8c];
+push ds; pop es; call 0260; pop ds; ret. Its callee
+x_0403_0260 (a skip: artifact:unaff_BP) reads a far pointer
+from the caller's frame at [bp+6], copies a NUL-terminated
+name (max 12 bytes) to DGROUP:0x8c, then opens it via DOS
+int 21h AH=0x3d; AX/CF are the result. the export had skipped
+the 0403 group as not meaningfully testable, and the auto C
+(call n_0260(DGSEG) as __cdecl) diverged on all 400 trials
+because it never set DI/ES. The hand port reproduces the
+original's exact setup with prep/rest byte helpers around a
+bare near call (BP untouched, so the callee sees the same
+[bp+6]): with the segment's register convention flags
+(--cmp-dxcf --cmp-regs) the STRICT gates pass in full --
+default 400 OK / 0 DIFF / 0 budget, deep 400 OK / 0 DIFF /
+0 budget, cov 63.6. No deviation was needed or taken.
+Placement: the compiled C is 18 bytes vs the original's
+12-byte extent, so tools/patch_resident.py cannot patch it
+in place ("C 18 > original 12"); per the standing rule
+it joins x_0403_0782 in analysis/difftest_only.txt. The
+game build with it listed there is clean (g121: BOOTS-DEMO,
+15/16 part 13). It is recorded in analysis/verified.tsv but
+counts in NEITHER total, exactly like x_0403_0782: strict
+468, functional 484, difftest-only bucket now 2.
+
+Batch 2 (documentation only): x_6c74_2b38 is a 4-instruction
+epilogue fragment -- pop di; pop si; leave; retf
+(tools/showasm.py) -- the shared tail of a larger function,
+not a standalone function. Its auto C is an empty body,
+which is why every auto trial DIFFed. There is nothing to
+port: any standalone call consumes stack state the fragment
+did not set up. It stays uncounted and is recorded here as
+a fragment (the same nature as the 246 skips), leaving the
+DIFF-park list at 5: x_0403_0634, x_3247_1cae, x_52b3_13a1,
+x_6c74_0000, and this fragment.
+
+Counts after part 118: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 2 difftest-only -- the strict
+count itself UNCHANGED. FUNCTIONAL count 484 of 771 (468
+true C + 16 hybrid) -- UNCHANGED. analysis/verified.tsv has
+487 lines (header + 486 rows: 484 counted + 2 difftest-only).
+Status table rebuilt: 484 PASS, 2 PASS-unmerged, 246 skip,
+20 DEMOTED, 5 DIFF + 15 compile parked attempts, 2
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: x_6c74_0000 (deep trials >10 min each);
+DIFF parks x_0403_0634 (0403 family, hand-port candidate on
+the part 118 pattern), x_3247_1cae, x_52b3_13a1; the 15
+compile parks; the 20 demoted; the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
+x_0403_079e, x_0403_07aa (both counted; slot fit only),
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
