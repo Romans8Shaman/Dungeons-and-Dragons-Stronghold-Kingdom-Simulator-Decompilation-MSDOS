@@ -28,3 +28,21 @@ x_5236_01ed default: {"name":"x_5236_01ed","stage":"test","source":"manual","r":
 x_5236_01ed deep: {"name":"x_5236_01ed","stage":"test","source":"manual","r":"{\"func\": \"5236:01ed\", \"name\": \"x_5236_01ed\", \"nargs\": 2, \"res\": {\"ok\": 367, \"DIFF\": 17, \"budget\": 16}, \"cov\": 53.8, \"na
 x_52b3_22fd default: {"name":"x_52b3_22fd","stage":"test","source":"manual","r":"{\"func\": \"52b3:22fd\", \"name\": \"x_52b3_22fd\", \"nargs\": 2, \"res\": {\"ok\": 395, \"DIFF\": 0, \"budget\": 5}, \"cov\": 83.3, \"narr
 x_52b3_22fd deep: {"name":"x_52b3_22fd","stage":"test","source":"manual","r":"{\"func\": \"52b3:22fd\", \"name\": \"x_52b3_22fd\", \"nargs\": 2, \"res\": {\"ok\": 387, \"DIFF\": 0, \"budget\": 13}, \"cov\": 83.3, \"nar
+x_3ce8_1146 default: {"file": "x_3ce8_1146", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_3ce8_1146 deep: {"file": "x_3ce8_1146", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_3ce8_17c7 default: {"file": "x_3ce8_17c7", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_3ce8_17c7 deep: {"file": "x_3ce8_17c7", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_4a95_1929 default: {"file": "x_4a95_1929", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_4a95_1929 deep: {"file": "x_4a95_1929", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_59bd_11d2 default: {"file": "x_59bd_11d2", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_59bd_11d2 deep: {"file": "x_59bd_11d2", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_663c_02c1 default: {"file": "x_663c_02c1", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_663c_02c1 deep: {"file": "x_663c_02c1", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_1ed2_046b default: {"file": "x_1ed2_046b", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_1ed2_046b deep: {"file": "x_1ed2_046b", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_1ed2_0573 default: {"file": "x_1ed2_0573", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_1ed2_0573 deep: {"file": "x_1ed2_0573", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_240e_034a default: {"file": "x_240e_034a", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_240e_034a deep: {"file": "x_240e_034a", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_2ad5_026f default: {"file": "x_2ad5_026f", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}
+x_2ad5_026f deep: {"file": "x_2ad5_026f", "skip": "exc:FileNotFoundError(2, 'No such file or directory')"}

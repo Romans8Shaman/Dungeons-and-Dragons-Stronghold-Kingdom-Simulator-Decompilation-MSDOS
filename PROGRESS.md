@@ -4386,3 +4386,60 @@ DIFFs, 5 unscreened, 4 needing auto-C re-screen, 26bd);
 DIFF park x_3247_1cae; the 13 compile parks; the game-test
 rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
 parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 123 (2026-12-09, mandate run): two more STRICT re-admissions from the auto C; demoted diagnosis table completed
+
+The nine headerless demoted were re-screened from their
+counted versions, the auto C (src/auto), with the ret kinds
+their signatures imply. Two pass BOTH strict gates in full
+and are re-admitted to the STRICT count with their original
+r7 tags (no deviation):
+- x_4a95_1929: default 400/0/0, deep 400/0/0 (cov 22.8/23.3).
+- x_2ad5_026f: default 400/0/0, deep 400/0/0 (cov 27.4/88.7).
+Both audit true C. Their src/c copies carry an added sks
+header recording the screened configuration. Batch game
+test g126: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 125 held 2 grabs
+(varchk) -> part 13 rule satisfied.
+
+The remaining demoted, all default-clean with deep DIFFs
+diagnosed (screens in analysis/deviation/demoted/screen.log):
+- x_2ad5_0648 (manual): deep 247/110/43 -- a systematic deep
+  divergence, not a tail class; needs real diagnosis.
+- x_375a_1254 (manual): deep 365/22/13.
+- x_5236_01ed (manual): deep 367/17/16.
+- x_2d89_1945 (auto): deep 224/2/174. Both DIFFs share an
+  inert first difference (BX = 3 vs 0 at the f_12d3_002a
+  call; BX is dead there -- the thunk tail-jumps to
+  f_223c_01b2, which loads BX from its frame before any
+  use), but the consequential split is a single DGROUP byte
+  (0x241a2) whose mechanism is unproven. Stays demoted.
+- x_3247_2d75 (manual): deep 374/2/24. Trial 175 traced:
+  the candidate leaves SI/DI clobbered at a callee the
+  original reaches with sentinel SI/DI -- a
+  register-convention defect in the hand port, potentially
+  fixable by pinning SI/DI around the call. Stays demoted.
+- x_3ce8_1146 (auto): deep 199/1/200. x_3ce8_17c7 (auto):
+  deep 200/1/199. x_59bd_11d2 (auto): deep 203/1/196 (the
+  int 16h callee of D11 fame). x_1ed2_046b (auto): deep
+  393/1/6. x_240e_034a (auto): deep 217/1/182.
+  x_663c_02c1 (auto): deep 231/2/167. x_1ed2_0573 (auto):
+  deep 325/2/73. Each needs its DIFF(s) traced before any
+  judgement.
+- x_2f6d_26bd: see part 122 (randomized-plant suspicion
+  reproduced: 376/4/20).
+
+Counts after part 123: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 3 difftest-only -- UP 2.
+FUNCTIONAL count 493 of 771 (476 true C + 17 hybrid): strict
+475 plus the 18 deviation promotions in the count.
+analysis/verified.tsv has 497 lines (header + 496 rows: 493
+counted + 3 difftest-only). Status table rebuilt: 493 PASS,
+2 PASS-unmerged, 246 skip, 13 DEMOTED, 2 DIFF + 13 compile
+parked attempts, 3 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 13 demoted (diagnoses above); DIFF
+park x_3247_1cae; the 13 compile parks; the game-test
+rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
+parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

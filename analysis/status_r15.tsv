@@ -174,7 +174,7 @@ x_2786_1f99	skip:artifact:extraout_AH
 x_2786_306b	PASS	ok=400 diff=0 budget=0 cov=95.3
 x_2786_3172	PASS	ok=400 diff=0 budget=0 cov=90.5
 x_2ad5_0000	skip:artifact:in_DX	
-x_2ad5_026f	DEMOTED	ok=400 diff=0 budget=0 cov=27.4
+x_2ad5_026f	PASS	ok=400 diff=0 budget=0 cov=27.4
 x_2ad5_032e	PASS	ok=400 diff=0 budget=0 cov=81.2
 x_2ad5_034e	PASS	verified r16zZ-manual
 x_2ad5_037e	skip:artifact:in_AX	
@@ -515,7 +515,7 @@ x_4a95_11cb	PASS	ok=400 diff=0 budget=0 cov=22.6
 x_4a95_12de	skip:multi-farseg	
 x_4a95_173b	skip:multi-farseg	
 x_4a95_18cc	PASS	ok=400 diff=0 budget=0 cov=93.3
-x_4a95_1929	DEMOTED	ok=400 diff=0 budget=0 cov=23.2
+x_4a95_1929	PASS	ok=400 diff=0 budget=0 cov=23.2
 x_4a95_1b48	PASS	ok=400 diff=0 budget=0 cov=72.9
 x_4c64_0000	skip:artifact:unaff_SS	
 x_4c64_031f	skip:artifact:unaff_SS	

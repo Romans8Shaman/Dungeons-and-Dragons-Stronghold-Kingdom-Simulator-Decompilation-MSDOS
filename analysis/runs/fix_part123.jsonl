@@ -1,0 +1,4 @@
+{"name": "x_4a95_1929", "stage": "test", "source": "manual", "r": "{\"func\": \"4a95:1929\", \"name\": \"x_4a95_1929\", \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 22.8, \"narrowed\": null, \"first\": null}"}
+{"name": "x_4a95_1929", "stage": "test", "source": "manual", "r": "{\"func\": \"4a95:1929\", \"name\": \"x_4a95_1929\", \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 23.3, \"narrowed\": null, \"first\": null}"}
+{"name": "x_2ad5_026f", "stage": "test", "source": "manual", "r": "{\"func\": \"2ad5:026f\", \"name\": \"x_2ad5_026f\", \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 27.4, \"narrowed\": null, \"first\": null}"}
+{"name": "x_2ad5_026f", "stage": "test", "source": "manual", "r": "{\"func\": \"2ad5:026f\", \"name\": \"x_2ad5_026f\", \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 88.7, \"narrowed\": null, \"first\": null}"}
