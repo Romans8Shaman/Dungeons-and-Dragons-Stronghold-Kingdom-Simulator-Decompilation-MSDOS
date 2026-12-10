@@ -1,0 +1,2 @@
+{"name": "x_6c74_0000", "stage": "test", "source": "manual", "r": "{\"func\": \"6c74:0000\", \"name\": \"x_6c74_0000\", \"nargs\": 0, \"res\": {\"ok\": 278, \"DIFF\": 0, \"budget\": 122}, \"cov\": 85.7, \"narrowed\": null, \"first\": null, \"nglob\": 1215}"}
+{"name": "x_6c74_0000", "stage": "deep", "source": "manual", "r": "{\"func\": \"6c74:0000\", \"name\": \"x_6c74_0000\", \"nargs\": 0, \"res\": {\"ok\": 295, \"DIFF\": 1, \"budget\": 104}, \"cov\": 85.7, \"narrowed\": null, \"first\": null, \"nglob\": 1215}"}

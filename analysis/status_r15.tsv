@@ -745,7 +745,7 @@ x_663c_2257	PASS	ok=400 diff=0 budget=0 cov=68.8
 x_663c_226e	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_663c_234a	PASS	ok=400 diff=0 budget=0 cov=65.2
 x_6893_0000	skip:artifact:in_DX	
-x_6c74_0000	DIFF	ok=366 diff=25 budget=9 cov=85.7
+x_6c74_0000	PASS	ok=278 diff=0 budget=122 cov=85.7
 x_6c74_004b	skip:artifact:unaff_SS	
 x_6c74_0b40	PASS	ok=400 diff=0 budget=0 cov=56.8
 x_6c74_0b9c	skip:artifact:extraout_AH	

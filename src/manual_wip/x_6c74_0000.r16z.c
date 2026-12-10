@@ -40,3 +40,10 @@ u16 FN x_6c74_0000(void)
   rest_si();
   return rd_ax();
 }
+
+/* MANDATE RUN (2026-12-09, part 121): default gate fully clean
+   (278/0/122 at the header's plant and 20M budget); canonical deep
+   295/1/104 (the sole DIFF a wild-execution escape inside the
+   f_1363_0039 chain) and an M1-chunked deep re-run is fully clean
+   (308/0/92) (analysis/deviation/6c74/run1/). Promoted under
+   CHANGES.md deviation D19 into the FUNCTIONAL count only. */

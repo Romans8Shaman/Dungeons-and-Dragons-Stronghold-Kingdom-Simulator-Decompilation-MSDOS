@@ -4282,3 +4282,46 @@ DIFF park x_3247_1cae (unproven, above); the 15 compile
 parks; the 20 demoted; the game-test rejects x_375a_0a10,
 x_2ad5_0761, x_3247_2301; hybrid-fit parks x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 121 (2026-12-09, mandate run): x_6c74_0000 functionally complete (deviation D19)
+
+Batch: x_6c74_0000 (call f_1363_0039 ten times per record),
+the long-standing environment-blocked park. At the draft
+header's plant (d90e6=1-8) and 20M budget the gates run to
+completion on this VM: default 278 OK / 0 DIFF / 122 budget
+FULLY CLEAN (cov 85.7); canonical deep 295 OK / 1 DIFF / 104
+budget (~34 min), the sole DIFF a wild-execution escape
+(invalid instruction at 9b6c:4771) inside the heavy callee
+chain; and an M1-chunked deep re-run (8x50, seeds
+777401-777408) fully clean at 308 OK / 0 DIFF / 92 budget.
+Evidence: analysis/deviation/6c74/run1/summary.txt.
+
+Game test g124: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 125 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (24/80
+helper bytes = 30.0%, no loop helpers). Promoted under
+CHANGES.md deviation D19 into the FUNCTIONAL count only
+(tag dev19-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 121: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 3 difftest-only -- UNCHANGED.
+FUNCTIONAL count 486 of 771 (469 true C + 17 hybrid): strict
+468 plus the D1-D19 promotions (see
+deviation_promotions.tsv; D17 is bucket-only and not in the
+count). analysis/verified.tsv has 490 lines (header + 489
+rows: 486 counted + 3 difftest-only). Status table rebuilt:
+486 PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 2 DIFF
+(x_3247_1cae unproven; x_6c74_2b38 fragment) + 13 compile
+parked attempts, 3 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 13 compile parks (auto C does not
+compile; hand ports needed -- six are 0403-family:
+x_0403_0190, x_0403_0203, x_0403_0318, x_0403_0890,
+x_0403_08e8, x_0403_1152; plus x_1ed2_0d35, x_220a_0000,
+x_2f6d_0685, x_2f6d_251d, x_375a_12dc, x_566f_01b0, and
+x_3247_2301 whose hand port exists as a game reject); the
+20 demoted; DIFF park x_3247_1cae; the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

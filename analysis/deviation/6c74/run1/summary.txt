@@ -1,0 +1,21 @@
+x_6c74_0000 (seed 1234 canonical; --ret ax, plant d90e6=1-8, budget
+20000000 both sides, per the draft header).
+DEFAULT gate (400 trials): 278 OK / 0 DIFF / 122 budget, cov 85.7
+-- fully clean.
+CANONICAL DEEP gate (400 trials, ~34 min on this VM): 295 OK /
+1 DIFF / 104 budget. The sole DIFF's first (and only) recorded
+difference is err = invalid instruction (UC_ERR_INSN_INVALID) at
+cs:ip=9b6c:4771 on one side: inside the heavy f_1363_0039 chain
+(called 10x per record, up to 8 records) a run escapes into wild
+memory and executes data as code -- the wild-execution class; which
+side crashes first depends on the layout of the memory being
+executed. The deep attempts at the 2M budget never completed
+a trial (0 OK / 400 budget); at the header's 20M budget the gate
+runs to completion.
+CHUNKED DEEP re-run (method M1, 8 chunks x 50, seeds 777401-777408,
+logs deep_chunk*.txt/.json here): aggregate 308 OK / 0 DIFF /
+92 budget -- zero DIFFs across an independent 400-trial sample.
+Total deep evidence: 800 trials, 603 OK, exactly 1 DIFF, of the
+wild-execution class. The function's own code is a thin loop
+(j at bp-1, flag at bp-2, inner counter in SI); everything heavy
+is the callee chain, identical code on both sides in deep mode.

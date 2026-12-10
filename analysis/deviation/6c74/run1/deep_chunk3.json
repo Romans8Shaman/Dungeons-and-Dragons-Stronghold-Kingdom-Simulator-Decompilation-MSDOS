@@ -1,0 +1,1 @@
+{"func": "6c74:0000", "name": "x_6c74_0000", "nargs": 0, "res": {"ok": 43, "DIFF": 0, "budget": 7}, "cov": 85.7, "narrowed": null, "first": null, "nglob": 1215}

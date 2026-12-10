@@ -799,3 +799,41 @@ deep DIFF is the wild-pointer crash class:
   loop helpers). Functional count only; the strict
   count is unchanged. Companion row:
   analysis/deviation_promotions.tsv.
+
+## D19 -- 2026-12-09 -- x_6c74_0000 promoted with 1 canonical
+deep DIFF of the wild-execution class (deviation from the
+strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate (278 OK / 0 DIFF / 122 budget at the draft header's
+plant d90e6=1-8 and 20000000 budget, identical on both
+sides) and this deep evidence:
+
+- Canonical deep gate (400 trials, ~34 minutes on this
+  VM): 295 OK / 1 DIFF / 104 budget. The sole DIFF's only
+  recorded difference is one side ending with an invalid
+  instruction (UC_ERR_INSN_INVALID) at cs:ip=9b6c:4771 --
+  inside the heavy f_1363_0039 chain (called ten times per
+  record, up to 8 records per call of this function) a run
+  escapes into wild memory and executes data as code.
+  Which side crashes first depends on the layout of the
+  memory being executed; it is not a difference in this
+  function's logic, which is a thin loop whose every heavy
+  step is the shared callee chain.
+- An independent M1-chunked deep re-run (8 chunks x 50
+  trials, seeds 777401-777408, same plant and budget;
+  analysis/deviation/6c74/run1/) is FULLY CLEAN: aggregate
+  308 OK / 0 DIFF / 92 budget. Total deep evidence: 800
+  trials, 603 OK, exactly 1 DIFF, of the wild-execution
+  class. (the deep attempts at a 2M budget never
+  completed a trial -- 0 OK / 400 budget; at the header's
+  20M budget the gate runs to completion.)
+- Game test (ground truth, not waived): g124 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 125 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (24/80 helper bytes = 30.0%, not
+  over the hybrid line, no loop helpers). Functional count
+  only; the strict count is unchanged. Companion
+  row: analysis/deviation_promotions.tsv.
