@@ -3721,3 +3721,43 @@ compile parks; the 20 demoted; the 2 game-test rejects;
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
 disposition still to be documented in CHANGES.md.
+
+## Part 109 (2026-12-09, mandate run): x_223c_0879 functionally complete (deviation D9)
+
+Batch: x_223c_0879 (random-threshold byte filter over a far
+buffer), last of the wild-trial parks. Gates: default 260 OK
+/ 4 DIFF / 136 budget, deep 252 OK / 1 DIFF / 147 budget, cov
+87.1. All 5 DIFF trials (default 228, 337, 346, 365; deep
+205) traced with tools/firstdiv.py: wild-write trials -- the
+random pointer's writes corrupt code, both sides escape into
+corrupted/fill memory with identical traces for ~70k steps
+(trials 228/337/205) or a register-identical candidate prefix
+(trial 365), or error immediately on both sides (trial 346).
+Evidence: analysis/deviation/0879/run1/firstdiv_summary.txt.
+
+Game test g112: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: HYBRID (39/78
+helper bytes = 50.0%, no loop helpers). Promoted under
+CHANGES.md deviation D9 into the FUNCTIONAL count only (tag
+dev9-manual; companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 109: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 477 of 771 (462 true C + 15 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7), x_20bf_0000 (D8), x_223c_0879 (D9).
+analysis/verified.tsv has 479 lines (header + 478 rows: 477
+counted + the difftest-only row). Status table rebuilt: 477
+PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 11 DIFF + 15
+compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: address-dependent x_3247_2301,
+x_59bd_108a, x_223c_0239; mocked-pointer alias x_3247_0000;
+environment-blocked x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a,
+x_2b98_0079; remaining compile parks; the 20 demoted; the 2
+game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
+x_20bf_028c disposition still to be documented in CHANGES.md.

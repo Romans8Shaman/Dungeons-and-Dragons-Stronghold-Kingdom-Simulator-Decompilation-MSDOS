@@ -383,3 +383,41 @@ implementation's own code/stack addresses:
 - Audit class: HYBRID (37/57 helper bytes = 64.9%, no loop
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D9 -- 2026-12-09 -- x_223c_0879 promoted with 5 wild-write
+DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This
+function was promoted to the FUNCTIONAL count with default
+260 OK / 4 DIFF / 136 budget and deep 252 OK / 1 DIFF / 147
+budget, because every DIFF is a wild-write trial:
+
+- The function walks a far byte pointer for up to 32,768
+  iterations, writing a value or 0 through it (a
+  random-threshold byte filter). In the DIFF trials the
+  pointer is harness-random, so the writes corrupt code the
+  run then executes -- the park note: "writes corrupt
+  the original's code: invalid instruction" (the difftest
+  error is uc:Invalid instruction). What the corrupted bytes
+  do next depends on memory contents and code placement,
+  not on the function's logic.
+- Trace proof (tools/firstdiv.py on all 5 DIFF trials;
+  analysis/deviation/0879/run1/firstdiv_summary.txt):
+  default trials 228, 337 and deep trial 205 have traces
+  identical for 70,298 steps, both sides executing harness
+  fill (DI = 0xa5a5) after escaping through the corrupted
+  region, splitting only in the final runaway steps;
+  default trial 365's candidate trace is a
+  register-identical prefix of the original's (67,686 of
+  70,989 steps); default trial 346 errors on both sides
+  before any traced step, with different error outcomes
+  (the wild write corrupts the entry path itself). No
+  divergence occurs in the function's own loop on a valid
+  pointer.
+- Game test (ground truth, not waived): g112 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: HYBRID (39/78 helper bytes = 50.0%, no loop
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

@@ -54,3 +54,10 @@ u16 FN x_223c_0879(u8 FAR *p, u16 n, u8 v, u8 t)
   rest_si();
   return rd_ax();
 }
+
+/* MANDATE RUN (2026-12-09, part 109): gates default 260/4/136, deep
+   252/1/147. All 5 DIFF trials traced with tools/firstdiv.py: wild-write
+   trials whose runs escape into corrupted/fill memory identically for
+   tens of thousands of steps before splitting in the runaway
+   (analysis/deviation/0879/run1/). Promoted under CHANGES.md deviation
+   D9 into the FUNCTIONAL count only. */

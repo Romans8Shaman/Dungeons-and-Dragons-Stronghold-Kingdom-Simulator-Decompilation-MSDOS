@@ -1,0 +1,22 @@
+x_223c_0879 (seed 1234, --ret ax, default budget).
+Gates: default 260 OK / 4 DIFF / 136 budget (cov 87.1);
+deep 252 OK / 1 DIFF / 147 budget.
+The function walks a far byte pointer p for n iterations (n up to 32768),
+writing v or 0 through it. In the DIFF trials p is a harness-random far
+pointer and the writes corrupt code the run then executes; the park
+note: "writes corrupt the original's code: invalid instruction" (the
+difftest 'first' error is uc:Invalid instruction).
+firstdiv on all 5 DIFF trials (default 228, 337, 346, 365; deep 205):
+- 228, 337 (default) and 205 (deep): traces identical for 70298 steps;
+  by step 70295 both sides are executing harness fill (DI = 0xa5a5) after
+  escaping through the corrupted region at 0x1072a; they split only in
+  the final runaway steps.
+- 365 (default): candidate trace (67686 steps) is a register-identical
+  prefix of the original's; the original wanders on to 70989 steps at
+  0x480d6 with DI = 0xa5a5.
+- 346 (default): len 0/0 -- both sides error before any traced step,
+  with different error outcomes (the wild write corrupts the entry path
+  itself).
+No divergence occurs in the function's own loop on a valid pointer; on
+every trial where p points at writable data both sides agree
+(260 + 252 OK trials).

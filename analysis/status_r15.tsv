@@ -99,7 +99,7 @@ x_223c_0239	DIFF	ok=283 diff=3 budget=114 cov=91.5
 x_223c_02a9	skip:artifact:in_DX	
 x_223c_04c2	skip:artifact:in_DX	
 x_223c_06bc	skip:artifact:extraout_AH	
-x_223c_0879	DIFF	ok=261 diff=3 budget=136 cov=87.1
+x_223c_0879	PASS	verified dev9-manual
 x_223c_08ba	PASS	ok=252 diff=0 budget=148 cov=85.2
 x_223c_08ed	skip:artifact:in_DX	
 x_223c_0bf2	skip:artifact:in_DX	
