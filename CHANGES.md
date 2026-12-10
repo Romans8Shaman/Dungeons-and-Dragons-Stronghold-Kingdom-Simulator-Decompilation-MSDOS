@@ -1134,3 +1134,37 @@ address-identity (frame-depth) artifact class:
   the part 13 rule. Counts: FUNCTIONAL only; the strict
   the export count is unchanged (reconstructible via
   analysis/deviation_promotions.tsv).
+
+## D29 -- 2026-12-10 -- x_566f_01b0 promoted with 1 default DIFF
+proven to be a self-modifying-code accident of the harness's
+address layout (deviation from the strict default 0-DIFF gate)
+
+Strict gate requires both gates at 0 DIFF. This
+function (the r16z register-mirrored draft, unchanged)
+was promoted to the FUNCTIONAL count with a FULLY CLEAN deep
+gate (172 OK / 0 DIFF / 128 budget, cov 98.6) and default
+201 OK / 1 DIFF / 98 budget, because the sole default DIFF
+is proven to be an address-identity artifact:
+
+- The DIFF is trial 46 (the same trial the draft
+  footer records as "not explained"). In the marking loop,
+  one iteration's name pointer is a planted wild pointer
+  into the function's own code: both runs write the marker
+  byte 0x40 to linear 0x66a40 (write-hook verified in both
+  runs). In the original's run that address is the
+  displacement byte of its own `ja 0x37f` at 566f:034f;
+  the overwrite retargets the jump to 0x391 (`leave`), so
+  when the ja is next taken the original returns at once
+  with SI/DI = the live loop values (27 / 56), its pop
+  di/pop si never executing, SP/BP balanced, saved slots
+  never overwritten (all verified by hooks; evidence in
+  analysis/deviation/x_566f_01b0/). In the candidate's run
+  the same address is inert memory (its code lives in the
+  harness scratch segment), so it completes the loop
+  normally. In the real game names[] point to real name
+  strings, never into the code segment.
+- Game test (ground truth, not waived): g137 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, proven variant
+  f2f583afd3 present (varchk) -- the part 13 rule. Counts:
+  FUNCTIONAL only; the strict count is unchanged
+  (reconstructible via analysis/deviation_promotions.tsv).

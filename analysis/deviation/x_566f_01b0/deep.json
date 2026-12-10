@@ -1,0 +1,1 @@
+{"func": "566f:01b0", "name": "x_566f_01b0", "nargs": 6, "res": {"ok": 172, "DIFF": 0, "budget": 128}, "cov": 98.6, "narrowed": null, "first": null, "nglob": 1220}

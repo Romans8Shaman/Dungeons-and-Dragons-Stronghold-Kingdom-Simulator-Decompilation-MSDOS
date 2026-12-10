@@ -5236,3 +5236,38 @@ C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 504 of 771
 2 PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 10 compile
 parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
 re-verified aebde62f... at commit.
+
+## Part 141 (2026-12-10, mandate run): x_566f_01b0 re-admitted to the FUNCTIONAL count under deviation D29 (the "not explained" trial solved: wild pointer rewrites the original's own ja displacement)
+
+x_566f_01b0 (sort the build menu by cost, then mark each
+entry buildable or not) was a compile park; the r16z
+register-mirrored draft compiles as-is. Its deep gate is
+FULLY CLEAN (172 OK / 0 DIFF / 128 budget, cov 98.6). Its
+default gate has exactly one DIFF (201 OK / 1 DIFF /
+98 budget), trial 46 -- the trial the footer left
+"not explained". It is now explained byte for byte: in
+the marking loop a planted wild name pointer makes both
+runs write the marker byte 0x40 to linear 0x66a40, which
+in the original's run is the displacement byte of its
+own `ja 0x37f` at 566f:034f; the retargeted jump lands on
+`leave` (0x391), so the original returns early with
+SI/DI = the live loop values, its pops never executing
+(all hook-verified; the candidate writes the same byte
+to inert memory and completes the loop). A
+self-modifying-code address-identity artifact, impossible
+with real name pointers. Promoted to the FUNCTIONAL
+count under deviation D29 (CHANGES.md; evidence in
+analysis/deviation/x_566f_01b0/). The strict count does
+not include it.
+
+Game test g137 (pass EXE 626,416 bytes): demo_cmp 15/16,
+sole missing f03194d6dd, proven variant f2f583afd3 at
+frame 117 held 3 grabs (varchk) -- part 13 rule
+satisfied.
+
+Counts after part 141: STRICT the export 478 of 771 (468 true
+C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 505 of 771
+(488 true C + 17 hybrid). Status table: 505 PASS,
+2 PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 9 compile
+parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.

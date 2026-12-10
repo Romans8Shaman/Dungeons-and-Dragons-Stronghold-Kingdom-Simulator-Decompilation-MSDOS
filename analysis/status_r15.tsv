@@ -617,7 +617,7 @@ x_5520_10d5	skip:artifact:unaff_SS
 x_5520_12ce	PASS	ok=400 diff=0 budget=0 cov=96.1
 x_566f_0000	PASS	ok=400 diff=0 budget=0 cov=78.6
 x_566f_003d	skip:multi-farseg	
-x_566f_01b0	compile	src/auto/x_566f_01b0.c(77): Warning! W102: Type mismatch (warning) | src/auto/x_566f_01b0.c(77): Not
+x_566f_01b0	PASS	verified dev29-manual
 x_566f_0393	PASS	ok=400 diff=0 budget=0 cov=82.9
 x_566f_03dd	skip:artifact:unaff_SS	
 x_566f_05ac	PASS	ok=400 diff=0 budget=0 cov=71.4
