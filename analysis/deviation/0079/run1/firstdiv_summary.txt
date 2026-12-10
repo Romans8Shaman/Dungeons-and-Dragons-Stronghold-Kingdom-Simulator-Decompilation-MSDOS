@@ -1,0 +1,21 @@
+x_2b98_0079 (seed 1234, --ret al, standard configuration).
+Gates: default 322 OK / 31 DIFF / 47 budget (cov 88.0);
+deep 331 OK / 29 DIFF / 40 budget.
+Audit-only --ptr-hi run (pointer-data region moved to 0xb000, off the
+overlay): 400 OK / 0 DIFF / 0 budget -- fully clean, exactly as the export
+recorded (part 52 analysis: the callee reads garbage that includes this
+function's return address off the stack; original CS:IP vs candidate
+scratch CS:IP).
+firstdiv spot traces (default trials 1 and 17): both sides execute
+inside the callee (f_1408_002a territory, 0x845e4+) with identical
+registers; at the split the callee's garbage-driven control flow
+consumes a return address from the stack and the two sides land at
+their OWN code addresses -- trial 17 step 11: original -> 0x83fb2,
+candidate -> 0x85d51, every register identical; trial 1 splits at
+step 14 the same way (original trace then runs 29101 steps in the
+wreckage). This is the PROOF part 22 own-address class: the only
+input that differs is each implementation's own code address, which
+no C port can make equal. On every trial where the callee's garbage
+walk does not reach the return address, both sides agree; and with
+the pointer region moved off the overlay (--ptr-hi) all 400 trials
+agree.

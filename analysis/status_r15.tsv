@@ -189,7 +189,7 @@ x_2ad5_0afd	PASS	ok=400 diff=0 budget=0 cov=80.8
 x_2b98_0000	PASS	ok=400 diff=0 budget=0 cov=82.6
 x_2b98_0032	PASS	ok=400 diff=0 budget=0 cov=82.6
 x_2b98_005e	PASS	ok=400 diff=0 budget=0 cov=82.4
-x_2b98_0079	DIFF	ok=283 diff=76 budget=41 cov=88.0
+x_2b98_0079	PASS	verified dev13-manual
 x_2b98_00b7	PASS	ok=400 diff=0 budget=0 cov=70.6
 x_2b98_00ce	PASS	ok=400 diff=0 budget=0 cov=56.6
 x_2b98_0426	PASS	ok=397 diff=0 budget=3 cov=40.7

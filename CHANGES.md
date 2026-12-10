@@ -556,3 +556,47 @@ observable. It is, and it does:
   mandate the timing-exact hybrid form is the correct
   final form. No count changes: it remains 1 of the 10
   strict hybrids.
+
+## D13 -- 2026-12-09 -- x_2b98_0079 promoted on the --ptr-hi
+proof plus return-address traces (deviation from the strict
+standard-configuration 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF in the
+standard configuration. This function was promoted to the
+FUNCTIONAL count with standard-configuration gates of
+default 322 OK / 31 DIFF / 47 budget and deep 331 OK /
+29 DIFF / 40 budget, because the DIFFs are the PROOF part 22
+own-address class, proven two independent ways:
+
+- With the audit-only --ptr-hi flag (the harness
+  pointer-data region moved to 0xb000, off the overlay code
+  the callee's garbage reads otherwise reach), the SAME
+  object passes 400 OK / 0 DIFF / 0 budget. The part 52
+  analysis: the callee f_1408_002a, handed a wild record
+  pointer, reads uninitialised stack garbage that includes
+  this function's return address; the original's walk goes
+  through its own CS:IP, the candidate's through its scratch
+  CS:IP, and the runs diverge. Moving the pointer region
+  removes the overlap and every trial agrees.
+- Trace proof (tools/firstdiv.py, default trials 1 and 17;
+  analysis/deviation/0079/run1/firstdiv_summary.txt): both
+  sides execute inside the callee with identical registers
+  until the split, where the callee's garbage-driven
+  control flow consumes a return address from the stack and
+  the sides land at their own code addresses (trial 17,
+  step 11: original -> 0x83fb2, candidate -> 0x85d51, every
+  register identical). The only differing input is each
+  implementation's own code address, which no C port can
+  make equal; in the real game the callee receives real
+  record pointers and never walks the stack.
+- Game test (ground truth, not waived): g117 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (7/59 helper bytes = 11.9%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.
+  (The D13 number was first drafted for x_3247_2301 in
+  part 113 but never issued -- that promotion was rejected
+  by the game test and rolled back; D13 denotes this
+  promotion only.)

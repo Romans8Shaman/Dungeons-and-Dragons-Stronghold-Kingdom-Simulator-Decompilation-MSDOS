@@ -3973,3 +3973,44 @@ trace-clean gates -- its blocker is a real-data divergence
 the harness cannot see); hybrid-fit parks x_0403_079e,
 x_0403_07aa, x_5176_01cc, x_4d16_1beb, x_5ed7_01c5,
 x_4f37_0456.
+
+## Part 114 (2026-12-09, mandate run): x_2b98_0079 functionally complete (deviation D13)
+
+Batch: x_2b98_0079, first of the environment-blocked parks.
+Standard-configuration gates: default 322 OK / 31 DIFF / 47
+budget, deep 331 OK / 29 DIFF / 40 budget, cov 88.0. The
+audit-only --ptr-hi run passes 400/0/0, exactly as the export
+recorded, and firstdiv spot traces (default trials 1, 17)
+show the split is the callee consuming this function's own
+return address off the stack (trial 17 step 11: original
+lands at 0x83fb2, candidate at 0x85d51, all registers
+identical) -- the PROOF part 22 own-address class. Evidence:
+analysis/deviation/0079/run1/firstdiv_summary.txt.
+
+Game test g117: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (7/59
+helper bytes = 11.9%). Promoted under CHANGES.md deviation
+D13 into the FUNCTIONAL count only (tag dev13-manual;
+companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 114: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 1 difftest-only -- UNCHANGED.
+FUNCTIONAL count 481 of 771 (465 true C + 16 hybrid): strict
+468 plus x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7), x_20bf_0000 (D8), x_223c_0879 (D9),
+x_223c_0239 (D10), x_59bd_108a (D11), x_3247_0000 (D12),
+x_2b98_0079 (D13). analysis/verified.tsv has 483 lines
+(header + 482 rows: 481 counted + the difftest-only row).
+Status table rebuilt: 481 PASS, 2 PASS-unmerged, 246 skip,
+20 DEMOTED, 8 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: environment-blocked x_6c74_0000,
+x_2f6d_1db1, x_2f6d_0c2a; remaining compile parks; the 20
+demoted; the game-test rejects x_375a_0a10, x_2ad5_0761,
+x_3247_2301 (real-data divergence, harness-invisible);
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

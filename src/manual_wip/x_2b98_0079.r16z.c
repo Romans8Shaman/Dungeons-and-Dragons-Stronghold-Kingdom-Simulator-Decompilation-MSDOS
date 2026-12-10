@@ -30,3 +30,10 @@ u8 FN x_2b98_0079(int FAR *p)
   retf_leave();
   return rd_al();
 }
+
+/* MANDATE RUN (2026-12-09, part 114): standard gates default 322/31/47,
+   deep 331/29/40; audit-only --ptr-hi run fully clean (400/0/0).
+   firstdiv spot traces (default trials 1, 17) show the split is the
+   callee consuming this function's own return address off the stack
+   (PROOF part 22 class; analysis/deviation/0079/run1/). Promoted
+   under CHANGES.md deviation D13 into the FUNCTIONAL count only. */
