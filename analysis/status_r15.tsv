@@ -13,7 +13,7 @@ x_0403_013d	skip:artifact:in_BX
 x_0403_0190	compile	src/auto/x_0403_0190.c(13): Error! E1011: Symbol 'entry' has not been declared | src/auto/x_0403_019
 x_0403_01b2	DIFFTEST-ONLY	ok=400 diff=0 budget=0 cov=63.6
 x_0403_01be	skip:artifact:swi	
-x_0403_0203	compile	src/auto/x_0403_0203.c(25): Warning! W102: Type mismatch (warning) | src/auto/x_0403_0203.c(25): Not
+x_0403_0203	DIFFTEST-ONLY	ok=398 diff=0 budget=2 cov=39.6
 x_0403_0260	skip:artifact:unaff_BP	
 x_0403_0288	skip:artifact:swi	
 x_0403_0298	skip:artifact:extraout_DX	

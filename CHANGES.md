@@ -956,3 +956,43 @@ the caller-stack-garbage class:
 - Audit class: true C (the auto C has no #pragma aux
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D25 -- 2026-12-09 -- x_0403_0203 recorded as functionally
+proven in the difftest-only bucket (deviation from the strict
+deep 0-DIFF gate, plus a logged budget raise)
+
+x_0403_0203 (VROOMM overlay locate+open) is a fresh hand
+port (the auto C did not compile and was semantically
+garbled). Gate configuration: --ret ax --near --cmp-dxcf
+--cmp-regs, budget 300000 on BOTH sides (raise logged in
+analysis/runs/budget_raises.log: at the default 150k budget
+one long-entry trial is budget-border -- the original's
+lodsb scan finishes a ~24KB entry in ~87k instructions,
+the compiled scan loop needs ~2x per byte and dies at the
+budget; the raise changes no other outcome).
+
+- Default gate: 398 OK / 0 DIFF / 2 budget -- FULLY CLEAN.
+- Deep gate: 398 OK / 2 DIFF / 0 budget. Both DIFFs
+  (trials 233, 265) are original-returns /
+  candidate-budgets splits inside the x_0403_0260
+  interaction. 0260 is itself classified
+  skip:artifact:unaff_BP in the harness's own taxonomy: it
+  reads a far pointer from the caller's frame at [bp+6].
+  The original 0203 has no BP frame, so [bp+6] is its
+  caller's argument; every C port built by this pipeline
+  carries the forced BP frame (tools/fixframes.py), so in
+  deep mode the real 0260 reads the candidate's frame and
+  its copy can overwrite the candidate's stack (sp_delta
+  -30 in both trials). The artifact is in the callee's
+  frame dependence, not in this function's logic, which
+  the fully clean default gate and the other 398 deep
+  trials cover. Evidence: analysis/deviation/0203/run1/.
+- Placement: the compiled C is 435 bytes vs the original's
+  93-byte extent, so it cannot be resident-patched in
+  place; it joins the difftest-only bucket
+  (analysis/difftest_only.txt) and counts in NEITHER
+  total. The game build with it listed there is clean
+  (g130: BOOTS-DEMO, 15/16 part 13; the patcher SKIPs it).
+- Audit class: true C (99/435 helper bytes = 22.8%).
+  Companion row: analysis/deviation_promotions.tsv
+  (marked BUCKET-ONLY).

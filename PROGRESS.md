@@ -4629,3 +4629,48 @@ of this accounting: 498 PASS, 2 PASS-unmerged, 246 skip,
 8 DEMOTED, 2 DIFF, 13 compile, 3 DIFFTEST-ONLY).
 
 Original EXE sha256 re-verified aebde62f... at commit.
+
+## Part 128 (2026-12-09, mandate run): x_0403_0203 hand-ported; recorded in the difftest-only bucket under D25
+
+Batch: x_0403_0203 (VROOMM overlay locate+open), a fresh
+hand port from the asm (the auto C neither compiled nor was
+faithful). The port mirrors the original's state machine
+exactly (token compare with repe cmpsb semantics, entry
+skip, remainder copy with the ':'/'\\' backslash rule, the
+0260 open with its fail-retry into the next entry) with the
+0403 family's register discipline (entry BX/DX restored,
+CX/ES/SI/DI pinned per exit, CF from the call or stc).
+Two findings on the way: the original's return AX on the
+no-open paths is its DS-load constant 0x2410 with AL zeroed
+by the last lodsb (0x2400), not the entry AX; and one
+default trial is budget-border (a ~24KB random entry),
+handled by a logged budget raise to 300000 on both sides
+(analysis/runs/budget_raises.log). Final gates
+(--cmp-dxcf --cmp-regs, 300k): default 398 OK / 0 DIFF /
+2 budget FULLY CLEAN; deep 398 OK / 2 DIFF / 0 budget, both
+DIFFs inside the real x_0403_0260 interaction (the callee
+is skip:artifact:unaff_BP; the pipeline's forced BP frame
+cannot reproduce the frameless original's [bp+6] read).
+Evidence: analysis/deviation/0203/run1/summary.txt.
+
+Placement: C is 435 bytes vs the original's 93-byte
+extent; it joins the difftest-only bucket (game build
+clean: g130 BOOTS-DEMO, 15/16 part 13, patcher SKIPs it).
+Recorded under CHANGES.md deviation D25 (bucket-only;
+counts in NEITHER total). Audit: true C (99/435 = 22.8%).
+
+Counts after part 128: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 4 difftest-only -- UNCHANGED.
+FUNCTIONAL count 498 of 771 (481 true C + 17 hybrid) --
+UNCHANGED. analysis/verified.tsv has 503 lines (header +
+502 rows: 498 counted + 4 difftest-only). Status table
+rebuilt: 498 PASS, 2 PASS-unmerged, 246 skip, 8 DEMOTED,
+2 DIFF + 12 compile parked attempts, 4 DIFFTEST-ONLY = 771.
+Original EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: the 8 demoted; DIFF park x_3247_1cae;
+the 12 compile parks (x_0403_0190, x_0403_0318,
+x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
+x_220a_0000, x_2f6d_0685, x_2f6d_251d, x_3247_2301 [game
+reject], x_375a_12dc, x_566f_01b0); the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301.

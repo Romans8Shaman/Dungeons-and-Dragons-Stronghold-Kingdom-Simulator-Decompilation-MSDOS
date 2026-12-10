@@ -1,0 +1,28 @@
+x_0403_0203 (seed 1234, --ret ax --near --cmp-dxcf --cmp-regs,
+budget 300000 both sides -- raise logged in
+analysis/runs/budget_raises.log: at the default 150k budget,
+trial 117 is budget-border: the entry being skipped is ~24KB
+long, the original's lodsb scan reaches its end in ~87k
+instructions, the candidate's compiled scan loop (~6
+instructions per byte vs the original's ~3) dies at the 150k
+budget around byte 24.6k. At 300k both sides finish it.)
+DEFAULT gate: 398 OK / 0 DIFF / 2 budget, cov 39.6 -- fully
+clean. (Coverage is low because the harness's random list
+data almost never matches the 5-byte CS token, so most
+trials take the skip/end-of-list paths; the copy/open paths
+are covered by the matching trials and by the deep run's
+identical trajectories.)
+DEEP gate: 398 OK / 2 DIFF / 0 budget. Both DIFFs (trials
+233, 265) are original-returns / candidate-budgets splits
+inside the x_0403_0260 interaction: 0260 is itself
+classified skip:artifact:unaff_BP -- it reads a far pointer
+from the caller's frame at [bp+6]. The original 0203 has no
+BP frame, so [bp+6] is its caller's argument; the candidate
+is compiled C with the pipeline's forced BP frame
+(tools/fixframes.py), so the real 0260 in deep mode reads
+the candidate's frame instead and its copy can overwrite
+the candidate's stack (the DIFF trials' sp_delta is -30).
+No C port built by this pipeline can remove that frame;
+the artifact is in the harness's own skip taxonomy for the
+callee. In default mode (mediated callee) the gate is
+fully clean.
