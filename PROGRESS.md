@@ -5038,3 +5038,44 @@ deeper).
 Counts after part 135: STRICT 476, FUNCTIONAL 500 --
 UNCHANGED. Original EXE sha256 re-verified aebde62f...
 at commit.
+
+## Part 136 (2026-12-10, mandate run): x_375a_1254 re-admitted to the FUNCTIONAL count under deviation D27 (register mirror; sole deep DIFF is the frame-depth sp_delta artifact)
+
+x_375a_1254 (walk the g_47fa cache list, free every loaded
+entry via f_375a_0718, call f_375a_1133 when the freed
+entry's segment word equals g_9266) was demoted with deep
+365 OK / 22 DIFF / 13 budget. The r10 C logic proved
+faithful line-by-line against the asm; the DIFFs were the
+register-leftover class. A full mirror was added (recipe
+in the source header): SI carried as the previous freed
+segment word, BX = DX = p_off and AX = the or-result at
+f_375a_0718, AX = DGROUP at f_375a_1133, DX/DI/CX capture
+chains, push-first argument staging (push2args + no-arg
+prototype + drop4) because Watcom's arg pushes go via AX.
+
+Gates: default FULLY CLEAN (300 OK / 0 DIFF / 0 budget,
+cov 39.2). Deep: 288 OK / 1 DIFF / 11 budget (cov 86.3).
+The sole DIFF (trial 300, by bisection) has sp_delta as
+its ENTIRE payload (-56 vs -88; traces, memory, registers
+and error state identical) and the 32-byte difference is
+exactly the candidate's extra frame depth (original frame
+8 bytes below the return address vs the candidate's 40) --
+the stop is reached through a wild return inside the
+garbage-list f_375a_0718 subtree, whose residual SP
+necessarily includes the caller's frame depth. Proven
+address-identity artifact; promoted to the FUNCTIONAL
+count under deviation D27 (CHANGES.md; evidence in
+analysis/deviation/x_375a_1254/). The strict count does
+not include it.
+
+Game test g133 (fresh testdir copy, pass EXE 624,448
+bytes): demo_cmp 15/16, sole missing f03194d6dd, proven
+variant f2f583afd3 at frame 117 held 2 grabs (varchk) --
+part 13 rule satisfied.
+
+Counts after part 136: STRICT the export 476 of 771 (466 true
+C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 501 of 771
+(484 true C + 17 hybrid). Status table: 501 PASS,
+2 PASS-unmerged, 246 skip, 7 DEMOTED, 2 DIFF, 10 compile
+parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.

@@ -351,7 +351,7 @@ x_375a_0e9b	skip:artifact:in_DX
 x_375a_10ac	PASS	ok=213 diff=0 budget=187 cov=93.0
 x_375a_1133	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_375a_1196	PASS	ok=333 diff=0 budget=67 cov=78.9
-x_375a_1254	DEMOTED	ok=400 diff=0 budget=0 cov=39.2
+x_375a_1254	PASS	ok=400 diff=0 budget=0 cov=39.2
 x_375a_12dc	compile	src/auto/x_375a_12dc.c(67): Error! E1011: Symbol '_local_12' has not been declared | src/auto/x_375a
 x_38b6_0000	PASS	ok=310 diff=0 budget=90 cov=76.5
 x_38b6_0027	PASS	ok=339 diff=0 budget=61 cov=80.0

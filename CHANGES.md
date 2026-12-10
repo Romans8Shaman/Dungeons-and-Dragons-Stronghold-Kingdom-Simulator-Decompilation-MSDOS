@@ -1035,3 +1035,56 @@ is an inert first difference plus a late wild escape:
 - Audit class: true C. Functional count only; the strict
   the export count is unchanged. Companion row:
   analysis/deviation_promotions.tsv.
+
+## D27 -- 2026-12-10 -- x_375a_1254 promoted with 1 deep DIFF
+whose entire payload is the residual stack pointer at a wild
+stop, differing by exactly the candidate's frame-depth delta
+(deviation from the strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the r10 hand draft with a full register mirror added;
+the C logic was already faithful) was promoted to the
+FUNCTIONAL count with a FULLY CLEAN default gate (300 OK /
+0 DIFF / 0 budget, cov 39.2) and deep 288 OK / 1 DIFF /
+11 budget (cov 86.3), because the sole deep DIFF is proven
+to be the address-identity (frame-depth) artifact class:
+
+- The sole DIFF is deep trial 300 (bisection: clean through
+  300 trials, the DIFF appears at 301). Its entire diff
+  payload is [('sp_delta', -56, -88)]: the call/int traces,
+  final memory, final registers and error state are
+  identical on both sides.
+- The residual SP at the harness stop differs by exactly
+  32 bytes, which is exactly the candidate's extra frame
+  depth: the original's frame below the return address is
+  push bp + sub sp,4 + push si = 8 bytes; the candidate's is
+  push bp + Watcom's push si/di + sub sp,0x1e (13 volatile
+  mirror locals) + the rm_save_sidi push = 40 bytes;
+  40 - 8 = 32. The stop in this trial is reached through a
+  wild return inside the garbage-list subtree of
+  f_375a_0718 (both sides end with a large negative
+  sp_delta, i.e. neither returns through the function's own
+  retf), and the residual SP at such a stop necessarily
+  includes the caller's frame depth. In the real game the
+  function returns to its real caller normally; the list
+  walk, the frees and the conditional f_375a_1133 call are
+  identical. Evidence: analysis/deviation/x_375a_1254/
+  (default.json, deep.json, README.txt).
+- The register mirror itself is the own regmirror
+  recipe, not a deviation: SI carried as the previous freed
+  entry's segment word (the original loads SI only at 129d,
+  after the f_375a_0718 call), BX = DX = p_off and
+  AX = the (p+0x11)|(p+0x13) or-result at f_375a_0718,
+  AX = DGROUP segment at f_375a_1133, DX/DI/CX carried
+  through capture chains where the original leaves them to
+  the previous callee, and push-first argument staging so
+  Watcom's AX-based argument pushes cannot clobber the
+  mirrored AX. Before the mirror the draft's deep gate was
+  365 OK / 22 DIFF / 13 budget (part 123 screen); after,
+  288 / 1 / 11 with the one artifact DIFF above.
+- Game test (ground truth, not waived): g133 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, proven variant
+  f2f583afd3 present at frame 117 held 2 grabs (varchk) --
+  the part 13 rule. Counts: FUNCTIONAL only; the strict
+  the export count is unchanged (the function stays out of it,
+  reconstructible via analysis/deviation_promotions.tsv).
