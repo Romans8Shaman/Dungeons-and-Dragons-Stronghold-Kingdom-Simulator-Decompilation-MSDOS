@@ -205,7 +205,7 @@ x_2b98_0cc6	PASS	ok=400 diff=0 budget=0 cov=87.0
 x_2b98_0cef	PASS	ok=400 diff=0 budget=0 cov=87.5
 x_2b98_0d1c	PASS	ok=400 diff=0 budget=0 cov=39.1
 x_2b98_0d4d	PASS	ok=400 diff=0 budget=0 cov=84.6
-x_2b98_0d82	DIFF	ok=194 diff=6 budget=200 cov=93.9
+x_2b98_0d82	PASS	ok=200 diff=0 budget=200 cov=93.9
 x_2b98_1035	PASS	ok=236 diff=0 budget=164 cov=100.0
 x_2b98_11c1	PASS	ok=400 diff=0 budget=0 cov=65.5
 x_2b98_120b	PASS	ok=400 diff=0 budget=0 cov=98.7

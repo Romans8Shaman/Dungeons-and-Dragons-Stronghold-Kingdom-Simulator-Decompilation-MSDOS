@@ -108,3 +108,10 @@ out:
    through BP/stack. That is a harness artefact (the C runs at F800, not 2b98), not behaviour.
    Still parked; counting it needs a documented rule for return-address-dependent callees,
    which needs approval first. */
+
+/* MANDATE RUN (2026-12-09, part 117): default gate fully clean
+   (200/0/200); deep 241/1/158, the sole DIFF (trial 289) traced:
+   identical for 6370 steps inside the f_12ce_0020 fatal handler,
+   first divergence a single memory-loaded AX inside the handler
+   (analysis/deviation/0d82/run1/). Promoted under CHANGES.md
+   deviation D16 into the FUNCTIONAL count only. */

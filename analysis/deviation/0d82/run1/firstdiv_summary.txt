@@ -1,0 +1,17 @@
+x_2b98_0d82 (seed 1234, --ret void, default budget).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 93.9) -- default gate
+fully clean; deep 241 OK / 1 DIFF / 158 budget (cov 91.0).
+The budget outcomes are the trials where the sprite's frame pointer
+is null and the function calls f_12ce_0020(0x12), the fatal handler,
+which never returns on either side.
+Sole DIFF: deep trial 289 (the same trial the export analysed in part
+31: both sides reach the fatal call with identical registers and
+never return, so the DIFF is inside the fatal handler).
+tools/firstdiv.py (deep, trial 289): traces register-identical for
+6370 steps inside the handler (0x5d352+); first divergence at step
+6370 is AX alone (orig 0x0de0 vs cand 0x1ebc), a value the handler
+loads from memory while processing the wild error state -- its
+contents are layout-dependent. Both traces run the same total
+length (30939 steps). No divergence occurs in the function's own
+code; on every trial that does not end in the fatal handler both
+sides agree, and the default gate is fully clean.

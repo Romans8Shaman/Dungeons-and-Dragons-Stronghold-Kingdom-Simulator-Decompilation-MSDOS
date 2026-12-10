@@ -692,3 +692,36 @@ class:
 - Audit class: true C. Functional count only; the strict
   the export count is unchanged. Companion row:
   analysis/deviation_promotions.tsv.
+
+## D16 -- 2026-12-09 -- x_2b98_0d82 promoted with 1 deep DIFF
+inside the fatal handler (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate (200 OK / 0 DIFF / 200 budget, cov 93.9) and deep
+241 OK / 1 DIFF / 158 budget, because the sole deep DIFF is
+inside the original's own fatal handler:
+
+- When the sprite's frame pointer is null the function
+  calls f_12ce_0020(0x12), the fatal handler, which never
+  returns on either side (those trials are the budget
+  outcomes). the export (part 31) traced trial 289: both sides
+  reach the fatal call with identical registers and never
+  return, so the DIFF is inside the handler.
+- Trace proof (tools/firstdiv.py, deep trial 289;
+  analysis/deviation/0d82/run1/firstdiv_summary.txt): the
+  traces are register-identical for 6,370 steps inside the
+  handler; the first divergence is AX alone (0x0de0 vs
+  0x1ebc), a value the handler loads from memory while
+  processing the wild error state, whose contents are
+  layout-dependent. Both traces run the same total length
+  (30,939 steps). No divergence occurs in the function's
+  own code.
+- Game test (ground truth, not waived): g120 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (14/781 helper bytes = 1.8%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

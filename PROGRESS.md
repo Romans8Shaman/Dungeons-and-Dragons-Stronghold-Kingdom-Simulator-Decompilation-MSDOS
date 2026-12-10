@@ -4088,3 +4088,45 @@ compile attempts in the status table); the 20 demoted; the
 game-test rejects x_375a_0a10, x_2ad5_0761, x_3247_2301;
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 117 (2026-12-09, mandate run): x_2b98_0d82 functionally complete (deviation D16)
+
+Batch: x_2b98_0d82 (move a sprite object toward its target).
+Default gate fully clean (200 OK / 0 DIFF / 200 budget, cov
+93.9 -- the older status line showed 6 DIFFs; the
+current build/harness shows none). Deep: 241 OK / 1 DIFF /
+158 budget, cov 91.0. The sole DIFF (trial 289, the trial
+the export analysed in part 31) traced with tools/firstdiv.py:
+identical for 6,370 steps inside the f_12ce_0020 fatal
+handler; first divergence a single memory-loaded AX inside
+the handler. Evidence: analysis/deviation/0d82/run1/.
+
+Game test g120: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 123 held 3 grabs
+(varchk) -> part 13 rule satisfied. (A runtime restart
+interrupted the run-log generation after g120; the
+environment was restored -- pip modules, /workspace symlink,
+Xvfb :99 -- the g120 result was re-confirmed from the saved
+captures, and no work was lost.) Audit: true C (14/781
+helper bytes = 1.8%). Promoted under CHANGES.md deviation
+D16 into the FUNCTIONAL count only (tag dev16-manual;
+companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 117: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 1 difftest-only -- UNCHANGED.
+FUNCTIONAL count 484 of 771 (468 true C + 16 hybrid): strict
+468 plus the D1-D16 promotions (see
+deviation_promotions.tsv). analysis/verified.tsv has 486
+lines (header + 485 rows: 484 counted + the difftest-only
+row). Status table rebuilt: 484 PASS, 2 PASS-unmerged, 246
+skip, 20 DEMOTED, 6 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: x_6c74_0000 (deep trials >10 min each);
+the other DIFF parks (x_0403_01b2, x_0403_0634,
+x_3247_1cae, x_52b3_13a1, x_6c74_2b38); the 15 compile
+parks; the 20 demoted; the game-test rejects x_375a_0a10,
+x_2ad5_0761, x_3247_2301; hybrid-fit parks x_0403_079e,
+x_0403_07aa, x_5176_01cc, x_4d16_1beb, x_5ed7_01c5,
+x_4f37_0456.
