@@ -66,3 +66,9 @@ void FN x_59bd_108a(void)
   if (i != 0) rm_set_dx(DGSEG);
   f_59bd_11d2(1);
 }
+
+/* MANDATE RUN (2026-12-09, part 111): default gate fully clean at 100%
+   coverage (192/0/208); deep 190/2/208, both DIFFs traced to the
+   callee's int 16h boundary / layout-dependent memory reads, not this
+   function's logic (analysis/deviation/108a/run1/). Promoted under
+   CHANGES.md deviation D11 into the FUNCTIONAL count only. */

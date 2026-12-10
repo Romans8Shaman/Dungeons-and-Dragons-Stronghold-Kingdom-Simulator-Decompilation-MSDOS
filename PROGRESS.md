@@ -3802,3 +3802,45 @@ x_2b98_0079; remaining compile parks; the 20 demoted; the 2
 game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
 x_20bf_028c disposition still to be documented in CHANGES.md.
+
+## Part 111 (2026-12-09, mandate run): x_59bd_108a functionally complete (deviation D11)
+
+Batch: x_59bd_108a, second of the address-dependent parks.
+With the realistic plant in its draft header the default gate
+is fully clean at full coverage: 192 OK / 0 DIFF / 208
+budget, cov 100.0. Deep: 190 OK / 2 DIFF / 208 budget (the export
+recorded 187/5, same class). Both deep DIFFs traced: trial
+169 diverges only after 118,923 register-identical steps, in
+a single BX read from layout-dependent memory; trial 131
+splits at callee f_59bd_11d2's int 16h path (the CX-leak
+class the export recorded; CX is not an int 16h input) with only
+2 bytes of final memory difference. Evidence:
+analysis/deviation/108a/run1/firstdiv_summary.txt.
+
+Game test g114: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (12/274
+helper bytes = 4.4%). Promoted under CHANGES.md deviation D11
+into the FUNCTIONAL count only (tag dev11-manual; companion
+row in analysis/deviation_promotions.tsv).
+
+Counts after part 111: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 479 of 771 (463 true C + 16 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7), x_20bf_0000 (D8), x_223c_0879 (D9),
+x_223c_0239 (D10), x_59bd_108a (D11). analysis/verified.tsv
+has 481 lines (header + 480 rows: 479 counted + the
+difftest-only row). Status table rebuilt: 479 PASS, 2
+PASS-unmerged, 246 skip, 20 DEMOTED, 9 DIFF + 15 compile
+parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: address-dependent x_3247_2301;
+mocked-pointer alias x_3247_0000; environment-blocked
+x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a, x_2b98_0079; remaining
+compile parks; the 20 demoted; the 2 game-test rejects;
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
+disposition still to be documented in CHANGES.md.

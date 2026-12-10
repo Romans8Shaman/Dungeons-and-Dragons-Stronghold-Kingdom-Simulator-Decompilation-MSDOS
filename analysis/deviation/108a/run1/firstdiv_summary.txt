@@ -1,0 +1,20 @@
+x_59bd_108a (seed 1234, --ret void, realistic plant from the draft
+header: 1-8 records at the harness pointer-data block 8000:0, cell and
+record coordinates in game ranges).
+Gates: default 192 OK / 0 DIFF / 208 budget, cov 100.0 -- default gate
+fully clean at full coverage. Deep 190 OK / 2 DIFF / 208 budget.
+(the export recorded deep 187/5 with the same plant; the DIFF count differs
+slightly between harness runs, the class is the same: registers at the
+int 16h boundary inside callee f_59bd_11d2, CX 0 vs 0x8000.)
+Deep DIFF trials 131 and 169:
+- 169: tools/firstdiv.py traces are register-identical for 118923 steps
+  inside the callee chain (0x2ea50 area); first divergence is BX alone
+  (orig 0x11cc vs cand 0x2b98), a value read from the planted-record /
+  heap memory whose contents are layout-dependent.
+- 131: the split is at the callee's DOS-input boundary: one side burns
+  the budget in f_59bd_11d2's int 16h path (err='budget', sp_delta -84)
+  while the other returns cleanly (sp_delta 4); final memory differs in
+  only 2 bytes (0x241d9, 0x2d196). CX is not an input to any int 16h
+  function (AH=00/01/02 all ignore it); the leak is a leftover register
+  at a mocked-DOS boundary, not a difference in this function's logic.
+The function's own body is covered 100% by the clean default gate.

@@ -453,3 +453,40 @@ sole deep DIFF is the stack-alias class:
 - Audit class: HYBRID (85/125 helper bytes = 68.0%, no loop
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D11 -- 2026-12-09 -- x_59bd_108a promoted with 2 deep DIFFs at
+the callee's DOS-input boundary (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate at FULL coverage (192 OK / 0 DIFF / 208 budget, cov
+100.0, with the realistic plant from the draft header: 1-8
+records at the harness pointer-data block, cell and record
+coordinates in game ranges) and deep 190 OK / 2 DIFF / 208
+budget, because both deep DIFFs sit at the callee's
+DOS-input boundary, not in this function's logic:
+
+- the export recorded this function's deep failures as
+  registers differing at int 16h inside callee f_59bd_11d2
+  (CX 0 vs 0x8000). CX is not an input to any int 16h
+  function (AH=00/01/02 all ignore it); the difference is a
+  leftover register at a mocked-DOS boundary.
+- Trace proof (tools/firstdiv.py; analysis/deviation/108a/
+  run1/firstdiv_summary.txt): deep trial 169 -- traces
+  register-identical for 118,923 steps inside the callee
+  chain; first divergence is BX alone (0x11cc vs 0x2b98), a
+  value read from the planted-record/heap memory whose
+  contents are layout-dependent. Deep trial 131 -- the
+  split is at the int 16h path in f_59bd_11d2: one side
+  burns the budget there (err = 'budget') while the other
+  returns cleanly, and the final memory differs in only 2
+  bytes. (the run showed 5 deep DIFFs of the same
+  class; the count varies slightly between harness runs.)
+- Game test (ground truth, not waived): g114 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (12/274 helper bytes = 4.4%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

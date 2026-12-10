@@ -673,7 +673,7 @@ x_59bd_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.0
 x_59bd_0b0a	PASS	ok=400 diff=0 budget=0 cov=84.0
 x_59bd_0b39	skip:artifact:in_AX	
 x_59bd_0fc1	PASS	ok=390 diff=0 budget=10 cov=93.6
-x_59bd_108a	DIFF	ok=176 diff=1 budget=223 cov=35.7
+x_59bd_108a	PASS	ok=192 diff=0 budget=208 cov=100.0
 x_59bd_11d2	DEMOTED	ok=200 diff=0 budget=200 cov=64.8
 x_59bd_1520	PASS	ok=400 diff=0 budget=0 cov=94.0
 x_59bd_15a0	skip:nodef	
