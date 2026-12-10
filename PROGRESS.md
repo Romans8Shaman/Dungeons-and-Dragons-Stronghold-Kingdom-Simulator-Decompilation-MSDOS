@@ -4674,3 +4674,45 @@ x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
 x_220a_0000, x_2f6d_0685, x_2f6d_251d, x_3247_2301 [game
 reject], x_375a_12dc, x_566f_01b0); the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301.
+
+## Part 129 (2026-12-09, mandate run): x_220a_0000 functionally complete (deviation D26)
+
+Batch: x_220a_0000 (message/dispatch), from the compile
+parks. The auto C needed exactly one faithfulness fix: its
+g_04e4 test was unsigned (always false; the W124 warning
+that parked the file) where the original is signed
+(cmp word es:[0x4e4],0; jl) -- cast to s16. Gates: default
+200 OK / 0 DIFF / 200 budget FULLY CLEAN (cov 79.4), deep
+213 OK / 1 DIFF / 186 budget (cov 95.9). The sole deep DIFF
+(trial 1) traced: identical for 74 steps; first difference
+an AX entering f_0000_2747 that is dead there (2747
+overwrites AX with 0x2925 before any read); the
+consequential split is a late wild escape ~13k steps later.
+Evidence: analysis/deviation/220a/run1/firstdiv_summary.txt.
+
+Game test g131b: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 3 grabs
+(varchk) -> part 13 rule satisfied (the first run g131 also
+scored 15/16 but missed the variant capture; re-run
+confirmed). Audit: true C. Promoted under CHANGES.md
+deviation D26 into the FUNCTIONAL count only (tag
+dev26-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 129: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 4 difftest-only -- UNCHANGED.
+FUNCTIONAL count 499 of 771 (482 true C + 17 hybrid): strict
+475 plus the 24 deviation promotions in the count (D1-D16,
+D18-D24, D26; D17 and D25 are bucket-only).
+analysis/verified.tsv has 504 lines (header + 503 rows: 499
+counted + 4 difftest-only). Status table rebuilt: 499 PASS,
+2 PASS-unmerged, 246 skip, 8 DEMOTED, 2 DIFF + 11 compile
+parked attempts, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 8 demoted; DIFF park x_3247_1cae;
+the 11 compile parks (x_0403_0190, x_0403_0318,
+x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
+x_2f6d_0685, x_2f6d_251d, x_3247_2301 [game reject],
+x_375a_12dc, x_566f_01b0); the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301.

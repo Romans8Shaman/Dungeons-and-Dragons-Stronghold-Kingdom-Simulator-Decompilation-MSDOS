@@ -90,7 +90,7 @@ x_20bf_0a41	PASS	verified r16zR-manual
 x_217e_0000	PASS	ok=400 diff=0 budget=0 cov=79.2
 x_217e_0024	skip:artifact:in_DX	
 x_217e_0321	skip:artifact:extraout_AH	
-x_220a_0000	compile	src/auto/x_220a_0000.c(52): Warning! W124: Comparison result always 0 | 
+x_220a_0000	PASS	ok=200 diff=0 budget=200 cov=79.4
 x_223c_0000	skip:nodef	
 x_223c_0148	PASS	ok=200 diff=0 budget=200 cov=77.8
 x_223c_0168	PASS	ok=200 diff=0 budget=200 cov=87.1

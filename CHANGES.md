@@ -996,3 +996,42 @@ budget; the raise changes no other outcome).
 - Audit class: true C (99/435 helper bytes = 22.8%).
   Companion row: analysis/deviation_promotions.tsv
   (marked BUCKET-ONLY).
+
+## D26 -- 2026-12-09 -- x_220a_0000 promoted with 1 deep DIFF
+from an inert printf-entry AX plus a late wild escape
+(deviation from the strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the auto C with one faithfulness fix, below) was promoted
+to the FUNCTIONAL count with a FULLY CLEAN default gate
+(200 OK / 0 DIFF / 200 budget, cov 79.4) and deep 213 OK /
+1 DIFF / 186 budget (cov 95.9), because the sole deep DIFF
+is an inert first difference plus a late wild escape:
+
+- The auto C was parked only because it did not compile:
+  its g_04e4 test was written unsigned (-1 < g_04e4,
+  always false, warning W124). The original is signed
+  (cmp word es:[0x4e4],0; jl skip); the port casts the
+  test to s16. That is the only change to the auto C body.
+- Deep trial 1 (tools/firstdiv.py; analysis/deviation/
+  220a/run1/firstdiv_summary.txt): traces identical for
+  74 steps; the first difference is AX alone entering
+  f_0000_2747 (0x0000 vs the candidate's DGROUP leftover
+  0x2410). AX there is dead: 2747's first instructions are
+  push bp; mov bp,sp; mov ax,0x2925 (showasm
+  x_0000_2747), overwriting AX before any read. Both
+  traces then run near-identical lengths (13,280 vs
+  13,282 steps); the consequential split is ~13k steps
+  later, where the original's run escapes (final sp_delta
+  -38,432, BP destroyed) while the candidate ends nearly
+  cleanly (sp_delta -14) -- a late wild-trajectory split
+  inside the downstream callee chains.
+- Game test (ground truth, not waived): g131b BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+  (The first run, g131, also scored 15/16 but its captures
+  missed the variant screen; the re-run confirmed it.)
+- Audit class: true C. Functional count only; the strict
+  the export count is unchanged. Companion row:
+  analysis/deviation_promotions.tsv.

@@ -1,5 +1,4 @@
 # name	code_bytes	helper_bytes	helper_pct	helpers_with_loops	tag  (tools/hybrid_audit.py)
-x_0403_0203	435	99	22.8		c
 x_0403_079e	12	8	66.7		HYBRID
 x_0403_07aa	24	17	70.8		HYBRID
 x_1ed2_15d6	128	2	1.6		c

@@ -1,0 +1,18 @@
+x_220a_0000 (auto C with one faithfulness fix: the g_04e4 test is
+signed in the original -- cmp word es:[0x4e4],0; jl skip -- so the
+auto C's unsigned comparison, always false and the W124 warning
+that parked the file, is cast to s16; seed 1234, --ret void).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 79.4) -- default
+gate fully clean; deep 213 OK / 1 DIFF / 186 budget (cov 95.9).
+Sole DIFF: deep trial 1, args [5]. tools/firstdiv.py: traces
+identical for 74 steps; first difference at step 74, entering
+f_0000_2747 (the printf thunk): AX = 0x0000 (original) vs 0x2410
+(candidate, the DGROUP leftover from its ES load). AX at 2747's
+entry is dead -- its first instructions are push bp; mov bp,sp;
+mov ax,0x2925 (showasm x_0000_2747), overwriting AX before any
+read. Both traces then run near-identical lengths (13280 vs 13282
+steps); the consequential split is ~13k steps later, where the
+original's run escapes (final sp_delta -38432, BP destroyed)
+while the candidate ends nearly cleanly (sp_delta -14) -- a late
+wild-trajectory split inside the downstream callee chains, not a
+difference in this function's logic.
