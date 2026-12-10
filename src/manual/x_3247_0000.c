@@ -207,3 +207,11 @@ s32 FN x_3247_0000(u8 FAR * volatile src, u8 FAR * volatile tbl, volatile u16 n)
   rm_rest_sidi();
   return (s32)(((u32)arrseg << 16) | arroff);
 }
+
+/* MANDATE RUN (2026-12-09, part 112): gates reproduced exactly (default
+   260/3/137, deep 246/1/153). All 4 DIFF trials traced: the default
+   DIFFs split at trace event 3, immediately after the mocked
+   f_12d3_0039 returns a random node pointer and the function writes
+   through it; the deep DIFF differs at event 0 in the harness-planted
+   entry AX (analysis/deviation/32470000/run1/). Promoted under
+   CHANGES.md deviation D12 into the FUNCTIONAL count only. */

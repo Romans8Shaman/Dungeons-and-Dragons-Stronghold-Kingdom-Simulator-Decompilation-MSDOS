@@ -490,3 +490,40 @@ DOS-input boundary, not in this function's logic:
 - Audit class: true C (12/274 helper bytes = 4.4%).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D12 -- 2026-12-09 -- x_3247_0000 promoted with 4
+mocked-pointer-alias DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This
+function was promoted to the FUNCTIONAL count with default
+260 OK / 3 DIFF / 137 budget and deep 246 OK / 1 DIFF / 153
+budget (exactly the recorded numbers), because every
+DIFF is the mocked-pointer alias class:
+
+- In default mode the callee f_12d3_0039 is a harness mock
+  that returns random node pointers. The function writes
+  through them; the pointers alias memory whose contents
+  and layout differ between the two implementations, so
+  the corruption lands differently on each side (the export,
+  part 65). In the real game f_12d3_0039 returns pointers
+  to real nodes; behaviour on random mock pointers is not
+  gameplay behaviour.
+- Trace proof (tools/firstdiv.py on all 4 DIFF trials;
+  analysis/deviation/32470000/run1/firstdiv_summary.txt):
+  default trials 50, 106, 210 -- the first 3 trace events
+  are identical (entry, the mock call, the memcpy tail) and
+  the split comes at event 3, immediately after the mock
+  returns and the write through its pointer lands; trial
+  210's traces and registers are fully identical and only
+  2 final memory bytes differ. Deep trial 385 -- the split
+  is at event 0 in AX alone (0x23c0 vs 0xa401), an
+  entry-state value the harness itself plants differently
+  per side (a layout-derived pointer), present before the
+  function's first instruction executes.
+- Game test (ground truth, not waived): g115 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C. Functional count only; the strict
+  the export count is unchanged. Companion row:
+  analysis/deviation_promotions.tsv.

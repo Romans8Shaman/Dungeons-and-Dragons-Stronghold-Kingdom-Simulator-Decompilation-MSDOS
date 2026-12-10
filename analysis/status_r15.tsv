@@ -276,7 +276,7 @@ x_2f6d_277b	DEMOTED	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
 x_2f6d_2a09	skip:artifact:unaff_SS	
-x_3247_0000	compile	src/auto/x_3247_0000.c(54): Warning! W102: Type mismatch (warning) | src/auto/x_3247_0000.c(54): Not
+x_3247_0000	PASS	verified dev12-manual
 x_3247_03ac	PASS	ok=227 diff=0 budget=173 cov=94.0
 x_3247_0462	PASS	ok=200 diff=0 budget=200 cov=66.7
 x_3247_047b	skip:artifact:in_DX	

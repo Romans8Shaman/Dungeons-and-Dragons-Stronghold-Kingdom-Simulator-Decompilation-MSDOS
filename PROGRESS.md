@@ -3844,3 +3844,52 @@ compile parks; the 20 demoted; the 2 game-test rejects;
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
 disposition still to be documented in CHANGES.md.
+
+## Part 112 (2026-12-09, mandate run): x_3247_0000 functionally complete (deviation D12)
+
+Batch: x_3247_0000 (node-list builder, 940 B), the
+mocked-pointer alias park. Gates reproduced the part 65
+numbers exactly: default 260 OK / 3 DIFF / 137 budget (cov
+98.6), deep 246 OK / 1 DIFF / 153 budget (cov 98.3). All 4
+DIFF trials traced with tools/firstdiv.py: the default DIFFs
+split at trace event 3, immediately after the mocked
+f_12d3_0039 returns a random node pointer and the function
+writes through it (trial 210: identical traces/registers, 2
+final memory bytes); the deep DIFF (trial 385) differs at
+event 0 in the harness-planted entry AX alone. Evidence:
+analysis/deviation/32470000/run1/firstdiv_summary.txt.
+
+Environment note: the service restarted mid-g115; the
+restore required reinstalling the pip modules
+(--break-system-packages: unicorn/capstone/pefile),
+recreating the /workspace symlink, restarting Xvfb :99, and
+waiting for the OS apt replay to restore dosbox/xdotool/
+imagemagick/nasm/JDK. No work was lost; the EXE hash was
+re-verified before the re-run.
+
+Game test g115 (after the restore): BOOTS-DEMO, demo_cmp
+15/16, sole missing f03194d6dd, variant f2f583afd3 at frame
+124 held 2 grabs (varchk) -> part 13 rule satisfied. Audit:
+true C. Promoted under CHANGES.md deviation D12 into the
+FUNCTIONAL count only (tag dev12-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 112: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 480 of 771 (464 true C + 16 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7), x_20bf_0000 (D8), x_223c_0879 (D9),
+x_223c_0239 (D10), x_59bd_108a (D11), x_3247_0000 (D12).
+analysis/verified.tsv has 482 lines (header + 481 rows: 480
+counted + the difftest-only row). Status table rebuilt: 480
+PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 9 DIFF + 15
+compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: address-dependent x_3247_2301;
+environment-blocked x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a,
+x_2b98_0079; remaining compile parks; the 20 demoted; the 2
+game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
+x_20bf_028c disposition still to be documented in CHANGES.md.

@@ -1,0 +1,23 @@
+x_3247_0000 (seed 1234, --ret dxax).
+Gates reproduced exactly: default 260 OK / 3 DIFF / 137 budget (cov 98.6);
+deep 246 OK / 1 DIFF / 153 budget (cov 98.3).
+the export (part 65): the DIFFs are the pointer-alias family -- the mocked
+f_12d3_0039 returns random node pointers and the writes through them
+corrupt one side's execution.
+firstdiv on all 4 DIFF trials (default 50, 106, 210; deep 385):
+- default 50, 106, 210: the first 3 trace events are identical
+  (function entry 0x22a85, mock f_12d3_0039 at 0x2e000, memcpy tail
+  0x12642); divergence at event 3, immediately after the mock returns
+  its random node pointer and the function writes through it. The
+  pointer aliases memory whose contents/layout differ per side, so
+  the corruption lands differently (orig invalid-instruction at 45
+  events on trial 50; cand invalid on trial 106; trial 210 has
+  identical traces and registers and differs only in 2 final memory
+  bytes, per the export).
+- deep 385: divergence at event 0 in AX alone (orig 0x23c0 vs cand
+  0xa401), all other registers identical -- an entry-state difference
+  the harness itself plants (a layout-derived pointer value), present
+  before the function's first instruction executes; the runs then
+  wander 149892 vs 96863 steps through the deep-randomised heap.
+In the real game f_12d3_0039 returns pointers to real nodes; behaviour
+on random mock pointers is not gameplay behaviour.
