@@ -5303,8 +5303,10 @@ at 0x380), the trial the export flagged. Deep gate:
 bare AX exit-leftover difference -- the tick's real
 callees are register-sensitive beyond what the draft
 mirrors, so this is not a single-artifact situation.
-A --stk-filter audit was started to classify the deep
-DIFFs; pending its result the function stays parked.
+A --stk-filter audit was run to classify the deep
+DIFFs: it returned the same 208/18/74 with stkalias: 0
+-- the harness does NOT certify any of the 18 as
+stack-alias artifacts. The function stays parked.
 (Also this session: the VM was replaced again -- pip
 unicorn/capstone/pefile reinstalled, /workspace symlink
 recreated, apt restore of dosbox/xdotool/imagemagick/
