@@ -1088,3 +1088,49 @@ to be the address-identity (frame-depth) artifact class:
   the part 13 rule. Counts: FUNCTIONAL only; the strict
   the export count is unchanged (the function stays out of it,
   reconstructible via analysis/deviation_promotions.tsv).
+
+## D28 -- 2026-12-10 -- x_1ed2_0573 promoted with 7 deep DIFFs,
+every one exactly the candidate's 32-byte frame-depth delta
+(deviation from the strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the auto C with a full register mirror added; the C logic
+was already faithful) was promoted to the FUNCTIONAL count
+with a FULLY CLEAN default gate (300 OK / 0 DIFF /
+0 budget, cov 31.7) and deep 239 OK / 7 DIFF / 54 budget
+(cov 90.2), because all 7 deep DIFFs are proven to be the
+address-identity (frame-depth) artifact class:
+
+- Every DIFF trial was enumerated (a driver printed every
+  trial's diff payload; analysis/deviation/x_1ed2_0573/).
+  Each difference is exactly +/-32: sp_delta-only trials
+  (109, 185), BP and sp_delta shifted by 32 (133, 245), a
+  stored memory byte differing by 32 (225: 191 vs 159 at
+  0x2592c; 289: 180 vs 148 at 0x9fffa, with BP also -32),
+  and both sides dying on an invalid instruction in the
+  same wild segment at IPs differing by 32 (261). 32 is
+  exactly the candidate's extra frame depth (original
+  frame below the return address: push bp = 2 bytes;
+  candidate: push bp + Watcom push si/di + sub sp,0x1c =
+  34 bytes). Call/int traces are otherwise identical; all
+  divergences occur inside wild executions of the
+  f_12d3_002a / f_1337_0070 subtrees on planted garbage
+  globals, where a stack-derived value escapes into BP, a
+  stored byte, or a jump target. In the real game the
+  function is called with valid state and returns
+  normally.
+- The register mirror itself is the own regmirror
+  recipe, not a deviation: DX = the computed third
+  argument (g_897e + g_897c*0x140) and AX = the imul low
+  word at f_12d3_002a (the auto C's one traced deep DIFF
+  before the mirror -- Watcom left DX = DGROUP there, and
+  the callee's subtree observes DX at its int
+  instructions), AX = DGROUP segment at f_1337_0070, and
+  capture chains for BX/CX/SI/DI/DX where the original
+  leaves them to the previous callee.
+- Game test (ground truth, not waived): g135 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, proven variant
+  f2f583afd3 present at frame 118 held 2 grabs (varchk) --
+  the part 13 rule. Counts: FUNCTIONAL only; the strict
+  the export count is unchanged (reconstructible via
+  analysis/deviation_promotions.tsv).

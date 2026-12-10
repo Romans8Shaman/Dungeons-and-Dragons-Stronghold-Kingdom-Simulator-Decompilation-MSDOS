@@ -1,0 +1,1 @@
+{"func": "1ed2:0573", "name": "x_1ed2_0573", "nargs": 0, "res": {"ok": 239, "DIFF": 7, "budget": 54}, "cov": 90.2, "narrowed": null, "first": "([], [('sp_delta', -74, -106)])", "nglob": 1215}

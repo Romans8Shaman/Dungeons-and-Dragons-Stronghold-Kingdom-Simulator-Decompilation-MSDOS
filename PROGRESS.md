@@ -5159,3 +5159,43 @@ C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 502 of 771
 2 PASS-unmerged, 246 skip, 6 DEMOTED, 2 DIFF, 10 compile
 parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
 re-verified aebde62f... at commit.
+
+## Part 139 (2026-12-10, mandate run): x_1ed2_0573 re-admitted to the FUNCTIONAL count under deviation D28 (register mirror; all 7 deep DIFFs are the frame-depth artifact class, enumerated)
+
+x_1ed2_0573 (flush the pending screen update: call
+f_12d3_002a with the saved rectangle, then f_1337_0070,
+then clear the saved globals) was demoted with deep
+325 OK / 2 DIFF / 73 budget. The auto C's logic is
+faithful. Its one traced DIFF was DX at the f_12d3_002a
+call (the original computes the third argument in DX;
+Watcom left DX = DGROUP, and the callee's subtree
+observes DX at its int instructions). A full register
+mirror was added (DX = the computed argument and AX =
+the imul low word at f_12d3_002a; AX = DGROUP at
+f_1337_0070; capture chains for the rest).
+
+Gates: default FULLY CLEAN (300 OK / 0 DIFF / 0 budget,
+cov 31.7). Deep: 239 OK / 7 DIFF / 54 budget (cov 90.2).
+All 7 DIFFs were enumerated and every difference is
+exactly +/-32 -- the candidate's extra frame depth
+(original frame 2 bytes below the return address vs the
+candidate's 34) -- appearing as sp_delta shifts, BP
+shifts, single stored stack-address bytes, and one wild
+jump IP, all inside wild executions of the callee
+subtrees on planted garbage globals. Proven
+address-identity artifact class (the D27 class);
+promoted to the FUNCTIONAL count under deviation D28
+(CHANGES.md; evidence in analysis/deviation/x_1ed2_0573/).
+The strict count does not include it.
+
+Game test g135 (pass EXE 625,232 bytes): demo_cmp 15/16,
+sole missing f03194d6dd, proven variant f2f583afd3 at
+frame 118 held 2 grabs (varchk) -- part 13 rule
+satisfied.
+
+Counts after part 139: STRICT the export 477 of 771 (467 true
+C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 503 of 771
+(486 true C + 17 hybrid). Status table: 503 PASS,
+2 PASS-unmerged, 246 skip, 5 DEMOTED, 2 DIFF, 10 compile
+parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
