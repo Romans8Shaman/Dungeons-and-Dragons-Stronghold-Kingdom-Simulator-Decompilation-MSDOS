@@ -4892,3 +4892,51 @@ x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
 x_2f6d_251d, x_3247_2301 [game reject], x_375a_12dc,
 x_566f_01b0); the game-test rejects x_375a_0a10,
 x_2ad5_0761, x_3247_2301.
+
+## Part 133 (2026-12-10, mandate run): x_375a_12dc re-screened -- draft logic verified line-by-line; deep DIFFs all on the error-reporter path; stays parked
+
+x_375a_12dc (memory-cache room-maker) re-screened from
+The hand draft (src/manual_wip/x_375a_12dc.r16z.c,
+copied to src/manual/). Default gate FULLY CLEAN:
+150 OK / 0 DIFF / 150 both-budget (cov 56.6). Deep gate:
+209 OK / 6 DIFF / 85 budget (cov 97.6) -- better than
+The screen b34 (278/7/115 in his numbering) but the
+same class.
+
+This session verified the draft against the asm line by
+line (the paragraph computation via f_0000_0a93, the DI
+limit cap, both EMS/XMS pool tests including the second
+pool comparing g_07a4 again, the g_47fa walk with the
+loaded pointer at +0x11 and the size word at +0x13, the
+prev/best/g_9266 bookkeeping, and the final fall-through):
+the C is a faithful transcription, including the
+original's own fall-through after the error reporter
+f_12ce_0020(0x14) into the free of the "best" pointer.
+
+All 6 deep DIFFs are on that error path. First deep DIFF
+(trial 61) traced with firstdiv: the runs are identical
+until the reporter (x_220a_0000, reached via the
+f_12ce_0020 ljmp thunk) is entered with BX/DX leftovers
+swapped (orig BX=DGROUP, DX=0; cand BX=0, DX=DGROUP).
+The reporter and its callees are leftover-sensitive, so
+the difference propagates and the subsequent free
+through the never-set "best" slot (harness-zeroed in
+both runs at entry) picks up different garbage. The
+reporter's target itself RETURNS (retf at 220a:011f) --
+it is an error reporter, not an exit -- so the original
+really does free through the uninitialised slot on this
+path; in the game that is a crash path, and the demo
+never reaches it.
+
+Disposition: stays parked. The divergence is a
+register-leftover class inside third-party code on a
+crash path, not a defect in the draft's logic, but it
+cannot be proven game-benign (the reporter writes via
+ints and the garbage free writes wild memory), so no
+deviation is recorded. A future attempt could mirror
+BX/DX at the reporter call, but the original's values
+there are f_12f8_0039's exit leftovers, not constants.
+
+Counts after part 133: STRICT 476, FUNCTIONAL 500 --
+UNCHANGED. Original EXE sha256 re-verified aebde62f...
+at commit.
