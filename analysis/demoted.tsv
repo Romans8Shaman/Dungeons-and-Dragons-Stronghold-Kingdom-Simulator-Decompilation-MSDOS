@@ -47,3 +47,4 @@ x_375a_10ac	r16zAC re-counted: register-exact (SI counter, BX-free null test, or
 x_52b3_12b7	r16zAD re-counted: record pointer loads as the original (AX, DX = seg, ES:BX); deep 264/0/136	re-counted	2026-12-02
 x_3247_2d75	-	RE-ADMITTED (functional) part 151 under deviation D34: deep 397/1/2 at --budget 4000000 both sides; the 1 DIFF (trial 157) trace-proven stack-alias self-read of the who local; ES-leftover mirror defect fixed; game test g143 15/16 part 13; strict count unchanged	2026-12-10
 x_2d89_1945	-	RE-ADMITTED (functional) part 153 under deviation D35: deep 224/2/174, both DIFFs trace-proven own-return-address artifacts in a wild data-as-code trajectory; game test g146 15/16 part 13; strict count unchanged	2026-12-10
+x_2ad5_0648	-	RE-ADMITTED (functional) part 154 under deviation D36: deep 346/12/42, all 12 DIFFs trace-proven to the printf vararg pointer differing by the 0x24 frame-depth delta; game test g147 15/16 part 13; strict count unchanged	2026-12-10

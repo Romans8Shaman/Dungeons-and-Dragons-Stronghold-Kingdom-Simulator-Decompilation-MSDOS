@@ -1,0 +1,67 @@
+x_2ad5_0648 -- part 154 evidence summary (deviation D36)
+
+Port: src/manual/x_2ad5_0648.c (r15 draft with
+the mandate fixes of parts 135-136: three genuine
+defects fixed, full register mirror added; deep DIFFs
+110 -> 9 there). No code change this part.
+
+Gates (this part, standard budget 150000, seed 1234,
+400 trials):
+- default: 400 OK / 0 DIFF / 0 budget, cov 18.9 --
+  FULLY CLEAN (default_0648.json).
+- deep: 346 OK / 12 DIFF / 42 budget, cov 94.7
+  (deep_0648.json). DIFF trials: 13, 45, 49, 93, 193,
+  241, 253, 273, 277, 321, 333, 349 (the nine from
+  part 135's 300-trial run, plus 321/333/349).
+
+Mechanism -- proven for EVERY DIFF trial, uniformly:
+the candidate's register mirror needs ~0x24 bytes of
+frame locals where the original's frame is 4 bytes
+below BP, so in the candidate's run every framed
+callee's BP/SP sits exactly 0x24 lower. SP/BP alone
+never split a trial (the harness normalises stack
+pointers in trace comparisons, and the OK trials --
+346 of them, including every default trial -- run
+the same callees). The split happens only when a
+stack-derived VALUE escapes the frame, and in all
+12 trials the first escaping value is the same one,
+verified per trial with tools/maptrace.py full
+traces aligned on shared (non-own-code) steps,
+comparing all registers except SP/BP:
+
+  first divergence at shared step 67 in every trial:
+  inside the RTL printf f_0000_2747 (reached deep in
+  the f_1337_0070 subtree), at 1000:2759
+  `lea ax, [bp + 0xa]` -- printf computing its vararg
+  pointer from its own BP. Original AX = 0xfeca,
+  candidate AX = 0xfea6: exactly -0x24, the frame
+  delta, in all 12 trials (13 traced in part 135;
+  45/49/93/193/241/253/273/277/321/333/349 traced
+  this part). The pointer is pushed and consumed by
+  the format machinery on garbage format state, and
+  the runs diverge chaotically downstream (wild
+  landings differ per trial; final payloads are
+  register/memory chaos). Nothing before step 67
+  differs in any register except SP/BP.
+
+Why this is an artifact class, not a port defect:
+the differing value is a stack ADDRESS, not data.
+It is observable only because the garbage-state
+printf dereferences its own vararg area on random
+inputs; with any real format string and arguments
+the pointer is correct in both builds by
+construction (it points at each build's own
+arguments). The delta is a compiler frame-layout
+property (the mirror state cannot move to DGROUP
+statics -- the harness compares DGROUP memory --
+and Watcom allocates the mirror locals in the
+frame). Cf. D27 (x_375a_1254), where the same
+frame-depth delta was the ENTIRE payload of the
+sole deep DIFF (sp_delta only): here the delta
+escapes through printf's lea and amplifies, which
+is why these trials show chaotic payloads instead
+of a bare sp_delta. --stk-filter does not certify
+the class (stkalias: 0, part 135) because the pointer
+is printf's own frame pointer, not a random far
+pointer write; the per-trial trace proof above is
+the evidence instead.

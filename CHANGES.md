@@ -1503,3 +1503,64 @@ gate JSONs):
   helpers). Functional count only; the strict
   count is unchanged. Companion row:
   analysis/deviation_promotions.tsv.
+
+## D36 -- 2026-12-10 -- x_2ad5_0648 promoted with 12 deep
+DIFFs, every one trace-proven to the candidate's extra
+frame depth escaping through the RTL printf's vararg
+pointer (deviation from the strict deep gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the r15 draft with the parts 135-136 mandate fixes:
+three genuine defects fixed, full register mirror added,
+deep DIFFs 110 -> 9 at 300 trials) was promoted to the
+FUNCTIONAL count with the default gate FULLY CLEAN
+(400 OK / 0 DIFF / 0 budget, cov 18.9) and the deep gate
+at 346 OK / 12 DIFF / 42 budget (400 trials, cov 94.7),
+because every DIFF is one mechanism, proven per trial
+with the address-mapping tracer (tools/maptrace.py;
+evidence in analysis/deviation/demoted/0648_summary.txt
+and the two gate JSONs):
+
+- The candidate's register mirror needs ~0x24 bytes of
+  frame locals where the original's frame is 4 bytes
+  below BP, so in the candidate's run every framed
+  callee's BP/SP sits exactly 0x24 lower. That alone
+  splits nothing (346 deep OK trials and all 400
+  default trials run the same callees). The split
+  happens only when a stack-derived VALUE escapes the
+  frame, and in all 12 DIFF trials (13, 45, 49, 93,
+  193, 241, 253, 273, 277, 321, 333, 349) the first
+  escaping value is identical: aligned on shared
+  (non-own-code) steps and comparing all registers
+  except SP/BP, the first divergence is at shared
+  step 67 in every trial -- inside the RTL printf
+  f_0000_2747 (reached deep in the f_1337_0070
+  subtree), at 1000:2759 `lea ax, [bp + 0xa]`, printf
+  computing its vararg pointer from its own BP:
+  AX = 0xfeca (original) vs 0xfea6 (candidate),
+  exactly -0x24. The pointer is pushed and consumed
+  by the format machinery on garbage format state,
+  and the runs diverge chaotically downstream.
+- The differing value is a stack ADDRESS, not data:
+  with any real format string and arguments the
+  pointer is correct in both builds by construction
+  (it points at each build's own arguments). The
+  delta is a compiler frame-layout property: the
+  mirror state cannot move to DGROUP statics (the
+  harness compares DGROUP memory) and Watcom
+  allocates the mirror locals in the frame. Cf. D27
+  (x_375a_1254), where the same frame-depth delta
+  was the entire payload of the sole deep DIFF
+  (sp_delta only); here the delta escapes through
+  printf's lea and amplifies, hence the chaotic
+  payloads. --stk-filter does not certify the class
+  (stkalias: 0) because the pointer is printf's own
+  frame pointer, not a random far-pointer write; the
+  per-trial trace proof is the evidence instead.
+- Game test (ground truth, not waived): g147 (pass EXE
+  628,944 bytes): demo_cmp 15/16, sole missing
+  f03194d6dd, proven variant f2f583afd3 at frame 125
+  held 3 grabs (varchk) -> PROOF part 13 rule satisfied.
+- Audit class: true C (88/744 helper bytes = 11.8%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

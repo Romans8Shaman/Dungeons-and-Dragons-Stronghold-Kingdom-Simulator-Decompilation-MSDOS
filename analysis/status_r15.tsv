@@ -180,7 +180,7 @@ x_2ad5_034e	PASS	verified r16zZ-manual
 x_2ad5_037e	skip:artifact:in_AX	
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
-x_2ad5_0648	DEMOTED	ok=400 diff=0 budget=0 cov=18.9
+x_2ad5_0648	PASS	verified dev36-manual
 x_2ad5_0761	PASS-unmerged	ok=398 diff=0 budget=2 cov=92.3
 x_2ad5_07c2	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2ad5_081e	PASS	verified dev4-manual

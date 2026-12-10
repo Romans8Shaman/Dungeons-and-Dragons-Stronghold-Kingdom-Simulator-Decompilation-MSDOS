@@ -6016,3 +6016,63 @@ proofs or a layout attack), x_375a_12dc (BX/DX
 leftover mirror at the error reporter); the 3
 game-test rejects (x_375a_0a10, x_2ad5_0761,
 x_3247_2301).
+
+## Part 154 (2026-12-10, mandate run): x_2ad5_0648 re-admitted to the FUNCTIONAL count under deviation D36 (all 12 deep DIFFs trace-proven to the printf vararg pointer differing by the 0x24 frame-depth delta)
+
+x_2ad5_0648 (demoted; r15 draft with the parts
+135-136 fixes -- three genuine defects fixed, full
+register mirror; no code change this part) was
+finished by completing the per-trial proofs part 135
+left open:
+
+- Gates this part (standard budget, 400 trials):
+  default 400 OK / 0 DIFF / 0 budget, cov 18.9 --
+  FULLY CLEAN. Deep 346 OK / 12 DIFF / 42 budget, cov
+  94.7; DIFF trials 13, 45, 49, 93, 193, 241, 253,
+  273, 277, 321, 333, 349.
+- Every DIFF trial was traced with tools/maptrace.py
+  and aligned on shared (non-own-code) steps,
+  comparing all registers except SP/BP. In ALL 12
+  trials the first divergence is at shared step 67:
+  inside the RTL printf f_0000_2747 (reached deep in
+  the f_1337_0070 subtree), at 1000:2759
+  `lea ax, [bp + 0xa]` -- printf computing its vararg
+  pointer from its own BP. AX = 0xfeca (original) vs
+  0xfea6 (candidate): exactly the candidate's 0x24
+  extra frame depth (mirror locals vs the original's
+  4-byte frame). The pointer escapes into the format
+  machinery on garbage state and the runs diverge
+  chaotically downstream; nothing before step 67
+  differs except SP/BP. The differing value is a
+  stack address, not data -- with real arguments it
+  is correct in both builds by construction. Promoted
+  to the FUNCTIONAL count under deviation D36
+  (CHANGES.md; evidence in
+  analysis/deviation/demoted/0648_summary.txt). The
+  strict count does not include it. A re-admission
+  row was appended to analysis/demoted.tsv.
+
+Game test g147 (pass EXE 628,944 bytes): demo_cmp
+15/16, sole missing f03194d6dd, proven variant
+f2f583afd3 at frame 125 held 3 grabs (varchk) -- part
+13 rule satisfied. Audit: true C (88/744 helper
+bytes = 11.8%).
+
+Counts after part 154 (525 denominator): STRICT
+the export official 478 of 525 (468 true C + 10 hybrid)
+-- UNCHANGED. FUNCTIONAL count 518 of 525 (494 true
+C + 24 hybrid). Unresolved remainder: 7 of 525
+(2 PASS-unmerged game-test rejects, 1 demoted,
+4 compile-park rows). 771-row status accounting:
+518 PASS, 2 PASS-unmerged, 245 skip, 1 DEMOTED,
+1 DIFF (the x_6c74_2b38 fragment), 4 compile parks,
+0 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 1 demoted (x_2f6d_26bd --
+stays unless a genuinely new idea); compile parks
+x_1ed2_0d35 (exact frame offsets for its locals),
+x_2f6d_251d (per-trial proofs or a layout attack),
+x_375a_12dc (BX/DX leftover mirror at the error
+reporter); the 3 game-test rejects (x_375a_0a10,
+x_2ad5_0761, x_3247_2301).
