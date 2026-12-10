@@ -5271,3 +5271,42 @@ C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 505 of 771
 2 PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 9 compile
 parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
 re-verified aebde62f... at commit.
+
+## Part 142 (2026-12-10, mandate run): x_1ed2_0d35 re-screened -- default fully clean, deep 7 DIFFs of the stack-address class, stays parked
+
+The r16z draft of the key/click wait loop (compiles
+as-is; the export matched the frame depth with a volatile
+local) was re-screened. Default gate FULLY CLEAN
+(150 OK / 0 DIFF / 150 budget, cov 59.2). Deep gate:
+152 OK / 7 DIFF / 141 budget (cov 73.2). The first DIFF
+is the class the footer describes: a callee writing
+through random pointers swaps bytes between a stack
+address and a DGROUP address (0x24406 <-> 0x29b5d in the
+first DIFF), and SI/DI exit values differ. The function's
+own callees receive pointers to its locals (&x, &y), so
+the exact stack OFFSETS of the locals -- not just the
+frame depth -- are observable, and Watcom's layout does
+not reproduce them. Per-trial proofs were not completed,
+so no deviation; the function stays parked. A future
+attempt would need the candidate's locals at the
+original's exact frame offsets.
+
+## Part 143 (2026-12-10, mandate run): x_2f6d_251d re-screened -- default 1 DIFF, deep 18 DIFFs, stays parked
+
+The r16z draft of the game tick (compiles as-is;
+needs its --plant header) was re-screened. Default gate:
+288 OK / 1 DIFF / 11 budget (cov 95.2) -- the single DIFF
+is inside the huge callee f_2f6d_1082 on random data
+(BP clobbered to a planted value, writes to the IVT area
+at 0x380), the trial the export flagged. Deep gate:
+208 OK / 18 DIFF / 74 budget (cov 97.6), first DIFF a
+bare AX exit-leftover difference -- the tick's real
+callees are register-sensitive beyond what the draft
+mirrors, so this is not a single-artifact situation.
+A --stk-filter audit was started to classify the deep
+DIFFs; pending its result the function stays parked.
+(Also this session: the VM was replaced again -- pip
+unicorn/capstone/pefile reinstalled, /workspace symlink
+recreated, apt restore of dosbox/xdotool/imagemagick/
+nasm in progress; no committed work lost, HEAD was
+63dbd84 on arrival, EXE hash re-verified.)
