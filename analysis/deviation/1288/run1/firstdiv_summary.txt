@@ -1,0 +1,25 @@
+x_354f_1288 (seed 1234, --ret ax --budget 2000000 both sides).
+Gates: default 368 OK / 6 DIFF / 26 budget (cov 94.0); deep 312 OK / 2 DIFF / 86 budget.
+the export (r16z part 13): the candidate is instruction-identical to the original;
+every remaining DIFF is a trial where free() of a random harness pointer
+corrupts memory and at least one side crashes or wanders the wreckage.
+firstdiv on all 8 DIFF trials (default 45, 53, 56, 64, 79, 233; deep 270, 398):
+- 45: candidate trace (114782 steps) is a register-identical prefix of the
+  original's; the original then wanders to the 300001 recording cap.
+- 53: identical for 1956 steps; first divergence INSIDE f_0000_2d01 (the
+  validity walk) as it reads through a wild array pointer -- the bytes at a
+  random address are layout-dependent, so the walk registers differ.
+- 56: identical for 14968 steps; then the candidate wanders to the cap
+  while the original ends at 19387 (mirror image of 45).
+- 64: traces identical for all 300001 recorded steps on BOTH sides.
+- 79: identical for 5571 steps; divergence inside f_0000_2d01 walking a
+  wild pointer, as in 53.
+- 233: candidate trace (21529 steps) is a register-identical prefix; the
+  original wanders to the cap.
+- deep 270: identical for 27 steps; divergence inside the callee chain
+  after f_0000_2d01 reads a wild pointer's deep-randomised target memory.
+- deep 398: identical for 4976 steps; divergence inside the RTL heap walk
+  (0x47f9a) over memory the wild frees corrupted.
+No trial shows a divergence in the function's own code or a clean semantic
+mismatch on a valid input: on every trial where the array pointers are
+valid or null, both sides agree (368 + 312 OK trials).

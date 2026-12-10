@@ -319,7 +319,7 @@ x_354f_10c5	PASS	ok=400 diff=0 budget=0 cov=83.9
 x_354f_1104	PASS	ok=400 diff=0 budget=0 cov=89.7
 x_354f_1175	PASS	ok=400 diff=0 budget=0 cov=92.8
 x_354f_120d	skip:artifact:in_DX	
-x_354f_1288	DIFF	ok=15 diff=250 budget=135 cov=94.0
+x_354f_1288	PASS	verified dev6-manual
 x_354f_1303	skip:artifact:in_DX	
 x_354f_144e	PASS	ok=312 diff=0 budget=88 cov=75.0
 x_354f_1470	PASS	ok=348 diff=0 budget=52 cov=81.5

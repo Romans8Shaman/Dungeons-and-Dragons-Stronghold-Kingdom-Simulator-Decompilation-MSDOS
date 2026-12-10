@@ -263,3 +263,42 @@ free() class:
 - Audit class: true C (no #pragma aux helpers at all).
   Functional count only; the strict count is unchanged.
   Companion row: analysis/deviation_promotions.tsv.
+
+## D6 -- 2026-12-09 -- x_354f_1288 promoted with 8 wild-pointer
+DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This
+function was promoted to the FUNCTIONAL count with default
+368 OK / 6 DIFF / 26 budget and deep 312 OK / 2 DIFF / 86
+budget (both at the draft header's 2M budget, identical on
+both sides, exactly reproducing the recorded numbers),
+because all 8 DIFF trials are the wild-pointer free() class:
+
+- The function frees the non-null entries of a far-pointer
+  array after a validity walk (f_0000_2d01). In the DIFF
+  trials the array holds harness-random pointers; the walk
+  and free() then read and corrupt arbitrary memory, and at
+  least one side crashes or wanders the wreckage. the export
+  (r16z part 13) verified the candidate is
+  instruction-identical to the original and that no DIFF
+  trial shows a clean semantic mismatch.
+- Trace proof (tools/firstdiv.py on all 8 DIFF trials;
+  analysis/deviation/1288/run1/firstdiv_summary.txt): trials
+  45, 233 (default) and 64 (default) have register-identical
+  prefixes -- in trial 64 the traces are identical for all
+  300,001 recorded steps on both sides; trials 53, 79
+  (default) and 270 (deep) diverge only INSIDE f_0000_2d01
+  as it reads through a wild pointer, whose target bytes are
+  layout-dependent; trial 56 (default) is the mirror of 45
+  (the candidate wanders, the original ends); trial 398
+  (deep) diverges inside the RTL heap walk over memory the
+  wild frees corrupted. No divergence occurs in the
+  function's own code, and on every trial with valid or null
+  array entries both sides agree.
+- Game test (ground truth, not waived): g109 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: HYBRID (54/131 helper bytes = 41.2%, no loop
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

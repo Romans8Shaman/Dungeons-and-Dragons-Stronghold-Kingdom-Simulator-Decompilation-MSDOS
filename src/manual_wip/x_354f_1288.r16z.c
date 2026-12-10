@@ -35,3 +35,11 @@ u16 FN x_354f_1288(u32 FAR *arr, u16 n)
   rest_sidi();
   return rd_ax();
 }
+
+/* MANDATE RUN (2026-12-09, part 106): gates reproduced exactly (default
+   368/6/26, deep 312/2/86 at the header's 2M budget). All 8 DIFF trials
+   traced with tools/firstdiv.py: divergences occur only inside the
+   callees walking/freeing wild array pointers, or as post-corruption
+   runaway-length differences with register-identical prefixes
+   (analysis/deviation/1288/run1/). Promoted under CHANGES.md deviation
+   D6 into the FUNCTIONAL count only. */

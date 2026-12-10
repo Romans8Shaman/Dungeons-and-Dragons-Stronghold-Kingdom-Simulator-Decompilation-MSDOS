@@ -3591,3 +3591,46 @@ x_2b98_0079; remaining compile parks; the 20 demoted; the 2
 game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
 x_20bf_028c disposition still to be documented in CHANGES.md.
+
+## Part 106 (2026-12-09, mandate run): x_354f_1288 functionally complete (deviation D6)
+
+Batch: x_354f_1288 (free a far-pointer array after a validity
+walk), second of the wild-trial parks and the archetype of the
+class (cf. D5). Gates reproduced the recorded numbers
+exactly (seed 1234, header budget 2M both sides): default
+368 OK / 6 DIFF / 26 budget, deep 312 OK / 2 DIFF / 86 budget,
+cov 94.0. All 8 DIFF trials (default 45, 53, 56, 64, 79, 233;
+deep 270, 398) traced with tools/firstdiv.py: divergences are
+only inside the callees walking/freeing wild array pointers,
+or post-corruption runaway-length differences with
+register-identical prefixes (trial 64: traces identical for
+all 300,001 recorded steps on both sides). The
+instruction-identical finding stands. Evidence:
+analysis/deviation/1288/run1/firstdiv_summary.txt.
+
+Game test g109: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 123 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: HYBRID (54/131
+helper bytes = 41.2%, no loop helpers). Promoted under
+CHANGES.md deviation D6 into the FUNCTIONAL count only (tag
+dev6-manual; companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 106: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 474 of 771 (461 true C + 13 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6).
+analysis/verified.tsv has 476 lines (header + 475 rows: 474
+counted + the difftest-only row). Status table rebuilt: 474
+PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 14 DIFF + 15
+compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: wild-trial parks x_223c_0879, x_20bf_0000,
+x_038e_01a6; address-dependent x_3247_2301, x_59bd_108a,
+x_223c_0239; mocked-pointer alias x_3247_0000;
+environment-blocked x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a,
+x_2b98_0079; remaining compile parks; the 20 demoted; the 2
+game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
+x_20bf_028c disposition still to be documented in CHANGES.md.
