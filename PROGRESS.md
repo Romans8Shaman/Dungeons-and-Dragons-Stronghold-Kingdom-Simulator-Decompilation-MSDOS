@@ -5126,3 +5126,36 @@ DI outside the wrap range.
 Counts after part 137: STRICT 476, FUNCTIONAL 501 --
 UNCHANGED. Original EXE sha256 re-verified aebde62f...
 at commit.
+
+## Part 138 (2026-12-10, mandate run): x_5236_01ed STRICT re-admission (register mirror; both gates fully clean; game test g134)
+
+x_5236_01ed (paragraph-block allocator) was demoted with
+deep 367 OK / 17 DIFF / 16 budget. The r11 C logic
+proved faithful line-by-line against the asm; the DIFFs
+were the register-leftover class. The port now mirrors
+every register at its three call sites: the real
+f_0000_0a93 shift helper is called with DX:AX =
+(hi:lo)+0x13 and CL = 4 (instead of Watcom's LXRSH),
+f_5236_0121 is reached with SI = block segment,
+DI = paras, AX = paras (first call) then the previous
+block's size word, ES = entry ES then the previous block
+segment, DX/BX/CX on capture chains, and f_5236_01b9
+with AX = ES = the split segment and DX = size - paras.
+Arguments are push-first staged; SI/DI are saved/restored
+as the original's push si/di.
+
+Gates (fixcheck f159, 400 trials): default FULLY CLEAN,
+deep FULLY CLEAN (screen at 300 trials: 286 OK / 0 DIFF /
+14 budget, cov 53.8). Merged by fixcheck (tag f159-manual;
+audit: true C). Game test g134 (pass EXE 624,896 bytes):
+demo_cmp 15/16, sole missing f03194d6dd, proven variant
+f2f583afd3 at frame 117 held 2 grabs (varchk) -- part 13
+rule satisfied. STRICT re-admission of a demoted
+function; no deviation.
+
+Counts after part 138: STRICT the export 477 of 771 (467 true
+C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 502 of 771
+(485 true C + 17 hybrid). Status table: 502 PASS,
+2 PASS-unmerged, 246 skip, 6 DEMOTED, 2 DIFF, 10 compile
+parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
