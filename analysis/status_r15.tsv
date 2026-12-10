@@ -63,7 +63,7 @@ x_1ed2_05e9	skip:artifact:in_DX
 x_1ed2_0938	skip:artifact:in_DX	
 x_1ed2_0ad1	PASS	ok=400 diff=0 budget=0 cov=63.6
 x_1ed2_0adf	skip:artifact:in_DX	
-x_1ed2_0d35	compile	src/auto/x_1ed2_0d35.c(41): Error! E1029: Expression must be 'pointer to ...' | src/auto/x_1ed2_0d35
+x_1ed2_0d35	PASS	ok=200 diff=0 budget=200 cov=59.2
 x_1ed2_0efd	PASS	ok=309 diff=0 budget=91 cov=98.3
 x_1ed2_10c7	PASS	ok=400 diff=0 budget=0 cov=98.6
 x_1ed2_130a	skip:artifact:in_DX	

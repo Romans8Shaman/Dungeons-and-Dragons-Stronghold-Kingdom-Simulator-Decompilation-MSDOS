@@ -6154,3 +6154,75 @@ x_1ed2_0d35 (exact frame offsets for its locals),
 x_2f6d_251d (per-trial proofs or a layout attack);
 the 3 game-test rejects (x_375a_0a10, x_2ad5_0761,
 x_3247_2301).
+
+## Part 156 (2026-12-10, mandate run): x_1ed2_0d35 STRICT promotion -- the "stack-address class" was the port's register structure
+
+x_1ed2_0d35 (key/click wait loop; r16z draft,
+parts 142 re-screen) finished. Part 142 parked it as
+the stack-address class ("callees receive pointers to
+its locals, so exact local offsets are observable").
+Tracing the deep DIFF trials (41, 81, 137 first;
+tools/firstdiv.py) showed every one diverges at step
+0 or the first callee entries on REGISTER leftovers,
+not stack addresses:
+
+- Step 0 (all traced trials): the candidate reaches
+  f_12de_0025 with AX = 0xffff (Watcom's u32 store of
+  the -1 initial `last`); the original stores -1 with
+  immediate stores (1ed2:0d3d/0d42) and keeps its
+  entry AX. Fixed with init_last (the original's two
+  immediate stores as an aux).
+- Next divergence (trial 41, step 39, f_1ed2_0938
+  entry): SI/DI swapped -- the original keeps x0 in
+  DI and the key result in SI (frame: sub sp,8 /
+  push si / push di); Watcom had x0 in SI and the key
+  result in a frame slot. Restructured with the
+  regmirror idiom: rm_save_sidi/rm_rest_sidi at the
+  boundaries, rm_set_di(g_00e4) after the open call,
+  rm_set_si after each f_1ed2_0adf, the mouse compare
+  via rm_get_di, and the return via rm_get_si.
+- The timer compare/update now runs through
+  tprime/tload aux helpers (the original's loads at
+  1ed2:0d69-0d8c) so AX = timer high word, DX =
+  timer low word at every call on both paths.
+
+The compiled frame is the original's exactly:
+sub sp,8, saved si/di below the locals, `last` in
+the original's slots ([bp-8] low / [bp-6] high).
+(Two build gotchas recorded for future parts: cc.sh
+runs wcc with -we, so a W200 "never assigned" warning
+on an aux-only-written variable silently leaves a
+STALE obj in place -- the draft carries a redundant
+post-call C assignment to `last` for this reason;
+and wcc -fo= with a /tmp path does not write the obj
+there.)
+
+Gates (fixcheck f156, standard configuration, 400
+trials; logs in analysis/deviation/0d35/run1/):
+default 200 OK / 0 DIFF / 200 budget (cov 59.2) and
+deep 212 OK / 0 DIFF / 188 budget (cov 91.1) --
+BOTH FULLY CLEAN, so this is a STRICT promotion, no
+CHANGES.md entry. Game test g149 (pass EXE 629,520
+bytes): BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 3
+grabs (varchk) -> part 13 rule satisfied. Audit:
+true C (465 code bytes, 49 helper bytes = 10.5%,
+no loop helpers).
+
+Counts after part 156 (525 denominator): STRICT
+the export official 480 of 525 (470 true C + 10 hybrid).
+FUNCTIONAL count 520 of 525 (496 true C + 24
+hybrid). Unresolved remainder: 5 of 525 (1 demoted,
+1 compile park, 3 game-test rejects; x_3247_2301 is
+both a compile-park row and a reject). 771-row
+status accounting: 520 PASS, 2 PASS-unmerged, 245
+skip, 1 DEMOTED, 1 DIFF (the x_6c74_2b38 fragment),
+2 compile parks, 0 DIFFTEST-ONLY = 771. Original
+EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: x_2f6d_26bd (demoted -- trace
+the 4 deep DIFF trials to pin or refute the
+randomized-plant mechanism); compile park
+x_2f6d_251d (per-trial proofs or a layout attack);
+the 3 game-test rejects (x_375a_0a10, x_2ad5_0761,
+x_3247_2301).

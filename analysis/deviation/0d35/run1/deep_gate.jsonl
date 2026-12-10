@@ -1,0 +1,1 @@
+{"name":"x_1ed2_0d35","stage":"test","source":"manual","r":"{\"func\": \"1ed2:0d35\", \"name\": \"x_1ed2_0d35\", \"nargs\": 0, \"res\": {\"ok\": 212, \"DIFF\": 0, \"budget\": 188}, \"cov\": 91.1, \"narrowed\": null, \"first\": null, \"nglob\": 26}\n"}
