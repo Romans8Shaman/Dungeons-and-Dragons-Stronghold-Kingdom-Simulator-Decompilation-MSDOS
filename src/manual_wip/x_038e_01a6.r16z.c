@@ -20,3 +20,10 @@ void FN x_038e_01a6(u8 FAR *d, u8 FAR *s, u16 n)
     d++;
   } while (--n);
 }
+
+/* MANDATE RUN (2026-12-09, part 107): gates reproduced exactly (default
+   399/1/0, deep 383/0/17 fully clean). The sole DIFF is the
+   self-modifying-code trial 74 analysed in the header above -- outcome
+   depends on where the function's own code sits, an address-class
+   artifact (analysis/deviation/01a6/run1/). Promoted under CHANGES.md
+   deviation D7 into the FUNCTIONAL count only. */

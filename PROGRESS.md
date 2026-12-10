@@ -3634,3 +3634,47 @@ x_2b98_0079; remaining compile parks; the 20 demoted; the 2
 game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
 x_20bf_028c disposition still to be documented in CHANGES.md.
+
+## Part 107 (2026-12-09, mandate run): x_038e_01a6 functionally complete (deviation D7)
+
+Batch: x_038e_01a6 (byte copy skipping zero source bytes),
+third of the wild-trial parks. Gates reproduced the
+recorded numbers exactly: default 399 OK / 1 DIFF / 0 budget,
+deep 383 OK / 0 DIFF / 17 budget (fully clean), cov 82.8. The
+sole DIFF (default trial 74) is the self-modifying-code case
+the export analysed in the draft header: a 65,536-byte copy over
+a range containing both sides' code; the original overwrites
+its own loop body and burns the 2M budget in corrupted bytes,
+the candidate corrupts its differently-placed code and
+returns. Deep excludes the trial via its self-modification
+check. Evidence: analysis/deviation/01a6/run1/firstdiv_summary.txt.
+
+Game test g110: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (no
+helpers). x_038e_01a6 is a resident-segment function: it
+enters analysis/verified_resident.txt and is patched into the
+game-test EXE by tools/patch_resident.py. Promoted under
+CHANGES.md deviation D7 into the FUNCTIONAL count only (tag
+dev7-manual; companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 107: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 475 of 771 (462 true C + 13 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5), x_354f_1288 (D6),
+x_038e_01a6 (D7). analysis/verified.tsv has 477 lines (header
++ 476 rows: 475 counted + the difftest-only row). Status
+table rebuilt: 475 PASS, 2 PASS-unmerged, 246 skip, 20
+DEMOTED, 13 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: wild-trial parks x_223c_0879, x_20bf_0000;
+address-dependent x_3247_2301, x_59bd_108a, x_223c_0239;
+mocked-pointer alias x_3247_0000; environment-blocked
+x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a, x_2b98_0079; remaining
+compile parks; the 20 demoted; the 2 game-test rejects;
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
+disposition still to be documented in CHANGES.md.

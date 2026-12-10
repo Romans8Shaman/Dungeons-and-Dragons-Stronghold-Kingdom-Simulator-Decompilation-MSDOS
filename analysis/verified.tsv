@@ -1,4 +1,5 @@
 # name	trials_ok	cov%	ret_narrowed	c_sha256_16	source
+x_038e_01a6	399	82.8		144ec80e6db3b799	dev7-manual
 x_03aa_000b	400	77.5		97c1ac748a01e226	r7
 x_03aa_005b	400	97.1		1fa6d9af5afe6200	r16zI-manual
 x_03aa_0165	400	31.6	['ax', 'al']	30fe15f7c41b77ed	r7

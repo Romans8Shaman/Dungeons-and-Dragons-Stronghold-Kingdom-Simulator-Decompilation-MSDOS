@@ -302,3 +302,40 @@ because all 8 DIFF trials are the wild-pointer free() class:
 - Audit class: HYBRID (54/131 helper bytes = 41.2%, no loop
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D7 -- 2026-12-09 -- x_038e_01a6 promoted with 1
+self-modifying-code DIFF (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default = 0 DIFF. This function
+was promoted to the FUNCTIONAL count with default 399 OK /
+1 DIFF / 0 budget and a FULLY CLEAN deep gate (383 OK /
+0 DIFF / 17 budget), because the sole default DIFF is a
+code-placement artifact:
+
+- The function copies n bytes from s to d, skipping zero
+  source bytes (n = 0 means 65,536). In default trial 74 the
+  arguments are dst=1578:32767, src=27466:34816, n=0, so the
+  copy spans physical 0x62A0-0x1629F -- a range containing
+  BOTH the original's own code (0x138E0+) and the
+  candidate's scratch code (0xF8000+). The original
+  overwrites its own loop body at ~iteration 22,520 (its SI
+  stops at 0xDFF9 = src_off + 22,521) and burns the whole
+  2,000,000 budget executing corrupted bytes (err =
+  'budget'); the candidate corrupts its own
+  differently-placed code and happens to return. The
+  outcome depends on where the function's code happens to
+  sit in memory; no self-contained C implementation could
+  match it, and the original's behaviour would equally
+  depend on its own load address. Full analysis in the
+  draft header (the export, 2026-12-07); summary in
+  analysis/deviation/01a6/run1/.
+- Deep mode excludes this very trial itself via its
+  self-modification check (it is one of the 17 budget
+  outcomes), hence the clean deep 0 DIFF.
+- Game test (ground truth, not waived): g110 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (no #pragma aux helpers). Functional
+  count only; the strict count is unchanged.
+  Companion row: analysis/deviation_promotions.tsv.
