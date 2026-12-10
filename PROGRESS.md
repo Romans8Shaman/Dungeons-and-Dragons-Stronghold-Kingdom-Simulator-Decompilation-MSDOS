@@ -5727,3 +5727,97 @@ its locals), x_2f6d_251d (per-trial proofs or a layout
 attack), x_375a_12dc (BX/DX leftover mirror at the error
 reporter); the 3 game-test rejects (x_375a_0a10,
 x_2ad5_0761, x_3247_2301).
+
+## Part 151 (2026-12-10, mandate run): x_3247_2d75 re-admitted to the FUNCTIONAL count under deviation D34 (ES-leftover mirror defect fixed; deep DIFF trace-proven to be the planted table aliasing the function's own stack)
+
+REPORTING CHANGE (owner instruction, 2026-12-10): from
+this part on, counts are reported against the REAL
+function total. The 771 figure includes 246 entries
+that are not real standalone functions (the 245 skips
+plus the x_6c74_2b38 epilogue fragment), so the real
+total is 771 - 246 = 525. The underlying bookkeeping
+(verified.tsv, deviation_promotions.tsv, the 771-row
+status accounting) is unchanged; only the reported
+denominator changes.
+
+x_3247_2d75 (demoted, r15 register-mirror draft)
+was finished this part:
+
+- A genuine defect in the mirror was found with the
+  address-mapping tracer and FIXED: the mirror dropped
+  the search loops' ES leftover. The original leaves
+  ES = the record table's segment after a search loop
+  (its per-iteration les bx,[0x908e]) and enters the
+  next f_1337_005c call with it (maptrace trial 23:
+  ES = 0xdd1e, the table segment); the draft restored
+  the stale pre-loop ES (DGROUP 0x2410). The mirror
+  now models the loop ES (seg(basep) after a mismatch
+  iteration; the callee's exit ES after a call
+  iteration; seg(g_908e) after the who0 loop's b33
+  pointer reload). The who0 b33 read was also folded
+  through the reloaded table pointer (identical
+  pointer, leaner source). With the fix, trial 23 at
+  the raised budget compares ok end to end (orig
+  1,269,816 steps, cand 2,339,727).
+- Gates at --budget 4000000 on BOTH sides (raise
+  logged in analysis/runs/budget_raises.log; needed
+  because the candidate executes ~1.84x the original's
+  instructions in the search loops -- Watcom codegen
+  ~22 instr/record vs the original's 13, a codegen
+  property verified by disassembly after two source
+  restructurings compiled back into the same shape):
+  default 400 OK / 0 DIFF / 0 budget, cov 32.3 --
+  FULLY CLEAN. Deep 397 OK / 1 DIFF / 2 budget, cov
+  97.4; the 2 budget trials (207, 331) are both-sides
+  budget (difftest's classification rule), so no
+  candidate-only overrun remains.
+- The 1 deep DIFF (trial 157) is trace-proven
+  (tools/maptrace.py, full trace): the trial plants
+  the record table at 9503:3e70, overlapping SS, so
+  the who1 walk reads the byte at its OWN who1 local
+  through the table pointer -- 0xca = whoc by
+  construction, so both sides "match" there. The
+  local's frame offset differs (original [bp-7],
+  linear 0x9FEF3, reached at walk index 31503, args
+  (4132, 42276); candidate [bp-0x10], linear 0x9FEEA,
+  index 6480, args (0, 8570)); all 77 callee-boundary
+  steps match. A stack-address artifact, impossible
+  with the game's real heap table. Promoted to the
+  FUNCTIONAL count under deviation D34 (CHANGES.md;
+  evidence in analysis/deviation/demoted/, incl.
+  2d75_summary.txt). The strict count does not
+  include it. A re-admission row was appended to
+  analysis/demoted.tsv.
+
+Game test g143 (pass EXE 627,920 bytes): demo_cmp
+15/16, sole missing f03194d6dd, proven variant
+f2f583afd3 at frame 125 held 3 grabs (varchk) -- part
+13 rule satisfied. Audit: true C (104/1193 helper
+bytes = 8.7%).
+
+Counts after part 151 (new 525 denominator): STRICT
+the export official 478 of 525 (468 true C + 10 hybrid),
+plus 9 difftest-only (not counted in either total).
+FUNCTIONAL count 507 of 525 (490 true C + 17 hybrid).
+Unresolved remainder: 9 of 525 (2 PASS-unmerged
+game-test rejects, 3 demoted, 4 compile-park rows).
+771-row status accounting: 507 PASS, 2 PASS-unmerged,
+245 skip, 3 DEMOTED, 1 DIFF (the x_6c74_2b38
+fragment), 4 compile parks, 9 DIFFTEST-ONLY = 771.
+Original EXE sha256 re-verified aebde62f... at commit.
+(Note: the VM was replaced mid-part; the environment
+was restored -- /workspace symlink, apt packages via
+the OS intent replay, pip unicorn/capstone/pefile,
+Xvfb :99 -- and all part 151 work on disk survived;
+work resumed from the last commit, HEAD 0116965.)
+
+Remaining worklist: the 3 demoted (x_2ad5_0648
+frame-depth attack or per-trial proofs for its 9 deep
+DIFFs; x_2d89_1945 sole deep DIFF localised to
+data-as-code in the unloaded overlay segment;
+x_2f6d_26bd stays unless a genuinely new idea);
+compile parks x_1ed2_0d35 (exact frame offsets for
+its locals), x_2f6d_251d (per-trial proofs or a
+layout attack), x_375a_12dc (BX/DX leftover mirror at
+the error reporter); the 3 game-test rejects
+(x_375a_0a10, x_2ad5_0761, x_3247_2301).

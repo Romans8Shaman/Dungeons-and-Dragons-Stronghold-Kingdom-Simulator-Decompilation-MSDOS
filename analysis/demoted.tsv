@@ -45,3 +45,4 @@ x_52b3_12b7	r16z deep re-test (dxcf audit): 206 OK / 58 DIFF / 136 budget; regis
 x_3247_1c16	r16zAA re-counted: the int 66h ES difference came from Watcom loading ES for the FAR-declared g_1d05; declared __near (DS-relative) so ES stays as strlen leaves it, as in the original; fixcheck r16zAA default 200/0/200, deep 265/0/135	re-counted	2026-12-02
 x_375a_10ac	r16zAC re-counted: register-exact (SI counter, BX-free null test, original list-step loads); deep 223/0/177	re-counted	2026-12-02
 x_52b3_12b7	r16zAD re-counted: record pointer loads as the original (AX, DX = seg, ES:BX); deep 264/0/136	re-counted	2026-12-02
+x_3247_2d75	-	RE-ADMITTED (functional) part 151 under deviation D34: deep 397/1/2 at --budget 4000000 both sides; the 1 DIFF (trial 157) trace-proven stack-alias self-read of the who local; ES-leftover mirror defect fixed; game test g143 15/16 part 13; strict count unchanged	2026-12-10

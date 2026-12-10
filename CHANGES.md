@@ -1320,3 +1320,84 @@ traced original trial needs 391,833 of a 400K budget):
   push0025/store_head call sequences; no loop helpers).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D34 -- 2026-12-10 -- x_3247_2d75 promoted with 1 deep
+DIFF proven to be the planted record table aliasing the
+function's own stack frame, at a logged budget raise to
+4000000 (deviation from the strict 0-DIFF gate at the
+standard budget)
+
+Strict gate requires default and deep = 0 DIFF at
+the standard budget. This function (the r15 register
+mirror draft, fixed this part -- see the genuine defect
+below) was promoted to the FUNCTIONAL count with both
+gates run at --budget 4000000 on BOTH sides (raise logged
+in analysis/runs/budget_raises.log):
+
+- Why the raise: the candidate executes ~1.84x the
+  original's instructions in the two record-table search
+  loops (Watcom codegen ~22 instructions per record vs
+  the original's 13: the C loop carries plo/phi/record
+  offset state across the in-loop f_136f_0034 call, so
+  the compiler spills three values to the frame every
+  iteration). Measured on the worst traced trial
+  (maptrace trial 23, deep): original 1,269,816 steps,
+  candidate 2,339,727 steps, both complete, result ok.
+  Two source restructurings (incremental record pointer
+  with the exit leftovers reconstructed once after the
+  loop; the who0 b33 read folded through the reloaded
+  table pointer) were compiled back into the same shape
+  (verified by disassembly), so the cost is a codegen
+  property, not a semantic difference. At 2000000 the
+  deep gate was 390 OK / 8 DIFF / 2 budget: seven of the
+  eight DIFFs were one-sided budget deaths of this kind.
+- Gates at 4000000 (400 trials, seed 1234): default
+  400 OK / 0 DIFF / 0 budget, cov 32.3 -- FULLY CLEAN.
+  Deep 397 OK / 1 DIFF / 2 budget, cov 97.4. The 2
+  budget trials (207, 331) are both-sides budget
+  (difftest classifies a trial 'budget' only when both
+  runs exhaust the budget), so no candidate-only
+  overrun remains.
+- The 1 deep DIFF (trial 157) is one mechanism, pinned
+  with the address-mapping tracer (tools/maptrace.py;
+  evidence in analysis/deviation/demoted/, incl.
+  2d75_summary.txt and the two gate JSONs). The trial
+  plants the record table at g_908e = 9503:3e70, and
+  segment 0x9503 overlaps the stack segment (SS =
+  0x9000), so the who1 walk's record offsets reach
+  into the function's own frame. Both sides read,
+  through the table pointer, the byte holding their
+  own who1 local -- equal to whoc (0xca) by
+  construction, so both sides register a match there.
+  The local sits at a different frame offset in each
+  build: the original's at [bp-7] (linear 0x9FEF3),
+  reached at walk index 31503, calling f_136f_0034
+  with stack args (4132, 42276); the candidate's at
+  [bp-0x10] (linear 0x9FEEA), reached at index 6480,
+  args (0, 8570). Trace-verified: at index 6480 the
+  original reads 0x47 at the candidate's slot address
+  and walks on; all 77 callee-boundary steps match in
+  address and registers. In the real game the record
+  table is a heap structure that never aliases the
+  stack; the divergence needs the harness's planted
+  table plus a compiler frame layout -- the
+  stack-address class (cf. D14/D15).
+- A genuine defect in the draft was found and
+  fixed before this promotion (not part of the
+  deviation): the register mirror dropped the search
+  loops' ES leftover. The original leaves ES = the
+  record table's segment after a search loop (its
+  per-iteration les bx,[0x908e]) and enters the next
+  f_1337_005c call with it (maptrace trial 23: ES =
+  0xdd1e); the draft restored the stale pre-loop ES
+  (DGROUP). The mirror now models the loop ES --
+  seg(basep) after a mismatch iteration, the callee's
+  exit ES after a call iteration, seg(g_908e) after
+  the who0 loop's b33 pointer reload.
+- Game test (ground truth, not waived): g143 (pass EXE
+  627,920 bytes): demo_cmp 15/16, sole missing
+  f03194d6dd, proven variant f2f583afd3 at frame 125
+  held 3 grabs (varchk) -> PROOF part 13 rule satisfied.
+- Audit class: true C (104/1193 helper bytes = 8.7%).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

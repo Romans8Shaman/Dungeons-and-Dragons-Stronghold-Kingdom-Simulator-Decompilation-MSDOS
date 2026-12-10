@@ -1,0 +1,1 @@
+{"name":"x_3247_2d75","stage":"test","source":"manual","r":"{\"func\": \"3247:2d75\", \"name\": \"x_3247_2d75\", \"nargs\": 0, \"res\": {\"ok\": 400, \"DIFF\": 0, \"budget\": 0}, \"cov\": 32.3, \"narrowed\": null, \"first\": null, \"nglob\": 6}\n"}

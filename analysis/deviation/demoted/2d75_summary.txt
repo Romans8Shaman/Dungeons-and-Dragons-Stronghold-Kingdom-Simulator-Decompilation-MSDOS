@@ -1,0 +1,80 @@
+x_3247_2d75 -- part 151 evidence summary (deviation D34)
+
+Port: src/manual/x_3247_2d75.c (r15 register-mirror draft,
+fixed this part; see the ES defect below).
+
+Gates (this part, budget raise logged in analysis/runs/
+budget_raises.log: 2000000 -> 4000000, both sides):
+- default, --budget 4000000: 400 OK / 0 DIFF / 0 budget,
+  cov 32.3 (default4m_2d75.json).
+- deep, --budget 4000000: 397 OK / 1 DIFF / 2 budget,
+  cov 97.4 (deep4m_2d75.json). The 2 budget trials (207,
+  331) are both-sides budget: difftest classifies a trial
+  'budget' only when BOTH runs exhaust the budget
+  (tools/difftest.py run_trial), so neither is a
+  candidate-only overrun.
+
+Why the raise: the candidate executes ~1.84x the
+original's instructions (maptrace trial 23, deep, both
+sides complete at 4M: orig 1,269,816 steps, cand
+2,339,727 steps, result ok). Per record in the two
+record-table search loops the original spends 13
+instructions; Watcom's codegen for the C loop spends
+~22 -- the loop carries plo/phi/record-offset state
+across the in-loop f_136f_0034 call, so the compiler
+spills three values to the frame on every iteration
+(disassembly of build/manual/x_3247_2d75.obj, loop heads
+at +0x180/+0x310 in window offsets). Two source
+restructurings (incremental record pointer with the
+leftover registers reconstructed once after the loop;
+the who0 b33 read folded through the reloaded table
+pointer) were compiled back into the same shape; the
+remaining cost is a codegen property, not a semantic
+difference. At --budget 2000000 the deep gate was
+390 OK / 8 DIFF / 2 budget (deep2m_2d75.json): seven of
+the eight DIFFs were one-sided budget deaths of this
+kind and resolve at 4M; the eighth is trial 157.
+
+The 1 remaining deep DIFF (trial 157), mechanism pinned
+with tools/maptrace.py (full trace, both sides):
+- The trial plants the record table at g_908e =
+  9503:3e70; segment 0x9503 overlaps the stack segment
+  (SS = 0x9000), so as the who1 walk cycles, its record
+  offsets reach into the function's own stack frame.
+- Both sides' walks read, through the table pointer,
+  the byte holding their own who1 local -- which equals
+  whoc (0xca) by construction, so both sides register a
+  "match" at that record. The original's who1 sits at
+  [bp-7] (linear 0x9FEF3), reached at walk index 31503
+  (record offset 0xaea9); the candidate's whoc sits at
+  [bp-0x10] (linear 0x9FEEA), reached at walk index 6480
+  (record offset 0xaea0). Trace-verified: at index 6480
+  the original reads byte 0x47 at linear 0x9FEEA (some
+  other frame byte) and walks on; at index 31503 it
+  reads 0xca at linear 0x9FEF3 (its own who1) and calls
+  f_136f_0034 with stack args (4132, 42276); the
+  candidate calls it at index 6480 with (0, 8570). The
+  callee returns 0 on both sides and the function
+  returns its walk index: 31503 vs 6480.
+- All 77 out-of-frame steps (every callee instruction
+  boundary) match in address and registers between the
+  two runs; the only divergence is which stack byte the
+  aliased walk reads as a record. In the real game the
+  record table is a heap structure and never aliases
+  the stack. Stack-address class (frame layout is the
+  only difference), cf. D14/D15.
+
+Genuine defect found and fixed in the draft this part
+(not part of the deviation): the register mirror dropped
+the search loops' ES leftover. The original leaves ES =
+the record table's segment after a search loop (its
+per-iteration les bx,[0x908e] loads ES with the table
+segment) and enters the next f_1337_005c call with it;
+the draft restored the stale pre-loop ES instead
+(maptrace trial 23 at 2M: the original enters its second
+f_1337_005c call with ES = 0xdd1e, the table segment;
+the draft entered with ES = DGROUP 0x2410). The mirror
+now models the loop ES: seg(basep) after a mismatch
+iteration, the callee's exit ES after a call iteration,
+seg(g_908e) after the who0 loop's b33 pointer reload.
+With the fix, trial 23 at 4M compares ok end to end.

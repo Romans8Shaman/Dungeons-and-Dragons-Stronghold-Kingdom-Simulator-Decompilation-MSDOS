@@ -70,8 +70,7 @@ u16 FN x_3247_2d75(void)
      the plain values are only consumed at call sites, where every
      register is explicitly set from the mirrors/plain values and
      every live plain value is re-captured or reloaded afterwards. */
-  u16 i, start, plo, phi, oldlo, sic, dic, g9097v;
-  u16 plo_prev, phi_prev, bx_prev;
+  u16 i, start, sic, dic, g9097v;
   u8 whoc, rb, called;
   u8 FAR *u, FAR *r, FAR *basep;
 
@@ -100,15 +99,15 @@ u16 FN x_3247_2d75(void)
     drop2();
     res = rm_get_ax(); esc = rm_get_es(); cxc = rm_get_cx();
     start = (u8)res; i = start; sic = start; dic = start;
-    plo = (u16)(i * 0x37); phi = (u16)(((u32)i * 0x37) >> 16);
     g9097v = g_9097; whoc = who1; basep = g_908e;
+    r = basep + (u16)(i * 0x37);
     for (;;) {
-      r = basep + plo;
       rb = r[0x1a];
-      plo_prev = plo; phi_prev = phi; bx_prev = (u16)(u32)r; called = 0;
+      called = 0;
       if (rb == whoc) {
-        w0 = *(u16 FAR*)r; w2 = *(u16 FAR*)(r + 2); roff = bx_prev;
-        axc = plo; dxc = phi;
+        w0 = *(u16 FAR*)r; w2 = *(u16 FAR*)(r + 2); roff = (u16)(u32)r;
+        axc = (u16)((u16)(u32)r - (u16)(u32)basep);
+        dxc = (u16)(((u32)i * 0x37) >> 16);
         push2args(w2, w0);
         rm_set_es((u16)((u32)r >> 16));
         rm_set_di(dic); rm_set_bx(roff); rm_set_cx(cxc);
@@ -120,14 +119,31 @@ u16 FN x_3247_2d75(void)
         i = rm_get_si();
         axc = (u8)res; called = 1;
         if ((u8)res == 0) { rm_rest_sidi(); return i; }
-        plo = (u16)(i * 0x37); phi = (u16)(((u32)i * 0x37) >> 16);
         g9097v = g_9097; basep = g_908e;   /* the original re-reads [0x908e] every iteration (les bx,[0x908e]); f_136f_0034 may move the table */
+        r = basep + (u16)(i * 0x37);
       }
-      if (++i >= g9097v) { i = 0; plo = 0; phi = 0; }
-      else { oldlo = plo; plo = (u16)(plo + 0x37); if (plo < oldlo) phi++; }
+      /* A mismatch iteration leaves the original's ES holding the
+         record table's segment (its per-iteration les bx,[0x908e]);
+         the candidate's own far read leaves the same value in the
+         real register, but the mirror must carry it too, or the next
+         call site would restore the stale captured ES instead
+         (maptrace trial 23, part 151). */
+      if (!called) esc = (u16)((u32)basep >> 16);
+      if (++i >= g9097v) { i = 0; r = basep; }
+      else r += 0x37;
       if (i == dic) break;
     }
-    if (!called) { axc = (plo_prev & 0xff00) | rb; dxc = phi_prev; bxc = bx_prev; }
+    if (!called) {
+      /* Reconstruct the last iteration's leftover registers from its
+         index (the original's imul byproducts and record offset);
+         computed once here instead of captured on every iteration. */
+      u16 ilast = (i == 0) ? (u16)(g9097v - 1) : (u16)(i - 1);
+      u16 plo_l = (u16)(ilast * 0x37);
+      u8 FAR *rl = basep + plo_l;
+      axc = (plo_l & 0xff00) | rl[0x1a];
+      dxc = (u16)(((u32)ilast * 0x37) >> 16);
+      bxc = (u16)(u32)rl;
+    }
     sic = i;
   }
   if (who0 != 0xff && best0 >= 0x1e) {
@@ -138,15 +154,15 @@ u16 FN x_3247_2d75(void)
     drop2();
     res = rm_get_ax(); esc = rm_get_es(); cxc = rm_get_cx();
     start = (u8)res; i = start; sic = start; dic = start;
-    plo = (u16)(i * 0x37); phi = (u16)(((u32)i * 0x37) >> 16);
     g9097v = g_9097; whoc = who0; basep = g_908e;
+    r = basep + (u16)(i * 0x37);
     for (;;) {
-      r = basep + plo;
       rb = r[0x1a];
-      plo_prev = plo; phi_prev = phi; bx_prev = (u16)(u32)r; called = 0;
+      called = 0;
       if (rb == whoc) {
-        w0 = *(u16 FAR*)r; w2 = *(u16 FAR*)(r + 2); roff = bx_prev;
-        axc = plo; dxc = phi;
+        w0 = *(u16 FAR*)r; w2 = *(u16 FAR*)(r + 2); roff = (u16)(u32)r;
+        axc = (u16)((u16)(u32)r - (u16)(u32)basep);
+        dxc = (u16)(((u32)i * 0x37) >> 16);
         push2args(w2, w0);
         rm_set_es((u16)((u32)r >> 16));
         rm_set_di(dic); rm_set_bx(roff); rm_set_cx(cxc);
@@ -157,19 +173,31 @@ u16 FN x_3247_2d75(void)
         esc = rm_get_es(); dxc = rm_get_dx(); bxc = rm_get_bx();
         i = rm_get_si();
         axc = (u8)res; called = 1;
+        g9097v = g_9097; basep = g_908e;   /* the original re-reads [0x908e] every iteration (les bx,[0x908e]); f_136f_0034 may move the table */
+        r = basep + (u16)(i * 0x37);
         if ((u8)res == 0) {
-          b33 = (g_908e + i * 0x37)[0x33];
+          b33 = r[0x33];   /* == (g_908e + i*0x37)[0x33] via the reloaded table pointer */
           axc = b33;
+          /* the original's b33 read reloads its record pointer
+             (les), so its ES is the table segment afterwards, not
+             the callee's exit ES */
+          esc = (u16)((u32)basep >> 16);
           if ((b33 & 3) == 0) { rm_rest_sidi(); return i; }
         }
-        plo = (u16)(i * 0x37); phi = (u16)(((u32)i * 0x37) >> 16);
-        g9097v = g_9097; basep = g_908e;   /* the original re-reads [0x908e] every iteration (les bx,[0x908e]); f_136f_0034 may move the table */
       }
-      if (++i >= g9097v) { i = 0; plo = 0; phi = 0; }
-      else { oldlo = plo; plo = (u16)(plo + 0x37); if (plo < oldlo) phi++; }
+      if (!called) esc = (u16)((u32)basep >> 16);
+      if (++i >= g9097v) { i = 0; r = basep; }
+      else r += 0x37;
       if (i == dic) break;
     }
-    if (!called) { axc = (plo_prev & 0xff00) | rb; dxc = phi_prev; bxc = bx_prev; }
+    if (!called) {
+      u16 ilast = (i == 0) ? (u16)(g9097v - 1) : (u16)(i - 1);
+      u16 plo_l = (u16)(ilast * 0x37);
+      u8 FAR *rl = basep + plo_l;
+      axc = (plo_l & 0xff00) | rl[0x1a];
+      dxc = (u16)(((u32)ilast * 0x37) >> 16);
+      bxc = (u16)(u32)rl;
+    }
     sic = i;
   }
   pushw(g_9097);
