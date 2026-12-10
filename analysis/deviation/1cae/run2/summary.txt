@@ -1,0 +1,54 @@
+x_3247_1cae, default-gate DIFFs at --budget 2000000 (both sides, logged in
+analysis/runs/budget_raises.log): trials 31 and 302 of the canonical seed-1234
+400-trial gate (395 OK / 2 DIFF / 3 budget). Both DIFFs are ONE mechanism,
+pinned with the address-mapping tracer (tools/maptrace.py: full per-instruction
+traces of both runs, aligned in window-offset space -- the comparison
+tools/firstdiv.py cannot make, because it excludes both code regions).
+
+MECHANISM (both trials): the harness places the candidate's code in the
+scratch window at F800:2f90 (span 2f90-3188). The function's garbage list
+walk -- identical on both sides: every out-of-own-code step (the f_134c_0025
+mock calls with their argument words and entry registers) matches exactly,
+139/139 calls in trial 31, 465/465 before the split in trial 302 -- reaches
+a node whose LINEAR address falls inside that window:
+
+- Trial 31: node pointer f7d2:3300 -> linear 0xFB020 = scratch offset 0x3020.
+  The function reads the node's next pointer from its own code bytes
+  (nx = 8bf8:468b, the push0025 opcode bytes at 3021-3024, identical in both
+  runs) and then performs its defined link cut: word 0 at node+1 and node+3,
+  i.e. linear 0xFB021 and 0xFB023. Both runs execute these writes at the
+  SAME addresses with the SAME value (orig steps 6336/6337, cand steps
+  6754/6755; trial31_writes.txt). In the original's run the zeroed bytes are
+  the harness's never-executed scratch copy. In the candidate's run they are
+  its own push0025 instructions at f800:3021-3024 (mov ax,[bp-8] /
+  mov dx,[bp-0xa]). At the next first-node call the candidate desyncs
+  through the zeroed bytes (3021: add [bx+si],al; 3023: add [bx+si],al;
+  3025: push si) and faults at f800:3026 (trial31_alignment.txt). The
+  original's own code at 4247:1d29+ is never written and it completes the
+  trial (18,189 steps vs the candidate's 6,850).
+
+- Trial 302: node pointer ef76:b8ec -> linear 0xFB04C = scratch offset
+  0x304C. Same shape: nx = 76ff:17eb is read from the candidate's code bytes
+  at 304D-3050 (the jmp 0x3066 / push [bp-4] bytes, identical in both runs);
+  the link cut zeroes linear 0xFB04D and 0xFB04F (orig steps 586128/586129,
+  cand steps 700015/700016; trial302_writes.txt) = candidate bytes
+  304D-3050. The candidate then slides through the zeros after store_head
+  (304d/304f: add [bx+si],al; 3051: cld), makes one spurious extra
+  f_134c_0025 call from the second call site with a shifted stack, and the
+  walks desync (cand 547 calls vs orig 500; trial302_alignment.txt). Both
+  runs complete; the final registers/memory differ downstream of the
+  corrupted code only.
+
+WHY THIS IS A HARNESS ARTIFACT, NOT A PORT DEFECT: the two runs' memory
+write streams and call traces are identical up to the corrupted code's next
+execution; the only asymmetry is WHERE the executable code sits. The
+scratch window exists only in the harness -- in the real build the port's
+code is appended inside the game's own segments and real list nodes are
+heap nodes that never alias it; and the original is not immune in
+principle, only in address: its code at segment 4247 is simply not where
+this garbage pointer lands (the pointer value comes from the shared list
+data, identical on both sides). Deep mode would classify such a trial
+'budget' outright (run_trial's self-modification exclusion watches the
+scratch window); the deep gate at the same 2M budget is fully clean
+(deep2m.json). In the real game the function walks real lists and every
+bounded trial -- 395 of 400 default, all deep trials -- agrees exactly.

@@ -1259,3 +1259,64 @@ of the port. Placement: the compiled C is 388 bytes vs the
 it joins the difftest-only bucket (game build verified
 clean with the patcher SKIPping it). Counts in NEITHER
 total; the strict count is unchanged.
+
+## D33 -- 2026-12-10 -- x_3247_1cae promoted with 2 default
+DIFFs proven to be the harness scratch window corrupting the
+candidate's own code through a garbage list node
+(deviation from the strict 0-DIFF gate, plus a logged budget
+raise)
+
+Strict gate requires default and deep = 0 DIFF at the
+standard 150k budget. This function (the r16z register
+mirror draft, with the part 132 BX fix) was promoted to the
+FUNCTIONAL count at a raised budget of 2000000 on BOTH sides
+(raise logged in analysis/runs/budget_raises.log: at 150k the
+near-cap trials are one-sided budget DIFFs -- the candidate
+needs ~20% more instructions per outer iteration; the worst
+traced original trial needs 391,833 of a 400K budget):
+
+- Default gate (400 trials, seed 1234): 395 OK / 2 DIFF /
+  3 budget, cov 94.2. Deep gate (400 trials, same budget):
+  351 OK / 0 DIFF / 49 budget, cov 94.2 -- FULLY CLEAN.
+- Both default DIFFs are one mechanism, pinned with the
+  address-mapping tracer (tools/maptrace.py: full
+  per-instruction traces of both runs, aligned in
+  window-offset space; evidence in analysis/deviation/1cae/
+  run2/). The harness places the candidate's code in the
+  scratch window at F800:2f90. The function's garbage list
+  walk is step-identical on both sides (every f_134c_0025
+  mock call matches: 139/139 in trial 31, 465/465 before the
+  split in trial 302) until it reaches a node whose LINEAR
+  address falls inside that window -- trial 31: node
+  f7d2:3300 -> linear 0xFB020; trial 302: node ef76:b8ec ->
+  linear 0xFB04C. The function reads the node's next pointer
+  out of the candidate's code bytes (identical in both runs)
+  and performs its defined link cut, writing word 0 at
+  node+1 and node+3 -- byte-identical writes at identical
+  addresses on both sides -- which zeroes 4 bytes of the
+  window: in the original's run a never-executed copy, in
+  the candidate's run its own call-setup instructions
+  (trial 31: f800:3021-3024, the push0025 mov ax/dx; the
+  next call desyncs and faults at f800:3026. Trial 302:
+  f800:304D-3050, the post-store_head jmp/push; the
+  candidate slides through the zeros, makes one spurious
+  extra call, and the walks desync). The original's own
+  code at segment 4247 is never written; it is not immune
+  in principle, only in address -- the pointer comes from
+  the shared list data. In the real build the port's code
+  sits inside the game's own segments and real list nodes
+  are heap nodes that never alias it. Deep mode's
+  self-modification exclusion would classify such a trial
+  'budget' outright; the deep gate here is clean on all
+  400 trials.
+- The BX defect the draft had at the f_134c_0025 call
+  was found and fixed in part 132 (a genuine port bug,
+  fixed before this promotion, not part of the deviation).
+- Game test (ground truth, not waived): g142 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, proven variant
+  f2f583afd3 at frame 124 held 3 grabs (varchk) -> PROOF
+  part 13 rule satisfied.
+- Audit class: true C (63/260 helper bytes = 24.2%, the
+  push0025/store_head call sequences; no loop helpers).
+  Functional count only; the strict count is
+  unchanged. Companion row: analysis/deviation_promotions.tsv.

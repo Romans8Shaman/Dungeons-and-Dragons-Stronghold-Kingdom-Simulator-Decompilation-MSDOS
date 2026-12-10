@@ -1,0 +1,79 @@
+results errs: [None, None] trial_res: DIFF args: [128, 32768, 200, 57, 32650]
+final regs orig: {'ax': 0, 'dx': 14, 'si': 23130, 'di': 42405, 'bp': 4660, 'ds': 9232, 'sp': 65270, 'ss': 36864, 'cf': 0, 'bx': 128, 'cx': 0, 'es': 32768, 'sp_delta': 4}
+final regs cand: {'ax': 32650, 'dx': 0, 'si': 0, 'di': 39425, 'bp': 4660, 'ds': 9232, 'sp': 65270, 'ss': 36864, 'cf': 0, 'bx': 128, 'cx': 0, 'es': 32768, 'sp_delta': 4}
+out-steps: orig 500 cand 547
+first out-step mismatch at out-index 465 of 500
+O-out[462] step  585989 234c:0025 ljmp 0x4aff:0x9ce              ax=0000 bx=e903 cx=0000 dx=0000 si=008e di=6ed2 es=009f sp=feda bp=fef0 ds=2410 ss=9000
+C-out[462] step  699867 234c:0025 ljmp 0x4aff:0x9ce              ax=0000 bx=e903 cx=0000 dx=0000 si=008e di=6ed2 es=009f sp=feda bp=fef0 ds=2410 ss=9000
+O-out[463] step  586045 234c:0025 ljmp 0x4aff:0x9ce              ax=0000 bx=0001 cx=0000 dx=0000 si=000e di=6ed3 es=0000 sp=feda bp=fef0 ds=2410 ss=9000
+C-out[463] step  699928 234c:0025 ljmp 0x4aff:0x9ce              ax=0000 bx=0001 cx=0000 dx=0000 si=000e di=6ed3 es=0000 sp=feda bp=fef0 ds=2410 ss=9000
+O-out[464] step  586135 234c:0025 ljmp 0x4aff:0x9ce              ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=feda bp=fef0 ds=2410 ss=9000
+C-out[464] step  700025 234c:0025 ljmp 0x4aff:0x9ce              ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=feda bp=fef0 ds=2410 ss=9000
+O-out[465] step  586173 234c:0025 ljmp 0x4aff:0x9ce              ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=feda bp=fef0 ds=2410 ss=9000
+C-out[465] step  700049 234c:0025 ljmp 0x4aff:0x9ce              ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fedc bp=fef0 ds=2410 ss=9000
+O-out[466] step  586197 234c:0025 ljmp 0x4aff:0x9ce              ax=0000 bx=8b8a cx=0000 dx=0000 si=0050 di=6ed5 es=d1df sp=feda bp=fef0 ds=2410 ss=9000
+C-out[466] step  700077 234c:0025 ljmp 0x4aff:0x9ce              ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fede bp=fef0 ds=2410 ss=9000
+
+ORIG gap steps 586136..586172 (37 own steps)
+O-gap step  586136 4247:1d34 push bp                        ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fede bp=fef0 ds=2410 ss=9000 PHANTOM
+O-gap step  586137 4247:1d34 add sp, 4                      ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fede bp=fef0 ds=2410 ss=9000
+O-gap step  586138 4247:1d37 mov bx, si                     ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586139 4247:1d39 shl bx, 2                      ax=0010 bx=0050 cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586140 4247:1d3c mov es, word ptr [bp + 8]      ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586141 4247:1d3f push ax                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586142 4247:1d40 push dx                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+O-gap step  586143 4247:1d41 push bx                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+O-gap step  586144 4247:1d42 mov bx, word ptr [bp + 6]      ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fedc bp=fef0 ds=2410 ss=9000
+O-gap step  586145 4247:1d45 pop ax                         ax=0010 bx=0080 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fedc bp=fef0 ds=2410 ss=9000
+O-gap step  586146 4247:1d46 add bx, ax                     ax=0140 bx=0080 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+O-gap step  586147 4247:1d48 pop ax                         ax=0140 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+O-gap step  586148 4247:1d49 mov word ptr es:[bx + 0x5a], ax ax=0000 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+O-gap step  586149 4247:1d4d pop ax                         ax=0000 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+O-gap step  586150 4247:1d4e mov word ptr es:[bx + 0x58], ax ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586151 4247:1d52 jmp 0x1d62                     ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586152 4247:1d62 mov byte ptr [bp - 1], 0       ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586153 4247:1d66 mov ax, word ptr [bp - 8]      ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586154 4247:1d69 mov dx, word ptr [bp - 0xa]    ax=76ff bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586155 4247:1d6c mov word ptr [bp - 4], ax      ax=76ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586156 4247:1d6f mov word ptr [bp - 6], dx      ax=76ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586157 4247:1d72 mov ax, word ptr [bp - 6]      ax=76ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586158 4247:1d75 or ax, word ptr [bp - 4]       ax=17eb bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586159 4247:1d78 jne 0x1d03                     ax=77ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586160 4247:1d03 les bx, ptr [bp - 6]           ax=77ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586161 4247:1d06 mov ax, word ptr es:[bx + 3]   ax=77ff bx=17eb cx=0000 dx=17eb si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586162 4247:1d0a mov dx, word ptr es:[bx + 1]   ax=d1df bx=17eb cx=0000 dx=17eb si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586163 4247:1d0e mov word ptr [bp - 8], ax      ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586164 4247:1d11 mov word ptr [bp - 0xa], dx    ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586165 4247:1d14 les bx, ptr [bp - 6]           ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586166 4247:1d17 mov word ptr es:[bx + 3], 0    ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586167 4247:1d1d mov word ptr es:[bx + 1], 0    ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586168 4247:1d23 cmp byte ptr [bp - 1], 0       ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586169 4247:1d27 je 0x1d54                      ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586170 4247:1d54 push word ptr [bp - 4]         ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee2 bp=fef0 ds=2410 ss=9000
+O-gap step  586171 4247:1d57 push word ptr [bp - 6]         ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fee0 bp=fef0 ds=2410 ss=9000
+O-gap step  586172 4247:1d5a lcall 0x234c, 0x25             ax=d1df bx=17eb cx=0000 dx=8b8a si=0050 di=6ed5 es=76ff sp=fede bp=fef0 ds=2410 ss=9000
+
+CAND gap steps 700026..700048 (23 own steps)
+C-gap step  700026 f800:302f push bp                        ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fede bp=fef0 ds=2410 ss=9000 PHANTOM
+C-gap step  700027 f800:302f add sp, 4                      ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fede bp=fef0 ds=2410 ss=9000
+C-gap step  700028 f800:3032 mov bx, si                     ax=0010 bx=b8ec cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700029 f800:3034 shl bx, 2                      ax=0010 bx=0050 cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700030 f800:3037 mov es, word ptr [bp + 8]      ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700031 f800:303a push ax                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700032 f800:303b push dx                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700033 f800:303c push bx                        ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+C-gap step  700034 f800:303d mov bx, word ptr [bp + 6]      ax=0010 bx=0140 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fedc bp=fef0 ds=2410 ss=9000
+C-gap step  700035 f800:3040 pop ax                         ax=0010 bx=0080 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fedc bp=fef0 ds=2410 ss=9000
+C-gap step  700036 f800:3041 add bx, ax                     ax=0140 bx=0080 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+C-gap step  700037 f800:3043 pop ax                         ax=0140 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fede bp=fef0 ds=2410 ss=9000
+C-gap step  700038 f800:3044 mov word ptr es:[bx + 0x5a], ax ax=0000 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700039 f800:3048 pop ax                         ax=0000 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700040 f800:3049 mov word ptr es:[bx + 0x58], ax ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700041 f800:304d add byte ptr [bx + si], al     ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700042 f800:304f add byte ptr [bx + si], al     ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700043 f800:3051 cld                            ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700044 f800:3052 push word ptr [bp - 6]         ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee2 bp=fef0 ds=2410 ss=9000
+C-gap step  700045 f800:3055 mov ax, word ptr [bp - 8]      ax=0010 bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700046 f800:3058 mov dx, word ptr [bp - 0xa]    ax=76ff bx=01c0 cx=0000 dx=0000 si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700047 f800:305b mov bx, word ptr [bp - 6]      ax=76ff bx=01c0 cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000
+C-gap step  700048 f800:305e lcall 0x234c, 0x25             ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=8000 sp=fee0 bp=fef0 ds=2410 ss=9000

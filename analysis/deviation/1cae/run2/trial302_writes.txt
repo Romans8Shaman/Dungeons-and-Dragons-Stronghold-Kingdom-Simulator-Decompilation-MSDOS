@@ -1,0 +1,34 @@
+== ORIG writes into [fb04d,fb051): [(586129, 1028175, 2, 0), (586130, 1028173, 2, 0)]
+   ORIG step  586123 4247:1d06 mov ax, word ptr es:[bx + 3]   ax=fffe bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586124 4247:1d0a mov dx, word ptr es:[bx + 1]   ax=76ff bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586125 4247:1d0e mov word ptr [bp - 8], ax      ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586126 4247:1d11 mov word ptr [bp - 0xa], dx    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586127 4247:1d14 les bx, ptr [bp - 6]           ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586128 4247:1d17 mov word ptr es:[bx + 3], 0    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586129 4247:1d1d mov word ptr es:[bx + 1], 0    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586130 4247:1d23 cmp byte ptr [bp - 1], 0       ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586124 4247:1d0a mov dx, word ptr es:[bx + 1]   ax=76ff bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586125 4247:1d0e mov word ptr [bp - 8], ax      ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586126 4247:1d11 mov word ptr [bp - 0xa], dx    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586127 4247:1d14 les bx, ptr [bp - 6]           ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586128 4247:1d17 mov word ptr es:[bx + 3], 0    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586129 4247:1d1d mov word ptr es:[bx + 1], 0    ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586130 4247:1d23 cmp byte ptr [bp - 1], 0       ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   ORIG step  586131 4247:1d27 je 0x1d54                      ax=76ff bx=b8ec cx=0000 dx=17eb si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+== CAND writes into [fb04d,fb051): [(700016, 1028173, 2, 0), (700017, 1028175, 2, 0)]
+   CAND step  700010 f800:2ff8 mov ax, word ptr es:[bx + 1]   ax=ef76 bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700011 f800:2ffc mov bx, word ptr es:[bx + 3]   ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700012 f800:3000 mov word ptr [bp - 0xa], ax    ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700013 f800:3003 mov word ptr [bp - 8], bx      ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700014 f800:3006 les bx, ptr [bp - 6]           ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700015 f800:3009 mov word ptr es:[bx + 1], 0    ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700016 f800:300f mov word ptr es:[bx + 3], 0    ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700017 f800:3015 cmp byte ptr [bp - 1], 0       ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700011 f800:2ffc mov bx, word ptr es:[bx + 3]   ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700012 f800:3000 mov word ptr [bp - 0xa], ax    ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700013 f800:3003 mov word ptr [bp - 8], bx      ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700014 f800:3006 les bx, ptr [bp - 6]           ax=17eb bx=76ff cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700015 f800:3009 mov word ptr es:[bx + 1], 0    ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700016 f800:300f mov word ptr es:[bx + 3], 0    ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700017 f800:3015 cmp byte ptr [bp - 1], 0       ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000
+   CAND step  700018 f800:3019 je 0x304f                      ax=17eb bx=b8ec cx=0000 dx=b8ec si=0050 di=6ed5 es=ef76 sp=fee2 bp=fef0 ds=2410 ss=9000

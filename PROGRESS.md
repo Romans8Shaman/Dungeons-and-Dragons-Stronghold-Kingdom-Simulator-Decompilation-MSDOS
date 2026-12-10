@@ -5639,3 +5639,91 @@ session beyond the 1cae trace attempt: the 4 demoted
 DIFF park x_3247_1cae (above); compile parks
 x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3 game-test
 rejects (x_375a_0a10, x_2ad5_0761, x_3247_2301).
+
+## Part 150 (2026-12-10, mandate run): x_3247_1cae FUNCTIONAL promotion under D33 -- the address-mapping tracer pins both default DIFFs to scratch-window self-corruption
+
+The part 149 next step was built: tools/maptrace.py records
+EVERY instruction (address, bytes, full register set incl.
+CS/IP/SS/EFLAGS) plus every memory write for one trial on
+both runs. Unlike firstdiv.py (which excludes both code
+regions and so could never see inside them), the traces are
+aligned in window-offset space: out-of-own-code steps
+compare exactly, and own-code gaps are inspected step by
+step. (One tracer lesson: the mocked callee's boundary step
+is a phantom -- the _watch hook rewrites CS:IP to the return
+site before the recording hook reads the registers, so the
+step's recorded address is the callee entry while its
+registers are already the return state; locations must be
+taken from CS:IP, not the linear address.)
+
+Default gate at --budget 2000000 both sides (raise logged;
+at 150k the near-cap trials are one-sided budget DIFFs,
+part 132): 395 OK / 2 DIFF / 3 budget, cov 94.2 -- trials
+31 and 302. BOTH are the same mechanism:
+
+- The garbage list walk is step-identical on both sides
+  until it reaches a node whose linear address falls
+  inside the harness scratch window (candidate code at
+  F800:2f90-3188): trial 31 node f7d2:3300 -> linear
+  0xFB020, trial 302 node ef76:b8ec -> linear 0xFB04C.
+- The function reads the node's next pointer out of the
+  candidate's code bytes (nx = 8bf8:468b in trial 31,
+  76ff:17eb in trial 302 -- the push0025/jmp opcode bytes,
+  identical in both runs) and performs its defined link
+  cut: word 0 at node+1 and node+3. Both runs execute
+  those writes at the SAME linear addresses with the SAME
+  value (trial 31: orig steps 6336/6337 = cand steps
+  6754/6755, zeroing 0xFB021/0xFB023; trial 302: orig
+  586128/586129 = cand 700015/700016, zeroing
+  0xFB04D/0xFB04F).
+- In the original's run the zeroed bytes are the harness's
+  never-executed scratch copy. In the candidate's run
+  they are its own live code: trial 31 zeroes f800:3021-
+  3024 (push0025's mov ax,[bp-8] / mov dx,[bp-0xa]); the
+  next first-node call desyncs (3021/3023: add [bx+si],al;
+  3025: push si) and faults at f800:3026 -- the part 149
+  signature, now explained. Trial 302 zeroes f800:304D-
+  3050 (the jmp 3066 / push [bp-4] after store_head); the
+  candidate slides through the zeros, makes one spurious
+  extra f_134c_0025 call with a shifted stack, and the
+  walks desync (547 calls vs the original's 500); both
+  runs complete, differing only downstream of the
+  corrupted code.
+- The original's code at segment 4247 is never written --
+  it is not immune in principle, only in address: the node
+  pointer comes from the shared list data, identical on
+  both sides. In the real build the port's code sits in
+  the game's own segments and real list nodes are heap
+  nodes. Deep mode's self-modification exclusion would
+  classify such a trial 'budget' outright.
+
+Deep gate at 2000000: 351 OK / 0 DIFF / 49 budget, cov
+94.2 -- FULLY CLEAN. Game test g142 (pass EXE 626,688
+bytes): demo_cmp 15/16, sole missing f03194d6dd, proven
+variant f2f583afd3 at frame 124 held 3 grabs (varchk) --
+part 13 rule satisfied. Audit: true C (63/260 helper
+bytes = 24.2%). Promoted to the FUNCTIONAL count under
+CHANGES.md deviation D33 (tag dev33-manual; companion row
+in analysis/deviation_promotions.tsv; evidence in
+analysis/deviation/1cae/run2/, incl. the trial-31 full
+trace and distilled trial-302 alignments -- the raw
+trial-302 trace was 78 MB and was not kept).
+
+Counts after part 150: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) + 9 difftest-only -- UNCHANGED.
+FUNCTIONAL count 506 of 771 (489 true C + 17 hybrid).
+Status table: 506 PASS, 2 PASS-unmerged, 245 skip,
+4 DEMOTED, 1 DIFF (the x_6c74_2b38 fragment), 4 compile
+parks, 9 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 4 demoted (x_2ad5_0648 frame-depth
+attack or per-trial proofs for its 9 deep DIFFs;
+x_3247_2d75 one 2M-regime deep trial to trace; x_2d89_1945
+sole deep DIFF localised to data-as-code in the unloaded
+overlay segment; x_2f6d_26bd stays unless a genuinely new
+idea); compile parks x_1ed2_0d35 (exact frame offsets for
+its locals), x_2f6d_251d (per-trial proofs or a layout
+attack), x_375a_12dc (BX/DX leftover mirror at the error
+reporter); the 3 game-test rejects (x_375a_0a10,
+x_2ad5_0761, x_3247_2301).
