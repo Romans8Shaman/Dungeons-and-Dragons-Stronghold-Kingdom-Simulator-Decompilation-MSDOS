@@ -527,3 +527,32 @@ DIFF is the mocked-pointer alias class:
 - Audit class: true C. Functional count only; the strict
   the export count is unchanged. Companion row:
   analysis/deviation_promotions.tsv.
+
+## Disposition -- 2026-12-09 -- x_20bf_028c STAYS HYBRID
+(no deviation; documentation of a standing classification)
+
+x_20bf_028c (font glyph draw) is counted in the STRICT
+the export count as a HYBRID. The mandate worklist asked whether
+it stays hybrid only if its per-pixel timing is functionally
+observable. It is, and it does:
+
+- the export part 30 (side checks, one game run each): with only
+  x_20bf_028c added, the demo showed the village-animation
+  variant frame f2f583afd3 at frames 130-132 instead of
+  f03194d6dd; with it left out, the demo was 16/16. The pure
+  C version is slower per pixel than the original, and that
+  speed difference shifts which animation frame the demo
+  displays -- the timing is observable game behaviour, not
+  an internal detail.
+- the export part 32: the pixel loops were replaced by the
+  original's instruction bytes (inline helpers loop2/loop1/
+  loop0), restoring the original's timing: gates clean at
+  the default budget (default 389/0/11, deep 383/0/17,
+  fixcheck f65 pass) and game test g35 back to 16/16.
+- The helper bytes are what make it HYBRID under
+  tools/hybrid_audit.py. Rewriting the loops as pure C
+  would reintroduce the part 30 timing shift -- a
+  functional change -- so under the 1:1-functionality
+  mandate the timing-exact hybrid form is the correct
+  final form. No count changes: it remains 1 of the 10
+  strict hybrids.
