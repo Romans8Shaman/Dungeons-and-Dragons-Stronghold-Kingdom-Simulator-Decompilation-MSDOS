@@ -5477,3 +5477,55 @@ Remaining: the last two 0403 hand ports (x_0403_0318 192 B,
 x_0403_08e8 224 B); the 4 demoted; DIFF park x_3247_1cae;
 compile parks x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
 game-test rejects.
+
+## Part 147 (2026-12-10, mandate run): x_0403_0318 hand-ported, STRICT gates fully clean, difftest-only bucket (size only, no deviation)
+
+x_0403_0318 (192-byte extent), the fourth of the five 0403
+hand ports. Near function, no frame, no stack args: a
+two-phase manager routine. Phase 1 walks a segment chain
+via DS (next pointer at +0x12), accumulating paragraph
+sizes ((end-start)/16 via a 32-bit div) into SI until the
+running total would pass the limit at [0x126], writing each
+visited node's [0x10] and [0x1c]; phase 2 (when the phase-1
+sum differs from [0x124]) scales SI by rol 4, calls near
+0x3e5 (a carry return exits at once, CF kept), then walks
+the descriptor list at [0x12c] calling near 0x41e / 0x690
+conditionally and the far [0x86] handler with AX=BX=0xffff
+for each descriptor.
+Port lessons, all root-caused from screen DIFFs: (1) the
+chain must be read through DS-switching helpers, not ES --
+the original loads ES only after a nonzero next pointer,
+and ES at the exits is compared; (2) SI/DI are return-state
+registers here, so the function's own #pragma aux modify
+list must declare them (and BX/CX/DX/ES) clobbered, or
+Watcom's epilogue restores the entry SI/DI over the port's
+values; (3) values live at the three near calls and at the
+returns are re-established with mov helpers immediately
+before use, and every C temporary is volatile so nothing
+parks in a compared register; (4) the 0x3e5 carry exit is a
+flags-only helper (jae over a ret) so CF survives to the
+return.
+Final gates (--cmp-dxcf --cmp-regs): default 377 OK / 0
+DIFF / 23 budget, cov 36.1; deep 349 OK / 0 DIFF / 51
+budget, cov 36.1 -- STRICT gates fully clean, no deviation
+taken. Placement: compiled C is 505 bytes vs the 192-byte
+extent, so it cannot be resident-patched in place; it joins
+the difftest-only bucket like x_0403_01b2 / x_0403_0890
+(NEITHER count; no CHANGES.md entry, no
+deviation_promotions.tsv row). HYBRID by construction.
+Game test g140 (patcher SKIPs it for size): demo_cmp 15/16,
+sole missing f03194d6dd, proven variant f2f583afd3 at frame
+125 held 3 grabs -- part 13 rule satisfied.
+
+Counts after part 147: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) -- UNCHANGED. FUNCTIONAL count 505
+of 771 (488 true C + 17 hybrid) -- UNCHANGED. Difftest-only
+bucket now 8. Status table: 505 PASS, 2 PASS-unmerged, 246
+skip, 4 DEMOTED, 2 DIFF, 5 compile parks, 8 DIFFTEST-ONLY
+= 771. Original EXE sha256 re-verified aebde62f... at
+commit.
+
+Remaining: the last 0403 hand port (x_0403_08e8 224 B);
+the 4 demoted; DIFF park x_3247_1cae; compile parks
+x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3 game-test
+rejects.

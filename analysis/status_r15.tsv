@@ -17,7 +17,7 @@ x_0403_0203	DIFFTEST-ONLY	ok=398 diff=0 budget=2 cov=39.6
 x_0403_0260	skip:artifact:unaff_BP	
 x_0403_0288	skip:artifact:swi	
 x_0403_0298	skip:artifact:extraout_DX	
-x_0403_0318	compile	src/auto/x_0403_0318.c(50): Warning! W102: Type mismatch (warning) | src/auto/x_0403_0318.c(50): Not
+x_0403_0318	DIFFTEST-ONLY	verified mandate147-manual
 x_0403_03e5	skip:artifact:unaff_SI	
 x_0403_041e	skip:artifact:in_CX	
 x_0403_0463	skip:artifact:in_DX	
