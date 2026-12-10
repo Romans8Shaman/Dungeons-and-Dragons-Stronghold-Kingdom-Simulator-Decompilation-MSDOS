@@ -5312,3 +5312,37 @@ unicorn/capstone/pefile reinstalled, /workspace symlink
 recreated, apt restore of dosbox/xdotool/imagemagick/
 nasm in progress; no committed work lost, HEAD was
 63dbd84 on arrival, EXE hash re-verified.)
+
+## Part 144 (2026-12-10, mandate run): 0403-family survey -- the four r16z WIP drafts are already counted; the five compile parks are VROOMM-manager internals needing asm hand ports
+
+Checked the four 0403 drafts in src/manual_wip/ against
+the books: all four are already resolved. x_0403_079e
+and x_0403_07aa are PASS (counted; their tracked
+src/manual/ versions are improved over the WIP drafts).
+x_0403_0203 is DIFFTEST-ONLY under deviation D25 and
+x_0403_0634 is DIFFTEST-ONLY under deviation D17 (its C
+cannot fit the original's 58-byte extent for in-place
+resident patching). No work was needed or taken there.
+
+The five genuine 0403 compile parks (x_0403_0190,
+x_0403_0318, x_0403_0890, x_0403_08e8, x_0403_1152) are
+VROOMM overlay-manager internals: they call through far
+function pointers stored in the manager's own data block
+(e.g. x_0403_0190 calls the pointers at g_0081/g_0083
+with 0x1000; x_0403_0890 calls the pointer at
+DGROUP+0x86), read the overlay descriptor struct at
+g_002f, and their Ghidra auto C carries `entry`
+register artifacts and unprototyped indirect calls
+(x_0403_0890 fails with E1012 "Expression is not a
+function" at the indirect call). Each needs an
+asm-level hand port of the same kind as the counted
+0403 ports (which gate with --cmp-dxcf --cmp-regs).
+They remain compile parks; no count change.
+
+Environment: the VM replacement that interrupted this
+session is now fully restored (dosbox, xdotool,
+imagemagick, nasm reinstalled via apt; pip deps and the
+/workspace symlink restored earlier). Counts unchanged:
+STRICT the export 478 of 771 (468 true C + 10 hybrid) + 4
+difftest-only. FUNCTIONAL 505 of 771 (488 true C + 17
+hybrid).
