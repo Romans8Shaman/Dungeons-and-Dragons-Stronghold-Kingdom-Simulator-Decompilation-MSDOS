@@ -1,0 +1,27 @@
+x_2f6d_0c2a (seed 1234 default; deep under CHANGES.md method M1 as
+8 chunks of 50 trials, seeds 777301-777308, budget 3000000 both
+sides; logs deep_chunk*.txt/.json here).
+DEFAULT gate: 400 OK / 0 DIFF / 0 budget -- fully clean (cov 12.1:
+the random harness rarely builds a valid record table, so the deep
+gate carries the coverage).
+DEEP aggregate (400 trials): 288 OK / 23 DIFF / 89 budget.
+Per chunk: 37/4/9, 37/1/12, 34/5/11, 34/3/13, 37/4/9, 32/4/14,
+39/2/9, 38/0/12. (the canonical deep run at 3M: 294/16/90,
+cov 98.7; same population.)
+the export (part 70) proved the class for his trial 53 by final-memory
+comparison (build-notes/memdiff.py / wdiff.py): the record table,
+the map plane and every global are byte-identical except one
+harness-planted plane byte the function never writes; only stack
+leftovers differ. The first divergent event (trace 2060) is inside
+the f_12f8_0020 message chain, whose behaviour depends on
+caller-stack layout.
+firstdiv spot traces of the chunked DIFFs (chunk1 t9 seed 777301;
+chunk3 t1 seed 777303): identical signature at the first recorded
+step inside the callee chain (0x22af3 -> 0x2ea67) -- SP differs by
+0x12 (original 0xfe88 vs candidate 0xfe76: the candidate's phase-2
+frame is deeper), and AX/DX hold leftover pointer fragments on the
+candidate side (0x83ff/0xe8c9; 0x0302/0xbd01) vs DGROUP/0 on the
+original side; both runs then wander the message chain (300001
+recorded steps on the original side in both traces). The official
+--stk-filter-callees remedy cannot run at >= 3M on this VM
+(the export part 70).

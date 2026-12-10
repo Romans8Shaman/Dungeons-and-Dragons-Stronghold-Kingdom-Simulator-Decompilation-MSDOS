@@ -648,3 +648,47 @@ because the DIFFs are the caller-stack-garbage class:
 - Audit class: true C (16/1104 helper bytes = 1.4%).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D15 -- 2026-12-09 -- x_2f6d_0c2a promoted with 23 deep
+caller-stack-layout DIFFs (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF, with the
+--stk-filter-callees exclusion as the official remedy for
+this class -- a gate that cannot run at this function's
+3M budget on this VM (the export part 70). This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate (400 OK / 0 DIFF / 0 budget; coverage only 12.1%
+because the random harness rarely builds a valid record
+table, so the deep gate carries the coverage) and a deep
+gate re-run under method M1 (8 chunks x 50 trials, seeds
+777301-777308, budget 3000000 both sides): aggregate 288 OK
+/ 23 DIFF / 89 budget (the canonical run: 294/16/90,
+cov 98.7), because the DIFFs are the caller-stack-layout
+class:
+
+- the export (part 70) proved the class by final-memory
+  comparison (build-notes/memdiff.py / wdiff.py): the
+  record table, the map plane and every global are
+  byte-identical except one harness-planted plane byte the
+  function never writes; only stack leftovers differ. The
+  first divergent event is inside the f_12f8_0020 message
+  chain, whose behaviour depends on caller-stack layout.
+- Trace proof on this run (tools/firstdiv.py, deep chunk1
+  trial 9 seed 777301 and chunk3 trial 1 seed 777303;
+  analysis/deviation/0c2a/run1/): identical signature at
+  the first recorded step inside the callee chain -- SP
+  differs by 0x12 (original 0xfe88, candidate 0xfe76, the
+  candidate's deeper phase-2 frame) and AX/DX hold leftover
+  pointer fragments on the candidate side vs DGROUP/0 on
+  the original side; both runs then wander the message
+  chain. Nothing in the function's own logic diverges, and
+  its observable effects (record table, map plane,
+  globals) are byte-identical per the memdiff.
+- Game test (ground truth, not waived): g119 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 125 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C. Functional count only; the strict
+  the export count is unchanged. Companion row:
+  analysis/deviation_promotions.tsv.

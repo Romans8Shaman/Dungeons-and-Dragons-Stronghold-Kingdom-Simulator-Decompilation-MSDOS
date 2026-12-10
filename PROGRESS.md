@@ -4051,3 +4051,40 @@ x_2f6d_0c2a; remaining compile parks; the 20 demoted; the
 game-test rejects x_375a_0a10, x_2ad5_0761, x_3247_2301;
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 116 (2026-12-09, mandate run): x_2f6d_0c2a functionally complete (deviation D15)
+
+Batch: x_2f6d_0c2a (rebuild the map plane, post end-of-turn
+messages), last of the environment-blocked parks except
+x_6c74_0000. Default gate reproduced fully clean (400 OK /
+0 DIFF / 0 budget, cov 12.1). Deep gate re-run under M1
+chunking at 3M (8x50, seeds 777301-777308;
+analysis/deviation/0c2a/run1/): aggregate 288 OK / 23 DIFF /
+89 budget (the export canonical 294/16/90, cov 98.7). Sampled
+DIFFs (chunk1 t9, chunk3 t1) trace-proven caller-stack-layout
+class, matching the part 70 memdiff proof.
+
+Game test g119: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 125 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C. Promoted
+under CHANGES.md deviation D15 into the FUNCTIONAL count
+only (tag dev15-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 116: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 1 difftest-only -- UNCHANGED.
+FUNCTIONAL count 483 of 771 (467 true C + 16 hybrid): strict
+468 plus the D1-D15 promotions (see
+deviation_promotions.tsv). analysis/verified.tsv has 485
+lines (header + 484 rows: 483 counted + the difftest-only
+row). Status table rebuilt: 483 PASS, 2 PASS-unmerged, 246
+skip, 20 DEMOTED, 7 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: environment-blocked x_6c74_0000 (deep
+trials >10 min each); remaining compile parks (7 DIFF + 15
+compile attempts in the status table); the 20 demoted; the
+game-test rejects x_375a_0a10, x_2ad5_0761, x_3247_2301;
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

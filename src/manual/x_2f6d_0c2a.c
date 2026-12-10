@@ -151,3 +151,10 @@ void FN x_2f6d_0c2a(void)
   }
   f_136f_004d();
 }
+
+/* MANDATE RUN (2026-12-09, part 116): default gate fully clean
+   (400/0/0); deep re-run under M1 chunking at 3M: aggregate
+   288/23/89. Sampled DIFFs (chunk1 t9, chunk3 t1) trace-proven
+   caller-stack-layout class, matching the part 70 memdiff
+   proof (analysis/deviation/0c2a/run1/). Promoted under CHANGES.md
+   deviation D15 into the FUNCTIONAL count only. */
