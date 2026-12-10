@@ -1,0 +1,1 @@
+{"func": "488d:000e", "name": "x_488d_000e", "nargs": 0, "res": {"ok": 46, "DIFF": 0, "budget": 4}, "cov": 97.4, "narrowed": null, "first": null, "nglob": 1189}

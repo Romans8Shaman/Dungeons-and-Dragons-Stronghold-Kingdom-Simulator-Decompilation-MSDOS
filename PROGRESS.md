@@ -3355,3 +3355,84 @@ pass); hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c stays hybrid only
 if its timing is functionally observable (to be documented in
 CHANGES.md when decided).
+
+## Part 102 (2026-12-09, mandate run resumed): x_488d_000e functionally complete (M1, entry D2); PAUSED on owner instruction
+
+The mandate run resumed on the owner's confirmed order ("Yes, resume
+Stronghold"). The VM had been replaced since the part 101 pause:
+environment restored (pip unicorn 2.1.4 / capstone 5.0.7 / pefile
+--break-system-packages, /workspace symlink, Xvfb :99; NASM 2.16.03
+verified in toolchain/nasm21603/). Original EXE sha256 re-verified
+aebde62f... before work started.
+
+Batch (the only batch this stretch; the owner then instructed pause):
+x_488d_000e (mark paired records over the whole g_9097 table), parked
+since Dec 7 purely as environment-blocked: at its header budget of
+20M a single 400-trial run cannot finish inside the harness's 900 s
+cap on this VM. Verified under standing method change M1 (chunked
+runs, CHANGES.md), flags identical in every chunk (--ret void
+--plant d9097=0-21c --budget 20000000, the draft's own header values):
+- default, 8 chunks of 50 (seeds 3101-3108): aggregate 378 OK /
+  0 DIFF / 22 budget (94.5% OK, >=90% guard kept), cov 76.8.
+  The earlier single-run default at the same plant/budget read
+  380/0/20 -- consistent.
+- deep, 8 chunks of 50 (seeds 4101-4108): aggregate 365 OK /
+  0 DIFF / 35 budget (91.25% OK), cov 97.4. The 2 deep DIFFs the export
+  recorded against an older (r16-era) draft do not occur in the
+  current r16z draft.
+- Mid-gate, a runtime restart killed the chunk script after 7 of 8
+  default chunks; the per-chunk logs in analysis/deviation/488d/run1/
+  were intact, the VM had been replaced again (environment restored
+  a second time, including dosbox/xdotool/imagemagick/JDK via the OS
+  intent replay), and only the missing chunks were re-run (default
+  seed 3108, then the deep chunks; script kept in the run directory
+  as finish_chunks.sh). No chunk was repeated and none was lost.
+- Audit: true C (the draft has no #pragma aux helpers at all).
+- Game test g105: BOOTS-DEMO, demo_cmp 15/16, sole missing
+  f03194d6dd, variant f2f583afd3 at frame 123 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule, accepted.
+- Promoted under CHANGES.md entry D2 into the FUNCTIONAL count only
+  (tag dev2-manual; companion row in analysis/deviation_promotions.tsv):
+  both difftest gates are fully clean (0 DIFF); the sole deviation
+  from the strict procedure is the M1 chunking itself.
+
+Counts after part 102: STRICT the export official 468 of 771 (458 true C
++ 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL count 470 of
+771 (459 true C + 11 hybrid): the strict 468 plus x_2463_2d36 (D1)
+and x_488d_000e (D2). analysis/verified.tsv has 472 lines (header +
+471 rows: 470 counted + the difftest-only row). Status table
+rebuilt: 470 PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 17 DIFF +
+15 compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Read-only analysis done before the batch (no draft was modified;
+notes for the next session): x_3aff_07d3's pin0020 aux exists in the
+draft but is never called -- the recorded plan is to enable it before
+both f_13ed_0020 call sites, re-run the gate, and check whether the
+only remaining DIFFs are the wild-trial class (n = 0xffff, callee
+overwrites the list), which would make it a documented-equivalence
+candidate. x_2ad5_081e's remaining divergence is confined to trials
+where T[i] is the harness marker pointer (0x768b:0xfe8b): inside the
+VROOMM overlay chain the descriptor-clear routine receives a far
+pointer with segment 0x2403 (original) vs 0 (candidate) -- a
+candidate address/identity-class case, but it still needs a
+firstdiv trace proof on the current draft before any deviation
+entry can be written.
+
+The owner then instructed: complete running tasks, then pause and
+report. This batch is complete and committed; the run is PAUSED
+here. Remaining worklist unchanged apart from 488d: genuine register
+puzzles x_2ad5_081e, x_3aff_07d3; wild-trial corruption parks
+x_223c_0879, x_20bf_0000, x_038e_01a6, x_354f_1288, x_1ed2_1662;
+address-dependent x_3247_2301, x_59bd_108a, x_223c_0239;
+mocked-pointer alias x_3247_0000; environment-blocked x_6c74_0000
+(deep trials >10 min each), x_2f6d_1db1, x_2f6d_0c2a (need
+--stk-filter-callees at 50M), x_2b98_0079 (passes only under
+audit-only --ptr-hi); the remaining compile parks; the 20 demoted
+(analysis/demoted.tsv; sources in src/demoted/, each must re-earn
+promotion with full verification); the 2 game-test rejects
+(x_375a_0a10, x_2ad5_0761 -- different approach only, game test must
+pass); hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c disposition
+(stays hybrid only if its per-pixel timing is functionally
+observable) still to be documented in CHANGES.md.

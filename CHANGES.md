@@ -105,3 +105,38 @@ artifact (PROOF part 22 class), not a behaviour difference:
   sequence; no loop helpers). Functional count only; the strict
   count is unchanged by this promotion. Companion row:
   analysis/deviation_promotions.tsv.
+
+## D2 -- 2026-12-09 -- x_488d_000e promoted on a fully clean gate
+verified by chunked runs (method M1 only; no DIFF in either gate)
+
+The gate requires 400 trials, 0 DIFF, in default and in deep.
+This function passes both gates outright -- the ONLY deviation from
+the strict procedure is that the 400 trials of each gate were
+executed as 8 chunks of 50 under standing method change M1, because a
+single run cannot finish inside the harness's 900 s cap on this VM
+(~2-4 s/trial at the header's 20M budget; the own default run
+died at the cap, and the Dec 7 session could only run the first 50
+trials, 48/0/2). It is recorded here, and counted in the FUNCTIONAL
+column, because M1 is a mandate-era method change: the strict
+procedure is a single 400-trial run, and the strict count is kept to
+promotions verified exactly that way.
+
+- Verification (logs in analysis/deviation/488d/run1/; flags/budget/
+  plant identical in every chunk: --ret void --plant d9097=0-21c
+  --budget 20000000, the draft's own header values, both sides):
+  default (seeds 3101-3108) aggregate 378 OK / 0 DIFF / 22 budget
+  (94.5% OK, guard >=90% kept); deep (seeds 4101-4108) aggregate
+  365 OK / 0 DIFF / 35 budget (91.25% OK). Coverage 76.8 default /
+  97.4 deep. The earlier single-run default at the same plant
+  and budget read 380/0/20 -- consistent.
+- The deep failure the export recorded against an older draft (2 DIFF,
+  r16 era) does not occur in the current r16z draft: 400 deep trials,
+  0 DIFF.
+- Game test (ground truth, not waived): g105 BOOTS-DEMO, demo_cmp
+  15/16, sole missing reference screen f03194d6dd, proven variant
+  f2f583afd3 present at frame 123 held 2 grabs (build-notes/varchk.py)
+  -> PROOF part 13 rule satisfied.
+- Audit class: true C (the draft contains no #pragma aux helpers at
+  all; absent from analysis/hybrid.txt). Functional count only;
+  the strict count is unchanged by this promotion. Companion
+  row: analysis/deviation_promotions.tsv.
