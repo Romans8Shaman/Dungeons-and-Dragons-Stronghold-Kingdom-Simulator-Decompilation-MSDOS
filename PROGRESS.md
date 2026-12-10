@@ -4980,3 +4980,61 @@ not a trace artifact, and its first cause is unproven.
 Counts after part 134: STRICT 476, FUNCTIONAL 500 --
 UNCHANGED. Original EXE sha256 re-verified aebde62f...
 at commit.
+
+## Part 135 (2026-12-10, mandate run): x_2ad5_0648 -- three genuine defects in the draft FIXED, full register mirror added; deep DIFFs 110 -> 9; stays demoted on the remaining stack-address class
+
+x_2ad5_0648 (EMS/XMS page loader) was the worst demoted
+function (deep 247 OK / 110 DIFF / 43 budget in part
+123's screen). The r15 draft had three genuine
+defects, all invisible to the default gate because
+f_1337_007f is mocked there:
+(1) f_1337_007f's table argument was read through a far
+    pointer built from the bare offset (segment 0 -- the
+    IVT) instead of s_0703 + param_1*4 (asm: es=0x703).
+(2) The returned pointer's segment was never stored:
+    CONCAT22(seg,off) was assigned to the u16 g_07a2
+    (truncated) and g_07a4 was never written; the asm
+    stores DX->[0x7a4], AX->[0x7a2] and zeroes BOTH words
+    after the f_1337_0070 free (the C zeroed only 07a2).
+(3) f_12a6_00a7 was passed SEGOF(s_0703) as the segment;
+    the asm uses the segment f_1337_007f returned.
+All three are fixed in src/manual/x_2ad5_0648.c.
+
+The deep gate then exposed the register-leftover layer,
+fixed with a full mirror (regmirror recipe, the own
+standard for this class): SI = param_2 for the whole
+body; BX mirrored per call site (entry BX at the
+f_12a6_00b1 / f_12a6_00de / f_1337_0070 calls,
+param_1*4 at f_1337_007f, res_off at f_12a6_00a7 and
+after); AX mirrored per call site (guard leftover
+(u8)g_07b5 or the f_12a6_00b1 return at f_12a6_00de,
+g_07a2|g_07a4 at f_1337_0070, param_1*4 at f_1337_007f,
+res_off+0xd at f_12a6_00a7, exit captures after);
+DX and CX carried through capture/restore chains
+(dxcur/cxcur). Because Watcom pushes word arguments via
+AX, the four calls with mirrored AX go through
+push-first aux helpers (push2args / push00a7args /
+pushw + no-arg prototypes + drop4/drop8, the push0025
+pattern from x_3247_1cae).
+
+Result: default gate FULLY CLEAN (300 OK / 0 DIFF /
+0 budget). Deep gate: 264 OK / 9 DIFF / 27 budget --
+down from 110 DIFFs. The first remaining DIFF (trial
+13) is traced: all steps identical until, deep inside
+the f_1337_0070 subtree, the RTL printf (f_0000_2747)
+computes a stack-derived pointer whose value differs
+by exactly the candidate's extra frame depth (0x24);
+the pointer escapes into the chain and the runs
+diverge chaotically downstream. stk-filter does NOT
+certify the trials as stack-alias (stkalias 0), and the
+same proof was not completed for the other 8 trials,
+so no deviation is recorded and the function stays
+demoted -- with a correct, register-exact port now on
+file. A future attempt could attack the frame-depth
+delta itself (the original's frame is 4 bytes; the
+mirror's volatile locals make the candidate's ~0x24
+deeper).
+
+Counts after part 135: STRICT 476, FUNCTIONAL 500 --
+UNCHANGED. Original EXE sha256 re-verified aebde62f...
+at commit.
