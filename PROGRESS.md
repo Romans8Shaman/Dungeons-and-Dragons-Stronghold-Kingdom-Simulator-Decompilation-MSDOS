@@ -5079,3 +5079,50 @@ C + 10 hybrid) + 4 difftest-only. FUNCTIONAL 501 of 771
 2 PASS-unmerged, 246 skip, 7 DEMOTED, 2 DIFF, 10 compile
 parks, 4 DIFFTEST-ONLY = 771. Original EXE sha256
 re-verified aebde62f... at commit.
+
+## Part 137 (2026-12-10, mandate run): x_3247_2d75 -- full register mirror built; default gate clean; deep DIFFs confined to the maximal-walk budget regime; stays demoted
+
+The r15 draft of x_3247_2d75 (pick a record for the
+strongest unit of each side) had the register-leftover
+defect part 123 traced (candidate SI/DI clobbered at
+callees the original reaches with sentinel SI/DI). The
+port in src/manual/x_3247_2d75.c now mirrors every
+register at all five call sites (three f_1337_005c, two
+f_136f_0034 per branch): SI = i / DI = start in the search
+loops (with i re-captured from SI and the exit compared
+against the live DI after every f_136f_0034 call, exactly
+as the original's inc si / cmp si,di operate on the
+callee's leftovers), AX/DX = the i*0x37 imul pair at
+f_136f_0034 (with AX on mismatch iterations carrying the
+original's mov al,es:[bx+0x1a] leftover,
+(plo & 0xff00) | record byte), AX at the f_1337_005c
+calls = the scan leftover (DGROUP-high | g_90e6) then the
+last iteration's imul/result leftover, DX = s_117a's
+segment then the imul high word or callee exit, BX = the
+last pointer loaded, ES = DGROUP then callee-exit chains,
+CX chained. The walk carries i*0x37 incrementally and
+keeps its hot state in plain locals (a fully volatile
+version cost ~3x the original's instructions per record).
+
+Result: default gate FULLY CLEAN (300 OK / 0 DIFF /
+0 budget, cov 32.3). Deep gate at the standard 150k
+budget: 281 OK / 3 DIFF / 16 budget (cov 97.4) -- every
+traced DIFF is a budget cut in the middle of a maximal
+record walk (deep trial 1 walks 5,913 records to the
+first match at i=5915, verified against the trial memory;
+trials with g_9097 up to ~48k need full cycles). At
+raised identical budgets the picture does not fully
+resolve (600k: 285/6/9; 2M: 294/5/1 -- more trials reach
+the long-walk regime and one 2M trial's candidate walks
+past 2M instructions in a way not proven to be pure
+instruction count), so the remaining DIFFs are NOT
+certified as budget artifacts and no deviation is
+recorded. The function stays demoted with a correct,
+register-exact port on file; a future attempt should
+trace one of the 2M-regime trials to settle whether an
+exit-condition subtlety remains after a callee leaves
+DI outside the wrap range.
+
+Counts after part 137: STRICT 476, FUNCTIONAL 501 --
+UNCHANGED. Original EXE sha256 re-verified aebde62f...
+at commit.
