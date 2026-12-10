@@ -4,13 +4,12 @@
 # 14:0x ET: tools/patch_resident.py now puts resident functions into the game build in place (the C
 # overwrites the original's start when it fits; MZ relocations rewritten). Game test r16zU 16/16
 # with 6 of the 7 in; negative controls (03aa_0266 -> retf: 7/16; 0403_07aa -> ret: 0/16) fail,
-# so the patched code runs. Those 6 left this bucket. Still here:
-x_0403_0782
-x_0403_01b2
-x_0403_0634
-x_0403_0203
-x_0403_1152
-x_0403_0190
-x_0403_0890
-x_0403_0318
-x_0403_08e8
+# so the patched code runs. Those 6 left this bucket.
+# 2026-12-10 (mandate part 152, CHANGES.md method change M2 -- owner decision): the resident-slot
+# fit requirement is waived for the FUNCTIONAL count. The remaining 9 functions (x_0403_0782,
+# x_0403_01b2, x_0403_0634, x_0403_0203, x_0403_1152, x_0403_0190, x_0403_0890, x_0403_0318,
+# x_0403_08e8) were re-audited: gate evidence complete at each one's recorded standard (strict-clean
+# or under D17/D25/D30/D31/D32) and a passing game test on record for each; all 9 moved into the
+# FUNCTIONAL count (rows in analysis/deviation_promotions.tsv citing M2; fit-waived markers in
+# analysis/verified.tsv). The STRICT count is unchanged and still excludes them. This bucket is
+# now EMPTY.

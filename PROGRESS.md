@@ -5821,3 +5821,134 @@ its locals), x_2f6d_251d (per-trial proofs or a
 layout attack), x_375a_12dc (BX/DX leftover mirror at
 the error reporter); the 3 game-test rejects
 (x_375a_0a10, x_2ad5_0761, x_3247_2301).
+
+## Part 152 (2026-12-10, mandate run): the difftest-only bucket emptied into the FUNCTIONAL count under method change M2 (owner decision: resident-slot fit waived for the functional count)
+
+Owner decision (2026-12-10): a slight size difference
+is NOT an issue; the in-place resident-slot fit
+requirement is relaxed for the FUNCTIONAL count. Logged
+in CHANGES.md as method change M2. The STRICT the export
+count is unchanged (fit still required there) and
+remains exactly reconstructible (strict = verified.tsv
+rows with no FUNCTIONAL row in
+analysis/deviation_promotions.tsv and no difftest-only
+listing: 516 - 38 = 478).
+
+Re-audit of all 9 bucket functions (list verified
+against analysis/difftest_only.txt). For each, the
+gate evidence was already complete at its recorded
+standard and a passing DOSBox game test was on record;
+no new gates were needed:
+
+- x_0403_0782: counted by the export (r16zQ) under
+  --cmp-dxcf --cmp-regs (verified 400 ok, cov 84.6);
+  game builds of its era (r16zU/r16zX, 16/16) ran with
+  the patcher skipping it. C 40 B vs 28 B extent.
+- x_0403_01b2: strict gates FULLY clean (default
+  400/0/0, deep 400/0/0, --cmp-dxcf --cmp-regs; part
+  118); game test g121 15/16 part 13. C 18 B vs 12 B.
+- x_0403_0634: deviation D17 (deep 199/0/201 fully
+  clean; default's 10 DIFFs are budget outcomes on the
+  same inputs in deep mode); g122 15/16 part 13.
+  C 141 B vs 59 B.
+- x_0403_0203: deviation D25 (default 398/0/2 at the
+  logged 300k raise, fully clean; deep's 2 DIFFs the
+  frameless-callee [bp+6] harness artifact); g130
+  15/16 part 13. C 435 B vs 93 B.
+- x_0403_1152: deviation D30 (default 400/0/0; deep's
+  15 DIFFs the randomized-manager-pointer wild class);
+  part 145 game test 15/16. C 124 B vs 84 B.
+- x_0403_0190: deviation D31 (default 400/0/0; deep's
+  49 DIFFs the mock + deep-randglob cs-identity
+  class); part 145 game test 15/16. C 66 B vs 34 B.
+- x_0403_0890: strict gates FULLY clean (part 146);
+  g139 15/16 part 13. C 145 B vs 88 B.
+- x_0403_0318: strict gates FULLY clean (part 147);
+  g140 15/16 part 13. C 505 B vs 192 B.
+- x_0403_08e8: deviation D32 (every gate DIFF a mock
+  trial -- the harness mock lacks f_0403_0e3a's retf 6
+  cleanup; all 400 non-mock trials clean); g141 15/16
+  part 13. C 388 B vs 224 B.
+
+Batch game-test re-check on the current build: g145
+(pass EXE 627,920 bytes; the patcher SKIPs exactly
+the 9 fit-waived functions and patches the other 9
+resident functions): demo_cmp 15/16, sole missing
+f03194d6dd, proven variant f2f583afd3 at frame 126
+held 3 grabs (varchk) -- part 13 rule satisfied.
+(A first run, g144, showed the variant held 2 grabs --
+grab phase; g145 confirms 3.)
+
+Bookkeeping: 9 FUNCTIONAL rows citing M2 added to
+analysis/deviation_promotions.tsv; a 'fit-waived
+(M2)' marker added as a 7th column to the 9 rows of
+analysis/verified.tsv (source tags untouched);
+analysis/difftest_only.txt emptied with the move
+documented in its header; the 9 status rows changed
+DIFFTEST-ONLY -> PASS. Tooling: tools/patch_resident.py
+now also accepts the fit-waived (M2) marker as grounds
+to skip a non-fitting resident function in place (the
+build previously stopped on any non-fitting resident
+function not in the bucket listing); logged in M2.
+Hybrid audit re-run over the full counted set (the
+audit tool previously excluded the bucket): 516
+counted, 24 hybrid / 492 true C. Among the 9: HYBRID
+x_0403_0190, _01b2, _0634, _0890, _08e8, _1152; true C
+x_0403_0203, _0318, _0782. (Part 147 recorded 0318 as
+"HYBRID by construction"; the standing audit rule --
+>30% helper bytes or a loop helper -- measures it at
+17.2%, class c; the audit is the standing measurement
+and is what the split below uses. The audit's strict
+hybrid set is exactly the recorded 10.)
+
+Relocation feasibility assessment (owner asked
+whether an out-of-slot patch that actually inserts
+these C bodies into the game build is feasible
+without destabilising the build): NOT attempted --
+not clearly low-risk. A relocation patch would need
+(1) a trampoline at each original entry (the extents
+are 12-224 bytes, so a 5-byte far jmp physically
+fits, but several of the nine are near-called inside
+the manager segment), (2) a new home for the bodies:
+The r16z part 18 survey found no free room
+inside the 0403 segment's 64K window (the segment
+ends 11 bytes before the next, and the only patched
+neighbour fills its extent exactly), so the bodies
+would need an appended segment -- which changes the
+MZ header and segment layout that the DOS loader,
+the VROOMM overlay manager (itself the 0403 code
+being moved) and build_exe's overlay machinery all
+rely on, and (3) new MZ relocations for the bodies'
+segment fixups, while the relocation table is
+already near the header's slack limit (1832 -> 1807
+entries in the current build, with a hard 'does not
+fit in the header' guard in patch_resident.py).
+These nine functions are the overlay loader's own
+internals, called under tight DS/ES conventions from
+inside the manager segment; moving them behind
+trampolines risks breaking the loader that every
+other function depends on. In-game behaviour at
+these nine spots is currently the original code
+byte-for-byte, so 1:1 behaviour is preserved as
+things stand; a relocation project is feasible in
+principle but belongs in its own dedicated run with
+per-function bisectable game tests, not folded into
+this counting change.
+
+Counts after part 152 (525 denominator): STRICT
+the export official 478 of 525 (468 true C + 10 hybrid)
+-- UNCHANGED; difftest-only bucket now 0.
+FUNCTIONAL count 516 of 525 (492 true C + 24 hybrid,
+per the standing hybrid audit). Unresolved remainder:
+9 of 525 (2 PASS-unmerged game-test rejects, 3
+demoted, 4 compile-park rows). 771-row status
+accounting: 516 PASS, 2 PASS-unmerged, 245 skip,
+3 DEMOTED, 1 DIFF (the x_6c74_2b38 fragment),
+4 compile parks, 0 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: the 3 demoted (x_2ad5_0648,
+x_2d89_1945, x_2f6d_26bd); compile parks
+x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
+game-test rejects (x_375a_0a10, x_2ad5_0761,
+x_3247_2301).

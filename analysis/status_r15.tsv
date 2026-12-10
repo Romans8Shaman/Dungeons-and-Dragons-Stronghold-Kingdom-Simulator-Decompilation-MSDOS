@@ -10,14 +10,14 @@ x_03aa_02ec	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_03aa_0372	PASS	ok=400 diff=0 budget=0 cov=96.9
 x_0403_000d	skip:artifact:swi	
 x_0403_013d	skip:artifact:in_BX	
-x_0403_0190	DIFFTEST-ONLY	verified dev31-manual
-x_0403_01b2	DIFFTEST-ONLY	ok=400 diff=0 budget=0 cov=63.6
+x_0403_0190	PASS	verified dev31-manual
+x_0403_01b2	PASS	verified mandate118-manual
 x_0403_01be	skip:artifact:swi	
-x_0403_0203	DIFFTEST-ONLY	ok=398 diff=0 budget=2 cov=39.6
+x_0403_0203	PASS	verified dev25-manual
 x_0403_0260	skip:artifact:unaff_BP	
 x_0403_0288	skip:artifact:swi	
 x_0403_0298	skip:artifact:extraout_DX	
-x_0403_0318	DIFFTEST-ONLY	verified mandate147-manual
+x_0403_0318	PASS	verified mandate147-manual
 x_0403_03e5	skip:artifact:unaff_SI	
 x_0403_041e	skip:artifact:in_CX	
 x_0403_0463	skip:artifact:in_DX	
@@ -25,7 +25,7 @@ x_0403_04f1	skip:artifact:in_AX
 x_0403_0557	skip:artifact:unaff_ES	
 x_0403_05a1	skip:artifact:unaff_ES	
 x_0403_061c	skip:artifact:unaff_ES	
-x_0403_0634	DIFFTEST-ONLY	ok=199 diff=0 budget=201 cov=96.2
+x_0403_0634	PASS	verified dev17-manual
 x_0403_066f	skip:artifact:unaff_ES	
 x_0403_0690	skip:artifact:unaff_ES	
 x_0403_06ae	skip:artifact:unaff_ES	
@@ -33,19 +33,19 @@ x_0403_06e1	skip:artifact:unaff_ES
 x_0403_0732	skip:artifact:unaff_ES	
 x_0403_0750	skip:artifact:in_CX	
 x_0403_075c	skip:artifact:in_AX	
-x_0403_0782	DIFFTEST-ONLY	ok=400 diff=0 budget=0 cov=84.6
+x_0403_0782	PASS	verified r16zQ-manual
 x_0403_079e	PASS	ok=400 diff=0 budget=0 cov=55.6
 x_0403_07aa	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_0403_07f8	skip:artifact:in_CX	
-x_0403_0890	DIFFTEST-ONLY	verified mandate146-manual
-x_0403_08e8	DIFFTEST-ONLY	verified dev32-manual
+x_0403_0890	PASS	verified mandate146-manual
+x_0403_08e8	PASS	verified dev32-manual
 x_0403_0ab2	skip:artifact:in_DX	
 x_0403_0d88	skip:artifact:extraout_AH	
 x_0403_0e3a	skip:artifact:extraout_AH	
 x_0403_0e9f	skip:artifact:swi	
 x_0403_0eca	skip:artifact:extraout_AH	
 x_0403_107a	skip:nodef	
-x_0403_1152	DIFFTEST-ONLY	verified dev30-manual
+x_0403_1152	PASS	verified dev30-manual
 x_0403_11a6	skip:artifact:in_AX	
 x_0726_0c64	skip:artifact:in_AX	
 x_095d_1a96	skip:nodef	

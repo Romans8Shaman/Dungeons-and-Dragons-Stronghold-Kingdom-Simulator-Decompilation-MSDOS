@@ -51,6 +51,49 @@ What does NOT change under the mandate:
 - **Affects:** x_2463_2d36, x_488d_000e, x_6c74_0000 (candidates; each use
   is also logged in its own entry below when it produces a promotion).
 
+### M2 — Resident-slot fit no longer required for the FUNCTIONAL count (owner decision, 2026-12-10)
+- **What:** The owner decided that a slight size difference is not an
+  issue. The functional count therefore no longer requires a port to
+  fit the original's resident extent (the in-place fit that
+  tools/patch_resident.py needs to overwrite the original's bytes in
+  the game build). A resident function proven equivalent by the full
+  gate set (both difftest gates at their recorded standard, or under
+  a documented per-function deviation, AND a passing DOSBox game
+  test) counts as functionally complete even when patch_resident.py
+  must skip it in place, so the original code remains at that spot
+  in the game build. Such functions carry a `fit-waived (M2)` marker
+  in a 7th column of analysis/verified.tsv and a FUNCTIONAL row
+  citing M2 in analysis/deviation_promotions.tsv.
+  (Tooling: tools/patch_resident.py now also accepts a
+  fit-waived (M2) marker in verified.tsv as grounds to skip a
+  non-fitting resident function in place, alongside the
+  difftest-only listing it already accepted; without this the
+  build stops on any non-fitting resident function, which was
+  the safety check the bucket listing fed.)
+- **Why:** The fit rule is a property of the in-place patching
+  mechanism, not of the port's behaviour: the difftest gates compare
+  the port against the original directly, and the game test is run
+  on the build the patcher actually produces. Where the port is
+  larger than the original's extent, the game build keeps the
+  original's own bytes at that spot, so in-game behaviour there is
+  the original's by construction; the port's equivalence is what
+  the gates proved.
+- **Strict count unchanged:** the rules still require the fit
+  for the STRICT count (a strict-official resident function must be
+  patchable in place). The strict count remains exactly
+  reconstructible: strict = verified.tsv rows with no FUNCTIONAL
+  row in analysis/deviation_promotions.tsv and no difftest-only
+  listing.
+- **Affects (the whole difftest-only bucket, re-audited in
+  PROGRESS part 152):** x_0403_0782, x_0403_01b2,
+  x_0403_0634 (D17), x_0403_0203 (D25), x_0403_1152 (D30),
+  x_0403_0190 (D31), x_0403_0890, x_0403_0318, x_0403_08e8 (D32).
+  Each one's gate evidence was already complete at its recorded
+  standard and each has a passing game test on record (g121, g122,
+  g130, g139, g140, g141, and the batch re-check g145); all nine
+  move from the difftest-only bucket into the FUNCTIONAL count.
+  The bucket is now empty.
+
 ## Per-function deviation entries
 
 (Entries are appended as deviations are used. Each entry states the the export

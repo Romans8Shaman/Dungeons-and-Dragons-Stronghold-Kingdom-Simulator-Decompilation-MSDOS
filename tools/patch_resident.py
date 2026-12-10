@@ -39,6 +39,12 @@ def body_end(lin):
             k+=ins.size
     return hi
 DTO={l.split()[0] for l in open(ROOT+'/analysis/difftest_only.txt') if l.strip() and not l.startswith('#')}
+# Mandate M2 (CHANGES.md, owner decision 2026-12-10): a resident function whose
+# verified.tsv row carries the 'fit-waived (M2)' marker may also be skipped in
+# place -- it counts in the FUNCTIONAL count, so the build must not stop on it.
+for l in open(ROOT+'/analysis/verified.tsv'):
+    p=l.rstrip('\n').split('\t')
+    if len(p)>6 and 'fit-waived' in p[6]: DTO.add(p[0])
 done=[]
 for l in open(lst):
     if not l.strip(): continue
