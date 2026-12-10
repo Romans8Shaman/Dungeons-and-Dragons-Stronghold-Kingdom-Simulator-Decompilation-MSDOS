@@ -252,7 +252,7 @@ x_2f6d_0540	PASS	ok=374 diff=0 budget=26 cov=93.3
 x_2f6d_057a	PASS	ok=400 diff=0 budget=0 cov=41.7
 x_2f6d_0585	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_2f6d_05df	PASS	ok=362 diff=0 budget=38 cov=94.0
-x_2f6d_0685	compile	src/auto/x_2f6d_0685.c(47): Warning! W131: No prototype found for function 'func_0x00031481' | 
+x_2f6d_0685	PASS	ok=400 diff=0 budget=0 cov=75.6
 x_2f6d_082f	PASS	ok=400 diff=0 budget=0 cov=90.9
 x_2f6d_0880	PASS	ok=400 diff=0 budget=0 cov=64.3
 x_2f6d_0894	PASS	ok=400 diff=0 budget=0 cov=91.0

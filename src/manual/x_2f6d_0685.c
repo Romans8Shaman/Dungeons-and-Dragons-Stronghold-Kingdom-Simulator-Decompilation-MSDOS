@@ -6,6 +6,7 @@
    0x12c are kept (memmove, count 0x12b); in the middle, close the gap after the cursor and drop one,
    then skip if equal to g_086e. Skips show g_9074 (f_2f6d_1db1); else append and show the copy. */
 #include "ghidra.h"
+#include "regmirror.h"
 extern char FAR s_0726[];
 extern char FAR s_07f8[];
 extern volatile u8 FAR g_9096;
@@ -32,6 +33,11 @@ void FN x_2f6d_0685(void)
       for (i = 0; i < (int)g_8ffe; i++) STATS(i)[0x31] = STATS(i)[0x32];
     }
   }
+  /* mandate fix (part 131): the original's stats loops count in SI (xor si,si;
+     inc si per unit), so after the g_9096 block SI = g_8ffe; Watcom counts in AX
+     and leaves SI at the caller's value, and a downstream callee reads SI.
+     Restore the original's SI here (no-op when g_9096 == 0, as in the original). */
+  if (g_9096 != 0) rm_set_si(g_8ffe);
   if (g_0883 >= g_0881) {
     if (f_0000_25f6((char FAR*)g_086e, (char FAR*)g_9074, 0x13) == 0) {
       f_2f6d_1db1((char FAR*)g_9074);

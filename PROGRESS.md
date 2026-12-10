@@ -4760,3 +4760,70 @@ x_1ed2_0d35, x_2f6d_0685 [diagnosed above], x_2f6d_251d,
 x_3247_2301 [game reject], x_375a_12dc, x_566f_01b0);
 the game-test rejects x_375a_0a10, x_2ad5_0761,
 x_3247_2301.
+
+## Part 131 (2026-12-10, mandate run): x_2f6d_0685 STRICT promotion -- the part 130 defect was a register-convention bug, now fixed
+
+Batch: x_2f6d_0685 (end-of-turn history bookkeeping), from
+the compile parks. Part 130 diagnosed a genuine defect in
+The draft (history-buffer memory DIFFs, bytes swapped
+0x100 apart) but located it at the wrong place: the split
+was attributed to the f_0000_26d7 (memmove) call. This
+session re-derived it from scratch:
+
+- The memmove stack arguments in the failing default trial
+  25 are byte-identical on both sides (fd2 stack dump at
+  the 26d7 entry), and at the instant of the first
+  differing write ALL memory (DGROUP, history region, low
+  memory) is byte-identical between the runs. The only
+  difference at that instant is a REGISTER: SI = 0x0000
+  (original) vs 0x5a5a (candidate, the entry sentinel),
+  inside a downstream callee that reads SI.
+- Root cause: the original's stats loops count in SI
+  (xor si,si; inc si per unit), so whenever g_9096 != 0
+  the original leaves SI = g_8ffe after the block (0 in
+  trial 25: the loops run zero iterations). Watcom counts
+  the candidate's loops in AX and never touches SI, so
+  the candidate carried the caller's SI into the history
+  section. The draft logic was otherwise exact --
+  the asm and the compiled candidate agree instruction
+  for instruction on every history operation.
+- Fix (src/manual/x_2f6d_0685.c): after the g_9096 block,
+  rm_set_si(g_8ffe) restores the original's SI (a no-op
+  when g_9096 == 0, exactly as in the original). One
+  parm-only register setter; no other change.
+
+Gates after the fix: default 400 OK / 0 DIFF / 0 budget
+(cov 75.6), deep 292 OK / 0 DIFF / 108 budget (cov 97.6)
+-- BOTH FULLY CLEAN, no deviation. fixcheck f158 pass.
+Audit: true C. Game test g132: BOOTS-DEMO, demo_cmp
+15/16, sole missing f03194d6dd, variant f2f583afd3 at
+frame 125 held 2 grabs (varchk) -> part 13 rule
+satisfied. Promoted to the STRICT count (tag f158-manual).
+
+Counts after part 131: STRICT the export official 476 of 771
+(466 true C + 10 hybrid) + 4 difftest-only -- UP 1.
+FUNCTIONAL count 500 of 771 (483 true C + 17 hybrid).
+analysis/verified.tsv has 505 lines (header + 504 rows:
+500 counted + 4 difftest-only). Status table rebuilt:
+500 PASS, 2 PASS-unmerged, 246 skip, 8 DEMOTED, 2 DIFF +
+10 compile parked attempts, 4 DIFFTEST-ONLY = 771.
+Original EXE sha256 re-verified aebde62f... at commit.
+
+Also this session (diagnosis only, no promotion):
+x_1ed2_046b (demoted, auto C) deep gate reproduced
+393/1/6; the sole DIFF is trial 177, a single byte at
+DGROUP+0x78e1 (orig 1, ours 0) written by a callee at
+340e:0028 in the original run only; the candidate never
+writes it. First callee entry (f_12de_0020) already
+differs in AX/BX/ES/SP (frame-layout class), so the
+consequential path is not yet isolated. Stays demoted.
+
+Remaining worklist: the 8 demoted (x_2f6d_26bd;
+x_2ad5_0648, x_375a_1254, x_5236_01ed with many deep
+DIFFs; x_3247_2d75 register defect; x_2d89_1945 +
+x_1ed2_0573 shared f_12d3_002a lead; x_1ed2_046b above);
+DIFF park x_3247_1cae; the 10 compile parks (x_0403_0190,
+x_0403_0318, x_0403_0890, x_0403_08e8, x_0403_1152,
+x_1ed2_0d35, x_2f6d_251d, x_3247_2301 [game reject],
+x_375a_12dc, x_566f_01b0); the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301.
