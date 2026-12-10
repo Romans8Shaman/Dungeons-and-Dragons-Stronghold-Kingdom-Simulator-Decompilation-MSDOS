@@ -1,0 +1,59 @@
+x_3247_2301 (unit-record spawn/refresh; --ret al; budget 3000000 both
+sides, per the draft header; run under CHANGES.md method M1 as 8 chunks
+of 50 trials, seeds 777001-777008, logs def_chunk*.txt/.json here).
+DEFAULT aggregate (400 trials): 350 OK / 4 DIFF / 46 budget.
+Per chunk: 46/1/3, 44/1/5, 38/1/11, 43/0/7, 47/0/3, 44/0/6, 42/1/7, 46/0/4.
+DIFF trials: chunk1 t49, chunk2 t32, chunk3 t40, chunk7 t20.
+the export (part 62, draft header): at the canonical 150k budget the screen
+was 354/5/41 and all 5 DIFFs are exit-BP only -- the real f_3247_1ffe
+writes over this function's saved-BP slot through the record pointer,
+in ways that depend on the caller's own code address on the stack (the
+PROOF part 22 class); the stack block B contents at the 1ffe call were
+verified byte-identical on both sides. The official --ret-filter
+exclusion run OOM-kills on this VM (trial ~85, three attempts).
+firstdiv traces of 3 of the 4 chunked DIFFs (t49 seed 777001, t32 seed
+777002, t20 seed 777007): all show the same signature -- the first
+recorded step is inside the memcpy at 0x12666 with the SAME pointer
+values held in permuted registers (the far pointer 0x8000:0xfeb8 sits
+in AX/BX on the original side and AX/DX on the candidate side; memcpy
+reads its arguments from the stack, so the arrangement cannot affect
+the copy), after which the runs diverge in length (238903 vs 203253;
+34172 vs 82505; 196911 vs 300001) -- the post-overwrite trajectory
+through the corrupted saved-BP slot.
+The 46 budget outcomes are symmetric non-results: wild record scans
+that exhaust even the 3M budget on both sides; they are not
+divergences. OK fraction 350/400 = 87.5% (the strict 90% guard governs
+filter exclusions; no filter is used here -- each DIFF is individually
+trace-proven, and the remaining DIFF, chunk3 t40, is of the same
+population the export proved exit-BP-only at 150k).
+
+ADDENDUM (mandate run, part 113): the DEEP gate told a different story
+and it was a REAL BUG in the candidate. Deep aggregate (run1, same
+chunking, seeds 777101-777108): 336 OK / 8 DIFF / 56 budget. The sampled
+deep DIFFs were NOT ret-filter excludable (chunk5 ret-filter run:
+retaddr 0). OWN=1 trialtrace of deep chunk5 trial 19 (seed 777105;
+full trace in deep_t19_owntrace.txt) shows the two sides matching
+DIFFERENT records (original index 73, candidate index 14): the
+candidate's RECW(+0x1b) read went to segment 0x1700 instead of 0x1726.
+Root cause: the ld8/ld16 aux helpers took the segment in AX, the same
+register as their return value; after an ld8 whose AL result was 0x00,
+Watcom constant-tracked AX as still holding the segment 0x1726 and
+skipped reloading it for the following ld16, whose byte code then did
+mov es,ax with AX = 0x1700. Fix: ld8/ld16 now take the segment in CX
+(parm [cx] [dx]); the segment register no longer overlaps the return
+register. After the fix, deep chunk5 seed 777105 re-runs 40/0/10 (was
+39/1/10) and the full re-gate is in analysis/deviation/2301/run2/.
+
+RUN2 (fixed build, full re-gate; logs in ../run2/): default aggregate
+identical to run1 -- 350 OK / 4 DIFF / 46 budget (chunks 46/1/3, 44/1/5,
+38/1/11, 43/0/7, 47/0/3, 44/0/6, 42/1/7, 46/0/4). Deep aggregate:
+342 OK / 2 DIFF / 56 budget (41/0/9, 42/0/8, 46/0/4, 43/1/6, 40/0/10,
+45/0/5, 45/0/5, 40/1/9) -- the segment bug fix removed 6 of the 8 run1
+deep DIFFs. The 2 remaining deep DIFFs (chunk4 t45 seed 777104, chunk8
+t20 seed 777108) and the re-traced default chunk3 t40 (seed 777003,
+fixed build) all show the exit-BP signature: at the memcpy entry
+(0x12666) the same pointer values sit in permuted registers (0xfeb8 in
+AX on the original side, in DX on the candidate side), after which the
+runs diverge in length through the overwritten saved-BP slot. All 6
+run2 DIFFs are thereby accounted for: 4 default + 2 deep, every one
+trace-proven exit-BP class (PROOF part 22; the export part 62).

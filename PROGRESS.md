@@ -3893,3 +3893,83 @@ x_2b98_0079; remaining compile parks; the 20 demoted; the 2
 game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
 x_20bf_028c disposition still to be documented in CHANGES.md.
+
+## Part 113 (2026-12-09, mandate run): x_3247_2301 -- genuine bug found and fixed, but the GAME TEST REJECTS the function; NOT promoted
+
+Batch: x_3247_2301 (unit-record spawn/refresh), the hardest
+park. Two findings, one of each kind:
+
+(1) A REAL BUG in the candidate, found via the deep gate.
+The default-gate analysis (part 62) held: at the header's
+3M budget, run under M1 chunking (8x50, seeds 777001-777008;
+analysis/deviation/2301/run1/), the default aggregate was
+350 OK / 4 DIFF / 46 budget, and the DIFFs showed the exit-BP
+signature (PROOF part 22). But the deep aggregate (336 OK /
+8 DIFF / 56 budget) did not fit: the sampled deep DIFFs were
+not --ret-filter excludable (chunk5 ret-filter run completed
+on this VM at chunk scale: retaddr 0), and an OWN=1 trialtrace
+of deep chunk5 trial 19 (seed 777105;
+analysis/deviation/2301/run1/deep_t19_owntrace.txt) showed
+the two sides matching DIFFERENT records (original index 73,
+candidate index 14) because the candidate's RECW(+0x1b) read
+went to segment 0x1700 instead of 0x1726. Root cause: the
+ld8/ld16 aux helpers took the segment in AX, the same
+register as their return value; after an ld8 whose AL result
+was 0x00, Watcom constant-tracked AX as still holding the
+segment 0x1726 and skipped the reload for the following
+ld16, whose byte code then did mov es,ax with AX = 0x1700.
+Fix: ld8/ld16 now take the segment in CX (parm [cx] [dx]).
+Full re-gate of the fixed build (run2/): default 350/4/46
+(unchanged), deep 342 OK / 2 DIFF / 56 budget -- the fix
+removed 6 of the 8 deep DIFFs, and the 2 remaining deep DIFFs
+(chunk4 t45, chunk8 t20) plus a re-traced default DIFF
+(chunk3 t40, fixed build) all show the exit-BP signature at
+the memcpy entry (0x12666): the same pointer values in
+permuted registers, then divergent run lengths through the
+overwritten saved-BP slot. All 6 run2 DIFFs trace-proven.
+
+(2) The game test then REJECTED the function. g116 with
+x_3247_2301 in the manifest: BOOTS-DEMO but only 4/16
+reference screens (maxbright 35, seq 4). Control run g116b
+(same manifest minus 2301): the usual 15/16 part 13. And
+g116c with the PRE-FIX build: identically 4/16 -- so
+the draft itself, not the segment fix, diverges on real game
+data. the export never game-tested this function (it was parked
+before ever entering a manifest). The harness gates barely
+cover the real-data paths (chunked coverage 57-89%; the
+fresh-record build path requires (u8)g_8ffe < 0x18 with a
+valid g_908e:g_9090 pointer array), so a real-data divergence
+can hide from both gates and still break the demo.
+
+Disposition: NOT promoted (the game test is ground truth and
+is never waived); no CHANGES.md deviation was issued. The
+promotion bookkeeping was rolled back in full (verified.tsv
+and deviation_promotions.tsv rows removed, manifest rebuilt:
+480 counted). The fixed source stays as the draft in
+src/manual_wip/ and src/manual/ with the full reason in its
+header. x_3247_2301 stays parked, now as a game-test reject:
+it needs a root-cause of the real-data divergence (most
+likely in the scan/match conditions or the fresh-record
+build) before any future attempt. The x_20bf_028c
+disposition was also documented in CHANGES.md this session
+(commit 1e7ac39): it stays hybrid, its per-pixel timing
+proven functionally observable (the export parts 30/32).
+
+Counts after part 113: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 1 difftest-only -- UNCHANGED.
+FUNCTIONAL count 480 of 771 (464 true C + 16 hybrid) --
+UNCHANGED (no promotion this part): strict 468 plus D1-D12
+as listed in part 112. analysis/verified.tsv has 482 lines
+(header + 481 rows). Status table: 480 PASS, 2 PASS-unmerged,
+246 skip, 20 DEMOTED, 9 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: environment-blocked x_6c74_0000,
+x_2f6d_1db1, x_2f6d_0c2a, x_2b98_0079; remaining compile
+parks; the 20 demoted; the 2 game-test rejects (now 3 with
+x_3247_2301, which at least has a proven segment fix and
+trace-clean gates -- its blocker is a real-data divergence
+the harness cannot see); hybrid-fit parks x_0403_079e,
+x_0403_07aa, x_5176_01cc, x_4d16_1beb, x_5ed7_01c5,
+x_4f37_0456.

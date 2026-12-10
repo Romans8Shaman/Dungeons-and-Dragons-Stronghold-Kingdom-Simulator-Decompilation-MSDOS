@@ -1,0 +1,1 @@
+{"func": "3247:2301", "name": "x_3247_2301", "nargs": 3, "res": {"ok": 45, "DIFF": 0, "budget": 5}, "cov": 77.5, "narrowed": null, "first": null, "nglob": 11}

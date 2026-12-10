@@ -72,9 +72,9 @@ extern int FN f_1408_002f();
 extern int FN f_13d5_004d();
 
 u8 ld8(u16 seg, u16 off);
-#pragma aux ld8 = "mov es,ax" "mov bx,dx" "mov al,byte ptr es:[bx]" parm [ax] [dx] value [al] modify exact [es bx];
+#pragma aux ld8 = "mov es,cx" "mov bx,dx" "mov al,byte ptr es:[bx]" parm [cx] [dx] value [al] modify exact [es bx];
 u16 ld16(u16 seg, u16 off);
-#pragma aux ld16 = "mov es,ax" "mov bx,dx" "mov ax,word ptr es:[bx]" parm [ax] [dx] value [ax] modify exact [es bx];
+#pragma aux ld16 = "mov es,cx" "mov bx,dx" "mov ax,word ptr es:[bx]" parm [cx] [dx] value [ax] modify exact [es bx];
 void st8(u16 seg, u16 off, u8 v);
 #pragma aux st8 = "mov es,ax" "mov bx,dx" "mov byte ptr es:[bx],cl" parm [ax] [dx] [cx] modify exact [es bx];
 
@@ -168,3 +168,23 @@ u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
     return r;
   }
 }
+
+/* MANDATE RUN (2026-12-09, part 113): REAL BUG FOUND AND FIXED. The
+   ld8/ld16 helpers took the segment in AX, the same register as their
+   return value; after an ld8 with AL = 0, Watcom constant-tracked AX
+   as still holding the segment (0x1726) and skipped the reload for a
+   following ld16, which then read segment 0x1700 (OWN trace of deep
+   chunk5 trial 19: the sides matched different records, 73 vs 14).
+   ld8/ld16 now take the segment in CX (parm [cx] [dx]). Re-gate under
+   M1 chunking at the header's 3M budget (analysis/deviation/2301/
+   run2/): default 350/4/46, deep 342/2/56; all 6 remaining DIFFs
+   trace-proven exit-BP class (PROOF part 22). BUT the game test
+   REJECTS this function: g116 with it in the manifest scores 4/16
+   (maxbright 35, seq 4) -- and g116c shows the pre-fix build
+   breaks the demo identically, so the draft itself diverges on real
+   game data in a path the harness barely covers (chunked-gate
+   coverage only 57-89%; the fresh-record build path needs
+   (u8)g_8ffe < 0x18 with a valid pointer array). NOT promoted; no
+   D13 was issued. Stays parked pending a root-cause of the
+   real-data divergence. The segment fix above is kept: it is
+   proven correct by the deep gate. */
