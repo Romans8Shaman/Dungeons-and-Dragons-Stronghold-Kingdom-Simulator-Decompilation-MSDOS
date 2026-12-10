@@ -380,7 +380,7 @@ x_3aff_03cd	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_3aff_04a7	PASS	ok=400 diff=0 budget=0 cov=98.0
 x_3aff_0721	skip:artifact:in_DX	
 x_3aff_077a	skip:artifact:in_DX	
-x_3aff_07d3	DIFF	ok=108 diff=208 budget=84 cov=97.4
+x_3aff_07d3	PASS	verified dev3-manual
 x_3aff_08ee	PASS	ok=316 diff=0 budget=84 cov=95.8
 x_3aff_09ce	PASS	ok=349 diff=0 budget=51 cov=87.2
 x_3aff_0ad6	skip:artifact:in_AX	

@@ -1,3 +1,4 @@
 function	column	changes_ref	game_test	note
 x_2463_2d36	FUNCTIONAL	M1+D1	part 101	g104 15/16 (part 13)	deep 378/1/21: sole DIFF trace-proven own-address event (part 22 class); default 400/0/0; audit HYBRID (write_bit bytes, 46.1%)
 x_488d_000e	FUNCTIONAL	M1 (D2)	g105 15/16 (part 13)	default 378/0/22, deep 365/0/35 via M1 chunking (8x50, seeds 3101-3108 / 4101-4108); 0 DIFF in both gates; audit true C (no aux helpers)
+x_3aff_07d3	FUNCTIONAL	D3	g106 15/16 (part 13)	default 344/4/52, deep 334/3/63; all 7 DIFF trials firstdiv-traced: candidate trace register-identical to original prefix, divergence only in post-escape runaway length (wild-trial class)

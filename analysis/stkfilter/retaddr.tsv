@@ -13,3 +13,7 @@ x_2b98_0d82	289	kept-DIFF	[29, 346, 34560, 32768, 1579, 36608]	c:stack read at 5
 x_3247_1cae	31	kept-DIFF	[3341, 34304, 340, 33536, 199]	b:not-a-stack-read 4b9be push bp
 x_2463_2d36	49	kept-DIFF	[]	b:value dx 2410/ffb8 is not own code address (after 563a6 retf )
 x_2463_2d36	15	kept-DIFF	[]	b:not-a-stack-read 561c5 push bp
+x_3aff_07d3	35	kept-DIFF	[32767, 29216, 65535]	no-divergence-in-record i=12859
+x_3aff_07d3	72	kept-DIFF	[7, 9644, 319]	no-divergence-in-record i=107861
+x_3aff_07d3	98	kept-DIFF	[100, 32767, 56]	no-divergence-in-record i=12851
+x_3aff_07d3	203	kept-DIFF	[963, 33024, 53]	no-divergence-in-record i=12845

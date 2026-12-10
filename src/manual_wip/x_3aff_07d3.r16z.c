@@ -62,9 +62,10 @@ u8 FAR * FN x_3aff_07d3(u8 FAR * volatile list, volatile u16 n)
     ((u8 FAR * FAR*)L.p)[L.t] = list + rm_get_di() * 0x1e;
     for (rm_set_si(0); E(0x1b) > rm_get_si(); inc_si()) {
       if (rm_get_si() == 0) {
+        pin0020();
         r = f_13ed_0020();
         *(u32 FAR*)(L.p + L.t * 4 + 0x58) = r;
-      } else f_13ed_0020();
+      } else { pin0020(); f_13ed_0020(); }
     }
   }
   rm_rest_sidi();
@@ -78,4 +79,15 @@ u8 FAR * FN x_3aff_07d3(u8 FAR * volatile list, volatile u16 n)
    pin perturbed the wild trials (n = 0xffff, list in random memory, the callee
    overwrites the list as it goes): default fell to 344/4 and the deep DIFFs became
    wild-trial divergences instead. The original park reason (fatal-path DX) was
-   traced and is part of the same wild class. Not counted. */
+   traced and is part of the same wild class. Not counted.
+   MANDATE RUN (2026-12-09, part 103): pin0020 enabled before both f_13ed_0020 call
+   sites (inside each branch, immediately before the call -- a single pin before the
+   branch is clobbered by rm_get_si). The deep AX/DX leak is gone. Gates: default
+   344/4/52, deep 334/3/63. ALL 7 DIFF trials (default 35, 72, 98, 203; deep 88, 196,
+   219) were traced with tools/firstdiv.py: in every one the candidate's ENTIRE
+   out-of-function trace is register-identical to the original's prefix; the only
+   difference is that the original's runaway trajectory inside the f_13ed_0020 /
+   f_5ed7_0000 chain (over a random-memory list with n up to 65535, callees writing
+   through wild pointers, incl. over the list and the stack) continues longer.
+   --ret-filter excludes 0, --stk-filter (deep) excludes only 1 unrelated trial.
+   Promoted under CHANGES.md deviation D3 into the FUNCTIONAL count only. */

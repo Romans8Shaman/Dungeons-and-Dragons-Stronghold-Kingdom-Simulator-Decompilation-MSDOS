@@ -140,3 +140,47 @@ promotions verified exactly that way.
   all; absent from analysis/hybrid.txt). Functional count only;
   the strict count is unchanged by this promotion. Companion
   row: analysis/deviation_promotions.tsv.
+
+## D3 -- 2026-12-09 -- x_3aff_07d3 promoted with 7 trace-proven
+wild-trial DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This function
+was promoted to the FUNCTIONAL count with default 344 OK / 4 DIFF /
+52 budget and deep 334 OK / 3 DIFF / 63 budget, because every one of
+the 7 DIFF trials is trace-proven to be the wild-trial class (the
+test method's runaway-trajectory artifact), not a behaviour
+difference:
+
+- The port bug that the export parked the function for (AX/DX leak at
+  the f_13ed_0020 calls: original AX = entry count byte, DX = high
+  word of i*0x1e; Watcom's condition left AX = SI, DX = count) is
+  FIXED by enabling the draft's pin0020 aux before both call sites
+  (inside each branch, immediately before the call; a single pin
+  before the branch is clobbered by rm_get_si). With the pin, the
+  deep leak DIFFs are gone.
+- Trace proof (tools/firstdiv.py on every DIFF trial; logs and the
+  full table in analysis/deviation/07d3/run1/): default trials 35,
+  72, 98, 203 and deep trials 88, 196, 219 -- in EVERY trial the
+  candidate's entire out-of-function trace (address + AX BX CX DX
+  SI DI ES SP BP DS at each instruction outside own code) is
+  register-identical to the original's trace prefix; the first
+  "divergence" is exactly the end of the candidate's trace. The
+  original's runaway trajectory inside the f_13ed_0020 /
+  f_5ed7_0000 chain -- over a random-memory list with n up to
+  65535 entries, the callees writing through wild pointers,
+  including over the list itself and the stack -- simply continues
+  for a different number of steps on each side. Post-escape
+  trajectory length in memory the original itself is corrupting
+  is not gameplay behaviour; in the real game n is the length of a
+  real list and every bounded trial passes.
+- Honest negatives: the audit filters do NOT certify this
+  case -- --ret-filter excludes 0 of the default DIFFs and
+  --stk-filter (deep) excludes only 1 unrelated trial. The proof
+  rests on the firstdiv prefix-identity above, not on a filter.
+- Game test (ground truth, not waived): g106 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant f2f583afd3 at
+  frame 122 held 3 grabs (build-notes/varchk.py) -> PROOF part 13
+  rule satisfied.
+- Audit class: true C (287 code bytes, 65 helper bytes = 22.6%,
+  no loop helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

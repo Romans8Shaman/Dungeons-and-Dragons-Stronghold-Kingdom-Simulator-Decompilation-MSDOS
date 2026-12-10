@@ -3436,3 +3436,52 @@ pass); hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c disposition
 (stays hybrid only if its per-pixel timing is functionally
 observable) still to be documented in CHANGES.md.
+
+## Part 103 (2026-12-09, mandate run resumed): x_3aff_07d3 functionally complete (deviation D3)
+
+Resumed on the owner's confirmed order ("Yes, resume Stronghold").
+Environment intact (Xvfb :99 already running, all tools present);
+original EXE sha256 re-verified aebde62f... before work started.
+
+Batch: x_3aff_07d3 (pool block fill from a list), following the
+plan recorded in part 102. The draft's pin0020 aux (the original's
+f_13ed_0020 compare sequence: AX = entry count byte, DX = high
+word of i*0x1e) was enabled before both call sites. Placement
+matters: a single pin before the si==0 branch was clobbered by
+rm_get_si (which returns SI in AX) -- firstdiv showed AX = 0 at
+f_13ed_0020+0x20 against the original's count byte; the pin now
+sits inside each branch, immediately before the call, and the
+leak is gone.
+
+Gates (seed 1234, --ret dxax --plant d9088=0-4e, cov 97.4):
+default 344 OK / 4 DIFF / 52 budget; deep 334 OK / 3 DIFF /
+63 budget. All 7 DIFF trials (default 35, 72, 98, 203; deep 88,
+196, 219) traced with tools/firstdiv.py: in every trial the
+candidate's ENTIRE out-of-function trace is register-identical
+to the original's prefix, and the first divergence is exactly
+the end of the candidate's trace -- the original's runaway
+trajectory in the f_13ed_0020 / f_5ed7_0000 chain over a
+random-memory list (n up to 65535, callees writing through wild
+pointers) continues longer. That is the wild-trial class, not a
+behaviour difference. Audit filters do not certify it
+(--ret-filter 0 exclusions; --stk-filter deep excludes only 1
+unrelated trial) -- recorded honestly in CHANGES.md D3; the
+proof is the trace prefix identity (full table in
+analysis/deviation/07d3/run1/firstdiv_summary.txt).
+
+Game test g106: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 122 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (65/287
+helper bytes = 22.6%, no loop helpers). Promoted under
+CHANGES.md deviation D3 into the FUNCTIONAL count only (tag
+dev3-manual; companion row in analysis/deviation_promotions.tsv).
+
+Counts after part 103: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 471 of 771 (460 true C + 11 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3).
+analysis/verified.tsv has 473 lines (header + 472 rows: 471
+counted + the difftest-only row). Status table rebuilt: 471
+PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 16 DIFF + 15
+compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit.

@@ -1,0 +1,16 @@
+x_3aff_07d3 with pin0020 enabled before both f_13ed_0020 call sites.
+Gates (seed 1234, --ret dxax --plant d9088=0-4e): default 344 OK / 4 DIFF / 52 budget; deep 334 OK / 3 DIFF / 63 budget; cov 97.4.
+tools/firstdiv.py on every DIFF trial (out-of-function trace, registers
+AX BX CX DX SI DI ES SP BP DS at each instruction outside own code):
+ default trial 35:  traces O 16041 / C 12859, first divergence at 12859 (= full candidate trace)
+ default trial 72:  traces O 109731 / C 107861, first divergence at 107861 (= full candidate trace)
+ default trial 98:  traces O 14407 / C 12851, first divergence at 12851 (= full candidate trace)
+ default trial 203: traces O 13865 / C 12845, first divergence at 12845 (= full candidate trace)
+ deep trial 88:     traces O 115781 / C 108136, first divergence at 108136 (= full candidate trace)
+ deep trial 196:    traces O 117651 / C 108026, first divergence at 108026 (= full candidate trace)
+ deep trial 219:    traces O 13031 / C 12839, first divergence at 12839 (= full candidate trace)
+In all 7 trials the candidate's entire out-of-function trace is register-identical
+to the original's prefix; the original's runaway trajectory inside the
+f_13ed_0020 / f_5ed7_0000 chain (random-memory list, n up to 65535) simply
+continues longer. Audit filters: --ret-filter 0 exclusions; --stk-filter (deep)
+333/3/63 with 1 unrelated stkalias exclusion.
