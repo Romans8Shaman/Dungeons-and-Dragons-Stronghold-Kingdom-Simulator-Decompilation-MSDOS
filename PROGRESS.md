@@ -4325,3 +4325,64 @@ x_3247_2301 whose hand port exists as a game reject); the
 20 demoted; DIFF park x_3247_1cae; the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 122 (2026-12-09, mandate run): five demoted functions re-earned STRICT re-admission; demoted screen results
+
+The 20 demoted were re-screened with their counted sources
+(full log: analysis/deviation/demoted/screen.log and
+screen.jsonl; a runtime restart mid-screen lost no results,
+the log is repo-side). Five pass BOTH strict gates in full
+with the current harness and are re-admitted to the STRICT
+count with their original source tags (no deviation):
+- x_2d89_06a2: default 400/0/0, deep 400/0/0 (cov 16.0/76.6).
+- x_2d89_1a01: default 200/0/200, deep 224/0/176 (cov 90.3).
+  Its demoted source had no sks header; the header for the
+  screened configuration (ret=ax near=0) was added to the
+  src/c copy and is noted there.
+- x_2f6d_277b: default 330/0/70, deep 259/0/141 (cov
+  69.2/97.2).
+- x_3247_1aae: default 362/0/38, deep 314/0/86 (cov
+  55.7/99.3).
+- x_52b3_22fd: default 395/0/5, deep 387/0/13 (cov 83.3).
+All five audit true C. Batch game test g125: BOOTS-DEMO,
+demo_cmp 15/16, sole missing f03194d6dd, variant f2f583afd3
+at frame 124 held 3 grabs (varchk) -> part 13 rule
+satisfied. Their 2026-12-02 demotions were r7-era
+"deep-suspect, not fixed"; the current deep test clears
+them completely.
+
+Not re-admitted:
+- x_2f6d_26bd: fixed-plant gates clean (381/0/19, 371/0/29)
+  but the randomized-plant deep run (d9097=0-40, 2M)
+  reproduces the suspicion exactly: 376 OK / 4 DIFF /
+  20 budget, the DIFFs at f_136f_0034 call arguments (record
+  pointer / SI-DI state). Stays demoted pending diagnosis.
+- Default clean but deep DIFFs to diagnose: x_2ad5_0648
+  (deep 247/110/43), x_375a_1254 (365/22/13), x_5236_01ed
+  (367/17/16), x_2d89_1945 (224/2/174), x_3247_2d75
+  (374/2/24).
+- x_1ed2_046b, x_1ed2_0573, x_240e_034a, x_2ad5_026f: the
+  src/demoted files are NOT the counted versions (they are
+  headerless manual attempts that diverge wholesale: 0/400,
+  0/400, 37/163, 0/400); their counted versions were the
+  auto C (e.g. 046b passed auto_r2/r3 at 300/0/0). They
+  need re-screening from src/auto before any judgement.
+- Not yet screened: x_3ce8_1146, x_3ce8_17c7, x_4a95_1929,
+  x_59bd_11d2, x_663c_02c1 (all headerless in src/demoted).
+
+Counts after part 122: STRICT the export official 473 of 771
+(463 true C + 10 hybrid) + 3 difftest-only -- UP 5 (the
+re-admissions). FUNCTIONAL count 491 of 771 (474 true C +
+17 hybrid): strict 473 plus the 18 deviation promotions in
+the count (D1-D16, D18, D19; D17 is bucket-only).
+analysis/verified.tsv has 495 lines (header + 494 rows: 491
+counted + 3 difftest-only). Status table rebuilt: 491 PASS,
+2 PASS-unmerged, 246 skip, 15 DEMOTED, 2 DIFF + 13 compile
+parked attempts, 3 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 15 demoted (5 with diagnosed deep
+DIFFs, 5 unscreened, 4 needing auto-C re-screen, 26bd);
+DIFF park x_3247_1cae; the 13 compile parks; the game-test
+rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
+parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

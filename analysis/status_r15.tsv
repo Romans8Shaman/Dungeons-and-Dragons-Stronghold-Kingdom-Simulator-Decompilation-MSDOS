@@ -227,7 +227,7 @@ x_2d89_01a4	PASS	ok=400 diff=0 budget=0 cov=88.4
 x_2d89_01fb	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_2d89_0255	PASS	ok=400 diff=0 budget=0 cov=85.4
 x_2d89_0472	PASS	ok=386 diff=0 budget=14 cov=95.7
-x_2d89_06a2	DEMOTED	ok=400 diff=0 budget=0 cov=16.0
+x_2d89_06a2	PASS	ok=400 diff=0 budget=0 cov=16.0
 x_2d89_0883	PASS	ok=400 diff=0 budget=0 cov=87.2
 x_2d89_08ee	PASS	ok=400 diff=0 budget=0 cov=98.3
 x_2d89_0c22	skip:artifact:extraout_AH	
@@ -238,7 +238,7 @@ x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	PASS	ok=400 diff=0 budget=0 cov=100.0
 x_2d89_16ea	skip:artifact:unaff_BP	
 x_2d89_1945	DEMOTED	ok=200 diff=0 budget=200 cov=87.8
-x_2d89_1a01	DEMOTED	ok=200 diff=0 budget=200 cov=90.3
+x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	
 x_2f6d_0000	PASS	ok=400 diff=0 budget=0 cov=91.7
@@ -272,7 +272,7 @@ x_2f6d_23ab	PASS	ok=400 diff=0 budget=0 cov=95.2
 x_2f6d_2430	PASS	ok=400 diff=0 budget=0 cov=95.6
 x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
 x_2f6d_26bd	DEMOTED	ok=381 diff=0 budget=19 cov=81.5
-x_2f6d_277b	DEMOTED	ok=330 diff=0 budget=70 cov=69.2
+x_2f6d_277b	PASS	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
 x_2f6d_2a09	skip:artifact:unaff_SS	
@@ -288,7 +288,7 @@ x_3247_0e17	skip:multi-farseg
 x_3247_0ff0	PASS	ok=400 diff=0 budget=0 cov=24.0
 x_3247_10a3	skip:nodef	
 x_3247_16a5	skip:multi-farseg	
-x_3247_1aae	DEMOTED	ok=362 diff=0 budget=38 cov=55.7
+x_3247_1aae	PASS	ok=362 diff=0 budget=38 cov=55.7
 x_3247_1c16	PASS	ok=200 diff=0 budget=200 cov=91.7
 x_3247_1c79	PASS	ok=400 diff=0 budget=0 cov=80.0
 x_3247_1cae	DIFF	ok=280 diff=63 budget=57 cov=94.2
@@ -606,7 +606,7 @@ x_52b3_1a19	PASS	ok=400 diff=0 budget=0 cov=93.1
 x_52b3_1a9b	PASS	ok=361 diff=0 budget=39 cov=77.8
 x_52b3_1abe	skip:multi-farseg	
 x_52b3_1c9f	skip:artifact:extraout_AH	
-x_52b3_22fd	DEMOTED	ok=395 diff=0 budget=5 cov=83.3
+x_52b3_22fd	PASS	ok=395 diff=0 budget=5 cov=83.3
 x_52b3_232d	skip:artifact:in_DX	
 x_52b3_24c2	PASS	ok=383 diff=0 budget=17 cov=89.7
 x_5520_0000	skip:multi-farseg	
