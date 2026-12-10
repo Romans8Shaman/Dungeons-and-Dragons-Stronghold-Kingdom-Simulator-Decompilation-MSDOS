@@ -68,7 +68,7 @@ x_1ed2_0efd	PASS	ok=309 diff=0 budget=91 cov=98.3
 x_1ed2_10c7	PASS	ok=400 diff=0 budget=0 cov=98.6
 x_1ed2_130a	skip:artifact:in_DX	
 x_1ed2_15d6	PASS	verified r16zA-manual
-x_1ed2_1662	DIFF	ok=397 diff=3 budget=0 cov=85.7
+x_1ed2_1662	PASS	ok=378 diff=0 budget=22 cov=94.3
 x_1ed2_1759	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_1ed2_17b3	skip:artifact:extraout_AH	
 x_1ed2_1d7c	PASS	ok=400 diff=0 budget=0 cov=78.4

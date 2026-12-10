@@ -1,0 +1,14 @@
+x_1ed2_1662 (seed 1234). Gates: default 398 OK / 2 DIFF / 0 budget (cov 85.7);
+deep 378 OK / 0 DIFF / 22 budget (cov 94.3) -- deep gate fully clean.
+Default DIFF trials 9 and 109 (tools/firstdiv.py): both are wild-pointer
+free() trials. The four cached globals (g_07e3, g_07e7, g_1d05, g_0434)
+hold harness-random far pointers; f_1337_0070 (farfree) on such a pointer
+makes the original wander the corrupted heap until the instruction budget
+kills it (trace length 149952, res err = budget), while the candidate
+crashes into zeroed memory after ~6k steps (trace lengths 6295 / 6038).
+First traced divergence is at f_1337_0070 entry (0x233e0) in the leftover
+registers AX/DX (orig AX = 0x2410 = DGROUP; cand AX/DX = pointer fragments
+from Watcom's push sequence) -- free() reads its argument from the stack,
+so the leftovers do not affect its operation on a valid pointer.
+the export (part 57): the draft is instruction-faithful, the asm matches it
+line for line; the class is the x_354f_1288 layout-dependent class.

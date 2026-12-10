@@ -3,3 +3,4 @@ x_2463_2d36	FUNCTIONAL	M1+D1	part 101	g104 15/16 (part 13)	deep 378/1/21: sole D
 x_488d_000e	FUNCTIONAL	M1 (D2)	g105 15/16 (part 13)	default 378/0/22, deep 365/0/35 via M1 chunking (8x50, seeds 3101-3108 / 4101-4108); 0 DIFF in both gates; audit true C (no aux helpers)
 x_3aff_07d3	FUNCTIONAL	D3	g106 15/16 (part 13)	default 344/4/52, deep 334/3/63; all 7 DIFF trials firstdiv-traced: candidate trace register-identical to original prefix, divergence only in post-escape runaway length (wild-trial class)
 x_2ad5_081e	FUNCTIONAL	D4	g107 15/16 (part 13)	default 312/17/71, deep 305/7/88; all 24 DIFF trials firstdiv-traced: first divergence at 2b50:0012 descriptor-clear, AX = segment identity 0x2400-0x2403 (orig) vs 0 (cand), all other registers identical
+x_1ed2_1662	FUNCTIONAL	D5	g108 15/16 (part 13)	deep 378/0/22 fully clean; default 398/2/0, both DIFFs wild-pointer free() trials (orig budget-wanders corrupted heap, cand crashes into zeroed memory)

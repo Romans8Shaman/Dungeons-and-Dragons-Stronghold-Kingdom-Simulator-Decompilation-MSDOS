@@ -23,3 +23,9 @@ void FN x_1ed2_1662(void)
   g_0434 = 0;
   f_12de_0039();
 }
+
+/* MANDATE RUN (2026-12-09, part 105): deep gate fully clean (378/0/22);
+   default 398/2/0, both DIFFs (trials 9, 109) traced: wild-pointer free()
+   trials -- the original burns the budget wandering the corrupted heap,
+   the candidate crashes into zeroed memory (analysis/deviation/1662/run1/).
+   Promoted under CHANGES.md deviation D5 into the FUNCTIONAL count only. */

@@ -3547,3 +3547,47 @@ compile parks; the 20 demoted; the 2 game-test rejects;
 hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
 disposition still to be documented in CHANGES.md.
+
+## Part 105 (2026-12-09, mandate run): x_1ed2_1662 functionally complete (deviation D5)
+
+Batch: x_1ed2_1662 (release the four cached far blocks), first
+of the wild-trial parks. The part 57 analysis held up
+exactly: the draft is instruction-faithful, the deep gate is
+fully clean (378 OK / 0 DIFF / 22 budget, cov 94.3), and the
+default gate is 398 OK / 2 DIFF / 0 budget (cov 85.7). Both
+DIFF trials (9, 109) traced with tools/firstdiv.py: the
+globals hold harness-random far pointers, farfree on a random
+pointer sends the original wandering the corrupted heap until
+the budget kills it (149,952 traced steps, err = budget) while
+the candidate crashes into zeroed memory (~6k steps) -- the
+x_354f_1288 layout-dependent class. First traced difference is
+at f_1337_0070 entry in leftover AX/DX, which free() does not
+read (its argument is on the stack). Evidence:
+analysis/deviation/1662/run1/firstdiv_summary.txt.
+
+Game test g108: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 123 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C (no helpers).
+Promoted under CHANGES.md deviation D5 into the FUNCTIONAL
+count only (tag dev5-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 105: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 473 of 771 (461 true C + 12 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4), x_1ed2_1662 (D5). analysis/verified.tsv has
+475 lines (header + 474 rows: 473 counted + the difftest-only
+row). Status table rebuilt: 473 PASS, 2 PASS-unmerged, 246
+skip, 20 DEMOTED, 15 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: wild-trial parks x_223c_0879, x_20bf_0000,
+x_038e_01a6, x_354f_1288; address-dependent x_3247_2301,
+x_59bd_108a, x_223c_0239; mocked-pointer alias x_3247_0000;
+environment-blocked x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a,
+x_2b98_0079; remaining compile parks; the 20 demoted; the 2
+game-test rejects; hybrid-fit parks x_0403_079e, x_0403_07aa,
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456;
+x_20bf_028c disposition still to be documented in CHANGES.md.

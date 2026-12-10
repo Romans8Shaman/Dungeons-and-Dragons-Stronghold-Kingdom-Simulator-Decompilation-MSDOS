@@ -225,3 +225,41 @@ to diverge at one and the same address/identity event:
   memory-push call sequences; no loop helpers). Functional
   count only; the strict count is unchanged. Companion
   row: analysis/deviation_promotions.tsv.
+
+## D5 -- 2026-12-09 -- x_1ed2_1662 promoted with 2 wild-pointer
+free() DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with default 398 OK / 2 DIFF /
+0 budget and a FULLY CLEAN deep gate (378 OK / 0 DIFF / 22
+budget), because the 2 default DIFFs are the wild-pointer
+free() class:
+
+- The function frees four cached far blocks (g_07e3, g_07e7,
+  g_1d05, g_0434) when non-null. In the 2 DIFF trials (default
+  trials 9 and 109; tools/firstdiv.py traces in
+  analysis/deviation/1662/run1/) those globals hold
+  harness-random far pointers, and f_1337_0070 (farfree) on a
+  random pointer makes the ORIGINAL wander the corrupted heap
+  until the instruction budget kills it (trace length 149,952,
+  result err = budget), while the candidate crashes into zeroed
+  memory after ~6k steps. Freeing an arbitrary random pointer
+  is undefined behaviour in the original itself; neither
+  trajectory is gameplay behaviour. On every valid pointer --
+  the only kind the real game ever passes, blocks allocated by
+  the matching allocator or NULL -- the two sides agree, as
+  the other 398 default trials and all 400 deep trials show.
+- the export (part 57) verified the draft is instruction-faithful:
+  the compiled asm matches the C line for line. The first
+  traced difference is at f_1337_0070 entry in the leftover
+  registers AX/DX (original AX = DGROUP from its pointer-load
+  sequence; candidate AX/DX = pointer fragments from Watcom's
+  push sequence); free() reads its argument from the stack, so
+  the leftovers cannot affect its operation on a valid pointer.
+- Game test (ground truth, not waived): g108 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant f2f583afd3
+  at frame 123 held 3 grabs (build-notes/varchk.py) -> PROOF
+  part 13 rule satisfied.
+- Audit class: true C (no #pragma aux helpers at all).
+  Functional count only; the strict count is unchanged.
+  Companion row: analysis/deviation_promotions.tsv.
