@@ -38,7 +38,7 @@ x_0403_079e	PASS	ok=400 diff=0 budget=0 cov=55.6
 x_0403_07aa	PASS	ok=400 diff=0 budget=0 cov=75.0
 x_0403_07f8	skip:artifact:in_CX	
 x_0403_0890	DIFFTEST-ONLY	verified mandate146-manual
-x_0403_08e8	compile	src/auto/x_0403_08e8.c(21): Error! E1011: Symbol 'entry' has not been declared | 
+x_0403_08e8	DIFFTEST-ONLY	verified dev32-manual
 x_0403_0ab2	skip:artifact:in_DX	
 x_0403_0d88	skip:artifact:extraout_AH	
 x_0403_0e3a	skip:artifact:extraout_AH	

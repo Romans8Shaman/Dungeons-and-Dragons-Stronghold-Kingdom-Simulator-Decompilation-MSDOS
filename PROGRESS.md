@@ -5529,3 +5529,59 @@ Remaining: the last 0403 hand port (x_0403_08e8 224 B);
 the 4 demoted; DIFF park x_3247_1cae; compile parks
 x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3 game-test
 rejects.
+
+## Part 148 (2026-12-10, mandate run): x_0403_08e8 hand-ported; all gate DIFFs are the harness mock's missing retf-6 cleanup; difftest-only bucket under D32 -- the 0403 family is now fully resolved
+
+x_0403_08e8 (224-byte extent), the last of the five 0403
+hand ports from the part 144 worklist. Far function, three
+stack words; returns AX (0xffff reject / 0 success / the
+f_0403_0e3a result). It validates a request against the
+manager state (rejecting when [0x10]&1, on bad size
+arguments, or when f_0403_0d88 finds too little room),
+clamps the size against the EMS page count at
+cs:[4]:0x8512, calls f_0403_0e3a, then fills the 6-word
+record at manager 0x140 and installs the handler offsets
+at [0x84]/[0x80].
+Port notes: entry AX is captured in a stack local and
+reloaded for the f_0403_0d88 call (it is still live
+there); the record fill is one byte helper (the stosw
+chain with its exact register flow); and the f_0403_0e3a
+call carries three dummy pushes inside its bracket --
+the callee ends retf 6 (cleans its own args, verified at
+0403:0e9c) while the C __cdecl call also cleans up, and
+the dummies absorb the double cleanup so the DS restore
+pops the right word (the first screen's DS=0 DIFF was
+root-caused to exactly this).
+Gates (--cmp-dxcf --cmp-regs): default 284 OK / 95 DIFF /
+21 budget, cov 95.7; deep 232 OK / 4 DIFF / 164 budget,
+cov 90.3. EVERY DIFF is a mock trial; all 400 non-mock
+trials across both gates are clean. The mock returns from
+a far callee by popping only ip:cs and never reproduces
+the retf 6 cleanup, so the original -- which does no
+cleanup of its own -- pops its saved DS/BP from the wrong
+slots and runs wild, while the port stays sane; with the
+real callee the port is exact. Recorded under CHANGES.md
+D32 (analysis/deviation/08e8/run1/). Placement: compiled C
+is 388 bytes vs the 224-byte extent, so it joins the
+difftest-only bucket; HYBRID by construction.
+Game test g141 (patcher SKIPs it for size): demo_cmp
+15/16, sole missing f03194d6dd, proven variant f2f583afd3
+at frame 124 held 3 grabs -- part 13 rule satisfied.
+
+With this, the whole 0403 VROOMM overlay-manager family is
+resolved: every real function in the segment is either
+counted (PASS), in the difftest-only bucket with clean or
+deviation-documented gates, or a documented skip/fragment.
+
+Counts after part 148: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) -- UNCHANGED. FUNCTIONAL count
+505 of 771 (488 true C + 17 hybrid) -- UNCHANGED.
+Difftest-only bucket now 9. Status table: 505 PASS, 2
+PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 4 compile
+parks, 9 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining: the 4 demoted (x_2ad5_0648, x_3247_2d75,
+x_2d89_1945, x_2f6d_26bd); DIFF park x_3247_1cae; compile
+parks x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
+game-test rejects (x_375a_0a10, x_2ad5_0761, x_3247_2301).

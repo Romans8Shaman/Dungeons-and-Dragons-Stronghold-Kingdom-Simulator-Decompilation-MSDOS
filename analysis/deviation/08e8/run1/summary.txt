@@ -1,0 +1,25 @@
+x_0403_08e8 gate analysis (mandate run, 2026-12-10)
+Default gate: 284 OK / 95 DIFF / 21 budget, cov 95.7.
+Deep gate: 232 OK / 4 DIFF / 164 budget, cov 90.3.
+EVERY DIFF is a mock trial: default DIFFs are exactly the
+t = 2 mod 4 (51) and t = 3 mod 4 (44) trials; deep DIFFs are
+trials 75, 279, 319, 359, all t = 3 mod 4. All 200 non-mock
+default trials are clean (191 OK, 9 double-budget); all 200
+non-mock deep trials are clean (120 OK, 80 double-budget).
+Single mechanism: the port calls f_0403_0e3a, whose real
+return is retf 6 (it cleans its own 6 argument bytes;
+verified at 0403:0e9c). The harness mock (tools/emu.py
+_watch) returns from a far callee by popping only ip:cs and
+never reproduces the +6 cleanup. The original caller does no
+cleanup of its own, so under the mock its pop ds / pop bp
+read the wrong slots and it runs wild (first default DIFF,
+args [4, 10, 23504]: original bp=80, sp_delta=+10, di=entry
+BP -- frame garbage; deep trial args [200, 2, 16]: original
+dies on an invalid instruction at DGROUP:00d2). The port's
+C caller cleans up after the call itself, compensated by
+three dummy pushes inside the call bracket so the REAL
+callee's retf 6 lands exactly; under the mock the cleanup
+instead consumes the argument bytes and the port stays
+sane. The divergence is created by the mock's incomplete
+stack model of a callee-cleanup callee, not by the port:
+with the real callee the port is exact on every trial.

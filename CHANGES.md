@@ -1226,3 +1226,36 @@ is 66 bytes vs the original's 34-byte extent, so it cannot be
 resident-patched in place; it joins the difftest-only bucket
 (game build verified clean with the patcher SKIPping it).
 Counts in NEITHER total; the strict count is unchanged.
+
+## D32 -- 2026-12-10 -- x_0403_08e8 recorded in the difftest-only
+bucket: every gate DIFF is the harness mock's missing retf-6
+stack cleanup for f_0403_0e3a (deviation from the strict
+gates; bucket-only, counts in NEITHER total)
+
+Strict gates require 0 DIFF in default and deep. The
+hand port (manager accesses through DS-switching helpers,
+entry AX captured and reloaded for the f_0403_0d88 call, the
+record fill at manager 0x140 as one byte helper, three dummy
+pushes inside the f_0403_0e3a call bracket to absorb the
+double cleanup -- the C __cdecl call cleans up and the
+callee also cleans with retf 6) reads: default 284 OK / 95
+DIFF / 21 budget (cov 95.7); deep 232 OK / 4 DIFF / 164
+budget (cov 90.3). EVERY DIFF is a mock trial (default: all
+t = 2,3 mod 4; deep: trials 75/279/319/359, all t = 3 mod 4);
+all 400 non-mock trials across both gates are clean.
+Mechanism (analysis/deviation/08e8/run1/summary.txt): the
+harness mock returns from a far callee by popping only
+ip:cs and never reproduces f_0403_0e3a's retf 6 argument
+cleanup (verified at 0403:0e9c). The original caller does
+no cleanup of its own, so under the mock its pop ds/pop bp
+read the wrong slots and it runs wild (original bp=80,
+sp_delta=+10 in the first default DIFF; an invalid
+instruction at DGROUP:00d2 in the deep one). The port's
+caller cleans up itself, so under the mock it stays sane;
+with the real callee it is exact on every trial. The
+divergence is an artifact of the mock's stack model, not
+of the port. Placement: the compiled C is 388 bytes vs the
+224-byte extent, so it cannot be resident-patched in place;
+it joins the difftest-only bucket (game build verified
+clean with the patcher SKIPping it). Counts in NEITHER
+total; the strict count is unchanged.
