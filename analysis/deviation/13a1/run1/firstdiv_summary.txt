@@ -1,0 +1,22 @@
+x_52b3_13a1 (seed 1234, --ret void, default budget).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 78.1) -- default gate
+fully clean; deep 198 OK / 1 DIFF / 201 budget (cov 97.9). (The status
+table's ok=0 line for this function came from a later AUTO run; the
+hand draft in src/manual_wip is what was gated here. the export recorded
+the same deep shape: 198/1/201, "the original crashes in a callee".)
+Sole DIFF: deep trial 277, args [8]. The original ends with
+err = invalid memory read (UC_ERR_READ_UNMAPPED) at cs:ip=7780:b46,
+inside a callee chain.
+tools/firstdiv.py (deep, trial 277): first trace difference at step 0
+inside f_52b3_1353 (0x63e83): AX = 0x0100 (original) vs 0x0000
+(candidate), every other register identical. AX at 1353's entry is
+dead -- 1353 reads its argument from the stack ([bp+6] -> CL) and
+overwrites AX with its loop counter before any use (showasm
+x_52b3_1353: 1357 mov cl,[bp+6]; 135e mov ax,si) -- so the entry
+difference cannot affect the callee. Both traces then run ~65k steps
+(66343 vs 65181); the consequential divergence is downstream in the
+status-line chain, where the original dereferences the wild
+double-indirect type-name pointer *(*(u+0x1d)+0x24) and crashes on
+unmapped memory, while the candidate's run through the same wild
+pointer lands in layout-dependent memory and ends differently.
+On every trial with valid record pointers both sides agree.

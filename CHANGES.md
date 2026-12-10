@@ -761,3 +761,41 @@ this evidence:
 - Audit class: HYBRID (51/141 helper bytes = 36.2%), moot
   in the bucket. Companion row:
   analysis/deviation_promotions.tsv (marked BUCKET-ONLY).
+
+## D18 -- 2026-12-09 -- x_52b3_13a1 promoted with 1 deep DIFF
+from the original crashing through a wild pointer
+(deviation from the strict deep 0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function was
+promoted to the FUNCTIONAL count with a FULLY CLEAN default
+gate (200 OK / 0 DIFF / 200 budget, cov 78.1) and deep
+198 OK / 1 DIFF / 201 budget (cov 97.9), because the sole
+deep DIFF is the wild-pointer crash class:
+
+- Deep trial 277: the original ends with an invalid memory
+  read (UC_ERR_READ_UNMAPPED) at cs:ip=7780:b46, inside a
+  callee chain, dereferencing the wild double-indirect
+  type-name pointer *(*(u+0x1d)+0x24) with u built from
+  random harness data. the export recorded the same deep shape
+  for this function (198/1/201, "the original crashes
+  inside a callee").
+- Trace proof (tools/firstdiv.py, deep trial 277;
+  analysis/deviation/13a1/run1/firstdiv_summary.txt): the
+  first trace difference is at f_52b3_1353's entry, AX
+  alone (0x0100 vs 0x0000), every other register identical.
+  AX there is dead: 1353 takes its argument from the stack
+  ([bp+6] -> CL) and overwrites AX with its loop counter
+  before any use (showasm x_52b3_1353), so the difference
+  cannot affect the callee. Both traces then run ~65k
+  steps; the consequential split is the downstream crash
+  through the wild pointer, whose target bytes are
+  layout-dependent. On every trial with valid record
+  pointers both sides agree.
+- Game test (ground truth, not waived): g123 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 125 held 2 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: HYBRID (160/392 helper bytes = 40.8%, no
+  loop helpers). Functional count only; the strict
+  count is unchanged. Companion row:
+  analysis/deviation_promotions.tsv.

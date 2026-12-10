@@ -49,3 +49,11 @@ void FN x_52b3_13a1(volatile u8 k)
 /* PARKED r16z (new draft, box): no SI use (unit pointers through helpers). Default
    200/0/200, deep 198/1/201: one trial where the original crashes (unmapped read at 7780:b46e,
    inside a callee) and ours returns normally; not traced. */
+
+/* MANDATE RUN (2026-12-09, part 120): default gate fully clean
+   (200/0/200); deep 198/1/201, the sole DIFF (trial 277) traced:
+   first difference an inert entry AX at f_52b3_1353 (dead register),
+   the consequential split is the original crashing on an unmapped
+   read through the wild type-name pointer downstream
+   (analysis/deviation/13a1/run1/). Promoted under CHANGES.md
+   deviation D18 into the FUNCTIONAL count only. */

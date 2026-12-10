@@ -4229,3 +4229,56 @@ the 20 demoted; the game-test rejects x_375a_0a10,
 x_2ad5_0761, x_3247_2301; hybrid-fit parks x_5176_01cc,
 x_4d16_1beb, x_5ed7_01c5, x_4f37_0456 (x_0403_079e/07aa are
 counted; slot fit only).
+
+## Part 120 (2026-12-09, mandate run): x_52b3_13a1 functionally complete (deviation D18); x_3247_1cae re-examined and stays parked
+
+Batch 1: x_52b3_13a1 (toggle a unit's selection). The hand
+draft gates: default 200 OK / 0 DIFF / 200 budget FULLY
+CLEAN (cov 78.1; the status table's ok=0 line came from a
+later auto run, not this draft), deep 198 OK / 1 DIFF / 201
+budget (cov 97.9). The sole deep DIFF (trial 277) traced:
+first difference an inert entry AX at f_52b3_1353 (a dead
+register there), the consequential split being the original
+crashing on an unmapped read through the wild type-name
+pointer downstream. Evidence: analysis/deviation/13a1/run1/.
+
+Game test g123: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 125 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: HYBRID (160/392
+helper bytes = 40.8%, no loop helpers). Promoted under
+CHANGES.md deviation D18 into the FUNCTIONAL count only
+(tag dev18-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Batch 2 (no promotion): x_3247_1cae re-gated; the
+part 57 numbers reproduced exactly (default 342/1/57, deep
+311/1/88, cov 94.2). The default DIFF (trial 31) still
+matches the original for 278 outside instructions and then
+diverges inside the f_134c_0025 callee chain (candidate SP
+odd, trajectory through different lists); the deep DIFF
+(trial 233) is a 0-traced-step split (original returns,
+candidate budgets). Neither DIFF is proven to be an
+artifact class -- the ret-filter kept trial 31 in the
+run ("b:not-a-stack-read"), and a silent divergence in the
+function's own list writes (store_head addressing is the
+lead hypothesis) cannot be excluded. Under the mandate
+(deviations change HOW equivalence is proven, never
+WHETHER), x_3247_1cae stays parked with this analysis
+recorded; the draft is unchanged.
+
+Counts after part 120: STRICT the export official 468 of 771
+(458 true C + 10 hybrid) + 3 difftest-only -- UNCHANGED.
+FUNCTIONAL count 485 of 771 (468 true C + 17 hybrid): strict
+468 plus the D1-D18 promotions (see
+deviation_promotions.tsv; D17 is bucket-only and not in the
+count). analysis/verified.tsv has 489 lines (header + 488
+rows: 485 counted + 3 difftest-only). Status table rebuilt:
+485 PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 3 DIFF + 15
+compile parked attempts, 3 DIFFTEST-ONLY = 771. Original
+EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: x_6c74_0000 (deep trials >10 min each);
+DIFF park x_3247_1cae (unproven, above); the 15 compile
+parks; the 20 demoted; the game-test rejects x_375a_0a10,
+x_2ad5_0761, x_3247_2301; hybrid-fit parks x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
