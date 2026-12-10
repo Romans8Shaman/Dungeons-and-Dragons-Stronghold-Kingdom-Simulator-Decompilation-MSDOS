@@ -4716,3 +4716,47 @@ x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
 x_2f6d_0685, x_2f6d_251d, x_3247_2301 [game reject],
 x_375a_12dc, x_566f_01b0); the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301.
+
+## Part 130 (2026-12-09, mandate run): x_2f6d_0685 diagnosed -- genuine draft defect; stays parked
+
+Batch: x_2f6d_0685 (end-of-turn history bookkeeping), from
+the compile parks. The hand draft (src/manual_wip/
+x_2f6d_0685.r16z.c) gates: default 395 OK / 5 DIFF /
+0 budget (cov 75.6), deep 283 OK / 9 DIFF / 108 budget
+(cov 97.6). Every DIFF is a memory difference in the
+history buffer, with a telling signature in deep trial
+'first' data: bytes 21 and 1 SWAPPED between two slots
+0x100 apart (0x266ee / 0x267ee) -- the draft's history
+append/memmove sequence writes entries in a different
+order or at a different offset than the original.
+firstdiv on default trial 25: identical for 124 steps;
+the split is at an f_0000_26d7 (memcpy) entry where the
+candidate's stack arguments produce the swapped write.
+This is a real defect in the draft's cursor/memmove logic
+(the header's own description is intricate: drop-oldest at
+0x12c kept, close-the-gap after the cursor), not an
+artifact class. NOT promoted; the draft stays in
+src/manual_wip with this diagnosis. Fixing it means
+re-deriving the failing path's call sequence from the asm
+for the drop-oldest / gap-close branches.
+
+Counts after part 130: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 4 difftest-only -- UNCHANGED.
+FUNCTIONAL count 499 of 771 (482 true C + 17 hybrid) --
+UNCHANGED. Status table unchanged from part 129: 499 PASS,
+2 PASS-unmerged, 246 skip, 8 DEMOTED, 2 DIFF + 11 compile
+parked attempts, 4 DIFFTEST-ONLY = 771. Original EXE
+sha256 re-verified aebde62f... at commit. (A service
+restart during this batch's first deep run lost nothing;
+the environment was restored and the gates re-run.)
+
+Remaining worklist: the 8 demoted (x_2f6d_26bd;
+x_2ad5_0648, x_375a_1254, x_5236_01ed with many deep DIFFs;
+x_3247_2d75 register defect; x_2d89_1945 + x_1ed2_0573
+shared f_12d3_002a lead; x_1ed2_046b unproven); DIFF park
+x_3247_1cae; the 11 compile parks (x_0403_0190,
+x_0403_0318, x_0403_0890, x_0403_08e8, x_0403_1152,
+x_1ed2_0d35, x_2f6d_0685 [diagnosed above], x_2f6d_251d,
+x_3247_2301 [game reject], x_375a_12dc, x_566f_01b0);
+the game-test rejects x_375a_0a10, x_2ad5_0761,
+x_3247_2301.
