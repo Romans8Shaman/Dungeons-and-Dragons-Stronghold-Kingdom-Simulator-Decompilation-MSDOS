@@ -5428,3 +5428,52 @@ fragment, part 118); compile parks x_1ed2_0d35, x_2f6d_251d,
 x_375a_12dc; the 3 game-test rejects (x_375a_0a10,
 x_2ad5_0761, x_3247_2301 -- the first two sit in the
 PASS-unmerged rows).
+
+## Part 146 (2026-12-10, mandate run): x_0403_0890 hand-ported, STRICT gates fully clean, difftest-only bucket (size only, no deviation)
+
+x_0403_0890 (88-byte extent), the third of the five 0403
+hand ports. Far function, two stack words (a1 at [bp+6], a
+segment at [bp+8]); the result is written back into the
+[bp+8] slot. Behaviour: ES = aseg; if [0x110] != ES:[0],
+return with the slot untouched; else if ES:[0x10] != 0 and
+byte ES:[0x20] != 0xcd, slot = ES:[0x10]; else slot = 0,
+call near 0x5a1 under the manager DS with SI/DI saved, then
+with BX = a1 and AL = ES:[0x1a] & 8 (bit 3 of ES:[0x1a]
+cleared, cwde) call far [0x86], and slot = ES:[0x10]
+re-read (0x5a1 can change it).
+Port lessons, all root-caused from screen DIFFs: (1) the
+original loads CX = [0x110] before comparing, so the compare
+helper must leave [0x110] in CX (--cmp-regs sees it); (2) a
+plain C assignment to the aseg parameter lands in a register
+home and never reaches the stack slot -- the slot is written
+through a BP-relative byte helper (mov [bp+8], ax), and the
+one C temporary is volatile so it stays in the frame (every
+register but AX is compared at return); (3) the C test on
+the compare helper's AX clears CF, so on the early-return
+path a flags-only helper replays the original's
+cmp cx, es:[0] immediately before returning (--cmp-dxcf).
+Final gates (--cmp-dxcf --cmp-regs): default 400 OK / 0 DIFF
+/ 0 budget, cov 31.4; deep 397 OK / 0 DIFF / 3 budget, cov
+88.6 -- STRICT gates fully clean, no deviation taken.
+Placement: compiled C is 145 bytes vs the 88-byte extent, so
+it cannot be resident-patched in place; it joins the
+difftest-only bucket exactly like x_0403_01b2 (recorded in
+verified.tsv + difftest_only.txt, in NEITHER count, and --
+no deviation -- not in deviation_promotions.tsv and no
+CHANGES.md entry). HYBRID by construction.
+Game test g139 (patcher SKIPs it for size): demo_cmp 15/16,
+sole missing f03194d6dd, proven variant f2f583afd3 at frame
+124 held 3 grabs -- part 13 rule satisfied.
+
+Counts after part 146: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) -- UNCHANGED. FUNCTIONAL count 505
+of 771 (488 true C + 17 hybrid) -- UNCHANGED. Difftest-only
+bucket now 7. Status table: 505 PASS, 2 PASS-unmerged, 246
+skip, 4 DEMOTED, 2 DIFF, 6 compile parks, 7 DIFFTEST-ONLY
+= 771. Original EXE sha256 re-verified aebde62f... at
+commit.
+
+Remaining: the last two 0403 hand ports (x_0403_0318 192 B,
+x_0403_08e8 224 B); the 4 demoted; DIFF park x_3247_1cae;
+compile parks x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
+game-test rejects.
