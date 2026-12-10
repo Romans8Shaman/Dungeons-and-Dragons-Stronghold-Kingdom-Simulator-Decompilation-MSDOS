@@ -4827,3 +4827,68 @@ x_0403_0318, x_0403_0890, x_0403_08e8, x_0403_1152,
 x_1ed2_0d35, x_2f6d_251d, x_3247_2301 [game reject],
 x_375a_12dc, x_566f_01b0); the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301.
+
+## Part 132 (2026-12-10, mandate run): x_3247_1cae -- a genuine BX defect found and fixed; deep gate now clean at 2M; default-gate DIFF re-characterised, still unproven, stays parked
+
+The draft mirrors SI/DI and the frame layout for
+x_3247_1cae (list re-heading) but one register at the
+f_134c_0025 call was wrong: BX. The original reaches the
+callee with BX = p_off (its nx loads go to AX/DX only);
+Watcom's nx load sequence (mov bx, es:[bx+3]) left the
+candidate's BX = nx_hi. push0025 now also loads
+BX = [bp-6] (p_off), byte-exact with the original's state.
+Evidence: the remaining default-gate DIFF (seed
+[3341, 34304, 340, 33536, 199], trial 31) showed the
+callee chain's mocked calls diverging from the second
+call on; with BX fixed the traces match.
+
+What the session established about the two parked DIFFs:
+- Deep trial 233 and default trial 31 at the standard
+  150K budget are INSTRUCTION-BUDGET artifacts: both
+  sides do the same work (outer loops over n = 19591 /
+  the low-memory list walks), the original needing
+  391,833 of a 400K budget on the worst traced trial,
+  the candidate ~20% more instructions per outer
+  iteration (two flag tests vs the original's one OR;
+  mov/inc/mov vs inc di), so near-cap trials tip over
+  for the candidate alone. At a 2M budget (identical
+  both sides) the DEEP gate is FULLY CLEAN: 264 OK /
+  0 DIFF / 36 both-budget (cov 94.2).
+- The default gate at 2M still has exactly 1 DIFF
+  (trial 31): after 278 identical out-steps the
+  candidate crashes (invalid instruction at f800:3026)
+  inside the f_134c_0025 chain, which in default mode
+  runs real code against MOCKED sub-callees and garbage
+  list data (it writes to IVT addresses; the two runs'
+  own-write streams match apart from frame-store order
+  until the candidate stops). No stack write from the
+  chain touches the stack range; the crash mechanism
+  (wild function-pointer / smashed return in mock-land)
+  is NOT proven, and in deep mode -- all real code, no
+  mocks -- the same trial is clean.
+
+Disposition: the BX fix stays in the draft (it is a
+proven mirror correction; deep 1 DIFF -> 0 DIFF). The
+function is NOT promoted in either count: the default
+gate still has an unproven DIFF, and under the mandate
+a deviation needs the divergence proven an artifact,
+not merely localised to mock-land. Stays parked (DIFF).
+
+Counts after part 132: STRICT the export official 476 of
+771 (466 true C + 10 hybrid) + 4 difftest-only --
+UNCHANGED. FUNCTIONAL count 500 of 771 (483 true C +
+17 hybrid) -- UNCHANGED. Status table: 500 PASS,
+2 PASS-unmerged, 246 skip, 8 DEMOTED, 2 DIFF (x_3247_1cae
++ 1) + 10 compile parked attempts, 4 DIFFTEST-ONLY = 771.
+Original EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: the 8 demoted (x_2f6d_26bd stays;
+x_2ad5_0648, x_375a_1254, x_5236_01ed many deep DIFFs;
+x_3247_2d75 register defect; x_2d89_1945 + x_1ed2_0573
+shared f_12d3_002a lead; x_1ed2_046b one traced deep
+DIFF, part 131 note); DIFF park x_3247_1cae (above);
+the 10 compile parks (x_0403_0190, x_0403_0318,
+x_0403_0890, x_0403_08e8, x_0403_1152, x_1ed2_0d35,
+x_2f6d_251d, x_3247_2301 [game reject], x_375a_12dc,
+x_566f_01b0); the game-test rejects x_375a_0a10,
+x_2ad5_0761, x_3247_2301.

@@ -19,10 +19,13 @@
 #include "ghidra.h"
 #include "regmirror.h"
 extern void FAR * FN f_134c_0025();
-/* push word [bp-4] ; push word [bp-6] ; mov ax, [bp-8] ; mov dx, [bp-0xa] */
+/* push word [bp-4] ; push word [bp-6] ; mov ax, [bp-8] ; mov dx, [bp-0xa] ;
+   mov bx, [bp-6]  (mandate fix, part 132: the original reaches f_134c_0025
+   with BX = p_off -- its nx loads go to AX/DX only -- while Watcom's nx load
+   sequence left BX = nx_hi; the callee chain reads BX on some paths) */
 void push0025(void);
 #pragma aux push0025 = 0xff 0x76 0xfc 0xff 0x76 0xfa 0x8b 0x46 0xf8 0x8b 0x56 0xf6 \
-  modify exact [ax dx sp];
+  0x8b 0x5e 0xfa modify exact [ax bx dx sp];
 void drop4(void);
 #pragma aux drop4 = 0x83 0xc4 0x04 modify exact [sp];
 /* mov bx,si ; shl bx,2 ; mov es,[bp+8] ; push ax ; push dx ; push bx ; mov bx,[bp+6] ;
