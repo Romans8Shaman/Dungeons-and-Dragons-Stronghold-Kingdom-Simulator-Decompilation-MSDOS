@@ -5585,3 +5585,57 @@ Remaining: the 4 demoted (x_2ad5_0648, x_3247_2d75,
 x_2d89_1945, x_2f6d_26bd); DIFF park x_3247_1cae; compile
 parks x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
 game-test rejects (x_375a_0a10, x_2ad5_0761, x_3247_2301).
+
+## Part 149 (2026-12-10, mandate run): x_3247_1cae -- full-trace attempt on the last default DIFF; mechanism still not proven to the mandate's standard; stays parked (DIFF). Owner stop order received; session closes here.
+
+The one remaining default-gate DIFF (trial 31, args
+[3341, 34304, 340, 33536, 199], 2M budget both sides) was
+re-run with per-instruction traces on both sides. What the
+run confirms: the original completes the trial (18,189
+instructions, no error); the candidate stops after 6,850
+instructions with UC_ERR_INSN_INVALID at f800:3026, inside
+the f_134c_0025 mocked-callee chain running on garbage
+list data -- the same signature part 132 recorded. The
+earlier firstdiv evidence stands (278 identical
+outside-extent steps, identical own-write streams apart
+from frame-store order). What the run did NOT produce: a
+register-exact first-divergence point inside the chain --
+the candidate's code sits at a different offset in its
+window, so raw address traces diverge trivially from step
+0 and the chain addresses cannot be aligned without a
+mapping pass that was not completed. The crash mechanism
+is therefore still localised (mock-land garbage chain;
+deep mode, all real code and no mocks, is fully clean at
+the same 2M budget) but NOT proven an artifact to the
+standard every other deviation in CHANGES.md meets.
+Under the mandate, no deviation is recorded and the
+function is NOT promoted in either count. It stays parked
+as DIFF with the BX-fixed, deep-clean draft on file
+(src/manual/x_3247_1cae.c). A future attempt needs an
+address-mapping tracer (candidate window offsets rebased
+by the entry delta) to pin the exact step where the
+candidate's chain leaves the original's path.
+
+Counts after part 149: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) -- UNCHANGED. FUNCTIONAL count
+505 of 771 (488 true C + 17 hybrid) -- UNCHANGED.
+Difftest-only bucket 9. Status table: 505 PASS, 2
+PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 4 compile
+parks, 9 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Session summary (parts 145-149): the five 0403-family
+VROOMM overlay-manager hand ports from the part 144
+worklist are all resolved -- x_0403_1152 (D30),
+x_0403_0190 (D31) and x_0403_08e8 (D32) in the
+difftest-only bucket under documented deviations,
+x_0403_0890 and x_0403_0318 in the bucket with STRICT
+gates fully clean (size only, no deviation). The whole
+0403 segment is now resolved. Neither headline count
+moved: all five land in the bucket, which counts in
+neither total. Remaining worklist, untouched this
+session beyond the 1cae trace attempt: the 4 demoted
+(x_2ad5_0648, x_3247_2d75, x_2d89_1945, x_2f6d_26bd);
+DIFF park x_3247_1cae (above); compile parks
+x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3 game-test
+rejects (x_375a_0a10, x_2ad5_0761, x_3247_2301).
