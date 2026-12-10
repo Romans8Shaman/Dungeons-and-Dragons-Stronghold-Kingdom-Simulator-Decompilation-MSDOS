@@ -718,7 +718,7 @@ x_663c_0000	PASS	ok=400 diff=0 budget=0 cov=88.3
 x_663c_0121	PASS	ok=400 diff=0 budget=0 cov=88.6
 x_663c_0179	PASS	ok=400 diff=0 budget=0 cov=86.1
 x_663c_01bb	PASS	ok=331 diff=0 budget=69 cov=45.2
-x_663c_02c1	DEMOTED	ok=400 diff=0 budget=0 cov=17.9
+x_663c_02c1	PASS	ok=400 diff=0 budget=0 cov=17.9
 x_663c_04d8	skip:artifact:unaff_SS	
 x_663c_0683	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_663c_0708	PASS	ok=400 diff=0 budget=0 cov=88.5

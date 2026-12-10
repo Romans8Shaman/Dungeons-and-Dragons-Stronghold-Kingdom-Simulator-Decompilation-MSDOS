@@ -1,0 +1,18 @@
+x_663c_02c1 (auto C, the counted r7 version; seed 1234, --ret ax).
+Gates: default 400 OK / 0 DIFF / 0 budget (cov 17.9) -- default gate
+fully clean; deep 231 OK / 2 DIFF / 167 budget (cov 69.9).
+Both deep DIFFs (trials 123 and 235) traced with tools/firstdiv.py;
+identical signature at the first recorded step inside the callee
+chain (0x237d3, the f_1379_0043 family): SP differs by 0xa (original
+0xfede vs candidate 0xfed4 -- the candidate's frame is deeper), and
+SI holds the planted 0x5a5a sentinel on the original side vs the
+real argument value 0x000a on the candidate side -- a callee-chain
+argument read from a caller-stack slot whose contents are the
+garbage under the two different frame layouts. This is the
+caller-stack-garbage class the export proved for x_2f6d_1db1 by full
+final-memory comparison (part 69; deviation D14): the function's
+own observable effects converge; the divergence lives in stack
+leftovers under the callee chains. Trial 123 then ends on the
+original side at 22 traced steps while the candidate wanders
+(1544); trial 235 wanders on both sides (3902 vs 3818 steps).
+No divergence occurs in the function's own code.

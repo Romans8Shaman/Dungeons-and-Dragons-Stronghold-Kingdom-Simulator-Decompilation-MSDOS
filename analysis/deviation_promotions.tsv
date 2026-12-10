@@ -22,3 +22,4 @@ x_59bd_11d2	FUNCTIONAL	D20	g127 15/16 (part 13)	default 200/0/200 fully clean; d
 x_3ce8_1146	FUNCTIONAL	D21	g128 15/16 (part 13, batch of 3)	default 200/0/200 fully clean; deep 199/1/200, sole DIFF trial 201 firstdiv-traced: identical 90594 steps, split inside callee-chain wild trajectory
 x_3ce8_17c7	FUNCTIONAL	D22	g128 15/16 (part 13, batch of 3)	default 215/0/185 fully clean; deep 200/1/199, sole DIFF trial 369 firstdiv-traced: identical 6436 steps, runaway-length split inside a callee (wild segment ES)
 x_240e_034a	FUNCTIONAL	D23	g128 15/16 (part 13, batch of 3)	default 200/0/200 fully clean; deep 217/1/182, sole DIFF trial 57: traces identical for all 1145 steps, DIFF in final memory only (layout-dependent memory class)
+x_663c_02c1	FUNCTIONAL	D24	g129 15/16 (part 13)	default 400/0/0 fully clean; deep 231/2/167, both DIFFs firstdiv-traced: caller-stack-garbage signature (SP off by 0xa, SI sentinel vs argument value at the callee chain) -- the D14 class

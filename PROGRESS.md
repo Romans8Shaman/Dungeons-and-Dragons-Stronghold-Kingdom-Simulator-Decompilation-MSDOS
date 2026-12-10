@@ -4529,3 +4529,54 @@ untraced); DIFF park x_3247_1cae; the 13 compile parks;
 the game-test rejects x_375a_0a10, x_2ad5_0761,
 x_3247_2301; hybrid-fit parks x_5176_01cc, x_4d16_1beb,
 x_5ed7_01c5, x_4f37_0456.
+
+## Part 126 (2026-12-09, mandate run): x_663c_02c1 functionally complete (deviation D24); x_1ed2_0573 stays demoted
+
+Batch 1: x_663c_02c1, from the demoted pile (counted auto
+C): default 400 OK / 0 DIFF / 0 budget FULLY CLEAN, deep
+231 OK / 2 DIFF / 167 budget. Both deep DIFFs (trials 123,
+235) traced with the caller-stack-garbage signature (SP off
+by 0xa; SI = the 0x5a5a sentinel vs the argument value at
+the f_1379_0043 chain) -- the D14 class. Evidence:
+analysis/deviation/02c1/run1/.
+
+Game test g129: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 124 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C. Promoted
+under CHANGES.md deviation D24 into the FUNCTIONAL count
+only (tag dev24-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Batch 2 (no promotion): x_1ed2_0573's two deep DIFFs
+(trials 133, 305) both diverge at traced step 0 inside
+f_12d3_002a in DX alone (original 0x4324 / 0x10cb, candidate
+DGROUP 0x2410), everything else identical, traces equal in
+length. DX is dead at f_223c_01b2's entry (the thunk target;
+it loads BX from its frame before any DX use in the shown
+extent) -- the same first-difference shape as x_2d89_1945
+(part 123, BX there) -- but in both functions the
+consequential split behind the inert first difference is
+uncharacterized (a small final-memory difference). The pair
+is recorded as a shared lead (something in the
+f_12d3_002a/f_223c_01b2 chain beyond the shown extent, or a
+later callee reading the register); neither is promoted
+without that proof. Both stay demoted.
+
+Counts after part 126: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 3 difftest-only -- UNCHANGED.
+FUNCTIONAL count 498 of 771 (481 true C + 17 hybrid): strict
+475 plus the 23 deviation promotions in the count (D1-D16,
+D18-D24; D17 is bucket-only). analysis/verified.tsv has 502
+lines (header + 501 rows: 498 counted + 3 difftest-only).
+Status table rebuilt: 498 PASS, 2 PASS-unmerged, 246 skip,
+8 DEMOTED, 2 DIFF + 13 compile parked attempts, 3
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: the 8 demoted (x_2f6d_26bd;
+x_2ad5_0648, x_375a_1254, x_5236_01ed with many deep DIFFs;
+x_3247_2d75 register defect; x_2d89_1945 and x_1ed2_0573
+with the shared f_12d3_002a lead; x_1ed2_046b unproven);
+DIFF park x_3247_1cae; the 13 compile parks; the game-test
+rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
+parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

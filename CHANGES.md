@@ -922,3 +922,37 @@ memory class; cf. D12 trial 210). No divergence occurs in
 the function's own code. Game test (batch g128): as D21.
 Audit: true C. Strict count unchanged. Companion row:
 analysis/deviation_promotions.tsv.
+
+## D24 -- 2026-12-09 -- x_663c_02c1 promoted with 2 deep
+caller-stack-garbage DIFFs (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF, with the
+--stk-filter-callees exclusion as the official remedy for
+this class (not runnable at scale on this VM; see D14).
+This function (the counted auto C, r7, from the demoted
+pile) was promoted to the FUNCTIONAL count with a FULLY
+CLEAN default gate (400 OK / 0 DIFF / 0 budget) and deep
+231 OK / 2 DIFF / 167 budget, because both deep DIFFs are
+the caller-stack-garbage class:
+
+- Trace proof (tools/firstdiv.py, deep trials 123 and 235;
+  analysis/deviation/02c1/run1/firstdiv_summary.txt): both
+  diverge at the first recorded step inside the callee
+  chain (0x237d3, the f_1379_0043 family) with the class
+  signature -- SP differs by 0xa (original 0xfede,
+  candidate 0xfed4: the candidate's frame is deeper) and
+  SI holds the planted 0x5a5a sentinel on the original
+  side vs the real argument value 0x000a on the candidate
+  side: a callee-chain argument read from a caller-stack
+  slot whose contents are the garbage under the two frame
+  layouts. the export proved the class by full final-memory
+  comparison for x_2f6d_1db1 (part 69; D14): the
+  function's observable effects converge exactly.
+- Game test (ground truth, not waived): g129 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 124 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (the auto C has no #pragma aux
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.
