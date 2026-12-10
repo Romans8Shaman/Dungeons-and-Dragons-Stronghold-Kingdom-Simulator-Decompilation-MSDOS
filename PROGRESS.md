@@ -4940,3 +4940,43 @@ there are f_12f8_0039's exit leftovers, not constants.
 Counts after part 133: STRICT 476, FUNCTIONAL 500 --
 UNCHANGED. Original EXE sha256 re-verified aebde62f...
 at commit.
+
+## Part 134 (2026-12-10, mandate run): x_2d89_1945 deep DIFF mechanism localised to data-as-code execution in the unloaded overlay segment -- stays demoted
+
+x_2d89_1945 (auto C, the counted version) re-gated:
+default FULLY CLEAN (150 OK / 0 DIFF / 150 both-budget,
+cov 87.8); deep 166 OK / 1 DIFF / 133 budget (cov 87.8).
+The sole deep DIFF (trial 93, seed [38, 32768, 3]) is a
+memory-only split: 4 bytes at DGROUP+0x1a2/+0x1b8, with
+call/int traces IDENTICAL on both sides.
+
+Mechanism, as far as this session could establish it:
+the bytes are written by a long stream of 2-byte ADD
+instructions executing at CS 0x17b6 (an overlay segment
+the harness never loads real code into) -- data executed
+as code after a computed landing at 17b6:0203, reached
+through the VROOMM manager at 1000:0295. The stream is a
+feedback computation over DGROUP globals (reads and
+writes [bp+si]/[bp+di]/[bx+si]/[bx+di] with garbage
+register values, BP=4, SP odd): both runs execute the
+identical instruction stream with identical registers
+for the first instructions, then AX splits at 17b6:0211
+on a word/byte read from DGROUP+0xb8f / +0x34a whose
+values were themselves produced by earlier passes of
+the same stream. The overlay segment is outside the
+deep trace ranges, so the landing and the first
+asymmetry are invisible to the trace; the only known
+candidate-side register difference upstream remains
+part 123's inert BX=3 vs 0 at f_12d3_002a, and no path
+from it to the split could be proven. The auto C's
+arithmetic was re-checked against the asm (the
+(param_2-2)/3 computation wraps identically in 16-bit
+int; the exit globals g_899d/g_899f/g_9096 match).
+
+Disposition: stays demoted (deep-suspect). Not a
+deviation candidate: the divergence is real execution,
+not a trace artifact, and its first cause is unproven.
+
+Counts after part 134: STRICT 476, FUNCTIONAL 500 --
+UNCHANGED. Original EXE sha256 re-verified aebde62f...
+at commit.
