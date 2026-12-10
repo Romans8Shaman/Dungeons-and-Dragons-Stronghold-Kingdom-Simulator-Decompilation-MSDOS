@@ -837,3 +837,33 @@ sides) and this deep evidence:
   over the hybrid line, no loop helpers). Functional count
   only; the strict count is unchanged. Companion
   row: analysis/deviation_promotions.tsv.
+
+## D20 -- 2026-12-09 -- x_59bd_11d2 promoted with 1 deep DIFF
+inside an escaped runaway (deviation from the strict deep
+0-DIFF gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the counted auto C, r7) was promoted to the FUNCTIONAL
+count with a FULLY CLEAN default gate (200 OK / 0 DIFF /
+200 budget, cov 64.8) and deep 203 OK / 1 DIFF / 196 budget
+(cov 98.9), because the sole deep DIFF is inside an
+already-escaped runaway:
+
+- Deep trial 273 (tools/firstdiv.py; analysis/deviation/
+  11d2/run1/firstdiv_summary.txt): the traces are
+  register-identical for 74,842 steps. By then the run has
+  long escaped normal control flow (SI and DI still hold
+  the harness sentinels; the trial's sp_delta is -65,268,
+  the stack destroyed). The first divergence is AX alone
+  (0x2410 vs 0x24b4) at a handler boundary inside the
+  runaway, every other register identical; both runs then
+  wander a further ~28k steps of layout-dependent garbage
+  execution. No divergence occurs in the function's own
+  code or in any in-flow callee call.
+- Game test (ground truth, not waived): g127 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant
+  f2f583afd3 at frame 123 held 3 grabs
+  (build-notes/varchk.py) -> PROOF part 13 rule satisfied.
+- Audit class: true C (the auto C has no #pragma aux
+  helpers). Functional count only; the strict count
+  is unchanged. Companion row: analysis/deviation_promotions.tsv.

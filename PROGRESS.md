@@ -4443,3 +4443,41 @@ Remaining worklist: the 13 demoted (diagnoses above); DIFF
 park x_3247_1cae; the 13 compile parks; the game-test
 rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
 parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 124 (2026-12-09, mandate run): x_59bd_11d2 functionally complete (deviation D20)
+
+Batch: x_59bd_11d2 (the int 16h callee of D11 fame), from
+the demoted pile, screened from its counted auto C: default
+200 OK / 0 DIFF / 200 budget FULLY CLEAN (cov 64.8), deep
+203 OK / 1 DIFF / 196 budget (cov 98.9). The sole deep DIFF
+(trial 273) traced: identical for 74,842 steps; the split is
+a leftover AX inside an already-escaped runaway (sp_delta
+-65,268). Evidence: analysis/deviation/11d2/run1/.
+
+Game test g127: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 123 held 3 grabs
+(varchk) -> part 13 rule satisfied. Audit: true C. Promoted
+under CHANGES.md deviation D20 into the FUNCTIONAL count
+only (tag dev20-manual; the src/c copy is the counted auto
+C with an added sks header; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 124: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 3 difftest-only -- UNCHANGED.
+FUNCTIONAL count 494 of 771 (477 true C + 17 hybrid): strict
+475 plus the 19 deviation promotions in the count (D1-D16,
+D18, D19, D20; D17 is bucket-only). analysis/verified.tsv
+has 498 lines (header + 497 rows: 494 counted + 3
+difftest-only). Status table rebuilt: 494 PASS, 2
+PASS-unmerged, 246 skip, 12 DEMOTED, 2 DIFF + 13 compile
+parked attempts, 3 DIFFTEST-ONLY = 771. Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: the 12 demoted (x_2f6d_26bd;
+x_2ad5_0648, x_375a_1254, x_5236_01ed with many deep DIFFs;
+x_2d89_1945, x_3247_2d75, x_3ce8_1146, x_3ce8_17c7,
+x_1ed2_046b, x_1ed2_0573, x_240e_034a, x_663c_02c1 with
+1-2 deep DIFFs each, several already diagnosed); DIFF park
+x_3247_1cae; the 13 compile parks; the game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.

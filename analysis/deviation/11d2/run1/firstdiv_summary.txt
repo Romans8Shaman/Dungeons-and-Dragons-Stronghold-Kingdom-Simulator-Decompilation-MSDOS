@@ -1,0 +1,18 @@
+x_59bd_11d2 (auto C, the counted r7 version; seed 1234, --ret void).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 64.8) -- default gate
+fully clean; deep 203 OK / 1 DIFF / 196 budget (cov 98.9).
+Sole DIFF: deep trial 273. tools/firstdiv.py: the traces are
+register-identical for 74842 steps. By then the run has long escaped
+normal control flow (SI and DI still hold the harness sentinels
+0x5a5a/0xa5a5; the trial's sp_delta is -65268 -- the stack is
+destroyed). First divergence at step 74842, returning to 0x22fa0:
+AX = 0x2410 (original) vs 0x24b4 (candidate), every other register
+identical; both runs then wander a further ~28k steps of the
+runaway (103205 vs 102967 total). No divergence occurs in the
+function's own code or in any in-flow callee call; the split is a
+leftover-AX difference inside an already-escaped trajectory whose
+continuation is layout-dependent garbage execution.
+Note: this function is the int 16h callee whose register state at
+the DOS boundary was the subject of deviation D11 (for its caller
+x_59bd_108a); its own gates here are default-clean with the single
+deep DIFF above.
