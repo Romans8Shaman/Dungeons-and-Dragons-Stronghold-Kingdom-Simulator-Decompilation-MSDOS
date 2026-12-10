@@ -10,7 +10,7 @@ x_03aa_02ec	PASS	ok=400 diff=0 budget=0 cov=91.2
 x_03aa_0372	PASS	ok=400 diff=0 budget=0 cov=96.9
 x_0403_000d	skip:artifact:swi	
 x_0403_013d	skip:artifact:in_BX	
-x_0403_0190	compile	src/auto/x_0403_0190.c(13): Error! E1011: Symbol 'entry' has not been declared | src/auto/x_0403_019
+x_0403_0190	DIFFTEST-ONLY	verified dev31-manual
 x_0403_01b2	DIFFTEST-ONLY	ok=400 diff=0 budget=0 cov=63.6
 x_0403_01be	skip:artifact:swi	
 x_0403_0203	DIFFTEST-ONLY	ok=398 diff=0 budget=2 cov=39.6
@@ -45,7 +45,7 @@ x_0403_0e3a	skip:artifact:extraout_AH
 x_0403_0e9f	skip:artifact:swi	
 x_0403_0eca	skip:artifact:extraout_AH	
 x_0403_107a	skip:nodef	
-x_0403_1152	compile	src/auto/x_0403_1152.c(11): Error! E1011: Symbol 'entry' has not been declared | src/auto/x_0403_115
+x_0403_1152	DIFFTEST-ONLY	verified dev30-manual
 x_0403_11a6	skip:artifact:in_AX	
 x_0726_0c64	skip:artifact:in_AX	
 x_095d_1a96	skip:nodef	

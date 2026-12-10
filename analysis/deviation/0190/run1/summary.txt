@@ -1,0 +1,23 @@
+x_0403_0190 deep-gate DIFF analysis (mandate run, 2026-12-10)
+Default gate: 400 OK / 0 DIFF / 0 budget, cov 65.0 (clean).
+Deep gate: 202 OK / 49 DIFF / 149 budget, cov 100.0.
+All 49 DIFF trials (deep_trials.txt) are t = 3 mod 4, i.e. mock +
+deep-randglob trials. All 100 t = 1 mod 4 trials (deep-randglob,
+real callees) end in double-budget (counted budget, no DIFF);
+all non-randglob trials pass.
+Mechanism (verified programmatically): the manager data segment
+125d is in the DEEP randomization set (tools/difftest.py DEEP
+ranges from the EXE segment table). The far-call target offsets
+at manager DS:0x84 / DS:0x82 are read from that segment; randomized
+values send both sides into data-as-code execution inside their
+own copy of segment 0403 (original cs 0x1403, candidate scratch
+cs 0xf800). Execution there is cs-identity-sensitive by
+construction (push cs / far returns embed the segment value), so
+the trajectories diverge chaotically and both sides die on
+invalid instructions at different offsets (trial 3: original
+UC_ERR_INSN_INVALID at 1403:562f, candidate at f800:5661).
+In the real game the words at 0x84/0x82 hold the manager's real
+handler offsets (file image: 0x1254, a retf stub). Own-code
+execution is identical: the default gate is fully clean and the
+deep divergence begins only after control leaves through the
+randomized pointers.

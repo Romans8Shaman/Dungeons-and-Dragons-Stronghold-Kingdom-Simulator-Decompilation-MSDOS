@@ -16,4 +16,5 @@ x_5176_01cc	helper 39/88 bytes (44.3%)	loop helpers: -
 x_5176_029f	helper 63/203 bytes (31.0%)	loop helpers: -
 x_5236_05aa	helper 43/116 bytes (37.1%)	loop helpers: -
 x_52b3_13a1	helper 160/392 bytes (40.8%)	loop helpers: -
+x_566f_01b0	helper 187/496 bytes (37.7%)	loop helpers: -
 x_5ed7_01c5	helper 285/378 bytes (75.4%)	loop helpers: -

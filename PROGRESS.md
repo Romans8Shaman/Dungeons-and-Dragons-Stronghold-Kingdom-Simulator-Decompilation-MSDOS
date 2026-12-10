@@ -5346,3 +5346,85 @@ imagemagick, nasm reinstalled via apt; pip deps and the
 STRICT the export 478 of 771 (468 true C + 10 hybrid) + 4
 difftest-only. FUNCTIONAL 505 of 771 (488 true C + 17
 hybrid).
+
+## Part 145 (2026-12-10, mandate run): x_0403_1152 and x_0403_0190 hand-ported; default gates fully clean; deep DIFFs trace-classed to the randomized manager pointers; both recorded in the difftest-only bucket under D30/D31
+
+The first two of the five 0403-family hand ports from the
+part 144 worklist (smallest of the remaining three is next).
+
+x_0403_1152 (84-byte extent): if byte manager[0x42] is set
+and word manager[0x47] is nonzero, two far calls through the
+pointer at manager[0x43] with AH=0x0d then AH=0x0a and
+DX=[0x47] (AL at the first call is the entry AL); else an
+ES=0 vector check (ES:[0x66]==0x2272) copies words [0x2f]/[0x31]
+(under DS=0x2272) to ES:[0x64]/ES:[0x66] and clears [0x42].
+Port notes: Watcom forbids DS in a #pragma aux modify list
+(E1121/E1122) and a u8 aux value in AX, so every helper that
+needs the manager DS switches it internally (push ds;
+mov ds,cs:[2]; ...; pop ds -- net DS change zero, matching
+the original's stack depth at calls); the two calls are the
+original's literal instruction sequences wrapped in the DS
+switch; entry AX is stack-saved across the condition reads
+and restored before the calls, because the deep int-trace
+compares callee-entry registers. Gates (--cmp-dxcf
+--cmp-regs): default 400 OK / 0 DIFF / 0 budget, cov 25.7,
+FULLY CLEAN; deep 277 OK / 15 DIFF / 108 budget, cov 65.7 --
+all 15 DIFFs in deep-randglob trials, where the far pointer
+at manager DS:0x43 (segment 125d is in the DEEP randomization
+set) sends both sides out through a garbage far pointer
+(CHANGES.md D30; spot checks in analysis/deviation/1152/run1/:
+trial 23 differs only in the garbage SP the wild code left).
+Compiled C is 124 bytes vs the 84-byte extent, so it cannot
+be resident-patched in place and joins the difftest-only
+bucket; audit class by construction: HYBRID (byte helpers
+carry the call sequences).
+
+x_0403_0190 (34-byte extent): if word manager[0x128] is
+nonzero, a far call to the near callee x_0403_013d (original:
+push cs; call 0x13d); then push cs; call word [0x84]; then
+push cs; call word [0x82] (the auto C's 0x1000 argument is a
+Ghidra artifact -- there are no stack arguments). Port notes:
+the 0x13d call uses the x_0403_01b2 idiom (push cs + bare
+near call) bracketed by DS-switch helpers so the callee runs
+under the manager DS at the original's stack depth; an
+earlier hand-built far frame (call $+3 / retf) was scrapped
+-- its return address pointed at its own push cs and looped.
+Gates: default 400 OK / 0 DIFF / 0 budget, cov 65.0, FULLY
+CLEAN; deep 202 OK / 49 DIFF / 149 budget, cov 100.0 -- all
+49 DIFFs at t = 3 mod 4 (mock + deep-randglob); the target
+offsets at manager DS:0x84/0x82 are randomized and both sides
+die in data-as-code inside their own segment copy, the
+cs-identity class (CHANGES.md D31; analysis/deviation/0190/
+run1/). Compiled C is 66 bytes vs the 34-byte extent, so it
+also joins the difftest-only bucket; HYBRID by construction.
+
+Game test g138 (the build with both listed; the resident
+patcher SKIPs both for size, exactly as for the earlier
+bucket entries): demo_cmp 15/16, sole missing f03194d6dd,
+proven variant f2f583afd3 at frame 124 held 3 grabs (varchk)
+-- part 13 rule satisfied. (A first 35 s recording read 7/16
+only because the loaded VM ran the demo slowly; the 75 s
+re-recording reached all screens.)
+
+Counts after part 145: STRICT the export official 478 of 771
+(468 true C + 10 hybrid) -- UNCHANGED. FUNCTIONAL count 505
+of 771 (488 true C + 17 hybrid) -- UNCHANGED. Difftest-only
+bucket now 6 (x_0403_0782, x_0403_01b2, x_0403_0634,
+x_0403_0203, x_0403_1152, x_0403_0190). Status table: 505
+PASS, 2 PASS-unmerged, 246 skip, 4 DEMOTED, 2 DIFF, 7 compile
+parks, 6 DIFFTEST-ONLY = 771. The hybrid audit files were
+also refreshed (catch-up rows for the part 131-144
+promotions). Original EXE sha256 re-verified aebde62f...
+at commit.
+
+Remaining worklist: the three remaining 0403 hand ports
+(x_0403_0890 88 B, x_0403_0318 192 B, x_0403_08e8 224 B --
+the status table's 7 compile rows are exactly those three
+plus x_1ed2_0d35, x_2f6d_251d, x_375a_12dc and the auto-C
+row of game-test reject x_3247_2301); the 4 demoted
+(x_2ad5_0648, x_3247_2d75, x_2d89_1945, x_2f6d_26bd); DIFF
+park x_3247_1cae (the other DIFF row is the x_6c74_2b38
+fragment, part 118); compile parks x_1ed2_0d35, x_2f6d_251d,
+x_375a_12dc; the 3 game-test rejects (x_375a_0a10,
+x_2ad5_0761, x_3247_2301 -- the first two sit in the
+PASS-unmerged rows).

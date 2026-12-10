@@ -1,0 +1,21 @@
+x_0403_1152 deep-gate DIFF analysis (mandate run, 2026-12-10)
+Default gate: 400 OK / 0 DIFF / 0 budget, cov 25.7 (clean).
+Deep gate: 277 OK / 15 DIFF / 108 budget, cov 65.7.
+All 15 DIFF trials are odd t (deep-randglob trials): 6 at
+t = 1 mod 4 (real callees), 9 at t = 3 mod 4 (mock). All 200
+non-randglob trials pass.
+Mechanism: the far pointer at manager DS:0x43 (offset + segment
+words) lives in segment 125d, which is in the DEEP randomization
+set. A randomized pointer sends both sides out through a garbage
+far pointer; everything after is data-as-code chaos.
+Spot checks (reproduced via tools/difftest.py run_trial with the
+deep setup): trial 23 -- the ONLY difference is sp_delta
+(-60808 vs -60503), i.e. the garbage SP the wild code happened to
+leave; every register and memory byte identical. Trial 47 --
+only DI differs (4467 vs 4772). Trial 63 -- original dies with
+UC_ERR_FETCH_UNMAPPED at 31e5:9e24 (wild far jump to a random
+segment), candidate burns budget; SI/DI off by one (a loop
+counter inside the wild code). In the real game the pointer at
+0x43 is installed by the overlay manager and points at a real
+handler. Own-code execution is identical, as the fully clean
+default gate shows.

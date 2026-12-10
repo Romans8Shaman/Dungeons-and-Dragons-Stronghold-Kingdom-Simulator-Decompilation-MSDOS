@@ -1168,3 +1168,61 @@ is proven to be an address-identity artifact:
   f2f583afd3 present (varchk) -- the part 13 rule. Counts:
   FUNCTIONAL only; the strict count is unchanged
   (reconstructible via analysis/deviation_promotions.tsv).
+
+## D30 -- 2026-12-10 -- x_0403_1152 recorded in the difftest-only
+bucket: deep DIFFs are the randomized-manager-pointer wild class
+(deviation from the strict deep gate; bucket-only, counts in
+NEITHER total)
+
+Strict gate requires deep = 0 DIFF. The hand port (an
+instruction-level port: DS switched to the manager segment
+cs:[2] inside each aux helper, the two manager calls reproduced
+byte for byte as mov ah / mov dx,[0x47] / call far [0x43], entry
+AX stack-saved so AL at the first call is the entry AL) passes
+the default gate in full (400 OK / 0 DIFF / 0 budget, cov 25.7)
+but the deep gate reads 277 OK / 15 DIFF / 108 budget. All 15
+DIFFs are deep-randglob trials (segment 125d, which holds the
+manager data, is in the DEEP randomization set), where the far
+pointer at manager DS:0x43 is randomized and both sides leave
+through a garbage far pointer into data-as-code chaos. Spot
+checks (analysis/deviation/1152/run1/summary.txt): trial 23's
+only difference is the garbage SP the wild code left (every
+register and memory byte identical); trial 63's original dies
+on an unmapped fetch at a random segment while the candidate
+burns budget. In the real game the pointer at 0x43 is installed
+by the overlay manager itself and points at a real handler.
+Placement: the compiled C is 124 bytes vs the original's
+84-byte extent, so tools/patch_resident.py cannot patch it in
+place; it joins the difftest-only bucket (game build verified
+clean with the patcher SKIPping it). Counts in NEITHER total;
+the strict count is unchanged (reconstructible via
+analysis/deviation_promotions.tsv).
+
+## D31 -- 2026-12-10 -- x_0403_0190 recorded in the difftest-only
+bucket: deep DIFFs are the randomized-manager-pointer /
+cs-identity class (deviation from the strict deep gate;
+bucket-only, counts in NEITHER total)
+
+Strict gate requires deep = 0 DIFF. The hand port
+(DS switched to the manager segment inside each call helper;
+call [0x84]/call [0x82] reproduced as the original's own
+instruction pairs; the 0x13d far call built with the
+x_0403_01b2 push-cs + near-call idiom under the manager DS;
+entry AX stack-saved across the [0x128] test) passes the
+default gate in full (400 OK / 0 DIFF / 0 budget, cov 65.0)
+but the deep gate reads 202 OK / 49 DIFF / 149 budget. All 49
+DIFFs are t = 3 mod 4 trials (mock + deep-randglob); all 100
+deep-randglob trials with real callees end in double-budget
+(no DIFF) and all non-randglob trials pass. Mechanism
+(analysis/deviation/0190/run1/summary.txt): the target offsets
+at manager DS:0x84 / DS:0x82 live in randomized segment 125d;
+random values send both sides into data-as-code execution
+inside their own copy of segment 0403, where execution is
+cs-identity-sensitive by construction (the original dies at
+1403:562f, the candidate at f800:5661 in trial 3). In the real
+game those words hold the manager's real handler offsets
+(file image: 0x1254, a retf stub). Placement: the compiled C
+is 66 bytes vs the original's 34-byte extent, so it cannot be
+resident-patched in place; it joins the difftest-only bucket
+(game build verified clean with the patcher SKIPping it).
+Counts in NEITHER total; the strict count is unchanged.
