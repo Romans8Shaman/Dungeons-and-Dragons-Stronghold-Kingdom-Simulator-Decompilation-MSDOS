@@ -4481,3 +4481,51 @@ x_1ed2_046b, x_1ed2_0573, x_240e_034a, x_663c_02c1 with
 x_3247_1cae; the 13 compile parks; the game-test rejects
 x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit parks
 x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 125 (2026-12-09, mandate run): three demoted auto-C functions functionally complete (deviations D21, D22, D23)
+
+Batch of three from the demoted pile, each screened from its
+counted auto C (default gates all FULLY CLEAN) and each with
+its single deep DIFF traced:
+- x_3ce8_1146 (D21): default 200/0/200, deep 199/1/200;
+  trial 201 identical for 90,594 steps, split inside a
+  callee-chain wild trajectory.
+- x_3ce8_17c7 (D22): default 215/0/185, deep 200/1/199;
+  trial 369 identical for 6,436 steps, runaway-length split
+  inside a callee on a wild segment.
+- x_240e_034a (D23): default 200/0/200, deep 217/1/182;
+  trial 57 traces identical for all 1,145 steps, DIFF in
+  final memory only (layout-dependent memory class).
+Evidence: analysis/deviation/{1146,17c7,034a}/run1/.
+
+Batch game test g128: BOOTS-DEMO, demo_cmp 15/16, sole
+missing f03194d6dd, variant f2f583afd3 at frame 124 held 3
+grabs (varchk) -> part 13 rule satisfied. All three audit
+true C. Promoted under CHANGES.md deviations D21/D22/D23
+into the FUNCTIONAL count only (tags dev21/22/23-manual;
+the src/c copies are the counted auto C bodies with added
+sks headers; companion rows in
+analysis/deviation_promotions.tsv). x_1ed2_046b, screened
+in the same batch, stays demoted: its deep trial 177
+diverges at traced step 0 in AX/BX/ES at a callee entry --
+not proven to be an artifact class.
+
+Counts after part 125: STRICT the export official 475 of 771
+(465 true C + 10 hybrid) + 3 difftest-only -- UNCHANGED.
+FUNCTIONAL count 497 of 771 (480 true C + 17 hybrid): strict
+475 plus the 22 deviation promotions in the count (D1-D16,
+D18-D23; D17 is bucket-only). analysis/verified.tsv has 501
+lines (header + 500 rows: 497 counted + 3 difftest-only).
+Status table rebuilt: 497 PASS, 2 PASS-unmerged, 246 skip,
+9 DEMOTED, 2 DIFF + 13 compile parked attempts, 3
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: the 9 demoted (x_2f6d_26bd;
+x_2ad5_0648, x_375a_1254, x_5236_01ed with many deep DIFFs;
+x_3247_2d75 with a diagnosed register defect; x_1ed2_046b
+unproven; x_1ed2_0573, x_663c_02c1 with 2 deep DIFFs each,
+untraced); DIFF park x_3247_1cae; the 13 compile parks;
+the game-test rejects x_375a_0a10, x_2ad5_0761,
+x_3247_2301; hybrid-fit parks x_5176_01cc, x_4d16_1beb,
+x_5ed7_01c5, x_4f37_0456.

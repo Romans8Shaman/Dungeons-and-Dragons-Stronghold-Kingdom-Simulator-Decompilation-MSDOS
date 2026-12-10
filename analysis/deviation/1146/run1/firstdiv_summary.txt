@@ -1,0 +1,11 @@
+x_3ce8_1146 (auto C, the counted r7 version; seed 1234, --ret ax).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 90.3) -- default gate
+fully clean; deep 199 OK / 1 DIFF / 200 budget.
+Sole DIFF: deep trial 201. tools/firstdiv.py: the traces are
+register-identical for 90594 steps, executing inside callee chains
+(0x48008, then 0x650d8; DI still holds the harness sentinel 0xa5a5 --
+the run is deep inside shared callee code, not in this function's
+own code, whose entire extent is covered identically). Both traces
+run the same total length (130386 steps); the split at step 90594
+is inside the callee chain's wild trajectory. No divergence occurs
+in the function's own code on any trial.

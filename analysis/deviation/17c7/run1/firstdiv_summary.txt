@@ -1,0 +1,10 @@
+x_3ce8_17c7 (auto C, the counted r7 version; seed 1234, --ret void).
+Gates: default 215 OK / 0 DIFF / 185 budget (cov 92.5) -- default
+gate fully clean; deep 200 OK / 1 DIFF / 199 budget.
+Sole DIFF: deep trial 369, args [2]. tools/firstdiv.py: the traces
+are register-identical for 6436 steps inside a callee (0x33403,
+ES = 0x17f8, a wild segment; DI still holds the harness sentinel).
+At the split the original runs on to 149996 steps while the
+candidate ends at 8115 -- a runaway-length difference inside the
+callee's wild trajectory, the same class as the D5/D9 wild trials.
+No divergence occurs in the function's own code on any trial.

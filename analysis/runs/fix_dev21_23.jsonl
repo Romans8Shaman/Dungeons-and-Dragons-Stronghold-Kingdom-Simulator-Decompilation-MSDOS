@@ -1,0 +1,6 @@
+{"name": "x_3ce8_1146", "stage": "test", "source": "manual", "r": "{\"func\": \"3ce8:1146\", \"name\": \"x_3ce8_1146\", \"res\": {\"ok\": 200, \"DIFF\": 0, \"budget\": 200}, \"cov\": 90.3, \"narrowed\": null, \"first\": null}"}
+{"name": "x_3ce8_1146", "stage": "deep", "source": "manual", "r": "{\"func\": \"3ce8:1146\", \"name\": \"x_3ce8_1146\", \"res\": {\"ok\": 199, \"DIFF\": 1, \"budget\": 200}, \"cov\": 90.3, \"narrowed\": null, \"first\": null}"}
+{"name": "x_3ce8_17c7", "stage": "test", "source": "manual", "r": "{\"func\": \"3ce8:17c7\", \"name\": \"x_3ce8_17c7\", \"res\": {\"ok\": 215, \"DIFF\": 0, \"budget\": 185}, \"cov\": 92.5, \"narrowed\": null, \"first\": null}"}
+{"name": "x_3ce8_17c7", "stage": "deep", "source": "manual", "r": "{\"func\": \"3ce8:17c7\", \"name\": \"x_3ce8_17c7\", \"res\": {\"ok\": 200, \"DIFF\": 1, \"budget\": 199}, \"cov\": 92.5, \"narrowed\": null, \"first\": null}"}
+{"name": "x_240e_034a", "stage": "test", "source": "manual", "r": "{\"func\": \"240e:034a\", \"name\": \"x_240e_034a\", \"res\": {\"ok\": 200, \"DIFF\": 0, \"budget\": 200}, \"cov\": 87.0, \"narrowed\": null, \"first\": null}"}
+{"name": "x_240e_034a", "stage": "deep", "source": "manual", "r": "{\"func\": \"240e:034a\", \"name\": \"x_240e_034a\", \"res\": {\"ok\": 217, \"DIFF\": 1, \"budget\": 182}, \"cov\": 87.0, \"narrowed\": null, \"first\": null}"}

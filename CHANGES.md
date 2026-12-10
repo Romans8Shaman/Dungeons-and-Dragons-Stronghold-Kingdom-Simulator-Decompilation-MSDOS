@@ -867,3 +867,58 @@ already-escaped runaway:
 - Audit class: true C (the auto C has no #pragma aux
   helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D21 -- 2026-12-09 -- x_3ce8_1146 promoted with 1 deep DIFF
+inside a callee-chain wild trajectory (deviation from the
+strict deep 0-DIFF gate)
+
+The counted auto C (r7), from the demoted pile. Promoted to
+the FUNCTIONAL count with a FULLY CLEAN default gate
+(200 OK / 0 DIFF / 200 budget, cov 90.3) and deep 199 OK /
+1 DIFF / 200 budget, because the sole deep DIFF (trial 201,
+tools/firstdiv.py; analysis/deviation/1146/run1/) has traces
+register-identical for 90,594 steps inside shared callee
+chains (DI still holding the harness sentinel), both traces
+running the same total length (130,386 steps), the split
+falling inside the callee chain's wild trajectory. No
+divergence occurs in the function's own code. Game test
+(batch g128, ground truth, not waived): BOOTS-DEMO, 15/16,
+sole missing f03194d6dd, variant f2f583afd3 at frame 124
+held 3 grabs -> PROOF part 13 rule satisfied. Audit: true
+C. Strict count unchanged. Companion row:
+analysis/deviation_promotions.tsv.
+
+## D22 -- 2026-12-09 -- x_3ce8_17c7 promoted with 1 deep
+runaway-length DIFF (deviation from the strict deep 0-DIFF gate)
+
+The counted auto C (r7), from the demoted pile. Promoted to
+the FUNCTIONAL count with a FULLY CLEAN default gate
+(215 OK / 0 DIFF / 185 budget, cov 92.5) and deep 200 OK /
+1 DIFF / 199 budget, because the sole deep DIFF (trial 369,
+tools/firstdiv.py; analysis/deviation/17c7/run1/) has traces
+register-identical for 6,436 steps inside a callee working
+on a wild segment (ES = 0x17f8), after which the original
+runs on to 149,996 steps while the candidate ends at 8,115
+-- a runaway-length difference inside the callee's wild
+trajectory. No divergence occurs in the function's own
+code. Game test (batch g128): as D21. Audit: true C.
+Strict count unchanged. Companion row:
+analysis/deviation_promotions.tsv.
+
+## D23 -- 2026-12-09 -- x_240e_034a promoted with 1 deep
+final-memory-only DIFF (deviation from the strict deep
+0-DIFF gate)
+
+The counted auto C (r7), from the demoted pile. Promoted to
+the FUNCTIONAL count with a FULLY CLEAN default gate
+(200 OK / 0 DIFF / 200 budget, cov 87.0) and deep 217 OK /
+1 DIFF / 182 budget, because the sole deep DIFF (trial 57,
+tools/firstdiv.py; analysis/deviation/034a/run1/) has traces
+register-identical for ALL 1,145 steps -- the DIFF is in
+final memory only: the differing value was read from memory
+whose contents are layout-dependent and written back without
+any traced register ever differing (the layout-dependent
+memory class; cf. D12 trial 210). No divergence occurs in
+the function's own code. Game test (batch g128): as D21.
+Audit: true C. Strict count unchanged. Companion row:
+analysis/deviation_promotions.tsv.

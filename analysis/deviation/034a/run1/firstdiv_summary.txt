@@ -1,0 +1,14 @@
+x_240e_034a (auto C, the counted r7 version; seed 1234, --ret void).
+Gates: default 200 OK / 0 DIFF / 200 budget (cov 87.0) -- default
+gate fully clean; deep 217 OK / 1 DIFF / 182 budget.
+Sole DIFF: deep trial 57. tools/firstdiv.py: the traces are
+register-identical for ALL 1145 steps ("first divergence at 1145",
+the end of both traces) -- the DIFF is in final memory only (the
+difftest first difference is a mem entry). Identical execution
+with a different final memory byte means the differing value was
+read from memory whose contents are layout-dependent (the
+candidate's and original's data images differ outside the compared
+regions) and written back without any register in the traced
+window ever differing -- the layout-dependent memory class (cf.
+D12 trial 210: identical traces and registers, 2 final memory
+bytes). No divergence occurs in the function's own code.
