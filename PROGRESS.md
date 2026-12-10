@@ -4580,3 +4580,52 @@ with the shared f_12d3_002a lead; x_1ed2_046b unproven);
 DIFF park x_3247_1cae; the 13 compile parks; the game-test
 rejects x_375a_0a10, x_2ad5_0761, x_3247_2301; hybrid-fit
 parks x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456.
+
+## Part 127 (2026-12-09, mandate run): hybrid-fit worklist item closed as stale; consolidated accounting
+
+The four "hybrid-fit parks" from the part 102 worklist --
+x_5176_01cc, x_4d16_1beb, x_5ed7_01c5, x_4f37_0456 -- are
+already counted in the STRICT count: the export promoted all
+four himself in later parts (fixchecks f95, f97, f154,
+f157; all four are in analysis/verified.tsv, in the game
+manifest, and three are strict hybrids by audit: 1beb
+66.0%, 01cc 44.3%, 01c5 75.4% helper bytes; 0456 hybrid via
+its loop helper next_entry). The worklist entry was stale;
+nothing to do. Together with the part 118 disposition
+(x_20bf_028c stays hybrid, timing proven observable), every
+hybrid question in the worklist is now closed.
+
+Consolidated accounting at this commit (771 total):
+- 475 STRICT the export official (465 true C + 10 hybrid).
+- 23 deviation promotions in the FUNCTIONAL count
+  (D1-D16, D18-D24), giving FUNCTIONAL 498 (481 true C +
+  17 hybrid).
+- 3 difftest-only (x_0403_0782 strict-clean from the export;
+  x_0403_01b2 strict-clean, part 118; x_0403_0634 under
+  D17) -- proven equivalent but not resident-patchable in
+  place; counted in neither total.
+- 2 PASS-unmerged game-test rejects from the era
+  (x_375a_0a10, x_2ad5_0761) plus the mandate-era reject
+  x_3247_2301 (part 113).
+- 246 skips (fragments/bogus starts/multi-segment/nodef --
+  not real standalone functions; x_6c74_2b38 was documented
+  into this class in part 118).
+- 8 DEMOTED, each with a recorded diagnosis (parts
+  122-126).
+- 2 DIFF parks: x_3247_1cae (unproven, part 120) and
+  x_6c74_2b38 (fragment, part 118).
+- 13 compile parks (the auto C does not compile; each
+  needs a hand port): x_0403_0190, x_0403_0203,
+  x_0403_0318, x_0403_0890, x_0403_08e8, x_0403_1152,
+  x_1ed2_0d35, x_220a_0000, x_2f6d_0685, x_2f6d_251d,
+  x_3247_2301 (hand port exists; game reject),
+  x_375a_12dc, x_566f_01b0.
+Total accounted: 498 counted + 3 bucket + 3 game rejects
+(2 of which are the PASS-unmerged pair; 2301 is a DIFF-era
+park in the status table's compile row for its auto C) +
+246 skip + 8 demoted + 13 compile = 771 (the status table
+in analysis/status_r15.tsv is the machine-checked version
+of this accounting: 498 PASS, 2 PASS-unmerged, 246 skip,
+8 DEMOTED, 2 DIFF, 13 compile, 3 DIFFTEST-ONLY).
+
+Original EXE sha256 re-verified aebde62f... at commit.
