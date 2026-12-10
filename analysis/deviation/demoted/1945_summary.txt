@@ -1,0 +1,70 @@
+x_2d89_1945 -- part 153 evidence summary (deviation D35)
+
+Port: the counted auto C (src/manual/x_2d89_1945.c,
+copied from src/demoted/; r7, demoted as
+deep-suspect). No code change this part -- the part 134
+localisation is now carried to a pinned mechanism.
+
+Gates (this part, standard budget 150000, seed 1234):
+- default (400 trials): 200 OK / 0 DIFF / 200 budget,
+  cov 87.8 -- FULLY CLEAN (default_1945.json).
+- deep (400 trials): 224 OK / 2 DIFF / 174 budget,
+  cov 87.8 (deep_1945.json). DIFF trials: 93 and 337.
+  Both are one mechanism, pinned below with full
+  address-mapping traces (tools/maptrace.py).
+
+Mechanism (both trials): on garbage state the
+execution goes wild and lands in a segment the
+harness never loads real code into (trial 93: CS
+0x17b6, reached through the VROOMM manager at
+1000:0295; trial 337: CS 0x00f0), where the planted
+bytes decode as a long stream of 2-byte ADD
+instructions -- a feedback computation over memory
+at garbage registers (BP = 0xfeca, SP odd). Both
+runs execute the identical stream with identical
+registers and identical memory for thousands of
+steps. The stream's addressing modes ([bp+si],
+[bp+di], [bx+si], [bx+di]) reach the stack slot at
+linear 0x9FEE4 -- the slot holding the return
+address the function itself pushed for its
+f_12d3_002a call (segment at 0x9FEE6, offset at
+0x9FEE4). That slot's content is the function's own
+code address: 0x3d89:0x19cc in the original's run,
+0xf800:0x1ddd in the candidate's (scratch window).
+No port can make it equal; it differs by
+construction.
+
+- Trial 93 (args [38, 32768, 3]; traces 141,668 vs
+  141,672 steps, both ending at the same invalid
+  instruction 17b6:fcd7): every step, register and
+  write matches until the stream's read-modify-write
+  reaches the slot. At 17b6:020b `add word ptr
+  [bp + si], ax` adds AX = 0x17e1 to the slot:
+  original 0x19cc + 0x17e1 = 0x31ad, candidate
+  0x1ddd + 0x17e1 = 0x35be (write w[10105]). The
+  next read of the slot (17b6:020f) splits AX
+  (0x4998 vs 0x4da9), and the feedback cascades to
+  the final memory diff: 4 bytes at DGROUP + 0x1a2 /
+  + 0x1b8 (the gate's mem diff). Call/int traces are
+  identical. Part 123's BX = 3 vs 0 at the
+  f_12d3_002a entry is exonerated by the trace: the
+  callee overwrites BX, and at the split BX = 0x009e
+  on both sides.
+- Trial 337 (args [200, 30, 199]; traces 114,013 vs
+  114,017 steps, both complete): identical until
+  00f0:2337 `add al, byte ptr [bp + si]` reads the
+  slot's low byte: original 0xcc (of 0x19cc),
+  candidate 0xdd (of 0x1ddd) -- AL 0xe0 -> 0xac vs
+  0xbd. The +0x11 bias cascades through the stream's
+  feedback (26k downstream write mismatches, all in
+  the wild stream) to the final DGROUP split.
+
+Class: the test method's own-address artifact (cf.
+D1 for x_2463_2d36, where the same slot class was
+proven by chunked difftest; D33 for the scratch-
+window variant). The wild trajectory needs the
+harness's unloaded-segment garbage execution; the
+function's real execution never lands there. In the
+real build the port's code sits in the game's own
+segments and this trial class cannot arise from
+real data.

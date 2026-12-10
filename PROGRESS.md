@@ -5952,3 +5952,67 @@ x_2d89_1945, x_2f6d_26bd); compile parks
 x_1ed2_0d35, x_2f6d_251d, x_375a_12dc; the 3
 game-test rejects (x_375a_0a10, x_2ad5_0761,
 x_3247_2301).
+
+## Part 153 (2026-12-10, mandate run): x_2d89_1945 re-admitted to the FUNCTIONAL count under deviation D35 (both deep DIFFs trace-proven: wild data-as-code stream feeding back over the function's own return-address slot)
+
+x_2d89_1945 (demoted; the counted auto C, unchanged)
+was finished by carrying part 134's localisation to a
+pinned mechanism with tools/maptrace.py full traces of
+both deep DIFF trials:
+
+- Gates this part (standard budget, 400 trials):
+  default 200 OK / 0 DIFF / 200 budget, cov 87.8 --
+  FULLY CLEAN. Deep 224 OK / 2 DIFF / 174 budget, cov
+  87.8; DIFF trials 93 and 337 only.
+- Mechanism (both trials): on garbage state the
+  execution goes wild into a segment the harness never
+  loads (trial 93: CS 0x17b6 via the VROOMM manager;
+  trial 337: CS 0x00f0), where the planted bytes decode
+  as a long stream of 2-byte ADD instructions -- a
+  feedback computation over memory at garbage
+  registers. Both runs are step-, register- and
+  write-identical for thousands of steps. The stream
+  reaches the stack slot at linear 0x9FEE4 holding the
+  return address the function pushed for its
+  f_12d3_002a call: 0x3d89:0x19cc (original) vs
+  0xf800:0x1ddd (candidate, scratch window) --
+  different by construction for any port. Trial 93
+  splits at 17b6:020b/020f (the slot's read-modify-
+  write: 0x31ad vs 0x35be) and cascades to the 4-byte
+  DGROUP diff; trial 337 splits at 00f0:2337, reading
+  the slot's low byte (0xcc vs 0xdd). Part 123's
+  BX = 3 vs 0 suspicion is exonerated by the trace
+  (BX reads 0x009e on both sides at the split). The
+  test method's own-address artifact class (cf. D1,
+  D33). Promoted to the FUNCTIONAL count under
+  deviation D35 (CHANGES.md; evidence in
+  analysis/deviation/demoted/1945_summary.txt). The
+  strict count does not include it. A re-admission
+  row was appended to analysis/demoted.tsv.
+
+Game test g146 (pass EXE 628,128 bytes): demo_cmp
+15/16, sole missing f03194d6dd, proven variant
+f2f583afd3 at frame 125 held 3 grabs (varchk) -- part
+13 rule satisfied. Audit: true C (no #pragma aux
+helpers in the auto C).
+
+Counts after part 153 (525 denominator): STRICT
+the export official 478 of 525 (468 true C + 10 hybrid)
+-- UNCHANGED. FUNCTIONAL count 517 of 525 (493 true
+C + 24 hybrid, per the standing hybrid audit).
+Unresolved remainder: 8 of 525 (2 PASS-unmerged
+game-test rejects, 2 demoted, 4 compile-park rows).
+771-row status accounting: 517 PASS, 2 PASS-unmerged,
+245 skip, 2 DEMOTED, 1 DIFF (the x_6c74_2b38
+fragment), 4 compile parks, 0 DIFFTEST-ONLY = 771.
+Original EXE sha256 re-verified aebde62f... at commit.
+
+Remaining worklist: the 2 demoted (x_2ad5_0648 --
+frame-depth attack or per-trial proofs for its 9
+deep DIFFs; x_2f6d_26bd -- stays unless a genuinely
+new idea); compile parks x_1ed2_0d35 (exact frame
+offsets for its locals), x_2f6d_251d (per-trial
+proofs or a layout attack), x_375a_12dc (BX/DX
+leftover mirror at the error reporter); the 3
+game-test rejects (x_375a_0a10, x_2ad5_0761,
+x_3247_2301).

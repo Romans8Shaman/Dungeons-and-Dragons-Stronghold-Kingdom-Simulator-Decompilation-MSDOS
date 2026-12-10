@@ -237,7 +237,7 @@ x_2d89_113d	PASS	ok=400 diff=0 budget=0 cov=85.6
 x_2d89_135d	PASS	ok=400 diff=0 budget=0 cov=17.5
 x_2d89_1558	PASS	ok=400 diff=0 budget=0 cov=100.0
 x_2d89_16ea	skip:artifact:unaff_BP	
-x_2d89_1945	DEMOTED	ok=200 diff=0 budget=200 cov=87.8
+x_2d89_1945	PASS	verified dev35-manual
 x_2d89_1a01	PASS	ok=200 diff=0 budget=200 cov=90.3
 x_2d89_1abd	PASS	ok=399 diff=0 budget=1 cov=89.4
 x_2d89_1b3b	skip:multi-farseg	

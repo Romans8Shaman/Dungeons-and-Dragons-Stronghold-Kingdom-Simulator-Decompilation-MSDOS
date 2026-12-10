@@ -1444,3 +1444,62 @@ in analysis/runs/budget_raises.log):
 - Audit class: true C (104/1193 helper bytes = 8.7%).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D35 -- 2026-12-10 -- x_2d89_1945 promoted with 2 deep
+DIFFs proven to be a wild data-as-code trajectory feeding
+back over the function's own return-address stack slot
+(deviation from the strict deep gate)
+
+Strict gate requires deep = 0 DIFF. This function
+(the counted auto C; r7, demoted as deep-suspect)
+was promoted to the FUNCTIONAL count with the default
+gate FULLY CLEAN and the deep gate at 224 OK / 2 DIFF /
+174 budget (400 trials, seed 1234, standard budget
+150000; cov 87.8), because both DIFFs are one mechanism,
+pinned with the address-mapping tracer
+(tools/maptrace.py; evidence in
+analysis/deviation/demoted/1945_summary.txt and the two
+gate JSONs):
+
+- On garbage state the execution goes wild and lands in
+  a segment the harness never loads real code into
+  (trial 93: CS 0x17b6 via the VROOMM manager at
+  1000:0295; trial 337: CS 0x00f0), where the planted
+  bytes decode as a long stream of 2-byte ADD
+  instructions -- a feedback computation over memory at
+  garbage registers. Both runs execute the identical
+  stream with identical registers and memory for
+  thousands of steps. The stream's addressing reaches
+  the stack slot at linear 0x9FEE4, which holds the
+  return address the function itself pushed for its
+  f_12d3_002a call. That slot's content is the
+  function's own code address -- 0x3d89:0x19cc in the
+  original's run, 0xf800:0x1ddd (the scratch window) in
+  the candidate's -- different by construction for any
+  port.
+- Trial 93 (args [38, 32768, 3]): every step, register
+  and write matches until the stream's `add word ptr
+  [bp + si], ax` at 17b6:020b adds AX to the slot
+  (0x19cc + 0x17e1 = 0x31ad vs 0x1ddd + 0x17e1 =
+  0x35be); the next read splits AX and the feedback
+  cascades to the final 4-byte DGROUP diff
+  (+0x1a2/+0x1b8). Call/int traces identical. (Part
+  123's BX = 3 vs 0 at the callee entry is exonerated
+  by the trace: BX is overwritten inside the callee
+  and reads 0x009e on both sides at the split.)
+- Trial 337 (args [200, 30, 199]): identical until
+  00f0:2337 `add al, byte ptr [bp + si]` reads the
+  slot's low byte (0xcc vs 0xdd); the +0x11 bias
+  cascades through the stream to the final split.
+- The test method's own-address artifact class (cf.
+  D1, D33): the trajectory requires the harness's
+  unloaded-segment garbage execution and cannot arise
+  from real data in the real build.
+- Game test (ground truth, not waived): g146 (pass EXE
+  628,128 bytes): demo_cmp 15/16, sole missing
+  f03194d6dd, proven variant f2f583afd3 at frame 125
+  held 3 grabs (varchk) -> PROOF part 13 rule satisfied.
+- Audit class: true C (the auto C has no #pragma aux
+  helpers). Functional count only; the strict
+  count is unchanged. Companion row:
+  analysis/deviation_promotions.tsv.
