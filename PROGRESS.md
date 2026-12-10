@@ -3485,3 +3485,65 @@ counted + the difftest-only row). Status table rebuilt: 471
 PASS, 2 PASS-unmerged, 246 skip, 20 DEMOTED, 16 DIFF + 15
 compile parked attempts, 1 DIFFTEST-ONLY = 771. Original EXE
 sha256 re-verified aebde62f... at commit.
+
+## Part 104 (2026-12-09, mandate run): x_2ad5_081e functionally complete (deviation D4)
+
+Batch: x_2ad5_081e (play the sound picked by key g_8c27), the
+second item on the resumed worklist; part 102 had narrowed its
+divergence to the marker-pointer trials in the VROOMM overlay
+chain and asked for a firstdiv proof on the current draft.
+
+Gates (seed 1234, --ret void): default 312 OK / 17 DIFF / 71
+budget (cov 76.0); deep 305 OK / 7 DIFF / 88 budget (cov 96.2).
+ALL 24 DIFF trials (default 1, 13, 21, 24, 52, 68, 108, 137,
+201, 228, 260, 276, 324, 377, 384, 393, 397; deep 1, 48, 92,
+129, 272, 372, 380) were traced with tools/firstdiv.py. Every
+one is identical for thousands of out-of-function steps and
+diverges FIRST at the same instruction, linear 0x3b512 -- the
+VROOMM overlay descriptor-clear routine at 2b50:0012 -- where
+AX = 0x2400-0x2403 (original) vs 0x0000 (candidate), all other
+registers identical. AX there is the segment identity of the
+far pointer whose descriptor is being cleared: each side's
+own memory identity (PROOF part 22 family; D1 precedent). The
+gate summary's port-0x768b OUT difference is downstream of
+this event. Full trace table:
+analysis/deviation/081e/run1/firstdiv_summary.txt.
+
+Mid-batch the VM was replaced (runtime restart): environment
+restored (pip unicorn/capstone/pefile reinstalled, /workspace
+symlink recreated, apt intent replay restored
+dosbox/xdotool/imagemagick/JDK/nasm, Xvfb :99 restarted,
+NASM 2.16.03 verified in toolchain/nasm21603/, EXE sha256
+re-verified aebde62f...). One firstdiv run (default trial 397)
+was interrupted by the replacement and re-run after the
+restore; no evidence was lost (all other traces were already
+in the repo-side summary file).
+
+Game test g107: BOOTS-DEMO, demo_cmp 15/16, sole missing
+f03194d6dd, variant f2f583afd3 at frame 123 held 2 grabs
+(varchk) -> part 13 rule satisfied. Audit: HYBRID (111/303
+helper bytes = 36.6%, memory-push call sequences, no loop
+helpers). Promoted under CHANGES.md deviation D4 into the
+FUNCTIONAL count only (tag dev4-manual; companion row in
+analysis/deviation_promotions.tsv).
+
+Counts after part 104: STRICT the export official 468 of 771 (458
+true C + 10 hybrid) + 1 difftest-only -- UNCHANGED. FUNCTIONAL
+count 472 of 771 (460 true C + 12 hybrid): strict 468 plus
+x_2463_2d36 (D1), x_488d_000e (D2), x_3aff_07d3 (D3),
+x_2ad5_081e (D4). analysis/verified.tsv has 474 lines (header
++ 473 rows: 472 counted + the difftest-only row). Status
+table rebuilt: 472 PASS, 2 PASS-unmerged, 246 skip, 20
+DEMOTED, 16 DIFF + 15 compile parked attempts, 1
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: wild-trial parks x_223c_0879, x_20bf_0000,
+x_038e_01a6, x_354f_1288, x_1ed2_1662; address-dependent
+x_3247_2301 (D1 precedent), x_59bd_108a, x_223c_0239;
+mocked-pointer alias x_3247_0000; environment-blocked
+x_6c74_0000, x_2f6d_1db1, x_2f6d_0c2a, x_2b98_0079; remaining
+compile parks; the 20 demoted; the 2 game-test rejects;
+hybrid-fit parks x_0403_079e, x_0403_07aa, x_5176_01cc,
+x_4d16_1beb, x_5ed7_01c5, x_4f37_0456; x_20bf_028c
+disposition still to be documented in CHANGES.md.

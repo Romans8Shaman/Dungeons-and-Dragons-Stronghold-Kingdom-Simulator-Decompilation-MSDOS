@@ -1,0 +1,51 @@
+x_2ad5_081e firstdiv summary (seed 1234). Gates: default 312 OK / 17 DIFF / 71 budget (cov 76.0); deep 305 OK / 7 DIFF / 88 budget (cov 96.2).
+Every DIFF trial traced below diverges FIRST at 0x3b512 (VROOMM descriptor-clear routine, 2b50:0012): AX = 0x2400-0x2403 (original) vs 0x0000 (candidate), all other registers identical.
+deep 1: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 48: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 92: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 129: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 272: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 372: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+deep 380: previously traced, first divergence at 3b512 AX=2400/2403 vs 0000
+--- default 24
+res DIFF len 31126 31126 first divergence at 31057
+ 31057 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 52
+res DIFF len 10731 10731 first divergence at 10664
+ 10664 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 68
+res DIFF len 14781 14781 first divergence at 14719
+ 14719 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 108
+res DIFF len 16827 16827 first divergence at 16765
+ 16765 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 137
+res DIFF len 26948 26948 first divergence at 26877
+ 26877 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 201
+res DIFF len 12897 12297 first divergence at 12235
+ 12235 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 228
+res DIFF len 37933 37933 first divergence at 9972
+  9972 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 260
+res DIFF len 472 149931 first divergence at 198
+   198 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 276
+res DIFF len 7787 149931 first divergence at 7705
+  7705 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 324
+res DIFF len 9367 9367 first divergence at 9299
+  9299 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 377
+res DIFF len 41412 41412 first divergence at 30110
+ 30110 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 384
+res DIFF len 46663 46663 first divergence at 30230
+ 30230 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 393
+res DIFF len 19249 19249 first divergence at 19189
+ 19189 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410
+--- default 397
+res DIFF len 13733 13735 first divergence at 13645
+ 13645 O 3b512 2400 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410 | C 3b512 0000 0000 0000 8674 5a5a a5a5 2410 feee fefa 2410

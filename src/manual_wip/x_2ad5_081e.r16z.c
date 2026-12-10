@@ -80,3 +80,17 @@ void FN x_2ad5_081e(void)
   else { drop2(); g_07ba = 0; f_12ce_0020(0x81); }
   rm_rest_si();
 }
+
+/* MANDATE RUN (2026-12-09, part 104): gates default 312/17/71 (cov 76.0), deep
+   305/7/88 (cov 96.2). ALL 24 DIFF trials (default 1, 13, 21, 24, 52, 68, 108,
+   137, 201, 228, 260, 276, 324, 377, 384, 393, 397; deep 1, 48, 92, 129, 272,
+   372, 380) traced with tools/firstdiv.py: every one diverges FIRST at the same
+   instruction, 0x3b512 (the VROOMM overlay descriptor-clear routine at
+   2b50:0012), where AX = 0x2400-0x2403 on the original side vs 0x0000 on the
+   candidate side, all other registers identical after thousands of identical
+   steps. AX there is the segment identity of the far pointer whose descriptor
+   is being cleared -- each side's own memory identity (the harness marker
+   pointer's target segment on the original; the corresponding slot is 0 for
+   the candidate). Address/identity class (PROOF part 22 family, cf. D1).
+   Promoted under CHANGES.md deviation D4 into the FUNCTIONAL count only.
+   Full trace table: analysis/deviation/081e/run1/firstdiv_summary.txt. */

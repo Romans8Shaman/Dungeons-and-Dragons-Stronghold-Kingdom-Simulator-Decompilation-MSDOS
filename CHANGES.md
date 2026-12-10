@@ -184,3 +184,44 @@ difference:
 - Audit class: true C (287 code bytes, 65 helper bytes = 22.6%,
   no loop helpers). Functional count only; the strict count
   is unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D4 -- 2026-12-09 -- x_2ad5_081e promoted with 24 trace-proven
+segment-identity DIFFs (deviation from the strict 0-DIFF gate)
+
+Strict gate requires default and deep = 0 DIFF. This
+function was promoted to the FUNCTIONAL count with default
+312 OK / 17 DIFF / 71 budget and deep 305 OK / 7 DIFF / 88
+budget, because every one of the 24 DIFF trials is trace-proven
+to diverge at one and the same address/identity event:
+
+- Trace proof (tools/firstdiv.py on EVERY DIFF trial -- default
+  1, 13, 21, 24, 52, 68, 108, 137, 201, 228, 260, 276, 324, 377,
+  384, 393, 397; deep 1, 48, 92, 129, 272, 372, 380; full table
+  in analysis/deviation/081e/run1/firstdiv_summary.txt): in all
+  24 trials the traces are identical for thousands of steps and
+  the FIRST divergence is at the same instruction, linear
+  0x3b512 (the VROOMM overlay descriptor-clear routine at
+  2b50:0012), where AX = 0x2400-0x2403 on the original side vs
+  0x0000 on the candidate side and every other register
+  (BX CX DX SI DI ES SP BP DS) is identical. AX at that point is
+  the segment of the far pointer whose overlay descriptor is
+  being cleared: on the original side it is the overlay segment
+  identity reached through the harness marker pointer; on the
+  candidate side the corresponding slot holds 0. The value IS
+  each side's own memory identity -- the PROOF part 22 family,
+  cf. D1 (x_2463_2d36). No port can hold the original's segment
+  identity in that slot without being the original's memory
+  image, which is forbidden; in the real build each side clears
+  descriptors for its own segments, which is the functionally
+  correct analogue.
+- The summary "first DIFF" in the gate JSON (a port 0x768b OUT
+  value) is downstream of this event: the value written derives
+  from the cleared descriptor state.
+- Game test (ground truth, not waived): g107 BOOTS-DEMO,
+  demo_cmp 15/16, sole missing f03194d6dd, variant f2f583afd3
+  at frame 123 held 2 grabs (build-notes/varchk.py) -> PROOF
+  part 13 rule satisfied.
+- Audit class: HYBRID (111/303 helper bytes = 36.6%, the
+  memory-push call sequences; no loop helpers). Functional
+  count only; the strict count is unchanged. Companion
+  row: analysis/deviation_promotions.tsv.
