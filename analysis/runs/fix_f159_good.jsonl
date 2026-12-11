@@ -1,0 +1,1 @@
+{"name": "x_375a_0a10", "stage": "test", "source": "manual", "r": "{\"func\": \"375a:0a10\", \"name\": \"x_375a_0a10\", \"nargs\": 0, \"res\": {\"ok\": 386, \"DIFF\": 0, \"budget\": 14}, \"cov\": 88.9, \"narrowed\": null, \"first\": null, \"nglob\": 1219}"}

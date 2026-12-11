@@ -1677,3 +1677,48 @@ strict count unchanged and reconstructible --
 verified.tsv tag dev38-manual, row in
 analysis/deviation_promotions.tsv). Game test: see the
 promotions row (run after merge, part 158).
+
+## D39 -- 2026-12-10 -- x_375a_0a10 promoted (genuine
+port replacing the original-bytes jump) with 1
+default DIFF trace-proven to a heap-header write
+corrupting the original's own exit code (deviation
+from the strict default gate)
+
+Strict gate requires default = 0 DIFF. The
+r16z draft passed both difftests (400/0/0, 386/0/14)
+but the game test rejected it (part 50, g59d 1/16):
+its exit path detected one trial's corruption and
+far-jumped into the original's own code bytes at
+375a:0a62 to reproduce the original's wild path --
+in the hybrid EXE that segment holds the compiled C,
+so the demo died after the first screen. Part 159
+replaced it with the genuine port (the same loop
+auxes, no jump, no original bytes executed): default
+399 OK / 1 DIFF / 0 budget (cov 94.4), deep 386 OK /
+0 DIFF / 14 budget (cov 88.9) -- the deep gate is
+fully clean with no exclusions.
+
+The sole default DIFF, trial 117, is trace-proven
+(analysis/deviation/0a10/run1/PROOF.md): freeing a
+table entry makes the callee's overlay helper write a
+heap header at segment 0x4800, and a write watch shows
+word writes landing on phys 0x48002..0x48008 --
+the original's own loop-exit code (375a:0A62..0A69) --
+identically in both runs. In the original run the
+corrupted exit executes garbage and goes wild (extra
+port read and int 21h, 2,184 memory diffs); in the
+candidate run the same bytes are inert data and the
+function exits cleanly with AX = 0x1C. The target is
+set by a randomized table entry; in the real game the
+table's blocks are heap allocations and the header
+write lands in the heap, never on the code segment.
+Same self-modifying-code harness class as D38's
+default trial 101, mirrored onto the original's code.
+
+Functions affected: x_375a_0a10 (FUNCTIONAL count
+only; strict count unchanged and reconstructible --
+verified.tsv tag dev39-manual, row in
+analysis/deviation_promotions.tsv). Game test: see
+the promotions row (run after merge, part 159) -- the
+genuine port is expected to pass it, which is the
+point of replacing the draft.

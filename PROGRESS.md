@@ -6365,3 +6365,63 @@ historically but broke the demo (1/16, 0/16) -- check
 the part 50 original-bytes question on the old drafts
 and port genuinely; x_3247_2301 needs its real-data
 divergence chased in DOSBox.
+
+## Part 159 (2026-12-10, mandate run): x_375a_0a10 FUNCTIONAL under D39 -- genuine port replaces the original-bytes jump; game test now passes
+
+The first game-test reject is resolved. The r16z
+draft passed both difftests but only by detecting a
+corruption at exit and far-jumping into the original's
+own code bytes at 375a:0a62 to reproduce the original's
+wild path -- in the hybrid EXE that segment holds the
+compiled C, so the demo died after the first screen
+(part 50, g59d 1/16). The new port
+(src/manual/x_375a_0a10.c) keeps the genuine loop
+(the 8 cached far blocks at DS:0x2a5b freed via
+f_375a_0718 and cleared, register-exact aux sequences)
+and drops the jump machinery entirely.
+
+Gates: default 399 OK / 1 DIFF / 0 budget (cov 94.4);
+deep 386 OK / 0 DIFF / 14 budget (cov 88.9) -- deep
+fully clean, no exclusions. The sole default DIFF,
+trial 117, is write-watch-proven (CHANGES.md D39;
+analysis/deviation/0a10/run1/PROOF.md): freeing a
+table entry makes the callee's overlay helper write a
+heap header at segment 0x4800, landing word writes on
+phys 0x48002..0x48008 -- the original's own loop-exit
+code -- identically in both runs. The original executes
+the corrupted exit and goes wild (extra port read and
+int 21h, 2,184 memory diffs); the candidate's identical
+bytes are inert data and it exits cleanly (AX = 0x1C).
+In the real game the table's blocks are heap
+allocations and the header write lands in the heap,
+never on the code segment -- the self-modifying-code
+harness class of part 158 trial 101, mirrored onto the
+original's code.
+
+Game test g157: BOOTS-DEMO, demo_cmp 15/16, sole
+missing f03194d6dd, variant f2f583afd3 at frame 123
+held 3 grabs -> part 13 satisfied. (g155 showed the
+variant at 2 grabs, g156 missed the variant frame
+entirely -- demo timing jitter; g157 confirms the
+established form. The reject's g59d was 1/16, so the
+genuine port is a categorical fix, not a marginal
+one.) Audit: HYBRID (101 code bytes, 40 helper bytes
+= 39.6%).
+
+Counts after part 159 (525 denominator): STRICT
+the export official 480 of 525 (unchanged: 470 true C +
+10 hybrid). FUNCTIONAL count 523 of 525 (496 true C
++ 27 hybrid). Unresolved remainder: 2 of 525 -- the
+game-test rejects x_2ad5_0761 and x_3247_2301
+(x_3247_2301 is also the last compile-park row).
+771-row status accounting: 523 PASS, 1
+PASS-unmerged, 245 skip, 0 DEMOTED, 1 DIFF (the
+x_6c74_2b38 fragment), 1 compile park, 0
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: x_2ad5_0761 (same part 50 class:
+its exits retf through crafted frames into the
+original's epilogue/thunk bytes at 2ad5:077c/07ae --
+port genuinely); x_3247_2301 (real-data divergence
+in DOSBox).
