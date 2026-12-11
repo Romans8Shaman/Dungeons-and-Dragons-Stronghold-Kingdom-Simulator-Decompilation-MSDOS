@@ -1,0 +1,1 @@
+{"func": "2f6d:26bd", "name": "x_2f6d_26bd", "nargs": 0, "res": {"ok": 375, "DIFF": 4, "budget": 21, "retaddr": 0}, "cov": 95.1, "narrowed": null, "first": "trace@1906: call 351403 (f_136f_0034) args (64000, 64766) vs (64000, 62974)", "nglob": 1216}

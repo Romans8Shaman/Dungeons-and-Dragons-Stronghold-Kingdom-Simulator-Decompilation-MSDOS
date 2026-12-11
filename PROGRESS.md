@@ -6226,3 +6226,74 @@ randomized-plant mechanism); compile park
 x_2f6d_251d (per-trial proofs or a layout attack);
 the 3 game-test rejects (x_375a_0a10, x_2ad5_0761,
 x_3247_2301).
+
+## Part 157 (2026-12-10, mandate run): x_2f6d_26bd FUNCTIONAL under D37 -- the "randomized-plant suspicion" pinned byte-exactly
+
+The last demoted function is resolved. Two layers:
+
+(1) The port itself had the same register-structure
+disease as parts 155-156. The draft reached
+f_136f_0034 with AX = DGROUP, DX = 0, DI = the record
+offset; the original reaches it with AX = (i*0x37) low,
+DX = DGROUP, BX = table base + i*0x37, ES = table
+segment, SI = i, DI = k. Rebuilt src/manual/x_2f6d_26bd.c
+on regmirror.h (i in SI, k in DI) with per-call aux
+sequences reproducing the original's own setups
+(push_rec34 / push_i / recbyte / push_003e + dropN,
+the x_20bf_0000 idiom). The compiled body is a near
+instruction-for-instruction match of the original.
+The step-0 register divergence is gone: in deep
+trial 89 the two register traces are identical for
+all 291,346 steps.
+
+(2) The deep gate in the demotion configuration
+(deep, --plant d9097=0-40, budget 2000000) then reads
+375 OK / 4 DIFF / 21 budget (trials 89, 149, 225, 291)
+-- the same count as the 376/4/20 -- but every
+DIFF is now trace-proven to one harness mechanism
+(CHANGES.md D37; analysis/deviation/26bd/run1/PROOF.md):
+deep randomization aims the record-table pointer into
+the harness stack, so the function reads live stack
+bytes -- saved BP and its OWN far return address -- as
+record data. Trial 89's differing "segment" word is
+[BP high byte][own return-offset low byte] (write-watch
+proven); trial 225's differing word is the function's
+own code segment (0x3F6D vs 0xF800); trial 149's pointer
+is composed entirely of the two sides' return-address
+bytes; trial 291 is the same garbage input downstream
+(k = 0xFFF7 straddles the 2M budget; fully clean at an
+identical 4M raise). The --ret-filter was run and
+excluded 0 (its check covers a narrower class), so the
+deviation is recorded as D37. Default gate (fixed
+plant d9097=30): 381 OK / 0 DIFF / 19 budget, cov 81.5,
+fully clean. Game test g151: BOOTS-DEMO, demo_cmp
+15/16, sole missing f03194d6dd, variant f2f583afd3 at
+frame 122 held 3 grabs -> part 13 satisfied (g150
+showed the variant at 2 grabs; capture jitter, re-run
+as g151). Audit: HYBRID (226 code bytes, 125 helper
+bytes = 55.3% -- the three big aux setup sequences).
+
+Counts after part 157 (525 denominator): STRICT
+the export official 480 of 525 (unchanged: 470 true C +
+10 hybrid). FUNCTIONAL count 521 of 525 (496 true C
++ 25 hybrid). Unresolved remainder: 4 of 525 (1
+compile park x_2f6d_251d, 3 game-test rejects
+x_375a_0a10, x_2ad5_0761, x_3247_2301; x_3247_2301 is
+both a compile-park row and a reject). 771-row status
+accounting: 521 PASS, 2 PASS-unmerged, 245 skip, 0
+DEMOTED, 1 DIFF (the x_6c74_2b38 fragment), 2 compile
+parks, 0 DIFFTEST-ONLY = 771. (Session note: the VM
+was replaced mid-part; environment restored per the
+standing procedure -- pip unicorn/capstone/pefile,
+apt nasm/dosbox/xdotool/imagemagick/JDK/numpy,
+/workspace symlink; a stale auth-locked Xvfb on :99
+caused one NO-DEMO run, cleared by killing it so
+record.sh could start its own.) Original EXE sha256
+re-verified aebde62f... at commit.
+
+Remaining worklist: x_2f6d_251d (per-trial trace
+proofs or a layout/register attack); the 3 game-test
+rejects (x_375a_0a10, x_2ad5_0761 -- check the part 50
+original-bytes question on the old drafts and port
+genuinely; x_3247_2301 -- real-data divergence in
+DOSBox).

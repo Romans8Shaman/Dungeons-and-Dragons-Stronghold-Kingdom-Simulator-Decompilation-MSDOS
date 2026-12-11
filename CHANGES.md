@@ -1564,3 +1564,63 @@ and the two gate JSONs):
 - Audit class: true C (88/744 helper bytes = 11.8%).
   Functional count only; the strict count is
   unchanged. Companion row: analysis/deviation_promotions.tsv.
+
+## D37 -- 2026-12-10 -- x_2f6d_26bd promoted with 4 deep
+DIFFs, every one trace-proven to the deep harness's
+randomized table pointer aiming the record table into
+the harness stack, where the function reads its own
+return-address bytes as record data (deviation from the
+strict deep gate)
+
+Strict gate requires deep = 0 DIFF; the export demoted
+this function in r16z ("deep-suspect") for the randomized-
+plant deep configuration (deep, --plant d9097=0-40,
+budget 2000000): 376 OK / 4 DIFF / 20 budget. Part 157
+first rebuilt the port's register structure (i in SI,
+k in DI, per-call aux sequences reproducing the original's
+callee-entry leftovers byte for byte): the step-0
+register divergence is gone -- in trial 89 the two
+register traces are identical for all 291,346 steps.
+The deep gate in the demotion configuration then reads
+375 OK / 4 DIFF / 21 budget (DIFF trials 89, 149, 225,
+291), and the default gate (fixed plant d9097=30,
+standard budget) is FULLY CLEAN: 381 OK / 0 DIFF / 19
+budget, cov 81.5.
+
+Every remaining DIFF is one mechanism, proven per trial
+(analysis/deviation/26bd/run1/PROOF.md): deep mode fills
+DGROUP with random bytes, so the record-table pointer at
+DGROUP 0x908e is random; in these trials it aims the
+table into the harness stack (phys ~0x9FE00-0x9FF00),
+and the function and its callees read live stack bytes
+-- saved BP and the function's OWN far return address --
+as record pointers. Those bytes differ between the runs
+by construction (the original returns to 26fc:3f6d; any
+port lives in the F800 scratch window): trial 89's sole
+differing event is a record "segment" word composed of
+[BP high byte][own return-offset low byte] (0xfcfe vs
+0xf5fe, write-watch proven); trial 225's differing word
+is the function's own code segment itself (0x3F6D vs
+0xF800); trial 149's differing pointer is composed
+entirely of the two sides' own return-address bytes.
+Trial 291 is the same garbage input one step downstream:
+k = 0xFFF7 derived from the stack-table makes the loop
+straddle the 2M step budget (candidate budgets, original
+finishes); at an identical-both-sides budget of
+4,000,000 the trial is fully clean -- the standard
+logged budget remedy, applied to that trial's proof only.
+
+The --ret-filter (PROOF part 22) was run on this
+gate and excluded 0 trials: its check covers code
+outside every known function reading the return address
+off the stack, not the function under test reading stack
+bytes as table data, so the class is recorded here
+instead. In the real game the table is a genuine
+allocation holding game data, never the call stack; the
+artifact cannot occur in play.
+
+Functions affected: x_2f6d_26bd (FUNCTIONAL count only;
+the strict count is unchanged and reconstructible --
+verified.tsv tag dev37-manual, row in
+analysis/deviation_promotions.tsv). Game test: see the
+promotions row (run after merge, part 157).
