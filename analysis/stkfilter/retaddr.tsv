@@ -22,3 +22,8 @@ x_2f6d_26bd	89	kept-DIFF	[]	no-divergence-in-record i=291346
 x_2f6d_26bd	149	kept-DIFF	[]	b:value ax 6d26/002c is not own code address (after 588d3 mov ax, word ptr [bp + 6])
 x_2f6d_26bd	225	kept-DIFF	[]	c:stack read at 588d3 is a known function instruction
 x_2f6d_26bd	291	kept-DIFF	[]	no-divergence-in-record i=111423
+x_2f6d_251d	101	kept-DIFF	[]	no-divergence-in-record i=32185
+x_2f6d_251d	241	excluded	[]	i=20373 read 23815 "pop dx" (outside every known function) -> dx=25c1/2d6b(IP)
+x_2ad5_0761	297	kept-DIFF	[15, 8027, 32768]	c:stack read at 320a4 is a known function instruction
+x_2ad5_0761	352	kept-DIFF	[5, 62288, 65534]	a:address-diverges i=32828 22cd5/126d7
+x_2ad5_0761	284	kept-DIFF	[28387, 4163, 65535]	c:stack read at 3b382 is a known function instruction
