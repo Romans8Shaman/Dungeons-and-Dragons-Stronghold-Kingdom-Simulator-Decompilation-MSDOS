@@ -1,0 +1,1 @@
+{"func": "2ad5:0761", "name": "x_2ad5_0761", "nargs": 3, "res": {"ok": 390, "DIFF": 1, "budget": 9, "retaddr": 0}, "cov": 92.3, "narrowed": null, "first": "([28387, 4163, 65535], [('si', 1966, 2979)])", "nglob": 1250}

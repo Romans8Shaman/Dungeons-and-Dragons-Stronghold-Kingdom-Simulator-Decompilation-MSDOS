@@ -1,0 +1,1 @@
+{"name": "x_2ad5_0761", "stage": "test", "source": "manual", "r": "{\"func\": \"2ad5:0761\", \"name\": \"x_2ad5_0761\", \"nargs\": 3, \"res\": {\"ok\": 396, \"DIFF\": 2, \"budget\": 2}, \"cov\": 92.3, \"narrowed\": null, \"first\": null, \"nglob\": 1250}"}

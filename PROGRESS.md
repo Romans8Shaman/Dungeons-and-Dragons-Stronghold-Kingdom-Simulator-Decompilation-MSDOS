@@ -6425,3 +6425,71 @@ its exits retf through crafted frames into the
 original's epilogue/thunk bytes at 2ad5:077c/07ae --
 port genuinely); x_3247_2301 (real-data divergence
 in DOSBox).
+
+## Part 160 (2026-12-10, mandate run): x_2ad5_0761 FUNCTIONAL under D40 -- genuine port replaces the crafted-frame exits; game test now passes
+
+The second game-test reject is resolved. The
+r16z draft passed both difftests by leaving through
+crafted frames + retf jumps into the original's own
+epilogue/thunk bytes at 2ad5:077c/07ae with a fake
+return CS = the original's segment; in the hybrid
+EXE those bytes are the compiled C and the demo never
+lit up (part 50, g59f 0/16, maxbright=0). The new
+port (src/manual/x_2ad5_0761.c) implements the
+r16w semantics with only genuine calls: paragraph-
+align the buffer (memmove n-15 bytes to
+(seg+1):(off & 0xfff0) when misaligned), then
+f_12cb_0025, DX:AX passed through. Register care:
+SI holds the offset (Watcom's own push si at [bp-2]
+is the save -- frame depth 8 below bp, as the
+original), the branch test runs on SI so the entry AX
+survives to the aligned call (parked in the seg slot
+first), and all local accesses go through aux
+sequences on the verified frame slots.
+
+Gates: default 396 OK / 2 DIFF / 2 budget, deep
+390 OK / 1 DIFF / 9 budget (cov 92.3 both) -- three
+DIFFs, all trace-proven harness artifacts (CHANGES.md
+D40; analysis/deviation/0761/run1/PROOF.md): trial
+297, the executed (memmove-overwritten) thunk bytes
+read the call's return CS as an overlay-table index
+(0x3AD5 vs 0xF800 in the gate's own snapshots --
+The documented case); trial 352, a 65,519-byte
+random memmove writes 16,384 words into the scratch
+window identically in both runs, overwriting the
+candidate's live code (inert in the original run),
+splitting the traces ~26,000 steps later at a retf;
+trial 284 (deep), traces identical for all 23,581
+steps and the sole difference anywhere is the exit
+SI = each side's own return offset (0x07AE vs
+0x0BA3). The --ret-filter excludes none of the
+three (retaddr: 0 both gates). With DIFFs in both
+gates, merge_verified.py could not consume either
+log; the merge was done by its own documented steps
+by hand (recorded in D40): verified.tsv row at the
+default gate's 396/92.3, tag dev40-manual.
+
+Game test g158: BOOTS-DEMO, demo_cmp 15/16, sole
+missing f03194d6dd, variant f2f583afd3 at frame 123
+held 3 grabs -> part 13 satisfied (the reject's g59f
+was 0/16 -- a categorical fix). Audit: HYBRID (123
+code bytes, 89 helper bytes = 72.4%).
+
+Counts after part 160 (525 denominator): STRICT
+the export official 480 of 525 (unchanged: 470 true C +
+10 hybrid). FUNCTIONAL count 524 of 525 (496 true C
++ 28 hybrid). Unresolved remainder: 1 of 525 --
+x_3247_2301 (game-test reject and the last
+compile-park row). 771-row status accounting: 524
+PASS, 0 PASS-unmerged, 245 skip, 0 DEMOTED, 1 DIFF
+(the x_6c74_2b38 fragment), 1 compile park, 0
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: x_3247_2301 only. Its gates
+looked acceptable after the part 113 segment-clobber
+fix, but the game test rejected BOTH the draft
+build and the fixed build (4/16 vs 15/16 control)
+with a real-data divergence the harness cannot see;
+the chase starts from that divergence with real game
+data in DOSBox.

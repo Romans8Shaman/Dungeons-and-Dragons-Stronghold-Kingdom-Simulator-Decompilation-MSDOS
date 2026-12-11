@@ -13,6 +13,7 @@ x_20bf_028c	helper 359/592 bytes (60.6%)	loop helpers: loop2,loop1,loop0
 x_223c_0239	helper 85/125 bytes (68.0%)	loop helpers: -
 x_223c_0879	helper 39/78 bytes (50.0%)	loop helpers: -
 x_2463_2d36	helper 59/128 bytes (46.1%)	loop helpers: -
+x_2ad5_0761	helper 89/123 bytes (72.4%)	loop helpers: -
 x_2ad5_081e	helper 111/303 bytes (36.6%)	loop helpers: -
 x_2f6d_251d	helper 162/457 bytes (35.4%)	loop helpers: -
 x_2f6d_26bd	helper 125/226 bytes (55.3%)	loop helpers: -

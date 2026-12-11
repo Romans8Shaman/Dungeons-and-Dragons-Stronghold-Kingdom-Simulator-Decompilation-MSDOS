@@ -1722,3 +1722,62 @@ analysis/deviation_promotions.tsv). Game test: see
 the promotions row (run after merge, part 159) -- the
 genuine port is expected to pass it, which is the
 point of replacing the draft.
+
+## D40 -- 2026-12-10 -- x_2ad5_0761 promoted (genuine
+port replacing the crafted-frame exits) with 2
+default and 1 deep DIFFs, every one trace-proven to
+the own-address / self-modifying-code harness classes
+(deviation from the strict gates)
+
+Strict gate requires default = deep = 0 DIFF.
+The r16z draft passed both difftests (398/0/2,
+391/0/9) but the game test rejected it (part 50, g59f
+0/16): its exits retf'd through crafted frames into
+the original's own epilogue/thunk bytes at
+2ad5:077c/07ae with a fake return CS = the original's
+segment, meaningless in the hybrid EXE. Part 160
+replaced it with a genuine port (r16w
+semantics, register-exact SI/frame handling, only
+genuine calls): default 396 OK / 2 DIFF / 2 budget,
+deep 390 OK / 1 DIFF / 9 budget (cov 92.3 both). The
+three DIFFs are pinned in
+analysis/deviation/0761/run1/PROOF.md:
+
+- Default trial 297 (the own documented case):
+  the random memmove overwrites the f_12cb_0025 thunk;
+  the executed bytes read the call's return CS off the
+  stack as an overlay-table index -- 0x3AD5 (the
+  original's segment) vs 0xF800 (the scratch window) in
+  the gate's own interrupt snapshots.
+- Default trial 352: a 65,519-byte random memmove
+  writes 16,384 words into the scratch window,
+  identically in both runs, overwriting the candidate's
+  live code (inert bytes in the original run); the
+  traces split ~26,000 steps later at a retf whose
+  return slot was written by the corrupted bytes.
+- Deep trial 284: traces identical for all 23,581
+  steps; the sole difference anywhere is the exit
+  SI = each side's own return offset after the
+  memmove call (0x07AE vs 0x0BA3).
+
+The --ret-filter excludes none of the three
+(retaddr: 0 in both gates) -- its trace check covers
+a narrower shape -- so the deviation is recorded
+here. In the real game none of this can occur: the
+function resides in its own overlay segment (its
+return CS is the genuine load address with a real
+overlay-table entry), and real buffer moves target
+heap memory, never the thunk or the function's code.
+
+Functions affected: x_2ad5_0761 (FUNCTIONAL count
+only; strict count unchanged and reconstructible --
+verified.tsv tag dev40-manual, row in
+analysis/deviation_promotions.tsv). Merge note: with
+DIFFs in both gates, merge_verified.py (which
+requires a DIFF=0 line) could not consume either gate
+log; the merge was performed by its own documented
+steps by hand (source copy, build/c compile,
+verified.tsv row at the default gate's 396/92.3,
+manifest/resident regeneration via merge_verified
+itself) and is recorded here and in part 160. Game
+test: see the promotions row (run after merge).

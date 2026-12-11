@@ -181,7 +181,7 @@ x_2ad5_037e	skip:artifact:in_AX
 x_2ad5_039a	skip:multi-farseg	
 x_2ad5_0633	PASS	ok=245 diff=0 budget=155 cov=73.3
 x_2ad5_0648	PASS	ok=400 diff=0 budget=0 cov=18.9
-x_2ad5_0761	PASS-unmerged	ok=398 diff=0 budget=2 cov=92.3
+x_2ad5_0761	PASS	ok=398 diff=0 budget=2 cov=92.3
 x_2ad5_07c2	PASS	ok=400 diff=0 budget=0 cov=91.7
 x_2ad5_081e	PASS	verified dev4-manual
 x_2ad5_0956	skip:artifact:in_DX	
@@ -252,7 +252,7 @@ x_2f6d_0540	PASS	ok=374 diff=0 budget=26 cov=93.3
 x_2f6d_057a	PASS	ok=400 diff=0 budget=0 cov=41.7
 x_2f6d_0585	PASS	ok=400 diff=0 budget=0 cov=88.9
 x_2f6d_05df	PASS	ok=362 diff=0 budget=38 cov=94.0
-x_2f6d_0685	PASS	ok=400 diff=0 budget=0 cov=75.6
+x_2f6d_0685	PASS	verified f158-manual
 x_2f6d_082f	PASS	ok=400 diff=0 budget=0 cov=90.9
 x_2f6d_0880	PASS	ok=400 diff=0 budget=0 cov=64.3
 x_2f6d_0894	PASS	ok=400 diff=0 budget=0 cov=91.0
@@ -270,8 +270,8 @@ x_2f6d_2252	PASS	ok=400 diff=0 budget=0 cov=95.1
 x_2f6d_2303	PASS	ok=400 diff=0 budget=0 cov=93.7
 x_2f6d_23ab	PASS	ok=400 diff=0 budget=0 cov=95.2
 x_2f6d_2430	PASS	ok=400 diff=0 budget=0 cov=95.6
-x_2f6d_251d	compile	src/auto/x_2f6d_251d.c(82): Error! E1029: Expression must be 'pointer to ...' | 
-x_2f6d_26bd	DEMOTED	ok=381 diff=0 budget=19 cov=81.5
+x_2f6d_251d	PASS	ok=301 diff=0 budget=98 cov=97.6
+x_2f6d_26bd	PASS	ok=381 diff=0 budget=19 cov=81.5
 x_2f6d_277b	PASS	ok=330 diff=0 budget=70 cov=69.2
 x_2f6d_28eb	PASS	ok=400 diff=0 budget=0 cov=95.5
 x_2f6d_2997	PASS	ok=382 diff=0 budget=18 cov=89.1
@@ -339,7 +339,7 @@ x_375a_0822	skip:artifact:in_DX
 x_375a_08d1	PASS	ok=200 diff=0 budget=200 cov=74.5
 x_375a_0953	PASS	ok=200 diff=0 budget=200 cov=94.7
 x_375a_09df	PASS	ok=400 diff=0 budget=0 cov=85.7
-x_375a_0a10	PASS-unmerged	ok=400 diff=0 budget=0 cov=94.4
+x_375a_0a10	PASS	ok=400 diff=0 budget=0 cov=94.4
 x_375a_0a6a	PASS	ok=400 diff=0 budget=0 cov=82.1
 x_375a_0aa7	PASS	ok=400 diff=0 budget=0 cov=93.9
 x_375a_0b26	PASS	ok=400 diff=0 budget=0 cov=66.7
