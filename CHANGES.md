@@ -1624,3 +1624,56 @@ the strict count is unchanged and reconstructible --
 verified.tsv tag dev37-manual, row in
 analysis/deviation_promotions.tsv). Game test: see the
 promotions row (run after merge, part 157).
+
+## D38 -- 2026-12-10 -- x_2f6d_251d promoted with 1 default
+DIFF trace-proven to a random-pointer block copy
+rewriting the candidate's own code in the scratch
+window; the deep gate's sole DIFF is excluded by
+The own --ret-filter (deviation from the strict
+default gate)
+
+Strict gate requires default = 0 DIFF. the export
+parked this function (r16z) at default 386/1/13 and
+deep 301/1/98, suspecting "stack aliasing via random
+pointers (our far return address differs)". Part 158
+rebuilt the port with the original's register structure
+(AX = ES = DGROUP reloaded before every access; aux
+set_ax_es / push_2747 / tail mirror the callee-entry
+and exit leftovers). The gates reproduce the
+counts exactly: default 386 OK / 1 DIFF / 13 budget
+(trial 101), deep 301 OK / 1 DIFF / 98 budget (trial
+241), and both DIFFs are trace-proven harness artifacts
+(analysis/deviation/251d/run1/PROOF.md):
+
+- Trial 241 (deep): the first differing register in
+  the full trace is DX at f_137f_0025's overlay thunk,
+  holding the tick's own call-site return offset
+  (0x25C1 original vs 0x2D6B candidate) -- the PROOF
+  part 22 own-address class. The --ret-filter
+  excludes it: deep with --ret-filter = 301 OK / 0
+  DIFF / 98 budget, retaddr: 1. No deviation is needed
+  for the deep gate; the own filter certifies it.
+- Trial 101 (default): a block copy at 1e00:0A99,
+  driven by a randomized-global far pointer, writes 72
+  words into phys 0xFAD01 -- the candidate tick's own
+  code in the scratch window -- identically in both
+  runs. The original is immune only because its tick
+  executes from segment 2f6d; the candidate resumes
+  from f_2f6d_1082 into the overwritten bytes. This is
+  the self-modifying-code class the DEEP audit
+  excludes by design ("a random far pointer that lands
+  on the code under test ... such a trial says nothing
+  about the C"); the exclusion is not implemented for
+  the default gate and --ret-filter does not recognize
+  the mechanism (retaddr: 0), so D38 records it here.
+
+In the real game neither artifact can occur: the tick
+executes in place in its own overlay segment, the
+0025 thunk receives the genuine return offset, and no
+random pointer aims a block copy at the code.
+
+Functions affected: x_2f6d_251d (FUNCTIONAL count only;
+strict count unchanged and reconstructible --
+verified.tsv tag dev38-manual, row in
+analysis/deviation_promotions.tsv). Game test: see the
+promotions row (run after merge, part 158).

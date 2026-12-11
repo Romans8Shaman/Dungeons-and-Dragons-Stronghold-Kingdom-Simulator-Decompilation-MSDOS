@@ -1,0 +1,1 @@
+{"name": "x_2f6d_251d", "stage": "test", "source": "manual", "r": "{\"func\": \"2f6d:251d\", \"name\": \"x_2f6d_251d\", \"nargs\": 0, \"res\": {\"ok\": 301, \"DIFF\": 0, \"budget\": 98}, \"cov\": 97.6, \"narrowed\": null, \"first\": null, \"nglob\": 42}"}

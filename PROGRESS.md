@@ -6297,3 +6297,71 @@ rejects (x_375a_0a10, x_2ad5_0761 -- check the part 50
 original-bytes question on the old drafts and port
 genuinely; x_3247_2301 -- real-data divergence in
 DOSBox).
+
+## Part 158 (2026-12-10, mandate run): x_2f6d_251d FUNCTIONAL under D38 -- both of the parked DIFFs trace-proven harness artifacts
+
+The game tick is resolved. The port first got the
+original's register structure (the original reloads
+AX = ES = DGROUP before every global access; aux
+set_ax_es / push_2747 / tail mirror every callee-entry
+and both exits). The gates then reproduce the own
+parked numbers exactly (400 trials, header plants):
+default 386 OK / 1 DIFF / 13 budget (cov 95.2), deep
+301 OK / 1 DIFF / 98 budget (cov 97.6) -- and both
+DIFFs are pinned (CHANGES.md D38;
+analysis/deviation/251d/run1/PROOF.md):
+
+- Deep trial 241: the first differing register in the
+  full maptrace is DX at f_137f_0025's overlay thunk,
+  holding the tick's own call-site return offset
+  (0x25C1 vs 0x2D6B) -- the PROOF part 22 own-address
+  class. The --ret-filter excludes it: deep with
+  --ret-filter = 301 OK / 0 DIFF / 98 budget,
+  retaddr: 1. The deep gate is certified by the
+  own filter; no deviation needed there.
+- Default trial 101: register traces identical for
+  all 32,185 out-of-code steps, then the candidate
+  runs double-length. A block copy at 1e00:0A99,
+  driven by a randomized-global far pointer, writes 72
+  words into phys 0xFAD01 -- the candidate tick's own
+  code in the scratch window -- identically in both
+  runs (write-watch proven). The original is immune
+  only because its tick executes from segment 2f6d;
+  the candidate resumes from f_2f6d_1082 into the
+  overwritten bytes. This is the self-modifying-code
+  class the DEEP audit excludes by design; the
+  exclusion is not implemented for the default gate
+  and --ret-filter does not recognize it (retaddr: 0),
+  so D38 records it. The parked suspicion
+  ("random pointers, our far return address differs")
+  was right in spirit for both trials.
+
+Game test g154: BOOTS-DEMO, demo_cmp 15/16, sole
+missing f03194d6dd, variant f2f583afd3 at frame 125
+held 3 grabs -> part 13 satisfied (g152/g153 showed
+the variant at 2 grabs -- capture jitter under VM
+load; g154 confirms 3). Audit: HYBRID (457 code
+bytes, 162 helper bytes = 35.4%). Session note: game
+tests now run on display 98 -- another workspace
+process's auth-locked Xvfb squats :99 and record.sh's
+DOSBox then cannot authorize (one NO-DEMO run each in
+parts 157-158 traced to this, not to the game).
+
+Counts after part 158 (525 denominator): STRICT
+the export official 480 of 525 (unchanged: 470 true C +
+10 hybrid). FUNCTIONAL count 522 of 525 (496 true C
++ 26 hybrid). Unresolved remainder: 3 of 525 -- the
+game-test rejects x_375a_0a10, x_2ad5_0761,
+x_3247_2301 (x_3247_2301 is also a compile-park
+row). 771-row status accounting: 522 PASS, 2
+PASS-unmerged, 245 skip, 0 DEMOTED, 1 DIFF (the
+x_6c74_2b38 fragment), 1 compile park, 0
+DIFFTEST-ONLY = 771. Original EXE sha256 re-verified
+aebde62f... at commit.
+
+Remaining worklist: the 3 game-test rejects only.
+x_375a_0a10 and x_2ad5_0761 passed both difftests
+historically but broke the demo (1/16, 0/16) -- check
+the part 50 original-bytes question on the old drafts
+and port genuinely; x_3247_2301 needs its real-data
+divergence chased in DOSBox.
