@@ -80,17 +80,65 @@ behaviour changes.
 ### C5. Dexterity not affecting thief/halfling physical damage
 - Source: GameFAQs Mechanics Guide by Kashem v1.1 (2020) — phrased only
   as "is supposed to affect…", i.e. the author's own uncertainty.
-- Verdict: NOT CONFIRMED — no defect isolated in the combat code; the
-  claim is too weak to justify a change. Not fixed.
+- Verdict: SETTLED — NOT A BUG (combined bug hunt session 1,
+  2026-12-11; read-only analysis of the manual and the code). The claim
+  is refuted by both the game's own documentation and its code:
+  - The shipped manual (SSI, 1993, Attributes section) defines the
+    design: "Strength: Units with high Strength do greater damage to
+    opponents in combat." — "Dexterity: Higher Dexterity units attack
+    first." Damage is assigned to Strength alone, for every class;
+    Dexterity is initiative. The Thief's primary attribute is Dexterity
+    and the Halfling's are Strength and Dexterity, but the manual never
+    assigns damage to Dexterity.
+  - Ability layout proven from two independent code witnesses: unit
+    record +0x29=STR, +0x2a=INT, +0x2b=WIS, +0x2c=DEX, +0x2d=CON,
+    +0x2e=CHA, +0x2f=class (the info-display loop in seg_3ce8; and the
+    creation-dialog class gates in FUN_4ce8_1296, which fit the
+    standard order exactly: Elf gated on INT≥9, Dwarf on CON≥9,
+    Halfling on CON≥9 and DEX≥9).
+  - The ability-modifier function FUN_3b98_0c1e(unit, which) reads
+    unit+0x29+which through the AD&D modifier table (≤3→−3, 4–5→−2,
+    6–8→−1, 9–12→0, 13–15→+1, 16–17→+2, 18+→+3). Its damage-relevant
+    call sites read which=0 (STR) — in FUN_69bd_22cb, added to a
+    damage/effect value — and which=4 (CON): the battle-record builder
+    x_3247_10a3 pushes the constant 4 (determined from the reconstructed
+    asm, where the Ghidra decompilation had dropped the arguments), so
+    battle record +0x31/+0x32 = template byte (template+0x3b) + CON
+    modifier, clamped ≥1. which=3 (DEX) appears only in the defense
+    function FUN_52b3_05d3, where the DEX modifier is subtracted
+    alongside the armor digit for character types. No damage path
+    anywhere reads DEX.
+  - Corroborating detail: Kashem's AC figures (17→−1, 18→−2) do not
+    match this game's modifier table (16–17→+2, 18+→+3). His numbers
+    are the tabletop AD&D rules, not this game's — the guide imports
+    tabletop expectations, which is the likely origin of the claim.
+  Working as documented. No defect, no fix. CLOSED.
 
 ### C6. Elf Tree housing/food-storage not shown in the building info display
 - Source: Resources FAQ §1.2 note.
 - Code facts: per that source the values DO apply to the leader totals
   (verifiable in-game by building and chopping the tree); only the
   per-building info popup omits them.
-- Verdict: NOT FIXED — display-only omission, underlying mechanic
-  correct; no isolated code defect identified. Changing the info
-  display without a confirmed defect would be speculative.
+- Verdict: NOT CONFIRMED — no isolated defect (combined bug hunt
+  session 1, 2026-12-11; read-only analysis). The display function
+  FUN_4ce8_056e is fully generic: an abilities block (record flags
+  +0x28 bit 0x20), then a building block (bit 0x40, or a global
+  override) printing Population, Food prod., Food stored, Housing,
+  Food storage, Food sold/bought, Max. trade, Income, Vault storage,
+  Fund Access, Common fund — the same fields, from the same record
+  offsets, for every record. There is no building-type-specific branch
+  anywhere in the display path, so there is no Elf-Tree case in code
+  that could be wrongly skipped. Two earlier assumptions were
+  corrected along the way: FUN_4ce8_217a is only a number formatter
+  (digits with comma separators), and FUN_4ce8_044e computes the
+  average of unit+0x84 over living units (the popularity "Current"
+  figure) — neither computes housing or storage; the displayed values
+  come straight from the record's fields. If an Elf Tree's
+  housing/storage values do not appear, the cause would sit in the
+  building-type data table or in which record the popup is handed —
+  neither was isolated as a defect, and a fix is justified only on a
+  clear isolated defect. Not fixed. CLOSED unless such a defect is
+  isolated.
 
 ### C7. A "version 1.01" patch reportedly exists; GOG ships 1.00
 - Sources: one GOG review (2024-12-10) claims 1.00 "is too bugged to
@@ -101,6 +149,13 @@ behaviour changes.
 - Verdict: INFORMATIONAL — if a 1.01 fix list ever surfaces, its items
   should be added as candidates here. Our binary is 1.00 ("Stronghold
   V 1.00" string in the EXE).
+- Addendum (combined bug hunt session 1, 2026-12-11): a second
+  timeboxed search reached the same result — MobyGames' patch page
+  for this game states "No patch information"; archive.org holds only
+  v1.00 floppy images (English and German); the "Stronghold Update
+  1.1" found on a warez-CD listing is for Firefly's 2001 Stronghold, a
+  different game. No 1.01 patch or fix list exists in any source
+  checked. CLOSED unless a fix list surfaces.
 
 ---
 
