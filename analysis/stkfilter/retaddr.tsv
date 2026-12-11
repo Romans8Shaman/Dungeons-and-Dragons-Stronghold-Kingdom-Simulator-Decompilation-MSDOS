@@ -18,3 +18,7 @@ x_3aff_07d3	72	kept-DIFF	[7, 9644, 319]	no-divergence-in-record i=107861
 x_3aff_07d3	98	kept-DIFF	[100, 32767, 56]	no-divergence-in-record i=12851
 x_3aff_07d3	203	kept-DIFF	[963, 33024, 53]	no-divergence-in-record i=12845
 x_3247_2301	19	kept-DIFF	[0, 0, 5]	no-divergence-in-record i=0
+x_2f6d_26bd	89	kept-DIFF	[]	no-divergence-in-record i=291346
+x_2f6d_26bd	149	kept-DIFF	[]	b:value ax 6d26/002c is not own code address (after 588d3 mov ax, word ptr [bp + 6])
+x_2f6d_26bd	225	kept-DIFF	[]	c:stack read at 588d3 is a known function instruction
+x_2f6d_26bd	291	kept-DIFF	[]	no-divergence-in-record i=111423
