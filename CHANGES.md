@@ -1781,3 +1781,63 @@ verified.tsv row at the default gate's 396/92.3,
 manifest/resident regeneration via merge_verified
 itself) and is recorded here and in part 160. Game
 test: see the promotions row (run after merge).
+
+## D41 -- 2026-12-10 -- x_3247_2301 promoted after a
+genuine real-data bug was found by DOSBox bisect and
+fixed (hard-coded flat-image segment values); gates
+under M1 with 5 trace-proven exit-BP DIFFs (deviation
+from the strict gates)
+
+Part 113 left this function parked as a game-test
+reject: its difftest gates looked acceptable but the
+demo died at 4/16 with it in the manifest, in both
+The build and the segment-fixed build. Part 161
+bisected the failure in DOSBox (stub: runs; scan-only:
+runs; fresh-path-only: dies at demo start, black
+screen; fresh-build-without-commit: runs) -- the
+f_3247_1ffe commit of the freshly built record was
+the killer. Root cause, a genuine port bug: the draft
+hard-coded the harness's flat-image segment values
+0x1726 (record segment) and 0x195d (T table segment).
+In the original those are loader-relocated references
+(0x726 / 0x95d in the file); the harness sits at
+LB 0x1000, but DOSBox loads the real EXE at a
+different base, so in the game the fresh build read
+its T table from the wrong segment and committed a
+record built from garbage. the export found the identical
+class in x_3247_0b05 (r15, DOSBox village-screen
+bisect). The fix takes the segments from the
+segment-base symbols (SEGOF(s_0726) / SEGOF(s_095d),
+The 0b05 idiom), so the linker supplies the true
+relocated value in both worlds; two codegen guards
+(push_memcpy, tpl_fix) keep Watcom from using SI as
+a scratch register, which would add its own SI save
+above the frame and shift the stack block B by 2.
+
+Gates after the fix (M1 chunking, 8x50, seeds
+777001-777008 / 777101-777108, budget 3000000 both
+sides; analysis/deviation/2301/run4/): default
+351 OK / 3 DIFF / 46 budget; deep 342 OK / 2 DIFF /
+56 budget (the deep aggregate is part 113 run2's
+exactly, same DIFF chunks and trials: chunk4 t45,
+chunk8 t20). All 5 DIFFs were re-traced in this build
+(default chunk1 t49, chunk2 t32, chunk3 t40; deep
+chunk4 t45): every one shows the part 113 exit-BP
+signature -- first divergence at the 0x12666 RTL
+thunk entry with the same pointer values in permuted
+registers, then divergent run lengths through the
+saved-BP slot that the real f_3247_1ffe overwrites
+through the record pointer (PROOF part 22 class: the
+outcome depends on the caller's own code address on
+the stack). The game test is the ground truth and it
+now passes: g166 on the full manifest, 15/16 part 13
+(test-manifest runs g164t/g165t identical), against
+the reject's 4/16.
+
+Functions affected: x_3247_2301 (FUNCTIONAL count
+only; strict count unchanged and reconstructible --
+verified.tsv tag dev41-manual, row in
+analysis/deviation_promotions.tsv). Merge note: with
+DIFFs in both gates, the merge was performed by
+merge_verified's own documented steps by hand (as
+D40), recording the default aggregate (351 OK).

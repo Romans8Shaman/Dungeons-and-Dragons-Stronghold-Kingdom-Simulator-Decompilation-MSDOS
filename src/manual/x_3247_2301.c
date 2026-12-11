@@ -50,6 +50,9 @@
    held in the register mirror. */
 #include "ghidra.h"
 #include "regmirror.h"
+extern char FAR s_0726[];
+extern char FAR s_095d[];
+#define SEGOF(s) ((u16)((u32)(void FAR *)(s) >> 16))
 extern u16 FAR g_8ffe;
 extern u16 FAR g_9090;
 extern u16 FAR g_908e;
@@ -79,8 +82,8 @@ void st8(u16 seg, u16 off, u8 v);
 #pragma aux st8 = "mov es,ax" "mov bx,dx" "mov byte ptr es:[bx],cl" parm [ax] [dx] [cx] modify exact [es bx];
 
 #define BW(k) (*(volatile u16 *)(B + (k)))
-#define RECB(k) ld8(0x1726, (u16)(BW(0x36) * 0x34 + (k)))
-#define RECW(k) ld16(0x1726, (u16)(BW(0x36) * 0x34 + (k)))
+#define RECB(k) ld8(SEGOF(s_0726), (u16)(BW(0x36) * 0x34 + (k)))
+#define RECW(k) ld16(SEGOF(s_0726), (u16)(BW(0x36) * 0x34 + (k)))
 #define PB(k) ld8(BW(0x3a), (u16)(BW(0x38) + (k)))
 #define PW(k) ld16(BW(0x3a), (u16)(BW(0x38) + (k)))
 #define TB(k) ld8(BW(0x1f), (u16)(BW(0x1d) + (u16)B[0x35] * 0xc + (k)))
@@ -88,6 +91,26 @@ void st8(u16 seg, u16 off, u8 v);
 #define QB(k) ld8(BW(0x15), (u16)(BW(0x13) + (k)))
 #define QW(k) ld16(BW(0x15), (u16)(BW(0x13) + (k)))
 
+void push_memcpy(u16 seg, u16 i);
+#pragma aux push_memcpy = \
+  "push 0x34" \
+  "mov dx, 0x34" \
+  "imul dx" \
+  "push cx" \
+  "push ax" \
+  "push ss" \
+  "mov bx, bp" \
+  "sub bx, 0x3c" \
+  "push bx" parm [cx] [ax] modify exact [ax bx dx sp];
+void drop10(void);
+#pragma aux drop10 = 0x83 0xc4 0x0a modify exact [sp];
+/* tpl_fix: the original's 288b fix (3247:24a3-24ad): les bx,[bp-4];
+   mov al,es:[bx+0x32]; les bx,[bp-4]; mov es:[bx+0x31],al. (The C form
+   made Watcom stage the segment through SI, and any Watcom SI scratch
+   use adds its own SI save above the frame, shifting B by 2.) */
+void tpl_fix(void);
+#pragma aux tpl_fix = 0xc4 0x5e 0xfc 0x26 0x8a 0x47 0x32 0xc4 0x5e 0xfc \
+  0x26 0x88 0x47 0x31 modify exact [ax bx es];
 u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
 {
   volatile u8 B[0x3c];
@@ -101,7 +124,7 @@ u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
       if (RECB(0x2d) == 0
           && RECW(0x1b) == rm_get_si()
           && (RECW(0x2b) & 0xae4) == 0) {
-        st8(0x1726, (u16)(BW(0x36) * 0x34 + 0x2d), 1);
+        st8(SEGOF(s_0726), (u16)(BW(0x36) * 0x34 + 0x2d), 1);
         if (RECB(0x11) == 0) {
           if ((u8)f_1408_002f(RECW(0)) != 0) goto copy;
         }
@@ -110,7 +133,9 @@ u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
           return 1;
         }
       copy:
-        f_0000_26d7((void FAR *)B, MK_FP(0x1726, (u16)(BW(0x36) * 0x34)), 0x34);
+        push_memcpy(SEGOF(s_0726), BW(0x36));
+        f_0000_26d7();
+        drop10();
         B[0xc] = 0xff;
         f_13d5_004d(BW(0x36), 0);
         {
@@ -134,9 +159,9 @@ u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
   BW(0x19) = BW(0x3a);
   BW(0x1b) = rm_get_si();
   BW(0x1d) = PB(0xd) * 0x95 + 0x26d6;
-  BW(0x1f) = 0x195d;
+  BW(0x1f) = SEGOF(s_095d);
   if (f_3247_288b() == 0) {
-    st8(BW(0x3a), (u16)(BW(0x38) + 0x31), PB(0x32));
+    tpl_fix();
   }
   B[0x22] = PB(0x32);
   B[0x21] = PB(0x31);
@@ -188,3 +213,31 @@ u8 FN x_3247_2301(volatile u16 a1, volatile u16 a2, volatile u8 a3)
    D13 was issued. Stays parked pending a root-cause of the
    real-data divergence. The segment fix above is kept: it is
    proven correct by the deep gate. */
+
+/* MANDATE RUN (2026-12-10, part 161): REAL-DATA BUG FOUND BY DOSBOX
+   BISECT AND FIXED; PROMOTED under D41. The part 113 game-test
+   rejection (4/16) was bisected in DOSBox: stub (runs), scan-only
+   (runs), fresh-path-only (dies), fresh-build-without-the-1ffe-commit
+   (runs) -- so the commit of the freshly built record killed the
+   game. Root cause: the draft hard-coded the harness's flat-image
+   segment values 0x1726 / 0x195d for the record segment and the T
+   table segment. Those are loader-relocated values in the original
+   (0x726 / 0x95d in the file); DOSBox loads the EXE at a different
+   base than the harness's LB 0x1000, so in the real EXE the fresh
+   build read its T table (and formed q) from the wrong segment and
+   f_3247_1ffe committed garbage. the export hit the identical class in
+   x_3247_0b05 (r15, "found by the DOSBox village-screen bisect").
+   Fix: SEGOF(s_0726) / SEGOF(s_095d) -- the linker supplies the true
+   relocated segment in both worlds (the values are unchanged in the
+   harness). Two codegen guards (push_memcpy for the scan memcpy,
+   tpl_fix for the 288b template fix) keep Watcom from using SI as a
+   scratch register, which would add its own SI save above the frame
+   and shift B by 2 (see the header note). Re-gate under M1 chunking
+   at the header's 3M budget (analysis/deviation/2301/run4/): default
+   351 OK / 3 DIFF / 46 budget, deep 342 OK / 2 DIFF / 56 budget --
+   the deep aggregate is part 113 run2's exactly, and all 5 DIFFs
+   were re-traced in this build to the same exit-BP signature
+   (first divergence at the 0x12666 thunk entry, the same pointer
+   values in permuted registers; PROOF part 22 class, D41). Game
+   test on the full manifest: 15/16 part 13 (g166; the test-manifest
+   runs g164t/g165t identical). */

@@ -1,0 +1,1 @@
+{"name": "x_3247_2301", "stage": "test", "source": "manual", "r": "{\"func\": \"3247:2301\", \"name\": \"x_3247_2301\", \"nargs\": 3, \"res\": {\"ok\": 342, \"DIFF\": 2, \"budget\": 56}, \"cov\": 64.4, \"narrowed\": null, \"first\": null, \"nglob\": 11}"}

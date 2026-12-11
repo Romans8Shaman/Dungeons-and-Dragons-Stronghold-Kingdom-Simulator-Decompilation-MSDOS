@@ -295,7 +295,7 @@ x_3247_1cae	PASS	verified dev33-manual
 x_3247_1d87	PASS	ok=400 diff=0 budget=0 cov=69.3
 x_3247_1f5b	PASS	verified r16zJ-manual
 x_3247_1ffe	skip:artifact:unaff_SS	
-x_3247_2301	compile	src/auto/x_3247_2301.c(72): Warning! W102: Type mismatch (warning) | src/auto/x_3247_2301.c(72): Not
+x_3247_2301	PASS	verified dev41-manual
 x_3247_25dd	skip:nodef	
 x_3247_26bc	skip:nodef	
 x_3247_288b	PASS	ok=400 diff=0 budget=0 cov=88.0

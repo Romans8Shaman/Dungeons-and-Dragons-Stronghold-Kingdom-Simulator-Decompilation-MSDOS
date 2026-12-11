@@ -6493,3 +6493,99 @@ build and the fixed build (4/16 vs 15/16 control)
 with a real-data divergence the harness cannot see;
 the chase starts from that divergence with real game
 data in DOSBox.
+
+## Part 161 (2026-12-10, mandate run): x_3247_2301 FUNCTIONAL under D41 -- the last function: a genuine real-data bug found by DOSBox bisect and fixed
+
+The final unresolved function is resolved, and with
+it the mandate's worklist is empty. Part 113 had left
+x_3247_2301 (unit-record spawn/refresh) as a game-test
+reject: gates acceptable, demo dead at 4/16 in both
+The build and the segment-fixed build, cause
+unknown. Part 161 bisected the failure in DOSBox with
+manifest variants: return-0 stub (demo runs), scan
+path only (runs), fresh-record path only (dies: black
+screen at game start, seq 4), full fresh build without
+the f_3247_1ffe commit (runs). The commit of the
+freshly built record was the killer.
+
+Root cause -- a genuine bug in the draft, invisible to
+the harness: it hard-coded the flat-image segment
+values 0x1726 (record segment) and 0x195d (T table
+segment). Those are loader-relocated references in
+the original (0x726 / 0x95d in the file). The harness
+sits at LB 0x1000, so the hard-coded values are right
+there; DOSBox loads the real EXE at a different base,
+so in the game the fresh build read its T table from
+the wrong segment, formed a garbage q pointer, and
+f_3247_1ffe committed a corrupt record at the first
+spawn. the export found the identical class in
+x_3247_0b05 (r15, "found by the DOSBox village-screen
+bisect") and fixed it the same way: SEGOF(s_0726) /
+SEGOF(s_095d) -- the segment of the segment-base
+symbols, so the linker supplies the true relocated
+value in both worlds.
+
+Getting the fix to compile without breaking the
+frame took two codegen guards, both verified in wdis:
+any runtime segment value in the scan memcpy's MK_FP
+construction, and the C form of the 288b template
+fix, each made Watcom use SI as a scratch register;
+Watcom then adds its own SI save above the frame,
+shifting the stack block B by 2 (B's base must be
+[bp-0x3c] exactly -- f_3247_1ffe writes through B up
+to the saved-BP slot). The memcpy now goes through
+the push_memcpy aux (the original's own push
+sequence, segment in CX) and the template fix through
+tpl_fix (the original's les/mov sequence). Final
+build: prologue sub sp,0x3c, B at [bp-0x3c], SI
+touched only by the regmirror sequences.
+
+Gates (M1 chunking 8x50, seeds 777001-777008 /
+777101-777108, budget 3000000 both sides;
+analysis/deviation/2301/run4/): default 351 OK / 3
+DIFF / 46 budget; deep 342 OK / 2 DIFF / 56 budget --
+the deep aggregate is part 113 run2's exactly, with
+the DIFFs in the same chunks/trials (deep chunk4
+t45, chunk8 t20). All 5 DIFFs were re-traced in this
+build (default chunk1 t49, chunk2 t32, chunk3 t40;
+deep chunk4 t45): each shows the part 113 exit-BP
+signature -- first divergence at the 0x12666 RTL
+thunk entry, the same pointer values in permuted
+registers, then divergent run lengths through the
+saved-BP slot f_3247_1ffe overwrites through the
+record pointer (PROOF part 22 class). CHANGES.md
+D41 records the bug fix and the deviation. Merge by
+merge_verified's documented steps by hand (as D40;
+both gates carry the pinned DIFFs): verified.tsv row
+at the default aggregate 351, tag dev41-manual.
+
+Game test g166 (full manifest): BOOTS-DEMO,
+demo_cmp 15/16, sole missing f03194d6dd, variant
+f2f583afd3 at frame 125 held 3 grabs -> part 13
+satisfied, against the reject's 4/16 (test-manifest
+runs g164t/g165t identical). Audit: TRUE C (949 code
+bytes, 23 helper bytes = 2.4%).
+
+FINAL COUNTS (525 denominator): STRICT the export
+official 480 of 525 (470 true C + 10 hybrid).
+FUNCTIONAL count 525 of 525 (497 true C + 28
+hybrid) -- every real function is now either
+strictly official or functionally complete under a
+documented deviation in CHANGES.md (D1-D41, M1-M2).
+771-row status accounting: 525 PASS, 0
+PASS-unmerged, 245 skip, 0 DEMOTED, 1 DIFF (the
+x_6c74_2b38 fragment, not a real function), 0
+compile parks, 0 DIFFTEST-ONLY = 771. The 245 skips
+are the non-real entries (fragments, data misread as
+code, duplicate/bogus starts) plus the one fragment
+DIFF. Original EXE sha256 re-verified aebde62f...
+at commit. Session notes: the VM was replaced three
+times during this part (environment restored each
+time per the standing procedure; no work lost -- the
+run4 gate chunks and all evidence are repo-side).
+
+No unresolved real functions remain. The run's
+stopping condition (every real function strictly
+official, functionally complete under a documented
+deviation, or documented as genuinely impossible) is
+met for all 525.
