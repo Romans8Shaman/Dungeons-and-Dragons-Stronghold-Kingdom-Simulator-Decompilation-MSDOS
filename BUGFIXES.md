@@ -99,6 +99,25 @@ behaviour changes.
   cause unpinned a change to the trap or its callers would be
   speculative. The instrumented build is kept as a hunt tool; a
   future reproduction will name the exact call site.
+- Block 3 (2026-12-12, second reproduction campaign, v2 logger):
+  a further ~3.35 instrumented session-hours (48 completed rounds;
+  bugfix ~1.68 h, master ~1.68 h) emphasising the first hit's
+  conditions — Load Game followed by heavy main-menu traffic and
+  loaded-world play, across the three save slots in STRONG.SAV.
+  NO trap of any kind fired: 22 harvested HUNT26.TXT files contain
+  22 ERR lines, all of them the error-0 normal-exit heartbeat (v2
+  retl/x/y fields populated, logging channel confirmed live on both
+  builds); zero HUNT27.TXT files. (One wave lost its in-progress
+  round 9 in all four sessions to a runtime restart; incomplete
+  rounds discarded, not counted.) Cumulative instrumented coverage
+  is now ~9.9 session-hours with the single block-1 error-26
+  reproduction standing alone — added negative evidence that the
+  trap is rare in this traffic class (order of one hit per ~10
+  session-hours of blind menu/load stress), and still no basis for
+  attributing it to either build, since the master build's combined
+  ~3.6 trap-free hours remain a small sample against that rate.
+  Verdict unchanged: INVESTIGATED, not fixed. Records:
+  hunt/error2627/CAMPAIGN.md block 3 and hunt/error2627/block3/.
 
 ### C2/C3 by-catch — Error 28 (0x1C) identified (2026-12-12): INVESTIGATED
 
