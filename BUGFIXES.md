@@ -100,6 +100,58 @@ behaviour changes.
   speculative. The instrumented build is kept as a hunt tool; a
   future reproduction will name the exact call site.
 
+### C2/C3 by-catch — Error 28 (0x1C) identified (2026-12-12): INVESTIGATED
+
+- The by-catch: during block 1 of the instrumented campaign
+  (stress_bf round 10, blind menu/Load-Game traffic, v2 logger),
+  the all-errors logger recorded one error 28, return address
+  28F4:1C1B, from a non-leaf caller. Static identification only;
+  full record in hunt/error2627/ERROR28_ANALYSIS.md.
+- What error 28 is: the fatal error the far-allocation wrappers in
+  overlay 375a raise on a zero-byte allocation request. Exactly
+  two sites in the whole program raise it (asm scan, C-port scan,
+  and a byte-pattern scan of the original EXE agree):
+  x_375a_075a (alloc) and x_375a_08d1 (farmalloc front-end), each
+  `if (size == 0) error(0x1c)`. The sibling realloc x_375a_0822
+  refuses a zero size with error 19 — a family of assertions, not
+  an isolated check.
+- Which site fired: overlay 375a as parsed from the hunt build
+  carries three such sites — the two originals (return offsets
+  0x07AE, 0x08F0) and the appended ported copy of x_375a_08d1 at
+  return offset 0x1C1B, exactly the logged value (runtime segment
+  28F4 = overlay 375a's loaded segment; the method is
+  cross-validated by error 26's 0x070C). Disassembly of the
+  appended copy matches the verified x_375a_08d1 port at every
+  relevant instruction. In the original binary the same call
+  returns at overlay offset 0x08F0.
+- Reaching path: x_375a_08d1 has no cross-overlay callers; its
+  only callers are the resource-cache functions x_375a_0cf8
+  (resolver, stub 1337:0020) and x_375a_0e9b (loader, stub
+  1337:007F), and both pass a type-0 resource record's stored
+  size field (record+5, originating in the STRONG.DAT directory).
+  Error 28 therefore fired because a zero-size resource record
+  was resolved/loaded during the save-load world rebuild. Which
+  of the two callers fired cannot be told from the log line;
+  both pass the same field.
+- Verdict: INVESTIGATED, not fixed — benign trap (assertion),
+  reached once. The guard works as designed (nothing downstream
+  legitimately consumes a zero-size allocation), and it is not a
+  hunt-tool artifact: the instrumentation touched only the
+  wrapper and the error routine, the firing function is the
+  verified faithful port, and the zero arrived as game data
+  through the cache callers — blind keyboard driving cannot
+  fabricate records. Rejected: the 075a site (parked, not in the
+  build; wrong offset), a direct caller computing zero (no such
+  callers exist), and attributing the hit to the BUG 1 fix (one
+  hit vs ~1.9 master hours; both hunt builds carry the identical
+  site). Left explicitly open: whether a zero-size record can
+  arise under legitimate play with shipped data/saves, versus
+  only from the particular save/state the blind driving loaded —
+  a data question (STRONG.DAT directory not reverse-engineered
+  here, no legitimate-state staging attempted), not a code
+  defect identified. A future reproduction should capture the
+  record's id (record+1) at the trap.
+
 ### C4. Custom worlds: "DO NOT exceed 30 monsters total"
 - Source: SSI manual addendum errata (Resources FAQ §3.1).
 - Code facts: the custom-world dialog (x_354f_1ae8) enforces a total of
