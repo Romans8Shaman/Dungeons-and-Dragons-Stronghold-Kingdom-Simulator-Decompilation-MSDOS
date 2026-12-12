@@ -66,6 +66,40 @@ behaviour changes.
   cause not confirmed). Left in place rather than speculatively
   altered.
 
+### C2/C3 — Instrumented reproduction hunt (2026-12-12): INVESTIGATED
+
+- Method: the wrapper x_223c_0bf2 was ported faithfully (both
+  difftest gates DIFF=0), then instrumented copies of the wrapper and
+  of the error routine x_220a_0000 logged every trap to DOS files
+  (HUNT27.TXT / HUNT26.TXT) before the game's own error handling ran:
+  descriptor pointer and type byte, first 16 bytes, caller addresses,
+  LRU cache head and pool counters per hit, plus an error-0 heartbeat
+  on normal exit. A static pointer-lifetime audit covered every store
+  of a resolved/constructed/pool descriptor pointer (verdicts in the
+  hunt notes: all transient or generation-safe except one conditional
+  battle-cache suspect, S1, whose trigger could not be staged
+  keyboard-only). ~6.6 instrumented DOSBox session-hours of blind
+  keyboard stress (menus, repeated full save loads, attract demo,
+  loaded-world gameplay) on bugfix-based and master-based builds;
+  game test of the instrumented build indistinguishable from the
+  unmodified control. Full records: hunt/error2627/ in the hunt clone
+  (AUDIT.md, POINTER_AUDIT.md, INSTRUMENTATION.md, CAMPAIGN.md,
+  TRAP1_ANALYSIS.md).
+- Result: ONE genuine error-26 reproduction. Leaf x_223c_06bc raised
+  error 26 (return offset 0x070C, verified against the original EXE)
+  on descriptor pointer 0044:0021 — a wild pointer into the BIOS data
+  area, type byte 0x06 — during main-menu traffic immediately after a
+  Load Game. The wrapper's error(27) path never fired in any session.
+  A second campaign block on a logger version that also records the
+  leaf's caller produced no further hit, so which producer delivered
+  the wild pointer (a direct leaf caller, the wrapper, or the
+  resolver) is NOT established.
+- Verdict: INVESTIGATED, not fixed. The trap is confirmed real and
+  reachable in ordinary play-adjacent traffic, but with the root
+  cause unpinned a change to the trap or its callers would be
+  speculative. The instrumented build is kept as a hunt tool; a
+  future reproduction will name the exact call site.
+
 ### C4. Custom worlds: "DO NOT exceed 30 monsters total"
 - Source: SSI manual addendum errata (Resources FAQ §3.1).
 - Code facts: the custom-world dialog (x_354f_1ae8) enforces a total of
