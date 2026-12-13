@@ -1841,3 +1841,79 @@ analysis/deviation_promotions.tsv). Merge note: with
 DIFFs in both gates, the merge was performed by
 merge_verified's own documented steps by hand (as
 D40), recording the default aggregate (351 OK).
+
+## FIX 1 -- 2026-12-12 -- x_4f37_1398: the paged
+list menu's "Previous"/"Next" pointers carried SS
+instead of DS (genuine port bug; "Error 4" halt in
+the leader property screens)
+
+Found by the general bug hunt's W6 wave (DOSBox,
+mouse-driven): on the port builds, loading SAVE.001,
+opening the settlement panel at the start position,
+opening a leader's sheet -> PROPERTY and clicking a
+SUMMARY page or NEXT printed "Error 4 %d" (the
+x_20bf_028c renderer trap on a glyph byte >= 0x81)
+and halted the session. The original never traps
+(cycles 3000-200000); the port trapped at cycles
+10000/50000 but not 3000 -- timing-dependent.
+
+Root cause (pinned by trap-dump + unicorn probe):
+x_4f37_1398 builds the 10-line paged-menu window;
+for n >= 10 it stores the literal strings at
+DGROUP 0x5db9 ("Previous") and 0x5dc2 ("Next") as
+arr[0] / arr[9] when a page turn exists. The
+original stores DS into the two segment words
+(4f37:13d1 `8c 5e ce`, 13d9 `8c 5e f2`); the port's
+C stored SS (get_ss aux, `8c d0`). SS != DS in this
+program (MZ header SSrel 0x1d5a vs the DGROUP
+segment; identical header in original and port), so
+the port's pointers addressed the stack segment at
+0x5db9/0x5dc2 -- bytes of whichever overlay code is
+resident there (in the trap dumps: 4f37-overlay
+machine code `8b f2 ff 46 06...`, read as a string).
+x_4f37_0456 draws arr[9] as line 9; the ellipsizer
+f_13f1_0039 measured the garbage string as over-wide
+and copied its first byte(s) plus "..." into the
+print buffer; the renderer trapped on the first
+binary byte. The resident bytes vary with overlay
+history and interleaving, hence the cycles/timing
+dependence and why subset bisection never isolated
+a function. The standard difftest could not see it:
+run_trial zeroes the whole stack segment before the
+memory comparison (arr lives in the caller's stack
+frame), the arr pointer argument normalizes as a
+stack pointer, and most trials exhaust budget in
+the menu loop (proven: old obj, 400 trials with the
+plant '!r2=10-16' forcing the paged branch: 0 DIFF).
+
+Fix: both arr stores use a get_ds aux (`8c d8`,
+mov ax,ds); the push_ss_base local keeps SS (the
+original pushes SS there, 4f37:14b4). The two
+source copies (src/c/4f37/ and src/manual/) are
+kept byte-identical, as before.
+
+Gates: bespoke unicorn probe (hook f_4f37_0f29
+entry, snapshot arr): original arr[0]/arr[9] =
+DGROUP:5db9/5dc2; old C = SS:5db9/5dc2 (defect
+reproduced in-harness); fixed C = DGROUP on both
+pages, all 10 entries identical to the original.
+Difftest on the fixed obj: standard 400 trials
+0 DIFF (185 ok / 215 budget, cov 96.0); deep 400
+0 DIFF (193 ok / 207 budget, cov 96.0). Full build
+(manifest_pass with the fixed obj): DOSBox game
+test 15/16 part 13 (sole missing f03194d6dd,
+variant f2f583afd3 present; control run of the
+pre-fix master build scored identically); scripted
+W6 repro clean at cycles 10000 and 50000 (both
+trap on the pre-fix build); extended mouse tour
+(SUMMARY 1/2/3, NEXT x2 -- PREVIOUS and NEXT both
+render) clean. Counts unchanged (the function was
+already counted; this corrects its code).
+
+Exposure note: the shipped v1.0 packages
+(Stronghold Release and Stronghold Bugfix Release)
+set cycles=fixed 10000 in dosbox.conf -- a trapping
+configuration; a player browsing a leader's
+property pages on the shipped build can hit this
+halt. The releases are NOT rebuilt by this entry;
+that is the owner's decision.

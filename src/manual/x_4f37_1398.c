@@ -2,8 +2,8 @@
 /* x_4f37_1398 partial true-C rewrite of the
    hand-written hybrid: the page byte reads and
    increments (rdb_pg / dec_pg / inc_pg), the two
-   arr header stores (ss_dg_at, as plain word stores
-   with the SS word from a mov ax,ss pin) and the
+   arr header stores (dg_at, as plain word stores
+   with the DS word from a mov ax,ds pin) and the
    r-to-AX/DX loads (set_ax_r / set_dx_r / zero_ax,
    as parm-only auxes) are C now. The frame, the
    copy helper and the manual-push call discipline
@@ -29,12 +29,19 @@
    has..has+cnt-1 copied from list[start..]. Call f(arr,total,p3,p4,mode):
    r==0 -> DX:0, r==0xfe -> DX:0xfe, has+1<=r<has+cnt+1 -> DX=r and
    AX=(u8)(start+r-has) with AH=(has+cnt+1)>>8 left over from the range check;
-   else r==1 -> (*pagep)--, else (*pagep)++, and loop. */
+   else r==1 -> (*pagep)--, else (*pagep)++, and loop.
+   FIX (hunt2 W6 root cause, port bug): the arr[0]/arr[9] segment words are
+   DS in the original (8c 5e ce / 8c 5e f2 at 4f37:13d1/13d9); an earlier
+   reconstruction pinned them to SS (mov ax,ss). SS != DS in this program
+   (the stack is not in DGROUP), so the port's header/footer entries pointed
+   into the stack/overlay segment and the list renderer ellipsized whatever
+   bytes lived there -- the timing-dependent "Error 4" trap in the property
+   browser. Corrected to get_ds (8c d8). See CHANGES.md. */
 #include "ghidra.h"
 #include "regmirror.h"
 extern void FN f_4f37_0f29(void);
-u16 get_ss(void);
-#pragma aux get_ss = 0x8c 0xd0 value [ax] modify exact [ax];
+u16 get_ds(void);
+#pragma aux get_ds = 0x8c 0xd8 value [ax] modify exact [ax];
 void set_ax_v(u16 v);
 #pragma aux set_ax_v = "" parm [ax] modify exact [];
 void set_dx_v(u16 v);
@@ -109,9 +116,9 @@ u32 FN x_4f37_1398(volatile void FAR * FAR *list, volatile int n, volatile int p
   }
   for (;;) {
     ((volatile u16 *)&L.arr[0])[0] = 0x5db9;
-    ((volatile u16 *)&L.arr[0])[1] = get_ss();
+    ((volatile u16 *)&L.arr[0])[1] = get_ds();
     ((volatile u16 *)&L.arr[9])[0] = 0x5dc2;
-    ((volatile u16 *)&L.arr[9])[1] = get_ss();
+    ((volatile u16 *)&L.arr[9])[1] = get_ds();
     if (*pagep == 0) {
       L.has = 0; L.start = 0; L.cnt = 9; L.mode = 2; L.total = 10;
     } else if ((int)(*pagep * 8 + 8) < n) {
