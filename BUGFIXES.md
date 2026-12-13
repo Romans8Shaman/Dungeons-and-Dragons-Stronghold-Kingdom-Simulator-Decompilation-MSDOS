@@ -490,4 +490,25 @@ Verification (2026-12-11):
 
 ## PORT BUGS
 
-(None identified yet in this work stream.)
+### PORT BUG 1 — x_4f37_1398 paged-menu "Previous"/"Next" pointers
+### carried SS instead of DS; "Error 4" halt in the leader property
+### screens (found by the general hunt's W6 wave, 2026-12-12)
+
+Not an original-game bug: the original is clean. This entry is a
+cross-reference only — the full evidence, root-cause analysis and
+gate results are logged as FIX 1 in CHANGES.md, and the fix itself
+was made on master and cherry-picked onto this branch unchanged
+(the two x_4f37_1398 source copies are byte-identical on both
+branches, so the bugfix build inherits the correction).
+
+Summary: for paged lists (n >= 10) the original stores DS into the
+arr[0]/arr[9] segment words for the DGROUP literals "Previous"
+(0x5db9) and "Next" (0x5dc2); the port stored SS. On the port
+builds those pointers read resident overlay code bytes as a string,
+x_4f37_0456 drew them as menu line 9, and the text renderer trapped
+with "Error 4" (leader sheet -> PROPERTY -> SUMMARY/NEXT after
+opening the settlement panel at the start position on SAVE.001;
+timing-dependent, traps at cycles 10000/50000, original clean at
+3000-200000). Both shipped v1.0 packages run cycles=fixed 10000, a
+trapping configuration; the releases are not rebuilt — that is the
+owner's decision.
