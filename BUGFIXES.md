@@ -118,6 +118,79 @@ behaviour changes.
   ~3.6 trap-free hours remain a small sample against that rate.
   Verdict unchanged: INVESTIGATED, not fixed. Records:
   hunt/error2627/CAMPAIGN.md block 3 and hunt/error2627/block3/.
+- Blocks 4-7 extension (2026-12-13): the campaign reached
+  ~24.5 instrumented DOSBox session-hours. Block 4 produced the
+  hunt's first error-27 reproduction, in the post-Load-Game
+  main-menu context, on a bugfix-based build carrying the hunt's
+  ported wrapper. Unlike the block-1 error 26, its caller is
+  fully identified: x_2786_0995, drawing a grid-A portrait from a
+  valid type-0 node for a valid type-2 picture. The node's stored
+  data pointer was independently read as 9243:0004 both through
+  the wrapper's record and through the LRU walk, but the wrapper
+  consumed 9243:003C — the stored pointer +0x38 — whose byte is
+  picture data rather than a recognised descriptor type. The
+  stored pointer, resource, index, and grid cell were all valid.
+  Full record: hunt/error2627/W27_ANALYSIS.md.
+- The +0x38 return path is now statically exhausted. The
+  original resolver returns the record's +0x11 dword verbatim;
+  no cache-path code performs data-pointer arithmetic; the
+  ported wrapper's C-level consumption store is exact in a
+  unicorn probe; and the one formerly unread component, runtime
+  helper 0x12a6:0x0025, is the Borland far-pointer normalization
+  helper — a pure function of its stack words that never
+  dereferences the pointer and cannot write the +0x11 field
+  (hunt/error2627/SEAM.md and HELPER25.md). What remains is not
+  an identified instruction stream but the rebuilt build's
+  thunk/overlay return-register environment, or a transient the
+  static model does not capture.
+- Dynamic discrimination (blocks 5-7): hybrid builds carrying
+  the ported leaf x_223c_06bc but the ORIGINAL wrapper were run
+  against the ported-wrapper builds under the same driving. In
+  the error-27 hit's loadplay context the original-wrapper
+  ("leaf") arm accumulated 60 completed rounds, ~4.0 clean
+  session-hours, with no error 27 and no leaf-entry near-miss.
+  That is ~10x the ported arm's ~0.4 in-context session-hours
+  when its block-4 hit fired. Across the stress context as well,
+  the leaf arm totals ~7.5 clean session-hours. The ported arm
+  did not repeat the hit in ~3.8 further hours. On that
+  pre-registered exposure criterion, the +0x38/error-27 anomaly
+  is attributed to the ported-wrapper seam — a hunt-build
+  artifact class, not an original-game mechanism. This is
+  expressly a one-sample, balance-of-evidence attribution, not
+  a demonstrated mechanism; a later original-wrapper or plain
+  original hit would overturn it. Neither shipped build contains
+  the hunt's ported wrapper or ported leaf.
+- Block-1 error-26 class ledger, current state: (a) a corrupted
+  stored descriptor pointer is CLOSED by a mechanical
+  empty-intersection proof over the loader's DGROUP writes, all
+  wrapper call-site stores, the resolver's +0x11 writers, and
+  record-field stores (hunt/error2627/CLASSA.md); (b) the
+  asynchronous-byte coincidence at 0040:0061 remains a possible
+  mechanism in the abstract, but after the caller census,
+  CLASSA closure, and the eliminations below it has NO surviving
+  traced route by which the required wild pointer could have
+  been delivered; (c) the ported-wrapper artifact class is the
+  only class left with a live mechanism. The other candidate
+  routes are eliminated: H-GRID is unreachable because the
+  appearance-index producer domain is [0,248) (hunt/error2627/
+  census/HGRID.md); S1 is closed because its battle-cache slots
+  are write-only; and the load path is eliminated because the
+  loader restores no descriptor pointer and post-load setup
+  zeroes the relevant grids (hunt/error2627/census/LOADSTATE.md).
+- Build-class exposure: both lifetime game-side trap hits —
+  error 26 in block 1 and error 27 in block 4 — fired exclusively
+  on builds containing hunt-ported code. The plain original has
+  never produced either hit: ~1,300 early soak frames, all
+  original control lanes, and 26 frame-watched rounds in blocks
+  5 and 7 were clean. This strengthens the artifact attribution
+  for error 27 and progressively incriminates the same class for
+  the still-unnamed block-1 error-26 producer, but it does not
+  formally identify that producer.
+- Standing verdict after blocks 4-7: INVESTIGATED, not fixed.
+  No original-game root cause for C2 or C3 is confirmed, and no
+  fix has been made or is indicated on this evidence. The
+  BUG 1 fix remains the only C-family code change; the traps
+  themselves remain the original game's own reporting.
 
 ### C2/C3 by-catch — Error 28 (0x1C) identified (2026-12-12): INVESTIGATED
 
