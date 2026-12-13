@@ -191,6 +191,30 @@ behaviour changes.
   fix has been made or is indicated on this evidence. The
   BUG 1 fix remains the only C-family code change; the traps
   themselves remain the original game's own reporting.
+- Block 8 addendum (2026-12-13, seam-stress follow-up): the
+  anomaly reproduced a second time — error 27 in round 1 of an
+  overlay-churn stress lane on the near-miss variant of the
+  ported wrapper (a different wrapper object and stack layout
+  from block 4's), from the same caller function
+  (x_2786_0995) on an equally valid node/picture pair. The
+  consumed pointer this time bore no arithmetic relation to
+  the stored data pointer (a wholesale substitution in
+  transit), fitting the static proof that no traced
+  instruction computes such an offset. Block 8 added 90
+  completed rounds (~3.0 session-hours; cumulative ~27.5):
+  40 ported-wrapper loadplay rounds and the remaining 19
+  stress rounds clean, 10 more original-wrapper loadplay
+  rounds clean (cumulative ~4.3 in-context hours), and 20
+  plain-original loadplay rounds clean (frame census: menu
+  and the benign Save-Name flow only; cumulative 46
+  frame-watched original rounds, never a hit). The error-27
+  attribution to the ported-wrapper seam is therefore no
+  longer one-sample — it has fired twice, exclusively on
+  ported-wrapper builds, across two wrapper layouts — though
+  the instruction-level perturbing event inside the seam
+  remains unisolated. Verdict unchanged: INVESTIGATED, not
+  fixed; no original-game root cause is confirmed. Full
+  record: hunt/error2627/W27B.md and CAMPAIGN.md block 8.
 
 ### C2/C3 by-catch — Error 28 (0x1C) identified (2026-12-12): INVESTIGATED
 
