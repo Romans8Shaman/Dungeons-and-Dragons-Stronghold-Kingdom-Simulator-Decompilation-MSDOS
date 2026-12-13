@@ -215,6 +215,46 @@ behaviour changes.
   remains unisolated. Verdict unchanged: INVESTIGATED, not
   fixed; no original-game root cause is confirmed. Full
   record: hunt/error2627/W27B.md and CAMPAIGN.md block 8.
+- Closing addendum (2026-12-13, transit micro-probe): the
+  instruction-level perturbing event is now isolated. A unicorn
+  micro-probe that boots the real startup of the block-8 build
+  and replays the wrapper's resolver call under overlay churn
+  (hunt records TRANSIT.md / TRANSIT_PROBE.md) caught the
+  transit live: loading the resolver's overlay mid-transit makes
+  the overlay manager relocate the executing wrapper's own
+  overlay, and the manager's return-chain fixup walker — the
+  store at seg_0403:0x0774 (`mov [bp+4], ax`), with the return-IP
+  swap at seg_0403:0x0757 (`xchg ss:[bx+2], cx`) — rewrites the
+  in-flight far-return segment words threaded through the stack
+  (link at [node+0], return IP at [node+2], return CS at
+  [node+4], SS-relative). The walker is original manager code,
+  byte-identical in the original and every rebuild, and it
+  behaved correctly in every replayed transit on both wrapper
+  builds (exactly one legitimate return-CS fixup per transit).
+  Its inputs, however, are the stack words callers leave in the
+  chain's node/link positions, and the ported wrapper is the one
+  element of the seam that changes those words: it calls the
+  resolver after raising SP by 20 (a band of stale stack words
+  inside the transit frame) and pushes the argument from a
+  local mirror, where the original wrapper does neither. A
+  walker misfire on that surface matches both firings' shapes
+  (block 4: same-segment offset substitution; block 8:
+  wholesale segment+offset substitution). On the whole
+  evidence — two error-27 firings and the one error-26 firing,
+  all on ported-wrapper hunt builds, across two wrapper
+  layouts; zero hits on original-wrapper or plain-original
+  builds in ~27.5 instrumented session-hours plus block 9's
+  controls (16 further completed rounds, 8 per arm, clean) —
+  both the error-26 class and the error-27 class are
+  attributed to the hunt-build artifact class, with the
+  mechanism named above. No original-game root cause for C2
+  or C3 exists in the current evidence, no shipped build
+  contains a ported wrapper, and no fix has been made or is
+  indicated. This entry would be reopened by a single
+  observation: an error 26, error 27, or near-miss log on an
+  original-wrapper (leaf-hybrid) or plain-original build.
+  Verdict: INVESTIGATED, closed on current evidence, not
+  fixed (nothing to fix in the game).
 
 ### C2/C3 by-catch — Error 28 (0x1C) identified (2026-12-12): INVESTIGATED
 
