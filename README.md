@@ -13,10 +13,10 @@ To play:
 
 1. Download one of the two zips and unzip it anywhere on your PC.
 2. Open the unzipped `Stronghold` folder.
-3. Double-click **Play Stronghold.bat** — the game starts. Nothing needs to be installed.
+3. Double-click **Play Stronghold.exe** — the game starts. Nothing needs to be installed.
 4. At the first prompt, just press Enter to accept the saved setup.
 
-Why a .bat? The game is a 1993 DOS program, and modern Windows can't run DOS programs directly. The .bat starts the bundled DOSBox (DOSBox.exe, with the preconfigured dosbox.conf), and DOSBox runs the game itself (`STRONG\STRONG.EXE`). When you quit the game, DOSBox closes with it.
+Why an .exe launcher? The game is a 1993 DOS program, and modern Windows can't run DOS programs directly. The launcher is a small program that starts the bundled DOSBox (DOSBox.exe, with the preconfigured dosbox.conf), and DOSBox runs the game itself (`STRONG\STRONG.EXE`) from the package's game files. When you quit the game, DOSBox closes with it.
 
 Good to know:
 
