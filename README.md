@@ -4,7 +4,7 @@ A decompilation of *Stronghold: Kingdom Simulator*, the 1993 Dungeons & Dragons 
 
 ## How to play
 
-You don't need to build anything. Ready-to-play packages are in the **D&D Stronghold Release** (v1.0) on this repository's [Releases page](../../releases). Every release carries four versions of the game:
+You don't need to build anything. Ready-to-play packages are in the **D&D Stronghold Release (MSDOS rebuild)** (v1.0) on this repository's [Releases page](../../releases). The project has four versions of the game; this repository and its releases carry the two MSDOS versions (A and B), and the two Port versions (C and D) live in the Port repository:
 
 - **A — MSDOS 1:1** (`Stronghold_1to1_MSDOS.zip`) — the faithful MSDOS version: the original game exactly as it was; only bugs introduced by the decompilation itself are fixed.
 - **B — MSDOS with original game bugfixes** (`Stronghold_BugFixed_MSDOS.zip`) — the MSDOS version, plus a fix for one bug in the original game (see "The two versions" below).
