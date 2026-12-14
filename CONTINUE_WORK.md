@@ -1,3 +1,5 @@
+> **Note — handoff snapshot (December 1, 2026).** This document is a continuation/handoff snapshot from early in the project, kept unchanged below for the record. The work it describes is **finished**: the decompilation is complete (525 of 525 real functions functional, 480 of 525 strict) and shipped in the release "D&D Stronghold Release (MSDOS rebuild)" v1.0. The closing parts of `PROGRESS.md` carry the final record.
+
 # Stronghold (Kingdom Simulator) decompile: continuation notes
 
 ## What the game is

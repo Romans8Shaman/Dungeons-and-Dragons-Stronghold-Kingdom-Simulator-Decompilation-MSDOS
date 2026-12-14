@@ -1,3 +1,5 @@
+> **Note — early-project snapshot.** This document is the starting guide written early in the project, kept unchanged below for the record. The decompilation it describes is now **complete**: 525 of 525 real functions functional (480 of 525 strict), shipped in the release "D&D Stronghold Release (MSDOS rebuild)" v1.0. For the final state of the project, see the closing parts of `PROGRESS.md` and `CHANGES.md`.
+
 # Stronghold Decompile: start here
 
 **Project:** a reverse-engineering decompile of *Stronghold: Kingdom Simulator*, the 1993 DOS game in its GOG DOSBox edition (not Stronghold HD).
