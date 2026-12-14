@@ -8,8 +8,8 @@ You don't need to build anything. Ready-to-play packages are in the **D&D Strong
 
 - **A — MSDOS 1:1** (`Stronghold_1to1_MSDOS.zip`) — the faithful MSDOS version: the original game exactly as it was; only bugs introduced by the decompilation itself are fixed.
 - **B — MSDOS with original game bugfixes** (`Stronghold_BugFixed_MSDOS.zip`) — the MSDOS version, plus a fix for one bug in the original game (see "The two versions" below).
-- **C — Port 1:1** — *in development*: a native Windows/Linux port of the 1:1 version, no DOSBox. No download yet. Developed in the [Port repository](https://github.com/Romans8Shaman/Dungeons-and-Dragons-Stronghold-Kingdom-Simulator-Port).
-- **D — Port with original game bugfixes** — *in development*: a native Windows/Linux port of the bugfix version. No download yet. Developed in the [Port repository](https://github.com/Romans8Shaman/Dungeons-and-Dragons-Stronghold-Kingdom-Simulator-Port).
+- **C — Port 1:1** — *in development*: a native Windows/Linux port of the 1:1 version, no DOSBox. No download yet. Developed in the [Port repository](https://github.com/Romans8Shaman/Dungeons-and-Dragons-Stronghold-Kingdom-Simulator-Decompilation-Port).
+- **D — Port with original game bugfixes** — *in development*: a native Windows/Linux port of the bugfix version. No download yet. Developed in the [Port repository](https://github.com/Romans8Shaman/Dungeons-and-Dragons-Stronghold-Kingdom-Simulator-Decompilation-Port).
 
 The MSDOS versions (A and B) are ready to download now. To play:
 
