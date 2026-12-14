@@ -4,19 +4,21 @@ A decompilation of *Stronghold: Kingdom Simulator*, the 1993 Dungeons & Dragons 
 
 ## How to play
 
-You don't need to build anything. Ready-to-play Windows packages are in the **D&D Stronghold Release** (v1.0) on this repository's [Releases page](../../releases). The release contains two labelled packages:
+You don't need to build anything. Ready-to-play packages are in the **D&D Stronghold Release** (v1.0) on this repository's [Releases page](../../releases). Every release carries four versions of the game:
 
-- **Stronghold_1to1_Windows.zip** — the faithful 1:1 version: the original game exactly as it was.
-- **Stronghold_BugFixed_Windows.zip** — the bugfix version: the same game, plus a fix for one bug in the original game (see "The two versions" below).
+- **A — MSDOS 1:1** (`Stronghold_1to1_Windows.zip`) — the faithful MSDOS version: the original game exactly as it was; only bugs introduced by the decompilation itself are fixed.
+- **B — MSDOS with original game bugfixes** (`Stronghold_BugFixed_Windows.zip`) — the MSDOS version, plus a fix for one bug in the original game (see "The two versions" below).
+- **C — Port 1:1** — *in development*: a native Windows/Linux port of the 1:1 version, no DOSBox. No download yet.
+- **D — Port with original game bugfixes** — *in development*: a native Windows/Linux port of the bugfix version. No download yet.
 
-To play:
+The MSDOS versions (A and B) are ready to download now. To play:
 
-1. Download one of the two zips and unzip it anywhere on your PC.
+1. Download one of the two MSDOS zips and unzip it anywhere on your PC.
 2. Open the unzipped `Stronghold` folder.
-3. Double-click **Play Stronghold.exe** — the game starts. Nothing needs to be installed.
+3. Double-click **Play Stronghold.bat** — the game starts. Nothing needs to be installed.
 4. At the first prompt, just press Enter to accept the saved setup.
 
-Why an .exe launcher? The game is a 1993 DOS program, and modern Windows can't run DOS programs directly. The launcher is a small program that starts the bundled DOSBox (DOSBox.exe, with the preconfigured dosbox.conf), and DOSBox runs the game itself (`STRONG\STRONG.EXE`) from the package's game files. When you quit the game, DOSBox closes with it.
+Why a .bat? The game is a 1993 DOS program, and modern Windows can't run DOS programs directly. The .bat starts the bundled DOSBox (DOSBox.exe, with the preconfigured dosbox.conf), and DOSBox runs the game itself (`STRONG\STRONG.EXE`). When you quit the game, DOSBox closes with it.
 
 Good to know:
 
